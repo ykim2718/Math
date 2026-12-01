@@ -1,5 +1,5 @@
 # R2 by Aggregation Level
-Version 152 | Created: 2026-11-09 | Updated: 2026-11-15 09:04 UTC
+Version 154 | Created: 2026-11-09 | Updated: 2026-12-01 11:41 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -10,6 +10,7 @@ Version 152 | Created: 2026-11-09 | Updated: 2026-11-15 09:04 UTC
     - [5.2 Target Constraints](#52-target-constraints)
     - [5.3 Range of the Minimum Location R2](#53-range-of-the-minimum-location-r2)
     - [5.4 Meaning of the Quantities](#54-meaning-of-the-quantities)
+    - [5.5 Wafer Average and Within-Wafer Deviation](#55-wafer-average-and-within-wafer-deviation)
 - [6. Target Setting Methods](#6-target-setting-methods)
     - [6.1 Method 1. Conversion of T_all](#61-method-1-conversion-of-t_all)
     - [6.2 Method 2. Common SSE Reduction](#62-method-2-common-sse-reduction)
@@ -39,6 +40,7 @@ Version 152 | Created: 2026-11-09 | Updated: 2026-11-15 09:04 UTC
     - [B.3 Differences](#b3-differences)
     - [B.4 Inequalities](#b4-inequalities)
     - [B.5 Target Conditions](#b5-target-conditions)
+    - [B.6 Wafer Average and Within-Wafer Deviation](#b6-wafer-average-and-within-wafer-deviation)
 - [Appendix C. Wafer Average Prediction as the Mean of Location Predictions](#appendix-c-wafer-average-prediction-as-the-mean-of-location-predictions)
 - [Appendix D. Target Setting with Measured Data](#appendix-d-target-setting-with-measured-data)
     - [D.1 Error to Reduce](#d1-error-to-reduce)
@@ -50,7 +52,7 @@ Version 152 | Created: 2026-11-09 | Updated: 2026-11-15 09:04 UTC
 
 **Problem Statement**: 반도체 wafer 의 동일한 측정·예측 데이터에서도 전체 측정값, wafer 평균값, 측정 위치 (measurement location) 별 측정값으로 계산한 R² 는 서로 다르다. 따라서 한 R² 의 목표를 정해도 다른 R² 의 목표가 자동으로 충족되는 것은 아니며, 각 목표를 달성하기 위해 줄여야 할 예측오차도 다르다.
 
-**Goal**: 전체 측정값으로 구한 R2_all, wafer 평균값으로 구한 R2_avgw, 측정 위치별로 구한 R² 의 평균 R2_avgn, 그 최솟값 R2_minn 의 네 R² 의 수학적 관계를 이용하여 다음을 정량적으로 분석한다.
+**Goal**: 전체 측정값으로 구한 R2_all, wafer 평균값으로 구한 R2_avgw, 측정 위치별로 구한 R² 의 평균 R2_avgn, 그 최솟값 R2_minn, 측정 위치 측정값과 그 wafer 평균의 차이로 구한 R2_dev 의 다섯 R² 의 수학적 관계를 이용하여 다음을 정량적으로 분석한다.
 
 1. 각 R² 목표가 허용하는 예측오차의 크기
 2. 여러 R² 목표를 동시에 충족하기 위한 조건
@@ -88,7 +90,7 @@ Table 1. Symbols
 | $`y_{ij}`$                                                                                | wafer $`i`$ 의 측정 위치 $`j`$ 에서 측정값                                                                                                                | per wafer,<br>per location   | scalar  | -                                                                    |
 | $`\hat{y}_{ij}`$                                                                          | wafer $`i`$ 의 측정 위치 $`j`$ 에 대한 예측값                                                                                                             | per wafer,<br>per location   | scalar  | -                                                                    |
 | $`e_{ij}`$                                                                                | 예측 오차 $`y_{ij} - \hat{y}_{ij}`$                                                                                                                       | per wafer,<br>per location   | scalar  | -                                                                    |
-| $`\bar{e}_{\cdot j}`$                                                                     | 측정 위치 $`j`$ 의 mean error (offset). $`e_{ij}`$ 를 wafer $`M`$ 장에 대해 평균한 값                                          | per location                 | scalar  | -                                                                  |
+| $`\bar{e}_{\cdot j}`$                                                                     | 측정 위치 $`j`$ 의 mean error (offset). $`e_{ij}`$ 를 wafer $`M`$ 장에 대해 평균한 값                                                                     | per location                 | scalar  | -                                                                    |
 | $`\bar{y}`$                                                                               | 측정값 $`T`$ 개의 평균                                                                                                                                    | all wafers,<br>all locations | scalar  | -                                                                    |
 | $`\bar{y}_{i\cdot}`$                                                                      | wafer $`i`$ 의 wafer 평균 (average of wafer, avgw)                                                                                                        | per wafer,<br>all locations  | scalar  | -                                                                    |
 | $`\hat{y}_{iw}`$                                                                          | wafer $`i`$ 의 wafer 평균에 대한 예측값                                                                                                                   | per wafer,<br>all locations  | scalar  | -                                                                    |
@@ -101,6 +103,8 @@ Table 1. Symbols
 | $`E`$                                                                                     | 측정 위치마다의 오차 제곱합 $`\mathrm{SSE}_j`$ 의 합                                                                                                      | all wafers,<br>all locations | scalar  | $`E \ge 0`$                                                          |
 | $`\omega_j`$                                                                              | 측정 위치 $`j`$ 의 SST 가중치. $`\mathrm{SST}_j`$ 를 $`A`$ 로 나눈 값                                                                                     | per location,<br>all wafers  | scalar  | $`\sum_j \omega_j = 1`$                                              |
 | $`R^2_{\mathrm{wavgn}}`$                                                                  | 측정 위치마다 구한 $`R^2_j`$ 를 $`\mathrm{SST}_j`$ 에 비례하는 가중치로 평균한 값 (SST-weighted R2 average over $`N`$ locations, wavgn)                   | all wafers,<br>all locations | scalar  | -                                                                    |
+| $`R^2_{\mathrm{dev}}`$                                                                    | wafer 마다 측정 위치 측정값과 wafer 평균의 차이를, 측정 위치 예측값과 그 평균의 차이로 예측할 때의 R² (within-wafer deviation R2)                         | all wafers,<br>all locations | scalar  | -                                                                    |
+| $`c`$                                                                                     | $`\mathrm{SST}_{\mathrm{all}}`$ 가운데 wafer 평균의 차이가 차지하는 비율                                                                                  | all wafers,<br>all locations | scalar  | $`0 \le c \le 1`$                                                    |
 | $`q`$                                                                                     | SST 가중 FVU (weighted FVU). FVU (fraction of variance unexplained) 는 측정값의 평균을 기준으로 정규화한 제곱예측오차 비율이다. $`E`$ 를 $`A`$ 로 나눈 값 | all wafers,<br>all locations | scalar  | $`q \ge 0`$                                                          |
 | $`\lambda`$                                                                               | 측정 위치 평균의 차이가 $`\mathrm{SST}_{\mathrm{all}}`$ 에서 차지하는 비율 (location pattern fraction)                                                    | all wafers,<br>all locations | scalar  | $`0 \le \lambda \lt 1`$                                              |
 | $`\kappa`$                                                                                | 오차 비 (error ratio). wafer 평균 예측의 FVU 를 SST 가중 FVU $`q`$ 로 나눈 값                                                                             | all wafers,<br>all locations | scalar  | $`\kappa \ge 0`$, $`E \gt 0`$ 일 때만 정의                           |
@@ -108,7 +112,7 @@ Table 1. Symbols
 | $`\gamma_n`$                                                                              | 오차 집중도 (error concentration). $`1 - R^2_{\mathrm{minn}}`$ 을 $`1 - R^2_{\mathrm{avgn}}`$ 으로 나눈 값                                                | all wafers,<br>all locations | scalar  | $`1 \le \gamma_n \le N`$, $`R^2_{\mathrm{avgn}} \lt 1`$ 일 때만 정의 |
 | $`T_{\mathrm{all}}, T_{\mathrm{avgw}}, T_{\mathrm{avgn}}, T_{\mathrm{minn}}`$             | 예측 정확도의 목표값 (target). R2_all, R2_avgw, R2_avgn, R2_minn 이 넘어야 할 값                                                                          | -                            | scalar  | 1 이하                                                               |
 | $`\eta_{\mathrm{all}}, \eta_{\mathrm{avgw}}, \eta_{\mathrm{avgn}}, \eta_{\mathrm{minn}}`$ | 현재의 R² 에서 목표값에 닿으려면 그 집계 수준의 SSE 를 줄여야 하는 비율                                                                                   | -                            | scalar  | 1 이하                                                               |
-| $`\eta`$                                                                                  | 네 집계 수준의 SSE 를 함께 줄이는 공통 비율                                                                                    | -                            | scalar  | 1 이하                                                             |
+| $`\eta`$                                                                                  | 네 집계 수준의 SSE 를 함께 줄이는 공통 비율                                                                                                               | -                            | scalar  | 1 이하                                                               |
 | $`n_b`$, $`b`$                                                                            | wafer bootstrap 의 표본 수와 표본 번호                                                                                                                    | -                            | integer | $`1 \le b \le n_b`$                                                  |
 | $`R^{2(b)}_{\mathrm{all}}`$                                                               | $`b`$ 번째 wafer bootstrap 표본으로 다시 구한 R2_all. 다른 R² 도 같은 꼴                                                                                  | per sample                   | scalar  | -                                                                    |
 | $`\hat{p}_{\mathrm{all}}`$, $`\hat{p}_{\mathrm{joint}}`$                                  | R2_all 의 목표, 네 목표를 함께 충족할 확률의 추정값                                                                                                       | -                            | scalar  | $`0 \le \hat{p} \le 1`$                                              |
@@ -117,7 +121,7 @@ Table 1. Symbols
 
 🥑 아래첨자의 점 ($`\cdot`$) 은 점 표기 (dot notation) 로, 점으로 바꾼 첨자에 대해 모두 더했다는 뜻이다. 예를 들어 $`y_{i\cdot} = \sum_{j} y_{ij}`$ 는 wafer $`i`$ 의 측정값 $`N`$ 개를 모두 더한 값이다. 점 표기에 bar 를 얹으면 합 대신 평균이 되어, $`\bar{y}_{i\cdot}`$ 는 $`j`$ 에 대한 평균이고 $`\bar{y}_{\cdot j}`$ 는 $`i`$ 에 대한 평균이다.
 
-SST, SSE, R² 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`T`$ 개, $`\mathrm{avgw}`$ 는 wafer 평균값, $`j`$ 는 측정 위치 $`j`$, $`\mathrm{avgn}`$ 은 측정 위치 R² 평균, $`\mathrm{wavgn}`$ 은 측정 위치 $`N`$ 곳의 R² 를 SST 로 가중 평균한 것 (weighted average over $`N`$ locations), $`\mathrm{minn}`$ 은 측정 위치 $`N`$ 곳의 R² 가운데 최솟값 (minimum over $`N`$ locations) 을 뜻한다. $`\hat{y}_{iw}`$ 와 $`e_{iw}`$ 의 둘째 아래첨자 $`w`$ 는 측정 위치 번호가 아니라 wafer 한 장에 하나인 값임을 뜻한다. SST, SSE, R², $`q`$, $`\lambda`$, $`\kappa`$, $`\delta`$ 는 주어진 측정값과 예측값으로 정의하는 양이며 모수를 추정한 값이 아니므로 hat 을 붙이지 않는다. Hat 을 붙인 $`\hat{y}_{ij}`$ 와 $`\hat{y}_{iw}`$ 는 예측값이다. 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
+SST, SSE, R² 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`T`$ 개, $`\mathrm{avgw}`$ 는 wafer 평균값, $`j`$ 는 측정 위치 $`j`$, $`\mathrm{avgn}`$ 은 측정 위치 R² 평균, $`\mathrm{wavgn}`$ 은 측정 위치 $`N`$ 곳의 R² 를 SST 로 가중 평균한 것 (weighted average over $`N`$ locations), $`\mathrm{minn}`$ 은 측정 위치 $`N`$ 곳의 R² 가운데 최솟값 (minimum over $`N`$ locations), $`\mathrm{dev}`$ 는 측정 위치 측정값과 그 wafer 평균의 차이 (within-wafer deviation) 를 뜻한다. $`\hat{y}_{iw}`$ 와 $`e_{iw}`$ 의 둘째 아래첨자 $`w`$ 는 측정 위치 번호가 아니라 wafer 한 장에 하나인 값임을 뜻한다. SST, SSE, R², $`q`$, $`\lambda`$, $`\kappa`$, $`\delta`$ 는 주어진 측정값과 예측값으로 정의하는 양이며 모수를 추정한 값이 아니므로 hat 을 붙이지 않는다. Hat 을 붙인 $`\hat{y}_{ij}`$ 와 $`\hat{y}_{iw}`$ 는 예측값이다. 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
 이 문서의 식은 아래 다섯 가정에서 성립한다.
 
@@ -411,10 +415,48 @@ Fig 1 은 같은 folder 의 [src/r2_minn_bounds_figure.py](src/r2_minn_bounds_fi
 ### 5.4 Meaning of the Quantities
 
 - **$`q`$**: 측정 위치 $`N`$ 곳의 wafer 사이 변동 $`A`$ 에 대한 측정 위치 오차 $`E`$ 의 비율이다. 세 R² 가 공통으로 쓰는 기준이다.
-- **$`\lambda`$**: 측정값만으로 정해지며 예측값과 무관하다. [B.3](#b3-differences) 의 식 (63) 의 차이 $`\lambda q`$ 는 예측이 측정 위치 패턴을 맞혔다는 뜻이 아니다. $`\mathrm{SST}_{\mathrm{all}}`$ 에는 측정 위치 평균의 차이 $`B`$ 가 더해지지만 $`\mathrm{SSE}_{\mathrm{all}}`$ 은 $`E`$ 그대로여서, 두 R² 의 기준 변동이 달라서 생기는 차이다.
+- **$`\lambda`$**: 측정값만으로 정해지며 예측값과 무관하다. [B.3](#b3-differences) 의 식 (68) 의 차이 $`\lambda q`$ 는 예측이 측정 위치 패턴을 맞혔다는 뜻이 아니다. $`\mathrm{SST}_{\mathrm{all}}`$ 에는 측정 위치 평균의 차이 $`B`$ 가 더해지지만 $`\mathrm{SSE}_{\mathrm{all}}`$ 은 $`E`$ 그대로여서, 두 R² 의 기준 변동이 달라서 생기는 차이다.
 - **$`\kappa`$**: wafer 평균 예측의 FVU 와 SST 가중 FVU 의 비이다. $`1 - \kappa`$ 는 측정 위치 예측과 견주어 wafer 평균 예측의 정규화된 제곱오차가 얼마나 작은지를 나타내며, 양수이면 $`R^2_{\mathrm{avgw}}`$ 가 $`R^2_{\mathrm{wavgn}}`$ 보다 크다. Wafer 평균 예측을 따로 구하면 $`\kappa \gt 1`$ 일 수 있고, 그때 $`1 - \kappa`$ 는 음수이다.
 - **$`\delta`$**: 가중 평균과 산술 평균의 차이이며, 식 (38) 대로 $`\mathrm{SST}_j`$ 와 $`R^2_j`$ 가 함께 움직이는 정도로 정해진다.
 - **R² 의 뜻**: 이 문서의 R² 는 $`1 - \mathrm{SSE}/\mathrm{SST}`$ 이며, 그 집계 수준의 평균을 예측값으로 쓸 때와 견주어 제곱오차가 얼마나 줄었는지를 나타낸다. 측정값과 예측값의 상관계수를 제곱한 값과는 다르며, 예측이 평균보다 나쁘면 음수이다.
+
+### 5.5 Wafer Average and Within-Wafer Deviation
+
+R2_all 은 wafer 평균값으로 구한 R2_avgw 와, 측정 위치 측정값과 그 wafer 평균의 차이로 구한 R2_dev 의 가중 평균으로도 적힌다.
+
+> **Definition: Within-wafer deviation R2**<br>
+> Within-wafer deviation R2 $`R^2_{\mathrm{dev}}`$ 는 wafer 마다 측정 위치 측정값에서 그 wafer 의 wafer 평균을 뺀 편차를, 측정 위치 예측값에서 그 wafer 의 측정 위치 예측값 평균을 뺀 편차로 예측할 때의 R² 이다. 측정값 편차의 제곱합을 $`\mathrm{SST}_{\mathrm{dev}}`$, 측정값 편차와 예측값 편차의 차이의 제곱합을 $`\mathrm{SSE}_{\mathrm{dev}}`$ 라 한다.
+
+```math
+\mathrm{SST}_{\mathrm{dev}} := \sum_{i=1}^{M} \sum_{j=1}^{N} \left( y_{ij} - \bar{y}_{i\cdot} \right)^2
+\hspace{19em} (45)
+```
+
+```math
+\mathrm{SSE}_{\mathrm{dev}} := \sum_{i=1}^{M} \sum_{j=1}^{N} \left( y_{ij} - \bar{y}_{i\cdot} - \hat{y}_{ij} + \frac{1}{N} \sum_{k=1}^{N} \hat{y}_{ik} \right)^2
+\hspace{19em} (46)
+```
+
+```math
+R^2_{\mathrm{dev}} := 1 - \frac{\mathrm{SSE}_{\mathrm{dev}}}{\mathrm{SST}_{\mathrm{dev}}}
+\hspace{19em} (47)
+```
+
+Wafer 평균 예측값이 측정 위치 예측값의 평균 $`\hat{y}_{iw} = \frac{1}{N} \sum_j \hat{y}_{ij}`$ 이면, 아래 식 (48) 의 계수 $`c`$ 로 R2_all 은 아래 식 (49) 이다. 유도는 [B.6](#b6-wafer-average-and-within-wafer-deviation) 에 있다.
+
+```math
+c := \frac{N\, \mathrm{SST}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{all}}}
+\hspace{19em} (48)
+```
+
+```math
+R^2_{\mathrm{all}} = c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}
+\hspace{19em} (49)
+```
+
+- 식 (48): c 는 측정값만으로 정해지며, SST_all 가운데 wafer 평균의 차이가 차지하는 비율이다. SST_all 은 N SST_avgw 와 SST_dev 의 합이므로 0 ≤ c ≤ 1 이다.
+- 식 (49): R2_all 은 R2_avgw 와 R2_dev 를 c 와 1 − c 로 가중한 평균이어서 두 값 사이에 있다. 곱 R2_avgw × R2_dev 의 꼴은 성립하지 않는다.
+- Wafer 평균을 따로 예측하면 SSE_all 의 분해에 교차항이 남으므로, 식 (49) 는 일반적으로 성립하지 않는다.
 
 ## 6. Target Setting Methods
 
@@ -428,21 +470,21 @@ Fig 1 은 같은 folder 의 [src/r2_minn_bounds_figure.py](src/r2_minn_bounds_fi
 
 R2_all 의 목표값 T_all 을 입력으로 받아, 나머지 세 R² 의 목표값 T_avgw, T_avgn, T_minn 을 구한다.
 
-$`\kappa`$ 와 $`\delta`$ 가 현재 예측의 값으로 유지된다고 하면, R2_all 의 값에 대응하는 R2_avgw 와 R2_avgn 은 아래 식 (45), 식 (46) 이다. 유도는 [B.5](#b5-target-conditions) 에 있다.
+$`\kappa`$ 와 $`\delta`$ 가 현재 예측의 값으로 유지된다고 하면, R2_all 의 값에 대응하는 R2_avgw 와 R2_avgn 은 아래 식 (50), 식 (51) 이다. 유도는 [B.5](#b5-target-conditions) 에 있다.
 
 ```math
 1 - R^2_{\mathrm{avgw}} = \frac{\kappa}{1 - \lambda} \left( 1 - R^2_{\mathrm{all}} \right)
-\hspace{19em} (45)
+\hspace{19em} (50)
 ```
 
 ```math
 1 - R^2_{\mathrm{avgn}} = \frac{1 - R^2_{\mathrm{all}}}{1 - \lambda} + \delta
-\hspace{19em} (46)
+\hspace{19em} (51)
 ```
 
-- 식 (45), 식 (46): R2_all 을 $`T_{\mathrm{all}}`$ 로 두면 다른 두 R² 의 대응값이 나오고, R2_all 이 $`T_{\mathrm{all}}`$ 이상이면 그 대응값이 다른 두 R² 의 아래쪽 한계이다. 새 예측에서는 $`\kappa`$ 와 $`\delta`$ 가 바뀌므로, 이 환산은 목표를 정하기 위한 시나리오 분석으로만 쓴다.
+- 식 (50), 식 (51): R2_all 을 $`T_{\mathrm{all}}`$ 로 두면 다른 두 R² 의 대응값이 나오고, R2_all 이 $`T_{\mathrm{all}}`$ 이상이면 그 대응값이 다른 두 R² 의 아래쪽 한계이다. 새 예측에서는 $`\kappa`$ 와 $`\delta`$ 가 바뀌므로, 이 환산은 목표를 정하기 위한 시나리오 분석으로만 쓴다.
 
-R2_all 의 목표 $`T_{\mathrm{all}}`$ 을 주고, $`\kappa`$, $`\delta`$, $`\gamma_n`$ 이 현재 예측의 값으로 유지된다고 가정한다. 식 (45) 와 식 (46) 에 $`R^2_{\mathrm{all}} = T_{\mathrm{all}}`$ 을 넣어 $`T_{\mathrm{avgw}}`$ 와 $`T_{\mathrm{avgn}}`$ 을 구하고, 식 (29) 에 $`R^2_{\mathrm{avgn}} = T_{\mathrm{avgn}}`$ 을 넣어 $`T_{\mathrm{minn}}`$ 을 구한다.
+R2_all 의 목표 $`T_{\mathrm{all}}`$ 을 주고, $`\kappa`$, $`\delta`$, $`\gamma_n`$ 이 현재 예측의 값으로 유지된다고 가정한다. 식 (50) 과 식 (51) 에 $`R^2_{\mathrm{all}} = T_{\mathrm{all}}`$ 을 넣어 $`T_{\mathrm{avgw}}`$ 와 $`T_{\mathrm{avgn}}`$ 을 구하고, 식 (29) 에 $`R^2_{\mathrm{avgn}} = T_{\mathrm{avgn}}`$ 을 넣어 $`T_{\mathrm{minn}}`$ 을 구한다.
 
 - $`\kappa`$ 가 유지되므로 wafer 평균 예측의 FVU 는 $`q`$ 와 같은 비율로 줄고, $`\gamma_n`$ 이 유지되므로 최악 측정 위치의 FVU 는 측정 위치 FVU 의 평균과 같은 비율로 준다.
 - $`\delta`$ 가 유지되므로, $`q`$ 가 줄어도 측정 위치 FVU 의 평균과 $`q`$ 의 차이는 줄지 않는다.
@@ -451,23 +493,23 @@ R2_all 의 목표 $`T_{\mathrm{all}}`$ 을 주고, $`\kappa`$, $`\delta`$, $`\ga
 
 네 R² 의 목표값 T_all, T_avgw, T_avgn, T_minn 을 모두 같은 꼴의 식으로 구한다.
 
-평가에 쓰는 측정값이 정해져 SST 가 바뀌지 않으면, 현재의 R2_all 에서 목표 $`T_{\mathrm{all}}`$ 에 닿으려면 $`\mathrm{SSE}_{\mathrm{all}}`$ 을 아래 식 (47) 의 비율 $`\eta_{\mathrm{all}}`$ 만큼 줄여야 한다. R2_avgw, R2_avgn, R2_minn 의 $`\eta_{\mathrm{avgw}}, \eta_{\mathrm{avgn}}, \eta_{\mathrm{minn}}`$ 도 같은 꼴로 그 집계 수준의 SSE 를 줄일 비율이다.
+평가에 쓰는 측정값이 정해져 SST 가 바뀌지 않으면, 현재의 R2_all 에서 목표 $`T_{\mathrm{all}}`$ 에 닿으려면 $`\mathrm{SSE}_{\mathrm{all}}`$ 을 아래 식 (52) 의 비율 $`\eta_{\mathrm{all}}`$ 만큼 줄여야 한다. R2_avgw, R2_avgn, R2_minn 의 $`\eta_{\mathrm{avgw}}, \eta_{\mathrm{avgn}}, \eta_{\mathrm{minn}}`$ 도 같은 꼴로 그 집계 수준의 SSE 를 줄일 비율이다.
 
 ```math
 \eta_{\mathrm{all}} := \frac{T_{\mathrm{all}} - R^2_{\mathrm{all}}}{1 - R^2_{\mathrm{all}}}
-\hspace{19em} (47)
+\hspace{19em} (52)
 ```
 
-- 식 (47): R² 는 1 에서 SSE 를 SST 로 나눈 값을 뺀 것이고 SST 가 그대로이므로, $`\eta_{\mathrm{all}}`$ 은 목표의 SSE 가 현재의 SSE 보다 줄어야 하는 비율이다. 현재 R² 가 1 에 가까울수록 같은 R² 의 차이에 큰 $`\eta`$ 가 들어, R² 숫자의 차이만으로는 개선의 어려움을 견줄 수 없다.
+- 식 (52): R² 는 1 에서 SSE 를 SST 로 나눈 값을 뺀 것이고 SST 가 그대로이므로, $`\eta_{\mathrm{all}}`$ 은 목표의 SSE 가 현재의 SSE 보다 줄어야 하는 비율이다. 현재 R² 가 1 에 가까울수록 같은 R² 의 차이에 큰 $`\eta`$ 가 들어, R² 숫자의 차이만으로는 개선의 어려움을 견줄 수 없다.
 
-줄일 SSE 의 비율 $`\eta`$ 를 주고, 측정 위치마다의 $`\mathrm{SSE}_j`$ 와 wafer 평균 예측의 $`\mathrm{SSE}_{\mathrm{avgw}}`$ 가 모두 같은 비율 $`\eta`$ 만큼 줄어든다고 가정한다. 그러면 식 (47) 의 네 비율이 모두 $`\eta`$ 이고, R2_all 의 목표값은 아래 식 (48) 이다.
+줄일 SSE 의 비율 $`\eta`$ 를 주고, 측정 위치마다의 $`\mathrm{SSE}_j`$ 와 wafer 평균 예측의 $`\mathrm{SSE}_{\mathrm{avgw}}`$ 가 모두 같은 비율 $`\eta`$ 만큼 줄어든다고 가정한다. 그러면 식 (52) 의 네 비율이 모두 $`\eta`$ 이고, R2_all 의 목표값은 아래 식 (53) 이다.
 
 ```math
 1 - T_{\mathrm{all}} = (1 - \eta) \left( 1 - R^2_{\mathrm{all}} \right)
-\hspace{19em} (48)
+\hspace{19em} (53)
 ```
 
-- 식 (48): $`T_{\mathrm{avgw}}`$, $`T_{\mathrm{avgn}}`$, $`T_{\mathrm{minn}}`$ 도 같은 꼴이다. $`\mathrm{SSE}_j`$ 가 모두 같은 비율로 줄므로 $`\kappa`$ 와 $`\gamma_n`$ 은 그대로이고, $`\delta`$ 는 $`(1 - \eta)`$ 배가 된다.
+- 식 (53): $`T_{\mathrm{avgw}}`$, $`T_{\mathrm{avgn}}`$, $`T_{\mathrm{minn}}`$ 도 같은 꼴이다. $`\mathrm{SSE}_j`$ 가 모두 같은 비율로 줄므로 $`\kappa`$ 와 $`\gamma_n`$ 은 그대로이고, $`\delta`$ 는 $`(1 - \eta)`$ 배가 된다.
 - 같은 $`T_{\mathrm{all}}`$ 에서 방법 1 과 방법 2 는 $`T_{\mathrm{avgw}}`$ 가 같고, $`1 - T_{\mathrm{avgn}}`$ 은 방법 2 가 $`\eta \delta`$ 만큼 작다.
 
 ### 6.3 Method 3. Error Component Removal
@@ -481,26 +523,26 @@ R2_all 의 목표 $`T_{\mathrm{all}}`$ 을 주고, $`\kappa`$, $`\delta`$, $`\ga
 
 ```math
 \bar{e}_{\cdot j} := \frac{1}{M} \sum_{i=1}^{M} e_{ij}
-\hspace{19em} (49)
+\hspace{19em} (54)
 ```
 
-$`\mathrm{SSE}_j`$ 는 아래 식 (50) 처럼 mean error (offset) 성분과 그 나머지로 나뉜다.
+$`\mathrm{SSE}_j`$ 는 아래 식 (55) 처럼 mean error (offset) 성분과 그 나머지로 나뉜다.
 
 ```math
 \mathrm{SSE}_j = \sum_{i=1}^{M} \left( e_{ij} - \bar{e}_{\cdot j} \right)^2 + M \bar{e}_{\cdot j}^2
-\hspace{19em} (50)
+\hspace{19em} (55)
 ```
 
-- 식 (50): 식 (49) 로 $`\sum_i (e_{ij} - \bar{e}_{\cdot j}) = 0`$ 이어서 전개의 교차항이 0 이다.
+- 식 (55): 식 (54) 로 $`\sum_i (e_{ij} - \bar{e}_{\cdot j}) = 0`$ 이어서 전개의 교차항이 0 이다.
 
-Mean error (offset) 성분을 없앤다고 가정하면, R2_all 의 목표값은 아래 식 (51) 이다.
+Mean error (offset) 성분을 없앤다고 가정하면, R2_all 의 목표값은 아래 식 (56) 이다.
 
 ```math
 1 - T_{\mathrm{all}} = \frac{E - M \sum_{j=1}^{N} \bar{e}_{\cdot j}^2}{\mathrm{SST}_{\mathrm{all}}}
-\hspace{19em} (51)
+\hspace{19em} (56)
 ```
 
-- 식 (51): 식 (4) 와 식 (19) 로 $`\mathrm{SSE}_{\mathrm{all}} = E`$ 이므로, 식 (5) 의 $`\mathrm{SSE}_{\mathrm{all}}`$ 에서 식 (50) 의 둘째 항을 측정 위치마다 뺐다.
+- 식 (56): 식 (4) 와 식 (19) 로 $`\mathrm{SSE}_{\mathrm{all}} = E`$ 이므로, 식 (5) 의 $`\mathrm{SSE}_{\mathrm{all}}`$ 에서 식 (55) 의 둘째 항을 측정 위치마다 뺐다.
 - $`T_{\mathrm{avgn}}`$ 과 $`T_{\mathrm{minn}}`$ 은 측정 위치마다 $`R^2_j`$ 를 $`1 - (\mathrm{SSE}_j - M \bar{e}_{\cdot j}^2) / \mathrm{SST}_j`$ 로 바꾸어 식 (15) 와 식 (16) 대로 구한다. 방법 1, 방법 2 와 달리 측정 위치마다 줄어드는 비율이 달라, mean error (offset) 의 비율이 큰 측정 위치의 $`R^2_j`$ 가 더 오른다.
 - Mean error (offset) 성분은 측정 위치 예측의 오차이므로, wafer 평균 예측값을 따로 구하면 $`T_{\mathrm{avgw}}`$ 는 현재의 R2_avgw 이다.
 
@@ -514,26 +556,26 @@ Mean error (offset) 성분을 없앤다고 가정하면, R2_all 의 목표값은
 > Wafer bootstrap 은 wafer $`M`$ 장에서 복원 추출로 $`M`$ 장을 뽑는 일을 $`n_b`$ 번 되풀이하여, $`b`$ 번째 표본으로 네 R² 를 정의 식대로 다시 구하는 방법이다. 한 wafer 의 측정값 $`N`$ 개는 서로 상관이 있으므로 함께 뽑는다. $`b`$ 번째 표본의 R2_all 을 $`R^{2(b)}_{\mathrm{all}}`$ 이라 하면, 목표를 충족할 확률의 추정값 $`\hat{p}_{\mathrm{all}}`$ 은 $`R^{2(b)}_{\mathrm{all}}`$ 이 $`T_{\mathrm{all}}`$ 이상인 표본의 비율이고, 아래쪽 분위수의 추정값 $`\hat{L}_{\mathrm{all},\alpha}`$ 는 $`R^{2(b)}_{\mathrm{all}}`$ 의 $`\alpha`$ 분위수이다. $`\mathbf{1}[\cdot]`$ 은 괄호 안의 조건이 참이면 1, 거짓이면 0 이다. 네 목표를 함께 충족할 확률의 추정값 $`\hat{p}_{\mathrm{joint}}`$ 은 네 조건이 한 표본에서 함께 참인 비율이다.
 > ```math
 > \hat{p}_{\mathrm{all}} := \frac{1}{n_b} \sum_{b=1}^{n_b} \mathbf{1} \left[ R^{2(b)}_{\mathrm{all}} \ge T_{\mathrm{all}} \right]
-> \hspace{19em} (52)
+> \hspace{19em} (57)
 > ```
 > ```math
 > \hat{L}_{\mathrm{all},\alpha} := \mathrm{quantile}_{\alpha} \left\{ R^{2(b)}_{\mathrm{all}} \right\}_{b=1}^{n_b}
-> \hspace{19em} (53)
+> \hspace{19em} (58)
 > ```
 > ```math
 > \hat{p}_{\mathrm{joint}} := \frac{1}{n_b} \sum_{b=1}^{n_b} \mathbf{1} \left[ R^{2(b)}_{\mathrm{all}} \ge T_{\mathrm{all}},\ R^{2(b)}_{\mathrm{avgw}} \ge T_{\mathrm{avgw}},\ R^{2(b)}_{\mathrm{avgn}} \ge T_{\mathrm{avgn}},\ R^{2(b)}_{\mathrm{minn}} \ge T_{\mathrm{minn}} \right]
-> \hspace{19em} (54)
+> \hspace{19em} (59)
 > ```
 
-- R2_avgw, R2_avgn, R2_minn 의 $`\hat{p}`$ 와 $`\hat{L}_{\alpha}`$ 도 식 (52), 식 (53) 과 같은 꼴이다.
-- 네 R² 를 같은 표본에서 함께 구하므로, 식 (54) 는 네 목표 사이의 상관을 반영한다. 그래서 $`\hat{p}_{\mathrm{joint}}`$ 는 네 $`\hat{p}`$ 의 곱과 다르다.
+- R2_avgw, R2_avgn, R2_minn 의 $`\hat{p}`$ 와 $`\hat{L}_{\alpha}`$ 도 식 (57), 식 (58) 과 같은 꼴이다.
+- 네 R² 를 같은 표본에서 함께 구하므로, 식 (59) 는 네 목표 사이의 상관을 반영한다. 그래서 $`\hat{p}_{\mathrm{joint}}`$ 는 네 $`\hat{p}`$ 의 곱과 다르다.
 
-$`\alpha`$ 와 목표에 닿았다고 가정한 예측을 주고, 평가할 wafer 가 지금의 wafer $`M`$ 장과 같은 분포를 따른다고 가정한다. 목표값은 그 예측의 wafer bootstrap 값의 $`\alpha`$ 분위수, 곧 식 (53) 의 $`\hat{L}_{\mathrm{all},\alpha}`$ 이며, 다른 세 R² 의 목표값도 같은 꼴이다.
+$`\alpha`$ 와 목표에 닿았다고 가정한 예측을 주고, 평가할 wafer 가 지금의 wafer $`M`$ 장과 같은 분포를 따른다고 가정한다. 목표값은 그 예측의 wafer bootstrap 값의 $`\alpha`$ 분위수, 곧 식 (58) 의 $`\hat{L}_{\mathrm{all},\alpha}`$ 이며, 다른 세 R² 의 목표값도 같은 꼴이다.
 
 - 가정한 예측은 wafer 를 다시 뽑아도 표본의 $`1 - \alpha`$ 정도에서 각 목표값을 넘는다.
 - 가정한 예측에 따라 방법 4 는 아래 두 가지로 쓴다. 방법 1 과 방법 2 는 R² 만 정하고 예측값을 정하지 않으므로 가정한 예측으로 쓸 수 없다.
     - Current prediction: 현재 예측을 그대로 쓴다. 개선 없이 표본의 $`1 - \alpha`$ 정도에서 이루는 목표값이다.
-    - Offset removed: 방법 3 의 예측, 곧 측정 위치 예측값에 식 (49) 의 mean error (offset) 를 더해 그 성분을 없앤 예측을 쓴다. 방법 3 의 개선을 이룬 예측이 표본의 $`1 - \alpha`$ 정도에서 이루는 목표값이다.
+    - Offset removed: 방법 3 의 예측, 곧 측정 위치 예측값에 식 (54) 의 mean error (offset) 를 더해 그 성분을 없앤 예측을 쓴다. 방법 3 의 개선을 이룬 예측이 표본의 $`1 - \alpha`$ 정도에서 이루는 목표값이다.
 - 방법 1 부터 방법 3 의 목표값은 가정한 예측의 점 추정값이어서, 그 예측이 다른 wafer 에서 목표값을 넘을 확률은 $`1 - \alpha`$ 보다 작다.
 
 Offset 은 측정 위치마다 wafer 사이에서 일정한 오차, 곧 그 측정 위치에서 예측이 모든 wafer 에 똑같이 내는 치우침이다. Offset removed 는 개선된 예측이 측정 위치마다 이 치우침 없이 측정 위치 평균을 맞힌다고 가정한 예측이고, wafer 마다 달라지는 나머지 오차는 그대로 둔다. 실용적인 의미는 "측정 위치별 치우침만 고치는 개선을 이루면 어디까지 오를 수 있는가" 를 보이는 기준이다.
@@ -548,10 +590,10 @@ Table 3. Target setting methods
 
 | Method                      | Input                          | Assumption on how the targets are reached            | T_all   | T_avgw           | T_avgn           | T_minn           |
 | :-------------------------: | :----------------------------: | :--------------------------------------------------: | :-----: | :--------------: | :--------------: | :--------------: |
-| 1. Conversion of T_all      | T_all                          | κ, δ, γ_n 이 현재 값으로 유지됨                      | 입력    | 식 (45)          | 식 (46)          | 식 (29)          |
-| 2. Common SSE reduction     | η                              | 모든 SSE_j 와 SSE_avgw 가 같은 비율 η 로 줄어듦      | 식 (48) | 식 (48)          | 식 (48)          | 식 (48)          |
-| 3. Error component removal  | 없앨 오차 성분                 | 그 성분만 0 이 되고 나머지 오차는 그대로 남음        | 식 (51) | baseline R2_avgw | 식 (50), 식 (15) | 식 (50), 식 (16) |
-| 4. Bootstrap lower quantile | α, 목표에 닿았다고 가정한 예측 | 평가할 wafer 가 지금의 wafer M 장과 같은 분포를 따름 | 식 (53) | 식 (53)          | 식 (53)          | 식 (53)          |
+| 1. Conversion of T_all      | T_all                          | κ, δ, γ_n 이 현재 값으로 유지됨                      | 입력    | 식 (50)          | 식 (51)          | 식 (29)          |
+| 2. Common SSE reduction     | η                              | 모든 SSE_j 와 SSE_avgw 가 같은 비율 η 로 줄어듦      | 식 (53) | 식 (53)          | 식 (53)          | 식 (53)          |
+| 3. Error component removal  | 없앨 오차 성분                 | 그 성분만 0 이 되고 나머지 오차는 그대로 남음        | 식 (56) | baseline R2_avgw | 식 (55), 식 (15) | 식 (55), 식 (16) |
+| 4. Bootstrap lower quantile | α, 목표에 닿았다고 가정한 예측 | 평가할 wafer 가 지금의 wafer M 장과 같은 분포를 따름 | 식 (58) | 식 (58)          | 식 (58)          | 식 (58)          |
 
 ## 7. Target Reliability
 
@@ -567,25 +609,25 @@ R² 의 점 추정값과 $`\hat{L}_{0.05}`$ 의 차이는 안정성 기준을 �
 
 목표 조합이 주어지면, 현재 예측의 R² 에서 목표마다 줄여야 할 SSE 의 비율을 구하고, 한 R² 의 목표를 다른 R² 로 환산하고, 네 조건을 함께 이룰 수 있는지를 확인한다.
 
-Wafer 평균 예측값을 측정 위치 예측값의 평균으로 구하느냐 따로 구하느냐에 따라, R2_avgw 의 목표가 R2_all 의 목표에 묶이는지가 갈린다. wafer 평균 예측값이 측정 위치 예측값의 평균 $`\hat{y}_{iw} = \frac{1}{N} \sum_j \hat{y}_{ij}`$ 이면 wafer 마다 평균의 제곱이 제곱의 평균을 넘지 않아 $`\mathrm{SSE}_{\mathrm{avgw}} \le \mathrm{SSE}_{\mathrm{all}} / N`$ 이고, 아래 식 (55) 가 성립한다. 유도는 [Appendix C](#appendix-c-wafer-average-prediction-as-the-mean-of-location-predictions) 에 있다.
+Wafer 평균 예측값을 측정 위치 예측값의 평균으로 구하느냐 따로 구하느냐에 따라, R2_avgw 의 목표가 R2_all 의 목표에 묶이는지가 갈린다. wafer 평균 예측값이 측정 위치 예측값의 평균 $`\hat{y}_{iw} = \frac{1}{N} \sum_j \hat{y}_{ij}`$ 이면 wafer 마다 평균의 제곱이 제곱의 평균을 넘지 않아 $`\mathrm{SSE}_{\mathrm{avgw}} \le \mathrm{SSE}_{\mathrm{all}} / N`$ 이고, 아래 식 (60) 이 성립한다. 유도는 [Appendix C](#appendix-c-wafer-average-prediction-as-the-mean-of-location-predictions) 에 있다.
 
 ```math
 1 - R^2_{\mathrm{avgw}} \le \frac{\mathrm{SST}_{\mathrm{all}}}{N\, \mathrm{SST}_{\mathrm{avgw}}} \left( 1 - R^2_{\mathrm{all}} \right)
-\hspace{19em} (55)
+\hspace{19em} (60)
 ```
 
-- 식 (55): 오른쪽 변의 $`\mathrm{SST}_{\mathrm{all}} / (N\, \mathrm{SST}_{\mathrm{avgw}})`$ 는 측정값만으로 정해진다. R2_all 의 목표를 이루면 R2_avgw 는 $`1 - \mathrm{SST}_{\mathrm{all}} (1 - T_{\mathrm{all}}) / (N\, \mathrm{SST}_{\mathrm{avgw}})`$ 이상이 보장되며, 이 값이 $`T_{\mathrm{avgw}}`$ 이상이면 R2_avgw 의 목표는 R2_all 의 목표를 따라 이루어진다.
-- wafer 평균을 따로 예측하면 식 (55) 는 일반적으로 성립하지 않는다. 그때 R2_avgw 의 목표는 식 (40) 대로 wafer 평균 예측의 오차에만 걸리므로, 측정 위치 예측과 따로 목표와 개선량을 정한다.
+- 식 (60): 오른쪽 변의 $`\mathrm{SST}_{\mathrm{all}} / (N\, \mathrm{SST}_{\mathrm{avgw}})`$ 는 측정값만으로 정해진다. R2_all 의 목표를 이루면 R2_avgw 는 $`1 - \mathrm{SST}_{\mathrm{all}} (1 - T_{\mathrm{all}}) / (N\, \mathrm{SST}_{\mathrm{avgw}})`$ 이상이 보장되며, 이 값이 $`T_{\mathrm{avgw}}`$ 이상이면 R2_avgw 의 목표는 R2_all 의 목표를 따라 이루어진다.
+- wafer 평균을 따로 예측하면 식 (60) 은 일반적으로 성립하지 않는다. 그때 R2_avgw 의 목표는 식 (40) 대로 wafer 평균 예측의 오차에만 걸리므로, 측정 위치 예측과 따로 목표와 개선량을 정한다.
 
-네 조건을 함께 이룰 수 있는지는 $`q`$ 와 측정 위치 FVU 의 평균의 관계로 정해진다. $`q`$ 가 정해져도 측정 위치 FVU 의 평균은 오차가 어느 측정 위치에 있느냐에 따라 아래 식 (56) 의 범위에서 바뀐다. 유도는 [B.5](#b5-target-conditions) 에 있다.
+네 조건을 함께 이룰 수 있는지는 $`q`$ 와 측정 위치 FVU 의 평균의 관계로 정해진다. $`q`$ 가 정해져도 측정 위치 FVU 의 평균은 오차가 어느 측정 위치에 있느냐에 따라 아래 식 (61) 의 범위에서 바뀐다. 유도는 [B.5](#b5-target-conditions) 에 있다.
 
 ```math
 \frac{q}{N \max_{j} \omega_j} \le q + \delta \le \frac{q}{N \min_{j} \omega_j}
-\hspace{19em} (56)
+\hspace{19em} (61)
 ```
 
-- 식 (56): R2_all 의 목표로 $`q`$ 를 줄여도, 식 (56) 의 위쪽 끝이 $`1 - T_{\mathrm{avgn}}`$ 보다 크면 오차가 $`\omega_j`$ 가 작은 측정 위치에 몰릴 때 R2_avgn 의 목표를 이루지 못한다. $`q \le N \min_j \omega_j \, (1 - T_{\mathrm{avgn}})`$ 이면 오차가 어느 측정 위치에 있어도 이룬다.
-- 식 (39), 식 (56), 식 (55) 에 쓰인 $`\lambda, \omega_j, \mathrm{SST}_{\mathrm{all}}, \mathrm{SST}_{\mathrm{avgw}}`$ 는 측정값만으로 정해지므로, 목표 조합이 요구하는 오차의 크기는 예측을 고치기 전에 구할 수 있다.
+- 식 (61): R2_all 의 목표로 $`q`$ 를 줄여도, 식 (61) 의 위쪽 끝이 $`1 - T_{\mathrm{avgn}}`$ 보다 크면 오차가 $`\omega_j`$ 가 작은 측정 위치에 몰릴 때 R2_avgn 의 목표를 이루지 못한다. $`q \le N \min_j \omega_j \, (1 - T_{\mathrm{avgn}})`$ 이면 오차가 어느 측정 위치에 있어도 이룬다.
+- 식 (39), 식 (61), 식 (60) 에 쓰인 $`\lambda, \omega_j, \mathrm{SST}_{\mathrm{all}}, \mathrm{SST}_{\mathrm{avgw}}`$ 는 측정값만으로 정해지므로, 목표 조합이 요구하는 오차의 크기는 예측을 고치기 전에 구할 수 있다.
 
 각 목표가 줄여야 할 오차는 아래 Table 4 이다.
 
@@ -594,17 +636,17 @@ Table 4. Prediction error that each target constrains
 | Target | Condition        | Error to reduce                      |
 | :----: | :--------------: | :----------------------------------: |
 | T_all  | 식 (39)          | 측정 위치 오차 제곱합 E 전체         |
-| T_avgn | 식 (41), 식 (56) | E, 특히 ω_j 가 작은 측정 위치의 오차 |
-| T_avgw | 식 (40), 식 (55) | wafer 평균 예측 오차                 |
+| T_avgn | 식 (41), 식 (61) | E, 특히 ω_j 가 작은 측정 위치의 오차 |
+| T_avgw | 식 (40), 식 (60) | wafer 평균 예측 오차                 |
 | T_minn | 식 (42)          | 최악 측정 위치의 오차                |
 
 주어진 목표 조합은 아래 차례로 분석한다. 측정 데이터의 예는 [D.3](#d3-conditions-for-the-targets) 에 있다.
 
 - 측정값으로 $`\lambda, \omega_j, \mathrm{SST}_{\mathrm{all}}, \mathrm{SST}_{\mathrm{avgw}}`$ 를 구한다.
-- 현재 예측의 네 R² 에서 식 (47) 로 목표마다 줄여야 할 SSE 의 비율을 구한다.
-- 식 (45), 식 (46) 으로 $`T_{\mathrm{all}}`$ 을 다른 R² 로 환산해, 어느 목표가 가장 엄격한지를 본다.
-- 식 (39) 와 식 (56) 으로 $`q`$ 가 넘지 않아야 할 값을 $`(1 - T_{\mathrm{all}}) / (1 - \lambda)`$ 와 $`N \min_j \omega_j \, (1 - T_{\mathrm{avgn}})`$ 가운데 작은 값으로 구한다. $`q`$ 가 이 값 이하이면 R2_all 과 R2_avgn 의 목표를 오차의 분포와 무관하게 이룬다.
-- 식 (40) 과 식 (55) 로 wafer 평균 예측의 FVU 가 넘지 않아야 할 값을 구한다.
+- 현재 예측의 네 R² 에서 식 (52) 로 목표마다 줄여야 할 SSE 의 비율을 구한다.
+- 식 (50), 식 (51) 로 $`T_{\mathrm{all}}`$ 을 다른 R² 로 환산해, 어느 목표가 가장 엄격한지를 본다.
+- 식 (39) 와 식 (61) 로 $`q`$ 가 넘지 않아야 할 값을 $`(1 - T_{\mathrm{all}}) / (1 - \lambda)`$ 와 $`N \min_j \omega_j \, (1 - T_{\mathrm{avgn}})`$ 가운데 작은 값으로 구한다. $`q`$ 가 이 값 이하이면 R2_all 과 R2_avgn 의 목표를 오차의 분포와 무관하게 이룬다.
+- 식 (40) 과 식 (60) 으로 wafer 평균 예측의 FVU 가 넘지 않아야 할 값을 구한다.
 - 현재 예측의 $`E`$ 를 성분으로 나누어, $`q`$ 가 그 값에 닿으려면 어느 성분을 줄여야 하는지를 본다.
 - 식 (42) 로 R2_minn 의 목표가 허용하는 $`\gamma_n`$ 의 위쪽 한계를 구하고 현재의 $`\gamma_n`$ 과 견준다. 이때 $`\gamma_n`$ 은 최악 측정 위치의 오차를 설명하는 진단 지표로 쓴다.
 
@@ -648,10 +690,11 @@ Table 6 의 값을 넣어 식 (33), 식 (34), 식 (35) 와 세 R² 의 순서를
 - 식 (35): 1 - 0.0789 - 0.0072 = 0.9138 이 R2_avgn 이다.
 - 순서: $`\kappa`$ = 0.7703 이 $`1 - \lambda`$ = 0.8261 보다 작아 R2_avgw 가 R2_all 보다 크고, $`\delta`$ = 0.0072 가 $`-\lambda q`$ = -0.0137 보다 커서 R2_all 이 R2_avgn 보다 크다. 그래서 R2_avgw = 0.9392, R2_all = 0.9348, R2_avgn = 0.9138 의 차례이다.
 - R2_minn 은 측정 위치 1 의 0.8889 이고, 식 (29) 로 γ_n = (1 - 0.8889) / (1 - 0.9138) = 1.2895 이다.
+- R2_dev: 측정값과 wafer 평균의 차이의 제곱합 SST_dev = 12, 예측값 편차와의 차이의 제곱합 SSE_dev = 1 이어서 R2_dev = 0.9167 이다. 측정 위치 예측값의 평균 11.5, 13.5, 17.0 을 wafer 평균 예측값으로 쓰면 SSE_avgw 가 Table 5 의 예측과 같은 1.5 여서 R2_avgw = 0.9392 이고, c = 2 × 24.6667 / 61.3333 = 0.8043 이다. 식 (49) 로 0.8043 × 0.9392 + 0.1957 × 0.9167 = 0.9348 이 R2_all 과 같다.
 
 ### 9.2 Targets by the Four Methods
 
-꼭지 6 의 네 방법의 입력은 이 예에서 없앨 수 있는 오차 성분에 맞춘다. 식 (49) 의 mean error (offset) 는 측정 위치 1 에서 (-1 + 0 + 1) / 3 = 0, 측정 위치 2 에서 (0 + 1 + 1) / 3 = 0.6667 이다. 식 (50) 의 offset 성분은 측정 위치 2 의 3 × 0.6667² = 1.3333 뿐이어서 E = 4 의 0.3333 이다. 그래서 방법 2 의 η 는 0.3333 이고, 방법 1 의 T_all 은 식 (48) 로 1 - (1 - 0.3333) × (1 - 0.9348) = 0.9565 이며, 방법 3 은 이 성분을 없앤다. 방법 4 는 α = 0.05 로 두고, wafer 3 장에서 복원 추출로 뽑을 수 있는 3³ = 27 개 표본을 모두 써서 wafer bootstrap 을 구했다. 네 방법의 목표값은 아래 Table 7 이다.
+꼭지 6 의 네 방법의 입력은 이 예에서 없앨 수 있는 오차 성분에 맞춘다. 식 (54) 의 mean error (offset) 는 측정 위치 1 에서 (-1 + 0 + 1) / 3 = 0, 측정 위치 2 에서 (0 + 1 + 1) / 3 = 0.6667 이다. 식 (55) 의 offset 성분은 측정 위치 2 의 3 × 0.6667² = 1.3333 뿐이어서 E = 4 의 0.3333 이다. 그래서 방법 2 의 η 는 0.3333 이고, 방법 1 의 T_all 은 식 (53) 으로 1 - (1 - 0.3333) × (1 - 0.9348) = 0.9565 이며, 방법 3 은 이 성분을 없앤다. 방법 4 는 α = 0.05 로 두고, wafer 3 장에서 복원 추출로 뽑을 수 있는 3³ = 27 개 표본을 모두 써서 wafer bootstrap 을 구했다. 네 방법의 목표값은 아래 Table 7 이다.
 
 Table 7. Targets of the example by the four methods
 
@@ -680,14 +723,14 @@ Goal 의 항목 1 인 각 R² 목표가 허용하는 예측오차의 크기를 �
 
 ### 9.4 Conditions for Meeting the Targets Together
 
-Goal 의 항목 2 인 여러 목표를 함께 충족하는 조건을 식 (56) 과 식 (55) 로 보면 아래 두 항목이다.
+Goal 의 항목 2 인 여러 목표를 함께 충족하는 조건을 식 (61) 과 식 (60) 으로 보면 아래 두 항목이다.
 
-- 식 (39) 로 T_all = 0.9565 는 q ≤ (1 - 0.9565) / (1 - 0.1739) = 0.0526 이다. ω_1 = 0.3553, ω_2 = 0.6447 이어서, 식 (56) 으로 측정 위치 FVU 의 평균은 오차의 분포에 따라 0.0526 / (2 × 0.6447) = 0.0408 부터 0.0526 / (2 × 0.3553) = 0.0741 사이에 있다. 그래서 R2_avgn 은 0.9259 이상만 보장되고, 방법 3 의 T_avgn 0.9342 는 오차가 offset 성분을 없앤 꼴로 줄 때 이루어진다.
-- 식 (55) 의 계수 SST_all / (N SST_avgw) 는 61.3333 / (2 × 24.6667) = 1.2432 이어서, wafer 평균 예측값이 측정 위치 예측값의 평균이면 T_all = 0.9565 가 R2_avgw 를 1 - 1.2432 × (1 - 0.9565) = 0.9459 이상으로 보장한다. 이 예의 wafer 평균 예측값은 따로 구한 값이어서 식 (55) 가 성립하지 않으며, T_avgw 는 식 (40) 대로 wafer 평균 예측의 오차로 따로 이룬다.
+- 식 (39) 로 T_all = 0.9565 는 q ≤ (1 - 0.9565) / (1 - 0.1739) = 0.0526 이다. ω_1 = 0.3553, ω_2 = 0.6447 이어서, 식 (61) 로 측정 위치 FVU 의 평균은 오차의 분포에 따라 0.0526 / (2 × 0.6447) = 0.0408 부터 0.0526 / (2 × 0.3553) = 0.0741 사이에 있다. 그래서 R2_avgn 은 0.9259 이상만 보장되고, 방법 3 의 T_avgn 0.9342 는 오차가 offset 성분을 없앤 꼴로 줄 때 이루어진다.
+- 식 (60) 의 계수 SST_all / (N SST_avgw) 는 61.3333 / (2 × 24.6667) = 1.2432 이어서, wafer 평균 예측값이 측정 위치 예측값의 평균이면 T_all = 0.9565 가 R2_avgw 를 1 - 1.2432 × (1 - 0.9565) = 0.9459 이상으로 보장한다. 이 예의 wafer 평균 예측값은 따로 구한 값이어서 식 (60) 이 성립하지 않으며, T_avgw 는 식 (40) 대로 wafer 평균 예측의 오차로 따로 이룬다.
 
 ### 9.5 Required Error Reduction
 
-Goal 의 항목 3 인 목표 달성에 필요한 오차 감소량을 식 (47) 의 SSE 감소 비율로 구하면 아래 Table 8 이다.
+Goal 의 항목 3 인 목표 달성에 필요한 오차 감소량을 식 (52) 의 SSE 감소 비율로 구하면 아래 Table 8 이다.
 
 Table 8. Required SSE reduction of the example
 
@@ -702,7 +745,7 @@ Table 8. Required SSE reduction of the example
 
 ### 9.6 Error Component to Improve First
 
-Goal 의 항목 4 인 먼저 개선할 오차 성분을 식 (50) 으로 측정 위치마다 SSE_j 를 offset 성분과 나머지로 나누어 정하면 아래 세 항목이다.
+Goal 의 항목 4 인 먼저 개선할 오차 성분을 식 (55) 로 측정 위치마다 SSE_j 를 offset 성분과 나머지로 나누어 정하면 아래 세 항목이다.
 
 - 측정 위치 1: SSE_1 = 2 가 모두 나머지이고, offset 성분은 0 이다.
 - 측정 위치 2: SSE_2 = 2 가운데 1.3333 (0.6667) 이 offset 성분이고, 나머지는 0.6667 이다.
@@ -710,7 +753,7 @@ Goal 의 항목 4 인 먼저 개선할 오차 성분을 식 (50) 으로 측정 �
 
 ### 9.7 Reliability of the Targets
 
-Goal 의 항목 5 인 목표 달성 판정의 신뢰성을 식 (52) 와 식 (54) 로, 27 개 표본 가운데 R² 가 정의되는 24 개에서 구한다. 방법 3 의 목표값에 대한 충족 확률은 아래 Table 9 이다.
+Goal 의 항목 5 인 목표 달성 판정의 신뢰성을 식 (57) 과 식 (59) 로, 27 개 표본 가운데 R² 가 정의되는 24 개에서 구한다. 방법 3 의 목표값에 대한 충족 확률은 아래 Table 9 이다.
 
 Table 9. Probability of meeting the targets of method 3 in the example
 
@@ -747,26 +790,26 @@ Table 10. scikit-learn multioutput options and the R2 of this document
 
 ### 10.3 Multi-objective Optimization
 
-세 R² 의 목표를 함께 이루는 예측을 찾는 일은 다목적 최적화 (multi-objective optimization) 문제이다. 대표적인 ε-constraint method 는 목적 하나를 최적화하면서 나머지 목적에 아래쪽 한계를 두며, 예측의 parameter 를 $`\theta`$ 라 하면 아래 식 (57) 로 적는다.
+세 R² 의 목표를 함께 이루는 예측을 찾는 일은 다목적 최적화 (multi-objective optimization) 문제이다. 대표적인 ε-constraint method 는 목적 하나를 최적화하면서 나머지 목적에 아래쪽 한계를 두며, 예측의 parameter 를 $`\theta`$ 라 하면 아래 식 (62) 로 적는다.
 
 ```math
 \max_{\theta}\ R^2_{\mathrm{all}}(\theta) \quad \mathrm{subject\ to} \quad R^2_{\mathrm{avgw}}(\theta) \ge T_{\mathrm{avgw}},\ R^2_{\mathrm{avgn}}(\theta) \ge T_{\mathrm{avgn}}
-\hspace{19em} (57)
+\hspace{19em} (62)
 ```
 
-- 식 (57) 의 제약은 5.2 의 식 (40) 과 식 (41) 이며, 예측 후보들이 이루는 Pareto frontier 에서 한 R² 를 높일 때 다른 R² 가 얼마나 낮아지는지를 본다.
+- 식 (62) 의 제약은 5.2 의 식 (40) 과 식 (41) 이며, 예측 후보들이 이루는 Pareto frontier 에서 한 R² 를 높일 때 다른 R² 가 얼마나 낮아지는지를 본다.
 - 이 문제를 푸는 방법은 모델 개발에 속하므로 Non-Goal 이다.
 
 ### 10.4 Group Distributionally Robust Optimization
 
-측정 위치 하나를 group 하나로 보면, 최악 측정 위치의 FVU 를 줄이는 문제는 아래 식 (58) 이며 Group Distributionally Robust Optimization (Group DRO) 과 같은 꼴이다.
+측정 위치 하나를 group 하나로 보면, 최악 측정 위치의 FVU 를 줄이는 문제는 아래 식 (63) 이며 Group Distributionally Robust Optimization (Group DRO) 과 같은 꼴이다.
 
 ```math
 \min_{\theta}\ \max_{j} \frac{\mathrm{SSE}_j(\theta)}{\mathrm{SST}_j}
-\hspace{19em} (58)
+\hspace{19em} (63)
 ```
 
-- 식 (16) 과 식 (14) 로 $`1 - R^2_{\mathrm{minn}} = \max_j \mathrm{SSE}_j / \mathrm{SST}_j`$ 이므로, 식 (58) 은 R2_minn 을 최대화하는 것과 동치이다.
+- 식 (16) 과 식 (14) 로 $`1 - R^2_{\mathrm{minn}} = \max_j \mathrm{SSE}_j / \mathrm{SST}_j`$ 이므로, 식 (63) 은 R2_minn 을 최대화하는 것과 동치이다.
 - Group DRO 의 대표 연구는 Sagawa, Koh, Hashimoto, Liang 의 논문 [[3](#ref-3)] 이며, 원래의 Group DRO 는 R² 가 아닌 손실을 쓴다.
 
 ## References
@@ -824,12 +867,12 @@ Table 10. scikit-learn multioutput options and the R2 of this document
 
 ```math
 y_{ij} - \bar{y} = \left( y_{ij} - \bar{y}_{\cdot j} \right) + \left( \bar{y}_{\cdot j} - \bar{y} \right)
-\hspace{19em} (59)
+\hspace{19em} (64)
 ```
 
-- 식 (59): $`\bar{y}_{\cdot j}`$ 를 빼고 더했다.
+- 식 (64): $`\bar{y}_{\cdot j}`$ 를 빼고 더했다.
 
-식 (59) 를 식 (3) 에 넣고 제곱을 전개한다. 첫 항의 합은 식 (12) 와 식 (17) 로 $`A`$, 셋째 항의 합은 식 (18) 의 $`B`$ 이다. 교차항은 $`\sum_i (y_{ij} - \bar{y}_{\cdot j}) = 0`$ 이므로 0 이다. 따라서 식 (31) 이 성립한다. 식 (32) 도 식 (4) 의 합의 순서를 바꾸면 식 (13) 과 식 (19) 로 성립한다.
+식 (64) 를 식 (3) 에 넣고 제곱을 전개한다. 첫 항의 합은 식 (12) 와 식 (17) 로 $`A`$, 셋째 항의 합은 식 (18) 의 $`B`$ 이다. 교차항은 $`\sum_i (y_{ij} - \bar{y}_{\cdot j}) = 0`$ 이므로 0 이다. 따라서 식 (31) 이 성립한다. 식 (32) 도 식 (4) 의 합의 순서를 바꾸면 식 (13) 과 식 (19) 로 성립한다.
 
 ```math
 \mathrm{SST}_{\mathrm{all}} = A + B
@@ -845,12 +888,12 @@ y_{ij} - \bar{y} = \left( y_{ij} - \bar{y}_{\cdot j} \right) + \left( \bar{y}_{\
 
 ```math
 1 - R^2_{\mathrm{all}} = \frac{A}{A + B} \cdot \frac{E}{A}
-\hspace{19em} (60)
+\hspace{19em} (65)
 ```
 
-- 식 (60): 식 (5) 에 식 (31) 과 식 (32) 를 넣고, 분자와 분모에 $`A`$ 를 곱했다.
+- 식 (65): 식 (5) 에 식 (31) 과 식 (32) 를 넣고, 분자와 분모에 $`A`$ 를 곱했다.
 
-식 (60) 의 첫 분수는 식 (23) 으로 $`1 - \lambda`$, 둘째 분수는 식 (22) 의 $`q`$ 이다. 식 (10) 의 $`\mathrm{SSE}_{\mathrm{avgw}} / \mathrm{SST}_{\mathrm{avgw}}`$ 는 식 (24) 와 식 (22) 로 $`\kappa q`$ 와 같고, 식 (25) 와 식 (21), 식 (22) 에서 $`R^2_{\mathrm{avgn}} = R^2_{\mathrm{wavgn}} - \delta = 1 - q - \delta`$ 이다. 따라서 식 (33), 식 (34), 식 (35) 가 성립한다.
+식 (65) 의 첫 분수는 식 (23) 으로 $`1 - \lambda`$, 둘째 분수는 식 (22) 의 $`q`$ 이다. 식 (10) 의 $`\mathrm{SSE}_{\mathrm{avgw}} / \mathrm{SST}_{\mathrm{avgw}}`$ 는 식 (24) 와 식 (22) 로 $`\kappa q`$ 와 같고, 식 (25) 와 식 (21), 식 (22) 에서 $`R^2_{\mathrm{avgn}} = R^2_{\mathrm{wavgn}} - \delta = 1 - q - \delta`$ 이다. 따라서 식 (33), 식 (34), 식 (35) 가 성립한다.
 
 ```math
 1 - R^2_{\mathrm{all}} = (1 - \lambda)\, q
@@ -876,12 +919,12 @@ y_{ij} - \bar{y} = \left( y_{ij} - \bar{y}_{\cdot j} \right) + \left( \bar{y}_{\
 
 ```math
 R^2_{\mathrm{wavgn}} = \sum_{j=1}^{N} \frac{\mathrm{SST}_j}{A} \left( 1 - \frac{\mathrm{SSE}_j}{\mathrm{SST}_j} \right)
-\hspace{19em} (61)
+\hspace{19em} (66)
 ```
 
-- 식 (61): 식 (21) 의 1 을 $`\sum_j \mathrm{SST}_j / A`$ 로, $`E/A`$ 를 $`\sum_j \mathrm{SSE}_j / A`$ 로 적고 항마다 묶었다.
+- 식 (66): 식 (21) 의 1 을 $`\sum_j \mathrm{SST}_j / A`$ 로, $`E/A`$ 를 $`\sum_j \mathrm{SSE}_j / A`$ 로 적고 항마다 묶었다.
 
-식 (61) 의 첫 분수는 식 (20) 의 $`\omega_j`$, 괄호는 식 (14) 의 $`R^2_j`$ 이므로 식 (37) 이 성립한다.
+식 (66) 의 첫 분수는 식 (20) 의 $`\omega_j`$, 괄호는 식 (14) 의 $`R^2_j`$ 이므로 식 (37) 이 성립한다.
 
 ```math
 R^2_{\mathrm{wavgn}} = \sum_{j=1}^{N} \omega_j R^2_j
@@ -890,12 +933,12 @@ R^2_{\mathrm{wavgn}} = \sum_{j=1}^{N} \omega_j R^2_j
 
 ```math
 \delta = \sum_{j=1}^{N} \left( \omega_j - \frac{1}{N} \right) R^2_j
-\hspace{19em} (62)
+\hspace{19em} (67)
 ```
 
-- 식 (62): 식 (25) 에 식 (37) 과 식 (15) 를 넣었다.
+- 식 (67): 식 (25) 에 식 (37) 과 식 (15) 를 넣었다.
 
-식 (62) 의 괄호는 $`(\mathrm{SST}_j - A/N)/A`$ 이고 $`j`$ 에 대해 더하면 0 이므로, $`R^2_j`$ 에서 $`R^2_{\mathrm{avgn}}`$ 을 빼도 합이 바뀌지 않는다. 따라서 식 (38) 이 성립한다.
+식 (67) 의 괄호는 $`(\mathrm{SST}_j - A/N)/A`$ 이고 $`j`$ 에 대해 더하면 0 이므로, $`R^2_j`$ 에서 $`R^2_{\mathrm{avgn}}`$ 을 빼도 합이 바뀌지 않는다. 따라서 식 (38) 이 성립한다.
 
 ```math
 \delta = \frac{1}{A} \sum_{j=1}^{N} \left( \mathrm{SST}_j - \frac{A}{N} \right) \left( R^2_j - R^2_{\mathrm{avgn}} \right)
@@ -904,59 +947,59 @@ R^2_{\mathrm{wavgn}} = \sum_{j=1}^{N} \omega_j R^2_j
 
 ### B.3 Differences
 
-식 (21), 식 (22) 의 $`R^2_{\mathrm{wavgn}} = 1 - q`$ 와 식 (33), 식 (34), 식 (35) 에서 두 식을 빼면 아래 식 (63) 부터 식 (67) 이 성립한다. 이 차이는 한 R² 의 목표값이 다른 R² 의 목표값과 얼마나 떨어져도 되는지를 정한다.
+식 (21), 식 (22) 의 $`R^2_{\mathrm{wavgn}} = 1 - q`$ 와 식 (33), 식 (34), 식 (35) 에서 두 식을 빼면 아래 식 (68) 부터 식 (72) 가 성립한다. 이 차이는 한 R² 의 목표값이 다른 R² 의 목표값과 얼마나 떨어져도 되는지를 정한다.
 
 ```math
 R^2_{\mathrm{all}} - R^2_{\mathrm{wavgn}} = \lambda\, q
-\hspace{19em} (63)
+\hspace{19em} (68)
 ```
 
 ```math
 R^2_{\mathrm{avgw}} - R^2_{\mathrm{wavgn}} = (1 - \kappa)\, q
-\hspace{19em} (64)
+\hspace{19em} (69)
 ```
 
 ```math
 R^2_{\mathrm{all}} - R^2_{\mathrm{avgw}} = (\kappa - 1 + \lambda)\, q
-\hspace{19em} (65)
+\hspace{19em} (70)
 ```
 
 ```math
 R^2_{\mathrm{all}} - R^2_{\mathrm{avgn}} = \lambda\, q + \delta
-\hspace{19em} (66)
+\hspace{19em} (71)
 ```
 
 ```math
 R^2_{\mathrm{avgw}} - R^2_{\mathrm{avgn}} = (1 - \kappa)\, q + \delta
-\hspace{19em} (67)
+\hspace{19em} (72)
 ```
 
-$`\lambda \ge 0`$ 이고 $`q \ge 0`$ 이므로, $`q \gt 0`$ 일 때 식 (63) 부터 식 (67) 의 각 차이의 부호에서 아래 Table 11 의 필요충분조건이 나온다.
+$`\lambda \ge 0`$ 이고 $`q \ge 0`$ 이므로, $`q \gt 0`$ 일 때 식 (68) 부터 식 (72) 의 각 차이의 부호에서 아래 Table 11 의 필요충분조건이 나온다.
 
 Table 11. Necessary and sufficient conditions among the R2
 
 | Inequality                                       | Condition                     | From    |
 | :----------------------------------------------: | :---------------------------: | :-----: |
-| $`R^2_{\mathrm{all}} \ge R^2_{\mathrm{wavgn}}`$  | 언제나                        | 식 (63) |
-| $`R^2_{\mathrm{avgw}} \ge R^2_{\mathrm{wavgn}}`$ | $`\kappa \le 1`$              | 식 (64) |
-| $`R^2_{\mathrm{all}} \ge R^2_{\mathrm{avgw}}`$   | $`\kappa \ge 1 - \lambda`$    | 식 (65) |
-| $`R^2_{\mathrm{all}} \ge R^2_{\mathrm{avgn}}`$   | $`\delta \ge -\lambda q`$     | 식 (66) |
-| $`R^2_{\mathrm{avgw}} \ge R^2_{\mathrm{avgn}}`$  | $`\delta \ge (\kappa - 1) q`$ | 식 (67) |
+| $`R^2_{\mathrm{all}} \ge R^2_{\mathrm{wavgn}}`$  | 언제나                        | 식 (68) |
+| $`R^2_{\mathrm{avgw}} \ge R^2_{\mathrm{wavgn}}`$ | $`\kappa \le 1`$              | 식 (69) |
+| $`R^2_{\mathrm{all}} \ge R^2_{\mathrm{avgw}}`$   | $`\kappa \ge 1 - \lambda`$    | 식 (70) |
+| $`R^2_{\mathrm{all}} \ge R^2_{\mathrm{avgn}}`$   | $`\delta \ge -\lambda q`$     | 식 (71) |
+| $`R^2_{\mathrm{avgw}} \ge R^2_{\mathrm{avgn}}`$  | $`\delta \ge (\kappa - 1) q`$ | 식 (72) |
 
 - R2_all, R2_avgw, R2_avgn 사이의 세 쌍은 아래 세 행이며, 세 쌍 모두 조건이 필요충분조건이다. $`\delta \lt 0`$ 이어도 $`\lambda q`$ 나 $`(1 - \kappa) q`$ 가 충분히 크면 $`R^2_{\mathrm{all}}`$ 이나 $`R^2_{\mathrm{avgw}}`$ 가 $`R^2_{\mathrm{avgn}}`$ 이상이다.
-- 식 (65) 는 $`\kappa`$ 로 나누지 않으므로 $`\kappa = 0`$ 일 때도 성립한다.
-- $`q = 0`$ 이면 식 (63), 식 (64), 식 (65) 의 차이가 모두 0 이다.
+- 식 (70) 은 $`\kappa`$ 로 나누지 않으므로 $`\kappa = 0`$ 일 때도 성립한다.
+- $`q = 0`$ 이면 식 (68), 식 (69), 식 (70) 의 차이가 모두 0 이다.
 
 ### B.4 Inequalities
 
 ```math
 R^2_{\mathrm{wavgn}} - \min_{k} R^2_k = \sum_{j=1}^{N} \omega_j \left( R^2_j - \min_{k} R^2_k \right)
-\hspace{19em} (68)
+\hspace{19em} (73)
 ```
 
-- 식 (68): 식 (37) 에서 가중치의 합이 1 인 것을 써서 $`\min_k R^2_k`$ 를 뺐다.
+- 식 (73): 식 (37) 에서 가중치의 합이 1 인 것을 써서 $`\min_k R^2_k`$ 를 뺐다.
 
-식 (68) 의 가중치와 괄호는 모두 0 이상이므로 식 (43) 이 성립한다. 최솟값 대신 최댓값으로 같은 식을 세우면 식 (44) 가 성립한다.
+식 (73) 의 가중치와 괄호는 모두 0 이상이므로 식 (43) 이 성립한다. 최솟값 대신 최댓값으로 같은 식을 세우면 식 (44) 가 성립한다.
 
 ```math
 R^2_{\mathrm{wavgn}} \ge R^2_{\mathrm{minn}}
@@ -972,12 +1015,12 @@ R^2_{\mathrm{wavgn}} \le \max_{j} R^2_j
 
 ```math
 1 - R^2_{\mathrm{avgn}} = \frac{1}{N} \sum_{j=1}^{N} \left( 1 - R^2_j \right)
-\hspace{19em} (69)
+\hspace{19em} (74)
 ```
 
-- 식 (69): 식 (15) 를 1 에서 빼고, $`1/N`$ 을 측정 위치에 대해 더하면 1 인 것을 썼다.
+- 식 (74): 식 (15) 를 1 에서 빼고, $`1/N`$ 을 측정 위치에 대해 더하면 1 인 것을 썼다.
 
-식 (16) 대로 $`R^2_{\mathrm{minn}}`$ 은 $`R^2_j`$ 의 최솟값이므로, $`1 - R^2_{\mathrm{minn}}`$ 은 $`1 - R^2_j`$ 의 최댓값이다. 0 이상인 값들의 최댓값은 그 평균 이상이고 그 합 이하이므로, $`1 - R^2_{\mathrm{minn}}`$ 은 식 (69) 의 $`1 - R^2_{\mathrm{avgn}}`$ 이상이고 $`N (1 - R^2_{\mathrm{avgn}})`$ 이하이다. 최댓값이 평균과 같은 것은 모든 값이 같을 때뿐이다. 1 에서 빼면 $`R^2_{\mathrm{minn}}`$ 의 범위인 식 (26) 이, 식 (27) 로 나누면 $`\gamma_n`$ 의 범위인 식 (28) 이 나온다. 따라서 식 (26) 부터 식 (28) 이 성립한다.
+식 (16) 대로 $`R^2_{\mathrm{minn}}`$ 은 $`R^2_j`$ 의 최솟값이므로, $`1 - R^2_{\mathrm{minn}}`$ 은 $`1 - R^2_j`$ 의 최댓값이다. 0 이상인 값들의 최댓값은 그 평균 이상이고 그 합 이하이므로, $`1 - R^2_{\mathrm{minn}}`$ 은 식 (74) 의 $`1 - R^2_{\mathrm{avgn}}`$ 이상이고 $`N (1 - R^2_{\mathrm{avgn}})`$ 이하이다. 최댓값이 평균과 같은 것은 모든 값이 같을 때뿐이다. 1 에서 빼면 $`R^2_{\mathrm{minn}}`$ 의 범위인 식 (26) 이, 식 (27) 로 나누면 $`\gamma_n`$ 의 범위인 식 (28) 이 나온다. 따라서 식 (26) 부터 식 (28) 이 성립한다.
 
 ```math
 1 - N \left( 1 - R^2_{\mathrm{avgn}} \right) \le R^2_{\mathrm{minn}} \le R^2_{\mathrm{avgn}}
@@ -1018,32 +1061,66 @@ R^2_{\mathrm{minn}} \ge T_{\mathrm{minn}} \;\Leftrightarrow\; \max_{j} \frac{\ma
 \hspace{19em} (42)
 ```
 
-식 (33) 에서 $`q = (1 - R^2_{\mathrm{all}}) / (1 - \lambda)`$ 이고, 이것을 식 (34) 와 식 (35) 에 넣으면 식 (45) 와 식 (46) 이 성립한다.
+식 (33) 에서 $`q = (1 - R^2_{\mathrm{all}}) / (1 - \lambda)`$ 이고, 이것을 식 (34) 와 식 (35) 에 넣으면 식 (50) 과 식 (51) 이 성립한다.
 
 ```math
 1 - R^2_{\mathrm{avgw}} = \frac{\kappa}{1 - \lambda} \left( 1 - R^2_{\mathrm{all}} \right)
-\hspace{19em} (45)
+\hspace{19em} (50)
 ```
 
 ```math
 1 - R^2_{\mathrm{avgn}} = \frac{1 - R^2_{\mathrm{all}}}{1 - \lambda} + \delta
-\hspace{19em} (46)
+\hspace{19em} (51)
 ```
 
-식 (56) 은 측정 위치 FVU 의 평균을 SST 가중치로 다시 적어 증명한다.
+식 (61) 은 측정 위치 FVU 의 평균을 SST 가중치로 다시 적어 증명한다.
 
 ```math
 q + \delta = \frac{1}{N} \sum_{j=1}^{N} \frac{1}{\omega_j} \cdot \frac{\mathrm{SSE}_j}{A}
-\hspace{19em} (70)
+\hspace{19em} (75)
 ```
 
-- 식 (70): 식 (35) 로 $`q + \delta = 1 - R^2_{\mathrm{avgn}}`$ 이고, 식 (15), 식 (14), 식 (20) 으로 이것을 측정 위치 FVU $`\mathrm{SSE}_j / \mathrm{SST}_j = (\mathrm{SSE}_j / A) / \omega_j`$ 의 평균으로 적었다.
+- 식 (75): 식 (35) 로 $`q + \delta = 1 - R^2_{\mathrm{avgn}}`$ 이고, 식 (15), 식 (14), 식 (20) 으로 이것을 측정 위치 FVU $`\mathrm{SSE}_j / \mathrm{SST}_j = (\mathrm{SSE}_j / A) / \omega_j`$ 의 평균으로 적었다.
 
-식 (70) 의 $`\mathrm{SSE}_j / A`$ 는 0 이상이고, $`j`$ 에 대해 더하면 식 (19) 와 식 (22) 로 $`q`$ 이다. $`1/\omega_j`$ 를 가장 작은 값 $`1 / \max_j \omega_j`$ 와 가장 큰 값 $`1 / \min_j \omega_j`$ 로 바꾸면 식 (56) 이 성립한다.
+식 (75) 의 $`\mathrm{SSE}_j / A`$ 는 0 이상이고, $`j`$ 에 대해 더하면 식 (19) 와 식 (22) 로 $`q`$ 이다. $`1/\omega_j`$ 를 가장 작은 값 $`1 / \max_j \omega_j`$ 와 가장 큰 값 $`1 / \min_j \omega_j`$ 로 바꾸면 식 (61) 이 성립한다.
 
 ```math
 \frac{q}{N \max_{j} \omega_j} \le q + \delta \le \frac{q}{N \min_{j} \omega_j}
-\hspace{19em} (56)
+\hspace{19em} (61)
+```
+
+### B.6 Wafer Average and Within-Wafer Deviation
+
+식 (3) 의 측정값과 전체 평균의 차이를 wafer 평균과 전체 평균의 차이, 측정값과 wafer 평균의 차이의 합으로 나누고 제곱을 전개하면 아래 식 (76) 이다.
+
+```math
+\mathrm{SST}_{\mathrm{all}} = N\, \mathrm{SST}_{\mathrm{avgw}} + \mathrm{SST}_{\mathrm{dev}}
+\hspace{19em} (76)
+```
+
+- 식 (76): 식 (6) 으로 wafer 마다 측정값과 wafer 평균의 차이를 더하면 0 이어서 교차항이 0 이고, 첫 항의 합은 식 (8) 의 N 배, 둘째 항의 합은 식 (45) 이다.
+
+Wafer 평균 예측값이 측정 위치 예측값의 평균이면 식 (7) 의 wafer 평균 오차는 그 wafer 의 측정 위치 오차의 평균이고, 식 (1) 의 측정 위치 오차는 wafer 평균 오차와 식 (46) 의 괄호의 합이다. 이 괄호는 wafer 마다 측정 위치에 대해 더하면 0 이므로 아래 식 (77) 이 성립한다.
+
+```math
+\mathrm{SSE}_{\mathrm{all}} = N\, \mathrm{SSE}_{\mathrm{avgw}} + \mathrm{SSE}_{\mathrm{dev}}
+\hspace{19em} (77)
+```
+
+- 식 (77): 식 (4) 의 제곱을 전개하면 교차항이 0 이고, 첫 항의 합은 식 (9) 의 N 배, 둘째 항의 합은 식 (46) 이다.
+
+식 (77) 을 SST_all 로 나누고, 식 (48) 과 식 (76) 으로 SST_dev / SST_all = 1 − c 를 쓰면 식 (5), 식 (10), 식 (47) 로 아래 식이 된다.
+
+```math
+1 - R^2_{\mathrm{all}} = c \left( 1 - R^2_{\mathrm{avgw}} \right) + (1 - c) \left( 1 - R^2_{\mathrm{dev}} \right)
+\hspace{19em} (78)
+```
+
+따라서 식 (49) 가 성립한다.
+
+```math
+R^2_{\mathrm{all}} = c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}
+\hspace{19em} (49)
 ```
 
 ## Appendix C. Wafer Average Prediction as the Mean of Location Predictions
@@ -1052,16 +1129,16 @@ Wafer 평균 예측값이 측정 위치 예측값의 평균 $`\hat{y}_{iw} = \fr
 
 ```math
 \mathrm{SSE}_{\mathrm{avgw}} \le \frac{E}{N}
-\hspace{19em} (71)
+\hspace{19em} (79)
 ```
 
-- 식 (71): 평균의 제곱은 제곱의 평균을 넘지 않으므로 $`e_{iw}^2 \le \frac{1}{N} \sum_j e_{ij}^2`$ 이고, 이것을 wafer 에 대해 더했다.
+- 식 (79): 평균의 제곱은 제곱의 평균을 넘지 않으므로 $`e_{iw}^2 \le \frac{1}{N} \sum_j e_{ij}^2`$ 이고, 이것을 wafer 에 대해 더했다.
 
-이 범위는 wafer 평균을 따로 예측한 일반적인 경우에는 성립하지 않는다. 식 (71) 의 양변을 $`\mathrm{SST}_{\mathrm{avgw}}`$ 로 나누고, 식 (32) 와 식 (5) 로 $`E = \mathrm{SSE}_{\mathrm{all}} = \mathrm{SST}_{\mathrm{all}} (1 - R^2_{\mathrm{all}})`$ 인 것을 쓰면 식 (55) 가 성립한다.
+이 범위는 wafer 평균을 따로 예측한 일반적인 경우에는 성립하지 않는다. 식 (79) 의 양변을 $`\mathrm{SST}_{\mathrm{avgw}}`$ 로 나누고, 식 (32) 와 식 (5) 로 $`E = \mathrm{SSE}_{\mathrm{all}} = \mathrm{SST}_{\mathrm{all}} (1 - R^2_{\mathrm{all}})`$ 인 것을 쓰면 식 (60) 이 성립한다.
 
 ```math
 1 - R^2_{\mathrm{avgw}} \le \frac{\mathrm{SST}_{\mathrm{all}}}{N\, \mathrm{SST}_{\mathrm{avgw}}} \left( 1 - R^2_{\mathrm{all}} \right)
-\hspace{19em} (55)
+\hspace{19em} (60)
 ```
 
 ## Appendix D. Target Setting with Measured Data
@@ -1085,6 +1162,7 @@ Table 12. Quantities of the measured data
 
 - 측정값 $`y_{ij}`$ 는 `true_p1` 부터 `true_p13`, 측정 위치 예측값 $`\hat{y}_{ij}`$ 는 `pred_p1` 부터 `pred_p13`, wafer 평균 예측값 $`\hat{y}_{iw}`$ 는 `pred_avg` 열이다.
 - Wafer 평균은 식 (6) 대로 `true_p1` 부터 `true_p13` 의 평균으로 다시 구했다. 첫 wafer `20260123_0001` 의 `true_avg` 열은 628 이지만 측정값 13 개의 평균은 614.4957 이어서, 이 열은 쓰지 않았다.
+- 측정 위치 예측값의 평균을 wafer 평균 예측값으로 쓰면 R2_avgw = 0.9460, R2_dev = 0.5721, c = 0.6666 이어서, 식 (49) 로 0.6666 × 0.9460 + 0.3334 × 0.5721 = 0.8213 이 R2_all 과 같다. CSV 의 `pred_avg` 로 구한 R2_avgw = 0.9436 을 넣으면 0.8197 이어서, wafer 평균을 따로 예측하면 식 (49) 가 맞지 않는다.
 
 측정 위치 13 곳의 R2_j 를 그리면 아래 Fig 2 이다.
 
@@ -1133,13 +1211,13 @@ Table 14. Offset share of SSE and R2 without the offset by location
 | 12         | 0.7194 | -10.9931            | 0.7609                | 0.9329              |
 | 13         | 0.6660 | -12.2198            | 0.7805                | 0.9267              |
 
-- Mean error (offset) 는 식 (49) 의 $`\bar{e}_{\cdot j}`$ 이고, Offset share of SSE_j 는 식 (50) 의 둘째 항이 $`\mathrm{SSE}_j`$ 에서 차지하는 비율 $`M \bar{e}_{\cdot j}^2 / \mathrm{SSE}_j`$ 이다.
+- Mean error (offset) 는 식 (54) 의 $`\bar{e}_{\cdot j}`$ 이고, Offset share of SSE_j 는 식 (55) 의 둘째 항이 $`\mathrm{SSE}_j`$ 에서 차지하는 비율 $`M \bar{e}_{\cdot j}^2 / \mathrm{SSE}_j`$ 이다.
 - R2_j without offset 은 측정 위치 $`j`$ 의 예측값에 mean error (offset) $`\bar{e}_{\cdot j}`$ 를 더한 뒤 식 (14) 대로 다시 구한 R² 이며, $`1 - (\mathrm{SSE}_j - M \bar{e}_{\cdot j}^2) / \mathrm{SST}_j`$ 와 같다. 이 값은 $`\mathrm{SSE}_j`$ 가운데 mean error (offset) 를 뺀 나머지, 곧 wafer 마다 달라지는 예측 오차만으로 구한 R² 이다. 그래서 R2_j 와의 차이는 그 측정 위치의 오차에서 mean error (offset) 성분이 없어지면 오르는 R² 이고, 1 과의 차이는 그 성분이 없어져도 남는 FVU 이다. 이 값은 시험 데이터의 측정값으로 구한 mean error (offset) 를 같은 데이터에 쓴 분석값이어서, 예측으로 이룰 수 있는 값이 아니다.
 - 최솟값인 측정 위치 3 은 $`\mathrm{SSE}_3`$ = 9467.61 가운데 5139.45 (0.5428) 가 mean error (offset) -10.8077 에서 온다. 이것을 빼면 $`R^2_3`$ 이 0.6370 에서 0.8341 로 오르고 $`R^2_{\mathrm{minn}}`$ 도 0.8341 이 된다. 이 성분을 빼도 최솟값은 측정 위치 3 이다.
 
 ### D.2 Targets by the Four Methods
 
-방법 1 부터 방법 3 의 입력은 D.1 에서 가장 먼저 줄일 오차로 본 mean error (offset) 성분을 없애는 개선에 맞추며, 방법 3 은 Table 14 의 R2_j without offset 을 측정 위치 R² 의 목표에 쓴다. 방법 2 의 $`\eta`$ 는 이 성분이 $`E`$ 에서 차지하는 0.4726 이고, 방법 1 의 T_all 은 식 (48) 에 이 $`\eta`$ 를 넣은 0.9058 이며, 방법 3 은 이 성분을 없앤다. 방법 4 는 α = 0.05 로 두고, 현재 예측과 방법 3 이 가정한 예측의 wafer bootstrap 을 n_b = 2000 번 되풀이해 구했다. 네 방법의 목표값은 아래 Table 15 이다.
+방법 1 부터 방법 3 의 입력은 D.1 에서 가장 먼저 줄일 오차로 본 mean error (offset) 성분을 없애는 개선에 맞추며, 방법 3 은 Table 14 의 R2_j without offset 을 측정 위치 R² 의 목표에 쓴다. 방법 2 의 $`\eta`$ 는 이 성분이 $`E`$ 에서 차지하는 0.4726 이고, 방법 1 의 T_all 은 식 (53) 에 이 $`\eta`$ 를 넣은 0.9058 이며, 방법 3 은 이 성분을 없앤다. 방법 4 는 α = 0.05 로 두고, 현재 예측과 방법 3 이 가정한 예측의 wafer bootstrap 을 n_b = 2000 번 되풀이해 구했다. 네 방법의 목표값은 아래 Table 15 이다.
 
 Table 15. Targets by the four target setting methods
 
@@ -1162,7 +1240,7 @@ Table 15. Targets by the four target setting methods
 
 ### D.3 Conditions for the Targets
 
-네 방법의 목표값이 요구하는 SSE 감소 비율을 식 (47) 로 구하면 아래 Table 16 이다.
+네 방법의 목표값이 요구하는 SSE 감소 비율을 식 (52) 로 구하면 아래 Table 16 이다.
 
 Table 16. Required SSE reduction for the targets of each method
 
@@ -1177,8 +1255,8 @@ Table 16. Required SSE reduction for the targets of each method
 - 방법 1 은 $`\kappa`$ 가 유지되어 eta_avgw 가 eta_all 과 같고, $`\gamma_n`$ 이 유지되어 eta_minn 이 eta_avgn 과 같다.
 - 음수는 목표값이 현재의 R² 보다 낮아, 그 집계 수준의 SSE 가 그만큼 늘어도 된다는 뜻이다.
 - $`\lambda`$ = 0.1288, 가장 큰 $`\omega_j`$ = 0.1252 (측정 위치 1), 가장 작은 $`\omega_j`$ = 0.0556 (측정 위치 6) 은 측정값만으로 구했다.
-- 방법 1 부터 방법 3 의 T_all = 0.9058 에서 $`q`$ 의 목표는 식 (39) 로 0.1082 이다. 이때 식 (56) 으로 측정 위치 FVU 의 평균은 오차의 분포에 따라 0.0665 부터 0.1496 사이에 있어, R2_avgn 은 0.8504 이상만 보장된다. 그래서 세 방법의 T_avgn 0.8805 부터 0.8952 는 각 방법이 가정한 오차의 분포에서 이루어지는 값이다.
-- 식 (55) 의 계수 SST_all / (N SST_avgw) 는 1.5002 여서, wafer 평균 예측값이 측정 위치 예측값의 평균이어도 T_all = 0.9058 이 보장하는 R2_avgw 는 0.8586 이다. 이 데이터의 `pred_avg` 는 따로 구한 값이어서, R2_avgw 의 목표값은 wafer 평균 예측의 오차를 따로 줄여야 이룬다.
+- 방법 1 부터 방법 3 의 T_all = 0.9058 에서 $`q`$ 의 목표는 식 (39) 로 0.1082 이다. 이때 식 (61) 로 측정 위치 FVU 의 평균은 오차의 분포에 따라 0.0665 부터 0.1496 사이에 있어, R2_avgn 은 0.8504 이상만 보장된다. 그래서 세 방법의 T_avgn 0.8805 부터 0.8952 는 각 방법이 가정한 오차의 분포에서 이루어지는 값이다.
+- 식 (60) 의 계수 SST_all / (N SST_avgw) 는 1.5002 여서, wafer 평균 예측값이 측정 위치 예측값의 평균이어도 T_all = 0.9058 이 보장하는 R2_avgw 는 0.8586 이다. 이 데이터의 `pred_avg` 는 따로 구한 값이어서, R2_avgw 의 목표값은 wafer 평균 예측의 오차를 따로 줄여야 이룬다.
 
 ### D.4 Target Reliability for the Measured Data
 
@@ -1194,7 +1272,7 @@ Table 17. Probability of meeting the targets for the prediction without the offs
 | 4, Offset removed     | 0.9500 | 0.9500 | 0.9500 | 0.9500 | 0.8850  |
 | 4, Current prediction | 1.0000 | 0.9500 | 1.0000 | 1.0000 | 0.9500  |
 
-- p_all 부터 p_minn 은 식 (52) 의 $`\hat{p}`$, p_joint 는 식 (54) 의 $`\hat{p}_{\mathrm{joint}}`$ 이다.
+- p_all 부터 p_minn 은 식 (57) 의 $`\hat{p}`$, p_joint 는 식 (59) 의 $`\hat{p}_{\mathrm{joint}}`$ 이다.
 - 방법 1 부터 방법 3 의 목표값은 이 예측의 점 추정값 근처여서, 가정한 개선을 이뤄도 다른 wafer 에서 R2_avgw 를 뺀 목표값을 넘을 확률은 0.1955 부터 0.6905 이고 네 목표값을 함께 넘을 확률은 0.1485 이하이다. 방법 1 과 방법 2 의 T_avgw 0.9703 은 `pred_avg` 가 그대로인 이 예측으로는 0.0170 의 확률로만 충족된다.
 - 4, Offset removed 목표값은 각각 0.95 의 확률로 충족되고, 네 목표값을 함께 충족할 확률은 0.8850 이다. 네 R² 가 같은 표본에서 함께 움직이므로, 이 확률은 $`0.95^4`$ = 0.8145 보다 크다.
 - 점 추정값과 $`\hat{L}_{0.05}`$ 의 차이는 현재 예측에서 R2_all 0.0585, R2_avgw 0.0383, R2_avgn 0.1033, R2_minn 0.2736 이고, 이 예측에서 0.0248, 0.0383, 0.0434, 0.1329 이다. R2_minn 은 측정 위치 하나의 값이어서 wafer 를 다시 뽑을 때 가장 크게 흔들린다.
