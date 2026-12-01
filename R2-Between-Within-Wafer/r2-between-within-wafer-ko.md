@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 1 | Created: 2026-12-01 | Updated: 2026-12-01 12:14 UTC
+Version 2 | Created: 2026-12-01 | Updated: 2026-12-01 12:21 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -98,7 +98,7 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 > ```
 
 > **Definition: R2_dev**<br>
-> R2_dev 는 wafer 마다 측정값에서 그 wafer 평균을 뺀 편차를, 측정 위치 예측값에서 그 wafer 의 측정 위치 예측값 평균을 뺀 편차로 예측할 때의 R² 이다. Wafer 안의 측정 위치 사이 차이를 맞히는 정도이므로 within-wafer R² 라 부른다.
+> R2_dev 는 wafer 마다 측정값에서 그 wafer 평균을 뺀 편차를, 측정 위치 예측값에서 그 wafer 의 측정 위치 예측값 평균을 뺀 편차로 예측할 때의 R² 이다. Wafer 안의 측정 위치 사이 차이를 맞히는 정도이므로 within-wafer R² 라 부른다. 편차는 wafer 마다 구하지만, R2_dev 는 wafer 마다 하나씩이 아니라 모든 wafer 의 제곱합을 합쳐 하나를 구한다.
 > ```math
 > \mathrm{SST}_{\mathrm{dev}} := \sum_{i=1}^{M} \sum_{j=1}^{N} \left( y_{ij} - \bar{y}_{i\cdot} \right)^2
 > \hspace{19em} (7)
