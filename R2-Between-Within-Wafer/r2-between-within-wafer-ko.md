@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 3 | Created: 2026-12-01 | Updated: 2026-12-01 12:22 UTC
+Version 4 | Created: 2026-12-01 | Updated: 2026-12-01 12:24 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -43,19 +43,20 @@ Version 3 | Created: 2026-12-01 | Updated: 2026-12-01 12:22 UTC
 
 Table 1. Symbols
 
-| Symbol                             | Meaning                                                                              | Shape   | Assumption             |
-| :--------------------------------: | :----------------------------------------------------------------------------------: | :-----: | :--------------------: |
-| $`M`$                              | wafer 수                                                                             | integer | $`M \ge 2`$            |
-| $`N`$                              | wafer 한 장에서 측정하는 위치의 수                                                   | integer | $`N \ge 2`$            |
-| $`i`$                              | wafer 번호                                                                           | integer | $`1 \le i \le M`$      |
-| $`j`$, $`k`$                       | 측정 위치의 번호                                                                     | integer | $`1 \le j, k \le N`$   |
-| $`y_{ij}`$                         | wafer $`i`$ 의 측정 위치 $`j`$ 에서 측정값                                           | scalar  | -                      |
-| $`\hat{y}_{ij}`$                   | wafer $`i`$ 의 측정 위치 $`j`$ 에 대한 예측값                                        | scalar  | -                      |
-| $`\hat{y}_{iw}`$                   | wafer $`i`$ 의 wafer 평균에 대한 예측값                                              | scalar  | -                      |
-| $`\bar{y}`$                        | 측정값 $`MN`$ 개의 평균                                                              | scalar  | -                      |
-| $`\bar{y}_{i\cdot}`$               | wafer $`i`$ 의 측정값 $`N`$ 개의 평균, 곧 wafer 평균                                 | scalar  | -                      |
-| $`\bar{\hat{y}}_{i\cdot}`$         | wafer $`i`$ 의 측정 위치 예측값 $`N`$ 개의 평균                                      | scalar  | -                      |
-| $`\mathrm{SST}`$, $`\mathrm{SSE}`$ | 평균에서 벗어난 제곱합 (total sum of squares) 과 오차 제곱합 (sum of squared errors) | scalar  | $`\mathrm{SST} \gt 0`$ |
+| Symbol                     | Meaning                                                                                         | Shape   | Assumption             |
+| :------------------------: | :---------------------------------------------------------------------------------------------: | :-----: | :--------------------: |
+| $`M`$                      | wafer 수                                                                                        | integer | $`M \ge 2`$            |
+| $`N`$                      | wafer 한 장에서 측정하는 위치의 수                                                              | integer | $`N \ge 2`$            |
+| $`i`$                      | wafer 번호                                                                                      | integer | $`1 \le i \le M`$      |
+| $`j`$, $`k`$               | 측정 위치의 번호                                                                                | integer | $`1 \le j, k \le N`$   |
+| $`y_{ij}`$                 | wafer $`i`$ 의 측정 위치 $`j`$ 에서 측정값                                                      | scalar  | -                      |
+| $`\hat{y}_{ij}`$           | wafer $`i`$ 의 측정 위치 $`j`$ 에 대한 예측값                                                   | scalar  | -                      |
+| $`\hat{y}_{iw}`$           | wafer $`i`$ 의 wafer 평균에 대한 예측값                                                         | scalar  | -                      |
+| $`\bar{y}`$                | 측정값 $`MN`$ 개의 평균                                                                         | scalar  | -                      |
+| $`\bar{y}_{i\cdot}`$       | wafer $`i`$ 의 측정값 $`N`$ 개의 평균, 곧 wafer 평균                                            | scalar  | -                      |
+| $`\bar{\hat{y}}_{i\cdot}`$ | wafer $`i`$ 의 측정 위치 예측값 $`N`$ 개의 평균                                                 | scalar  | -                      |
+| $`\mathrm{SST}`$           | 측정값이 그 집계 수준의 평균에서 벗어난 제곱합 (total sum of squares), $`\sum (y - \bar{y})^2`$ | scalar  | $`\mathrm{SST} \gt 0`$ |
+| $`\mathrm{SSE}`$           | 측정값과 예측값의 차이의 제곱합 (sum of squared errors), $`\sum (y - \hat{y})^2`$               | scalar  | $`\mathrm{SSE} \ge 0`$ |
 
 SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{avgw}`$ 는 wafer 평균값, $`\mathrm{dev}`$ 는 측정값과 그 wafer 평균의 차이 (within-wafer deviation) 를 뜻한다. $`\hat{y}_{iw}`$ 의 둘째 아래첨자 $`w`$ 는 측정 위치 번호가 아니라 wafer 한 장에 하나인 값임을 뜻한다. Hat 을 붙인 기호는 예측값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
