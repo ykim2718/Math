@@ -236,8 +236,8 @@ Table 4 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_w
 
 - **between-wafer R²**: wafer 평균값으로 구한 R2_avgw. wafer 사이의 차이를 맞히는 정도.
 - **centered R²**: 분모의 SST 를 그 집계 수준의 측정값 평균에서 벗어난 제곱합으로 두는 R².
-- **spatial deviation**: wafer 마다 측정값에서 그 wafer 평균을 뺀 값. wafer 안의 측정 위치 사이 차이.
 - **share**: 식 (12) 에서 1 - R2_all 을 이루는 두 항 가운데 하나. between-wafer share 는 wafer 평균을, within-wafer share 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 비율.
+- **spatial deviation**: wafer 마다 측정값에서 그 wafer 평균을 뺀 값. wafer 안의 측정 위치 사이 차이.
 - **within-wafer R²**: 측정값과 그 wafer 평균의 차이로 구한 R2_dev. wafer 안의 측정 위치 사이 차이를 맞히는 정도.
 
 특수 기호는 아래처럼 읽는다.
