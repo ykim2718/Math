@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 0 | Created: 2026-12-01 | Updated: 2026-12-01 12:10 UTC
+Version 1 | Created: 2026-12-01 | Updated: 2026-12-01 12:14 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -35,9 +35,9 @@ Version 0 | Created: 2026-12-01 | Updated: 2026-12-01 12:10 UTC
 
 ## 2. Summary
 
-- R2_all 은 between-wafer R² 인 R2_avgw 와 within-wafer R² 인 R2_dev 를 측정값만으로 정해지는 가중치 $`c`$ 와 $`1 - c`$ 로 평균한 값이다.
-- 이 항등식은 wafer 평균 예측값으로 측정 위치 예측값의 평균을 쓸 때 언제나 성립하며, wafer 평균을 따로 예측하면 그 R2_avgw 의 차이에 $`c`$ 를 곱한 만큼 어긋난다.
-- 같은 꼴로 R2_all 의 설명하지 못한 비율은 between-wafer share과 within-wafer share의 합이 되어, 어느 쪽 예측오차가 R2_all 을 낮추는지를 숫자로 가릴 수 있다.
+- R2_all 은 between-wafer R² 인 R2_avgw 와 within-wafer R² 인 R2_dev 를, 측정값만으로 정해지는 가중치로 평균한 값이다.
+- 이 항등식은 wafer 평균 예측값으로 측정 위치 예측값의 평균을 쓸 때 언제나 성립하며, wafer 평균을 따로 예측하면 두 R2_avgw 의 차이에 그 가중치를 곱한 만큼 어긋난다.
+- 같은 꼴로 R2_all 의 설명하지 못한 비율은 between-wafer share 와 within-wafer share 의 합이 되어, 어느 쪽 예측오차가 R2_all 을 낮추는지를 숫자로 가릴 수 있다.
 
 ## 3. Notations and Assumptions
 
@@ -56,7 +56,6 @@ Table 1. Symbols
 | $`\bar{y}_{i\cdot}`$               | wafer $`i`$ 의 측정값 $`N`$ 개의 평균, 곧 wafer 평균                                 | scalar  | -                      |
 | $`\bar{\hat{y}}_{i\cdot}`$         | wafer $`i`$ 의 측정 위치 예측값 $`N`$ 개의 평균                                      | scalar  | -                      |
 | $`\mathrm{SST}`$, $`\mathrm{SSE}`$ | 평균에서 벗어난 제곱합 (total sum of squares) 과 오차 제곱합 (sum of squared errors) | scalar  | $`\mathrm{SST} \gt 0`$ |
-| $`c`$                              | $`\mathrm{SST}_{\mathrm{all}}`$ 가운데 wafer 평균의 차이가 차지하는 비율             | scalar  | $`0 \le c \le 1`$      |
 
 SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{avgw}`$ 는 wafer 평균값, $`\mathrm{dev}`$ 는 측정값과 그 wafer 평균의 차이 (within-wafer deviation) 를 뜻한다. $`\hat{y}_{iw}`$ 의 둘째 아래첨자 $`w`$ 는 측정 위치 번호가 아니라 wafer 한 장에 하나인 값임을 뜻한다. Hat 을 붙인 기호는 예측값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
@@ -126,11 +125,11 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 
 증명은 [B.1](#b1-sums-of-squares) 과 [B.2](#b2-weighted-average) 에 있다.
 
-- 식 (11) 은 곱 R2_avgw × R2_dev 의 꼴이 아니라 가중 평균의 꼴이어서, R2_all 은 언제나 R2_avgw 와 R2_dev 사이에 있다.
+- 식 (11) 은 가중 평균의 꼴이어서, R2_all 은 언제나 R2_avgw 와 R2_dev 사이에 있으며 곱 R2_avgw × R2_dev 와는 다르다.
 
 ## 5. Practical Interpretation
 
-R2_all 의 설명하지 못한 비율은 식 (11) 을 1 에서 빼어 아래 식 (12) 처럼 between-wafer share과 within-wafer share의 합으로 적힌다.
+R2_all 의 설명하지 못한 비율은 식 (11) 을 1 에서 빼어 아래 식 (12) 처럼 between-wafer share 와 within-wafer share 의 합으로 적힌다.
 
 ```math
 1 - R^2_{\mathrm{all}} = c \left( 1 - R^2_{\mathrm{avgw}} \right) + (1 - c) \left( 1 - R^2_{\mathrm{dev}} \right)
@@ -149,15 +148,15 @@ R2_all 의 설명하지 못한 비율은 식 (11) 을 1 에서 빼어 아래 식
 
 식 (12) 의 첫 항 $`c (1 - R^2_{\mathrm{avgw}})`$ 는 wafer 평균을 맞히지 못해 생긴 share 이고, 둘째 항 $`(1 - c)(1 - R^2_{\mathrm{dev}})`$ 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 share 이다. 두 share 를 $`1 - R^2_{\mathrm{all}}`$ 로 나누면, R2_all 을 낮추는 예측오차 가운데 어느 쪽이 얼마를 차지하는지가 비율로 나온다.
 
-- R2_avgw 가 높아도 $`1 - c`$ 가 크고 R2_dev 가 낮으면, R2_all 을 낮추는 것은 within-wafer share이다.
+- R2_avgw 가 높아도 $`1 - c`$ 가 크고 R2_dev 가 낮으면, R2_all 을 낮추는 것은 within-wafer share 이다.
 - 두 share 는 식 (2) 의 SSE_all 을 [B.1](#b1-sums-of-squares) 의 식 (14) 대로 $`N\, \mathrm{SSE}_{\mathrm{avgw}}`$ 와 $`\mathrm{SSE}_{\mathrm{dev}}`$ 로 나눈 것을 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나눈 값과 같다.
 
 ### 5.3 Separately Predicted Wafer Average
 
-Wafer 평균을 측정 위치 예측과 따로 예측하면 식 (11) 은 일반적으로 성립하지 않는다. 그래도 식 (11) 은 R2_avgw 를 측정 위치 예측값의 평균 $`\bar{\hat{y}}_{i\cdot}`$ 으로 구한 값으로 두면 언제나 성립하므로, 따로 예측한 $`\hat{y}_{iw}`$ 로 구한 R2_avgw 를 넣은 오른쪽 변은 두 R2_avgw 의 차이에 $`c`$ 를 곱한 만큼 R2_all 과 어긋난다.
+식 (11) 은 R2_avgw 를 측정 위치 예측값의 평균 $`\bar{\hat{y}}_{i\cdot}`$ 으로 구하면 언제나 성립한다. Wafer 평균을 측정 위치 예측과 따로 예측한 $`\hat{y}_{iw}`$ 로 구한 R2_avgw 를 넣으면, 오른쪽 변은 두 R2_avgw 의 차이에 $`c`$ 를 곱한 만큼 R2_all 과 어긋난다.
 
 - 따로 예측한 wafer 평균이 측정 위치 예측값의 평균보다 wafer 평균을 잘 맞히면 오른쪽 변이 R2_all 보다 크고, 못 맞히면 작다.
-- 어긋남은 SSE_all 이 아니라 R2_avgw 쪽에서 생긴다. SSE_all 과 SSE_dev 는 측정 위치 예측값만으로 정해지기 때문이다.
+- SSE_all 과 SSE_dev 는 측정 위치 예측값만으로 정해지므로, 어긋남은 R2_avgw 에서만 생긴다.
 
 ## 6. Worked Example
 
@@ -201,7 +200,7 @@ Goal 의 항목 3 인 두 share 는 식 (12) 로 구한다.
 
 - Between-wafer share: 0.8043 × (1 - 0.9392) = 0.0489
 - Within-wafer share: 0.1957 × (1 - 0.9167) = 0.0163
-- 두 share 의 합 0.0652 가 1 - 0.9348 과 같고, 설명하지 못한 비율의 0.75 가 between-wafer share이다. 이 예에서 R2_all 을 낮추는 것은 주로 wafer 평균을 맞히지 못한 오차이다.
+- 두 share 의 합 0.0652 가 1 - 0.9348 과 같고, 설명하지 못한 비율의 0.75 가 between-wafer share 이다. 이 예에서 R2_all 을 낮추는 것은 주로 wafer 평균을 맞히지 못한 오차이다.
 
 ## 7. Application
 
@@ -224,7 +223,7 @@ Table 4. Between-wafer and within-wafer decomposition of the measured data
 
 - 측정값 $`y_{ij}`$ 는 `true_p1` 부터 `true_p13`, 측정 위치 예측값 $`\hat{y}_{ij}`$ 는 `pred_p1` 부터 `pred_p13`, 따로 구한 wafer 평균 예측값은 `pred_avg` 열이다.
 - 식 (11): 측정 위치 예측값의 평균으로 구한 R2_avgw 를 넣으면 0.6666 × 0.9460 + 0.3334 × 0.5721 = 0.8213 이 R2_all 과 같다. `pred_avg` 로 구한 0.9436 을 넣으면 0.8197 이어서, 5.3 대로 0.6666 × (0.9460 - 0.9436) = 0.0016 만큼 어긋난다.
-- 식 (12): 설명하지 못한 비율 0.1787 가운데 within-wafer share이 0.1427, 곧 0.80 을 차지한다. R2_avgw 는 0.95 근처로 높지만 R2_dev 가 0.5721 로 낮아, R2_all 을 낮추는 것은 주로 wafer 안의 측정 위치 사이 차이를 맞히지 못한 오차이다.
+- 식 (12): 설명하지 못한 비율 0.1787 가운데 within-wafer share 가 0.1427, 곧 0.80 을 차지한다. R2_avgw 는 0.95 근처로 높지만 R2_dev 가 0.5721 로 낮아, R2_all 을 낮추는 것은 주로 wafer 안의 측정 위치 사이 차이를 맞히지 못한 오차이다.
 - 그래서 이 데이터에서 R2_all 을 올리려면 wafer 평균보다 wafer 안의 측정 위치 사이 차이를 맞히는 예측을 먼저 고쳐야 한다. R2_dev 를 0.1 올리면 R2_all 이 0.3334 × 0.1 = 0.0333 오르고, R2_avgw 를 0.01 올리면 0.6666 × 0.01 = 0.0067 오른다.
 
 Table 4 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_within.py) 로 구했다. 이 script 는 CSV 에서 제곱합, $`c`$, 네 R² 와 두 share 를 계산해 출력하며, 문서 folder 에서 `python3 src/r2_between_within.py` 로 실행한다.
@@ -286,7 +285,7 @@ $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면 식 (2) 의 $`y_{ij} - \hat{y}_
 \hspace{19em} (12)
 ```
 
-식 (12) 의 오른쪽 변을 풀면 $`c + (1 - c) = 1`$ 이 1 에서 빠지므로 식 (11) 이 성립한다.
+식 (12) 의 오른쪽 변을 전개하면 $`c + (1 - c) = 1`$ 이므로 1 에서 $`c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}`$ 를 뺀 값이고, 양변을 1 에서 빼면 식 (11) 이 성립한다.
 
 ```math
 R^2_{\mathrm{all}} = c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}
