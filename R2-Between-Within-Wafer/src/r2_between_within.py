@@ -2,12 +2,12 @@
 """Split R2_all of a wafer CSV into the between-wafer R2_avgw and the within-wafer R2_dev.
 
 The CSV holds one wafer per row with columns true_p1..true_pN, pred_p1..pred_pN and pred_avg (the direct prediction of
-the wafer average). The script prints the sums of squares, the weight c = N SST_avgw / SST_all, R2_all, R2_avgw for
+the wafer average). The script prints the sums of squares, the between-wafer variance fraction f = N SST_avgw / SST_all, R2_all, R2_avgw for
 both wafer average predictions (the mean of the location predictions and pred_avg), R2_dev, and the two shares of the
 unexplained fraction 1 - R2_all.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.0+20261201"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.1+20261201"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -35,7 +35,7 @@ def load(csv_path: pathlib.Path = None) -> tuple:
 
 
 def decompose(y: np.ndarray = None, y_hat: np.ndarray = None, y_hat_w: np.ndarray = None) -> dict:
-    """Return the sums of squares, c, the R2 values and the shares of 1 - R2_all for one data set."""
+    """Return the sums of squares, f, the R2 values and the shares of 1 - R2_all for one data set."""
     if y is None or y_hat is None or y_hat_w is None:
         raise ValueError('y, y_hat and y_hat_w are all required.')
     if y.ndim != 2 or y.shape != y_hat.shape or y_hat_w.shape != (y.shape[0],):
@@ -49,14 +49,14 @@ def decompose(y: np.ndarray = None, y_hat: np.ndarray = None, y_hat_w: np.ndarra
     if min(sst_all, sst_avgw, sst_dev) <= 0:
         raise ValueError(f"an SST is not positive: {sst_all=}, {sst_avgw=}, {sst_dev=}")
     sse_dev = (((y - y_wafer[:, None]) - (y_hat - y_hat_mean[:, None])) ** 2).sum()
-    c = n * sst_avgw / sst_all
+    f = n * sst_avgw / sst_all
     r2_avgw_mean = 1 - ((y_wafer - y_hat_mean) ** 2).sum() / sst_avgw
     r2_dev = 1 - sse_dev / sst_dev
     return {'SST_all': sst_all, 'SST_avgw': sst_avgw, 'SST_dev': sst_dev, 'SSE_all': ((y - y_hat) ** 2).sum(),
             'SSE_avgw_mean': ((y_wafer - y_hat_mean) ** 2).sum(), 'SSE_avgw_direct': ((y_wafer - y_hat_w) ** 2).sum(),
-            'SSE_dev': sse_dev, 'c': c, 'R2_all': 1 - ((y - y_hat) ** 2).sum() / sst_all,
+            'SSE_dev': sse_dev, 'f': f, 'R2_all': 1 - ((y - y_hat) ** 2).sum() / sst_all,
             'R2_avgw_mean': r2_avgw_mean, 'R2_avgw_direct': 1 - ((y_wafer - y_hat_w) ** 2).sum() / sst_avgw,
-            'R2_dev': r2_dev, 'share_between': c * (1 - r2_avgw_mean), 'share_within': (1 - c) * (1 - r2_dev)}
+            'R2_dev': r2_dev, 'share_between': f * (1 - r2_avgw_mean), 'share_within': (1 - f) * (1 - r2_dev)}
 
 
 parser = argparse.ArgumentParser(prog=pathlib.Path(__file__).name,
@@ -72,6 +72,6 @@ if __name__ == '__main__':
     result = decompose(*load(args.csv))
     for key, value in result.items():
         print(f"{key:16s} {value:.4f}")
-    rhs = result['c'] * result['R2_avgw_mean'] + (1 - result['c']) * result['R2_dev']
+    rhs = result['f'] * result['R2_avgw_mean'] + (1 - result['f']) * result['R2_dev']
     print(f"{'identity rhs':16s} {rhs:.4f}")
     sys.exit(0)

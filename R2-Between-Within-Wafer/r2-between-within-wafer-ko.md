@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 4 | Created: 2026-12-01 | Updated: 2026-12-01 12:24 UTC
+Version 5 | Created: 2026-12-01 | Updated: 2026-12-01 12:40 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -43,22 +43,23 @@ Version 4 | Created: 2026-12-01 | Updated: 2026-12-01 12:24 UTC
 
 Table 1. Symbols
 
-| Symbol                     | Meaning                                                                                         | Shape   | Assumption             |
-| :------------------------: | :---------------------------------------------------------------------------------------------: | :-----: | :--------------------: |
-| $`M`$                      | wafer 수                                                                                        | integer | $`M \ge 2`$            |
-| $`N`$                      | wafer 한 장에서 측정하는 위치의 수                                                              | integer | $`N \ge 2`$            |
-| $`i`$                      | wafer 번호                                                                                      | integer | $`1 \le i \le M`$      |
-| $`j`$, $`k`$               | 측정 위치의 번호                                                                                | integer | $`1 \le j, k \le N`$   |
-| $`y_{ij}`$                 | wafer $`i`$ 의 측정 위치 $`j`$ 에서 측정값                                                      | scalar  | -                      |
-| $`\hat{y}_{ij}`$           | wafer $`i`$ 의 측정 위치 $`j`$ 에 대한 예측값                                                   | scalar  | -                      |
-| $`\hat{y}_{iw}`$           | wafer $`i`$ 의 wafer 평균에 대한 예측값                                                         | scalar  | -                      |
-| $`\bar{y}`$                | 측정값 $`MN`$ 개의 평균                                                                         | scalar  | -                      |
-| $`\bar{y}_{i\cdot}`$       | wafer $`i`$ 의 측정값 $`N`$ 개의 평균, 곧 wafer 평균                                            | scalar  | -                      |
-| $`\bar{\hat{y}}_{i\cdot}`$ | wafer $`i`$ 의 측정 위치 예측값 $`N`$ 개의 평균                                                 | scalar  | -                      |
-| $`\mathrm{SST}`$           | 측정값이 그 집계 수준의 평균에서 벗어난 제곱합 (total sum of squares), $`\sum (y - \bar{y})^2`$ | scalar  | $`\mathrm{SST} \gt 0`$ |
-| $`\mathrm{SSE}`$           | 측정값과 예측값의 차이의 제곱합 (sum of squared errors), $`\sum (y - \hat{y})^2`$               | scalar  | $`\mathrm{SSE} \ge 0`$ |
+| Symbol                     | Meaning                                                                                                                                       | Shape   | Assumption             |
+| :------------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------: | :-----: | :--------------------: |
+| $`M`$                      | wafer 수                                                                                                                                      | integer | $`M \ge 2`$            |
+| $`N`$                      | wafer 한 장에서 측정하는 위치의 수                                                                                                            | integer | $`N \ge 2`$            |
+| $`i`$                      | wafer 번호                                                                                                                                    | integer | $`1 \le i \le M`$      |
+| $`j`$, $`k`$               | 측정 위치의 번호                                                                                                                              | integer | $`1 \le j, k \le N`$   |
+| $`y_{ij}`$                 | wafer $`i`$ 의 측정 위치 $`j`$ 에서 측정값                                                                                                    | scalar  | -                      |
+| $`\hat{y}_{ij}`$           | wafer $`i`$ 의 측정 위치 $`j`$ 에 대한 예측값                                                                                                 | scalar  | -                      |
+| $`\hat{y}_{iw}`$           | wafer $`i`$ 의 wafer 평균에 대한 예측값                                                                                                       | scalar  | -                      |
+| $`\bar{y}`$                | 측정값 $`MN`$ 개의 평균                                                                                                                       | scalar  | -                      |
+| $`\bar{y}_{i\cdot}`$       | wafer $`i`$ 의 측정값 $`N`$ 개의 평균, 곧 wafer 평균                                                                                          | scalar  | -                      |
+| $`\bar{\hat{y}}_{i\cdot}`$ | wafer $`i`$ 의 측정 위치 예측값 $`N`$ 개의 평균                                                                                               | scalar  | -                      |
+| $`\mathrm{SST}`$           | 측정값이 그 집계 수준의 평균에서 벗어난 제곱합 (total sum of squares), $`\sum (y - \bar{y})^2`$                                               | scalar  | $`\mathrm{SST} \gt 0`$ |
+| $`\mathrm{SSE}`$           | 측정값과 예측값의 차이의 제곱합 (sum of squared errors), $`\sum (y - \hat{y})^2`$                                                             | scalar  | $`\mathrm{SSE} \ge 0`$ |
+| $`f`$                      | between-wafer variance fraction. 측정값의 전체 변동 $`\mathrm{SST}_{\mathrm{all}}`$ 가운데 wafer 평균이 서로 달라 생기는 변동이 차지하는 비율 | scalar  | $`0 \le f \le 1`$      |
 
-SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{avgw}`$ 는 wafer 평균값, $`\mathrm{dev}`$ 는 측정값과 그 wafer 평균의 차이 (within-wafer deviation) 를 뜻한다. $`\hat{y}_{iw}`$ 의 둘째 아래첨자 $`w`$ 는 측정 위치 번호가 아니라 wafer 한 장에 하나인 값임을 뜻한다. Hat 을 붙인 기호는 예측값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
+SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{avgw}`$ 는 wafer 평균값, $`\mathrm{dev}`$ 는 측정값과 그 wafer 평균의 차이, 곧 wafer 안의 측정 위치 사이 차이인 spatial deviation 을 뜻한다. $`\hat{y}_{iw}`$ 의 둘째 아래첨자 $`w`$ 는 측정 위치 번호가 아니라 wafer 한 장에 하나인 값임을 뜻한다. Hat 을 붙인 기호는 예측값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
 이 문서의 식은 아래 세 가정에서 성립한다.
 
@@ -99,7 +100,7 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 > ```
 
 > **Definition: R2_dev**<br>
-> R2_dev 는 wafer 마다 측정값에서 그 wafer 평균을 뺀 편차를, 측정 위치 예측값에서 그 wafer 의 측정 위치 예측값 평균을 뺀 편차로 예측할 때의 R² 이다. Wafer 안의 측정 위치 사이 차이를 맞히는 정도이므로 within-wafer R² 라 부른다. 편차는 wafer 마다 구하지만, R2_dev 는 wafer 마다 하나씩이 아니라 모든 wafer 의 제곱합을 합쳐 하나를 구한다.
+> R2_dev 는 wafer 마다 측정값에서 그 wafer 평균을 뺀 spatial deviation 을, 측정 위치 예측값에서 그 wafer 의 측정 위치 예측값 평균을 뺀 편차로 예측할 때의 R² 이다. Wafer 안의 측정 위치 사이 차이를 맞히는 정도이므로 within-wafer R² 라 부른다. 편차는 wafer 마다 구하지만, R2_dev 는 wafer 마다 하나씩이 아니라 모든 wafer 의 제곱합을 합쳐 하나를 구한다.
 > ```math
 > \mathrm{SST}_{\mathrm{dev}} := \sum_{i=1}^{M} \sum_{j=1}^{N} \left( y_{ij} - \bar{y}_{i\cdot} \right)^2
 > \hspace{19em} (7)
@@ -114,13 +115,13 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 > ```
 
 > **Theorem: Between-wafer and within-wafer decomposition**<br>
-> Wafer 평균 예측값이 측정 위치 예측값의 평균, 곧 모든 wafer 에서 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면, 측정값만으로 정해지는 가중치 $`c`$ 로 R2_all 은 R2_avgw 와 R2_dev 의 가중 평균이다.
+> Wafer 평균 예측값이 측정 위치 예측값의 평균, 곧 모든 wafer 에서 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면, 측정값만으로 정해지는 가중치 $`f`$ 로 R2_all 은 R2_avgw 와 R2_dev 의 가중 평균이다.
 > ```math
-> c := \frac{N\, \mathrm{SST}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{all}}}
+> f := \frac{N\, \mathrm{SST}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{all}}}
 > \hspace{19em} (10)
 > ```
 > ```math
-> R^2_{\mathrm{all}} = c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}
+> R^2_{\mathrm{all}} = f\, R^2_{\mathrm{avgw}} + (1 - f)\, R^2_{\mathrm{dev}}
 > \hspace{19em} (11)\ \text{🌳}
 > ```
 
@@ -133,28 +134,28 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 R2_all 의 설명하지 못한 비율은 식 (11) 을 1 에서 빼어 아래 식 (12) 처럼 between-wafer share 와 within-wafer share 의 합으로 적힌다.
 
 ```math
-1 - R^2_{\mathrm{all}} = c \left( 1 - R^2_{\mathrm{avgw}} \right) + (1 - c) \left( 1 - R^2_{\mathrm{dev}} \right)
+1 - R^2_{\mathrm{all}} = f \left( 1 - R^2_{\mathrm{avgw}} \right) + (1 - f) \left( 1 - R^2_{\mathrm{dev}} \right)
 \hspace{19em} (12)
 ```
 
 ### 5.1 Weight of the Between-Wafer Term
 
-가중치 $`c`$ 는 측정값만으로 정해지며, 전체 변동 $`\mathrm{SST}_{\mathrm{all}}`$ 가운데 wafer 평균이 서로 달라 생기는 비율이다. [B.1](#b1-sums-of-squares) 의 식 (13) 으로 $`\mathrm{SST}_{\mathrm{all}}`$ 은 $`N\, \mathrm{SST}_{\mathrm{avgw}}`$ 와 $`\mathrm{SST}_{\mathrm{dev}}`$ 의 합이므로, $`1 - c`$ 는 wafer 안의 측정 위치 사이 차이가 차지하는 비율이다.
+가중치 $`f`$ 는 between-wafer variance fraction 이다. $`f`$ 는 측정값만으로 정해지며, 전체 변동 $`\mathrm{SST}_{\mathrm{all}}`$ 가운데 wafer 평균이 서로 달라 생기는 비율이다. [B.1](#b1-sums-of-squares) 의 식 (13) 으로 $`\mathrm{SST}_{\mathrm{all}}`$ 은 $`N\, \mathrm{SST}_{\mathrm{avgw}}`$ 와 $`\mathrm{SST}_{\mathrm{dev}}`$ 의 합이므로, $`1 - f`$ 는 wafer 안의 spatial deviation 이 차지하는 비율이다.
 
-- $`c`$ 가 1 에 가까우면 wafer 사이 변동이 크고, R2_all 은 R2_avgw 에 가깝다.
-- $`c`$ 가 0 에 가까우면 wafer 안 변동이 크고, R2_all 은 R2_dev 에 가깝다.
-- 예측을 고쳐도 $`c`$ 는 바뀌지 않으므로, R2_all 의 변화는 R2_avgw 의 변화에 $`c`$ 를, R2_dev 의 변화에 $`1 - c`$ 를 곱한 합이다.
+- $`f`$ 가 1 에 가까우면 wafer 사이 변동이 크고, R2_all 은 R2_avgw 에 가깝다.
+- $`f`$ 가 0 에 가까우면 wafer 안 변동이 크고, R2_all 은 R2_dev 에 가깝다.
+- 예측을 고쳐도 $`f`$ 는 바뀌지 않으므로, R2_all 의 변화는 R2_avgw 의 변화에 $`f`$ 를, R2_dev 의 변화에 $`1 - f`$ 를 곱한 합이다.
 
 ### 5.2 Shares of the Unexplained Fraction
 
-식 (12) 의 첫 항 $`c (1 - R^2_{\mathrm{avgw}})`$ 는 wafer 평균을 맞히지 못해 생긴 share 이고, 둘째 항 $`(1 - c)(1 - R^2_{\mathrm{dev}})`$ 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 share 이다. 두 share 를 $`1 - R^2_{\mathrm{all}}`$ 로 나누면, R2_all 을 낮추는 예측오차 가운데 어느 쪽이 얼마를 차지하는지가 비율로 나온다.
+식 (12) 의 첫 항 $`f (1 - R^2_{\mathrm{avgw}})`$ 는 wafer 평균을 맞히지 못해 생긴 share 이고, 둘째 항 $`(1 - f)(1 - R^2_{\mathrm{dev}})`$ 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 share 이다. 두 share 를 $`1 - R^2_{\mathrm{all}}`$ 로 나누면, R2_all 을 낮추는 예측오차 가운데 어느 쪽이 얼마를 차지하는지가 비율로 나온다.
 
-- R2_avgw 가 높아도 $`1 - c`$ 가 크고 R2_dev 가 낮으면, R2_all 을 낮추는 것은 within-wafer share 이다.
+- R2_avgw 가 높아도 $`1 - f`$ 가 크고 R2_dev 가 낮으면, R2_all 을 낮추는 것은 within-wafer share 이다.
 - 두 share 는 식 (2) 의 SSE_all 을 [B.1](#b1-sums-of-squares) 의 식 (14) 대로 $`N\, \mathrm{SSE}_{\mathrm{avgw}}`$ 와 $`\mathrm{SSE}_{\mathrm{dev}}`$ 로 나눈 것을 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나눈 값과 같다.
 
 ### 5.3 Separately Predicted Wafer Average
 
-식 (11) 은 R2_avgw 를 측정 위치 예측값의 평균 $`\bar{\hat{y}}_{i\cdot}`$ 으로 구하면 언제나 성립한다. Wafer 평균을 측정 위치 예측과 따로 예측한 $`\hat{y}_{iw}`$ 로 구한 R2_avgw 를 넣으면, 오른쪽 변은 두 R2_avgw 의 차이에 $`c`$ 를 곱한 만큼 R2_all 과 어긋난다.
+식 (11) 은 R2_avgw 를 측정 위치 예측값의 평균 $`\bar{\hat{y}}_{i\cdot}`$ 으로 구하면 언제나 성립한다. Wafer 평균을 측정 위치 예측과 따로 예측한 $`\hat{y}_{iw}`$ 로 구한 R2_avgw 를 넣으면, 오른쪽 변은 두 R2_avgw 의 차이에 $`f`$ 를 곱한 만큼 R2_all 과 어긋난다.
 
 - 따로 예측한 wafer 평균이 측정 위치 예측값의 평균보다 wafer 평균을 잘 맞히면 오른쪽 변이 R2_all 보다 크고, 못 맞히면 작다.
 - SSE_all 과 SSE_dev 는 측정 위치 예측값만으로 정해지므로, 어긋남은 R2_avgw 에서만 생긴다.
@@ -189,7 +190,7 @@ Table 3. Sums of squares and R2 of the example
 | R2_all   | 1 - 4 / 61.3333                                     | 0.9348  |
 | R2_avgw  | 1 - 1.5 / 24.6667                                   | 0.9392  |
 | R2_dev   | 1 - 1 / 12                                          | 0.9167  |
-| c        | 2 × 24.6667 / 61.3333                               | 0.8043  |
+| f        | 2 × 24.6667 / 61.3333                               | 0.8043  |
 
 - 식 (11): 0.8043 × 0.9392 + 0.1957 × 0.9167 = 0.9348 이 R2_all 과 같다.
 - 곱 0.9392 × 0.9167 = 0.8610 은 R2_all 과 다르다.
@@ -214,7 +215,7 @@ Table 4. Between-wafer and within-wafer decomposition of the measured data
 | SST_all                               | 464746.9398 |
 | N SST_avgw                            | 309794.0560 |
 | SST_dev                               | 154952.8842 |
-| c                                     | 0.6666      |
+| f                                     | 0.6666      |
 | R2_all                                | 0.8213      |
 | R2_avgw, mean of location predictions | 0.9460      |
 | R2_avgw, `pred_avg`                   | 0.9436      |
@@ -227,7 +228,7 @@ Table 4. Between-wafer and within-wafer decomposition of the measured data
 - 식 (12): 설명하지 못한 비율 0.1787 가운데 within-wafer share 가 0.1427, 곧 0.80 을 차지한다. R2_avgw 는 0.95 근처로 높지만 R2_dev 가 0.5721 로 낮아, R2_all 을 낮추는 것은 주로 wafer 안의 측정 위치 사이 차이를 맞히지 못한 오차이다.
 - 그래서 이 데이터에서 R2_all 을 올리려면 wafer 평균보다 wafer 안의 측정 위치 사이 차이를 맞히는 예측을 먼저 고쳐야 한다. R2_dev 를 0.1 올리면 R2_all 이 0.3334 × 0.1 = 0.0333 오르고, R2_avgw 를 0.01 올리면 0.6666 × 0.01 = 0.0067 오른다.
 
-Table 4 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_within.py) 로 구했다. 이 script 는 CSV 에서 제곱합, $`c`$, 네 R² 와 두 share 를 계산해 출력하며, 문서 folder 에서 `python3 src/r2_between_within.py` 로 실행한다.
+Table 4 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_within.py) 로 구했다. 이 script 는 CSV 에서 제곱합, $`f`$, 네 R² 와 두 share 를 계산해 출력하며, 문서 folder 에서 `python3 src/r2_between_within.py` 로 실행한다.
 
 ---
 
@@ -235,6 +236,7 @@ Table 4 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_w
 
 - **between-wafer R²**: wafer 평균값으로 구한 R2_avgw. wafer 사이의 차이를 맞히는 정도.
 - **centered R²**: 분모의 SST 를 그 집계 수준의 측정값 평균에서 벗어난 제곱합으로 두는 R².
+- **spatial deviation**: wafer 마다 측정값에서 그 wafer 평균을 뺀 값. wafer 안의 측정 위치 사이 차이.
 - **share**: 식 (12) 에서 1 - R2_all 을 이루는 두 항 가운데 하나. between-wafer share 는 wafer 평균을, within-wafer share 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 비율.
 - **within-wafer R²**: 측정값과 그 wafer 평균의 차이로 구한 R2_dev. wafer 안의 측정 위치 사이 차이를 맞히는 정도.
 
@@ -279,16 +281,16 @@ $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면 식 (2) 의 $`y_{ij} - \hat{y}_
 
 - 식 (15): 첫 항은 $`\mathrm{SST}_{\mathrm{avgw}}`$, 둘째 항은 $`\mathrm{SST}_{\mathrm{dev}}`$ 를 곱하고 나누었다.
 
-식 (15) 의 첫 분수는 식 (10) 의 $`c`$ 이고, 식 (13) 으로 $`\mathrm{SST}_{\mathrm{dev}} / \mathrm{SST}_{\mathrm{all}} = 1 - c`$ 이다. 남은 분수는 식 (3), 식 (6), 식 (9) 로 각 R² 를 1 에서 뺀 값이므로 식 (12) 가 성립한다.
+식 (15) 의 첫 분수는 식 (10) 의 $`f`$ 이고, 식 (13) 으로 $`\mathrm{SST}_{\mathrm{dev}} / \mathrm{SST}_{\mathrm{all}} = 1 - f`$ 이다. 남은 분수는 식 (3), 식 (6), 식 (9) 로 각 R² 를 1 에서 뺀 값이므로 식 (12) 가 성립한다.
 
 ```math
-1 - R^2_{\mathrm{all}} = c \left( 1 - R^2_{\mathrm{avgw}} \right) + (1 - c) \left( 1 - R^2_{\mathrm{dev}} \right)
+1 - R^2_{\mathrm{all}} = f \left( 1 - R^2_{\mathrm{avgw}} \right) + (1 - f) \left( 1 - R^2_{\mathrm{dev}} \right)
 \hspace{19em} (12)
 ```
 
-식 (12) 의 오른쪽 변을 전개하면 $`c + (1 - c) = 1`$ 이므로 1 에서 $`c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}`$ 를 뺀 값이고, 양변을 1 에서 빼면 식 (11) 이 성립한다.
+식 (12) 의 오른쪽 변을 전개하면 $`f + (1 - f) = 1`$ 이므로 1 에서 $`f\, R^2_{\mathrm{avgw}} + (1 - f)\, R^2_{\mathrm{dev}}`$ 를 뺀 값이고, 양변을 1 에서 빼면 식 (11) 이 성립한다.
 
 ```math
-R^2_{\mathrm{all}} = c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}
+R^2_{\mathrm{all}} = f\, R^2_{\mathrm{avgw}} + (1 - f)\, R^2_{\mathrm{dev}}
 \hspace{19em} (11)\ \text{🌳}
 ```
