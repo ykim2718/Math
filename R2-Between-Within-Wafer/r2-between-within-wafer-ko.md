@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 2 | Created: 2026-12-01 | Updated: 2026-12-01 12:21 UTC
+Version 3 | Created: 2026-12-01 | Updated: 2026-12-01 12:22 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -120,7 +120,7 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 > ```
 > ```math
 > R^2_{\mathrm{all}} = c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}
-> \hspace{19em} (11)
+> \hspace{19em} (11)\ \text{🌳}
 > ```
 
 증명은 [B.1](#b1-sums-of-squares) 과 [B.2](#b2-weighted-average) 에 있다.
@@ -289,5 +289,5 @@ $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면 식 (2) 의 $`y_{ij} - \hat{y}_
 
 ```math
 R^2_{\mathrm{all}} = c\, R^2_{\mathrm{avgw}} + (1 - c)\, R^2_{\mathrm{dev}}
-\hspace{19em} (11)
+\hspace{19em} (11)\ \text{🌳}
 ```
