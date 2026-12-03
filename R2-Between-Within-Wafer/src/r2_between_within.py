@@ -3,11 +3,15 @@
 
 The CSV holds one wafer per row with columns true_p1..true_pN, pred_p1..pred_pN and pred_avg (the direct prediction of
 the wafer average). The script prints the sums of squares, the between-wafer variance fraction f = N SST_avgw / SST_all, R2_all, R2_avgw for
-both wafer average predictions (the mean of the location predictions and pred_avg), R2_dev, and the two shares of the
-unexplained fraction 1 - R2_all.
+both wafer average predictions (the mean of the location predictions and pred_avg), R2_dev, the two error contributions
+(their sum is 1 - R2_all), the two error fractions (their sum is 1), and R2_all of the location predictions reconciled to
+pred_avg.
+
+Changelog:
+    0.1.0  error contributions replace the shares; error fractions and the reconciled R2_all added.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.1+20261201"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.1.0+20261203"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -35,7 +39,7 @@ def load(csv_path: pathlib.Path = None) -> tuple:
 
 
 def decompose(y: np.ndarray = None, y_hat: np.ndarray = None, y_hat_w: np.ndarray = None) -> dict:
-    """Return the sums of squares, f, the R2 values and the shares of 1 - R2_all for one data set."""
+    """Return the sums of squares, f, the R2 values, the error contributions and fractions, and the reconciled R2_all."""
     if y is None or y_hat is None or y_hat_w is None:
         raise ValueError('y, y_hat and y_hat_w are all required.')
     if y.ndim != 2 or y.shape != y_hat.shape or y_hat_w.shape != (y.shape[0],):
@@ -52,11 +56,18 @@ def decompose(y: np.ndarray = None, y_hat: np.ndarray = None, y_hat_w: np.ndarra
     f = n * sst_avgw / sst_all
     r2_avgw_mean = 1 - ((y_wafer - y_hat_mean) ** 2).sum() / sst_avgw
     r2_dev = 1 - sse_dev / sst_dev
+    sse_all = ((y - y_hat) ** 2).sum()
+    if sse_all <= 0:
+        raise ValueError(f"the error fractions need SSE_all > 0: {sse_all=}")
+    sse_avgw_mean = ((y_wafer - y_hat_mean) ** 2).sum()
+    y_hat_rec = y_hat - y_hat_mean[:, None] + y_hat_w[:, None]    # location predictions reconciled to y_hat_w
     return {'SST_all': sst_all, 'SST_avgw': sst_avgw, 'SST_dev': sst_dev, 'SSE_all': ((y - y_hat) ** 2).sum(),
             'SSE_avgw_mean': ((y_wafer - y_hat_mean) ** 2).sum(), 'SSE_avgw_direct': ((y_wafer - y_hat_w) ** 2).sum(),
             'SSE_dev': sse_dev, 'f': f, 'R2_all': 1 - ((y - y_hat) ** 2).sum() / sst_all,
             'R2_avgw_mean': r2_avgw_mean, 'R2_avgw_direct': 1 - ((y_wafer - y_hat_w) ** 2).sum() / sst_avgw,
-            'R2_dev': r2_dev, 'share_between': f * (1 - r2_avgw_mean), 'share_within': (1 - f) * (1 - r2_dev)}
+            'R2_dev': r2_dev, 'contribution_between': f * (1 - r2_avgw_mean),
+            'contribution_within': (1 - f) * (1 - r2_dev), 'fraction_between': n * sse_avgw_mean / sse_all,
+            'fraction_within': sse_dev / sse_all, 'R2_all_reconciled': 1 - ((y - y_hat_rec) ** 2).sum() / sst_all}
 
 
 parser = argparse.ArgumentParser(prog=pathlib.Path(__file__).name,
@@ -71,7 +82,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     result = decompose(*load(args.csv))
     for key, value in result.items():
-        print(f"{key:16s} {value:.4f}")
+        print(f"{key:20s} {value:.4f}")
     rhs = result['f'] * result['R2_avgw_mean'] + (1 - result['f']) * result['R2_dev']
-    print(f"{'identity rhs':16s} {rhs:.4f}")
+    print(f"{'identity rhs':20s} {rhs:.4f}")
     sys.exit(0)
