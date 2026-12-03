@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 13 | Created: 2026-12-01 | Updated: 2026-12-03 05:03 UTC
+Version 14 | Created: 2026-12-01 | Updated: 2026-12-03 14:54 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -268,7 +268,7 @@ Table 5. Between-wafer and within-wafer decomposition of the measured data
 | σ²_within                             | 270.8967    |
 | f                                     | 0.6666      |
 | R2_all                                | 0.8213      |
-| R2_avgw, mean of location predictions | 0.9460      |
+| R2_avgw                               | 0.9460      |
 | R2_avgw, `pred_avg`                   | 0.9436      |
 | R2_dev                                | 0.5721      |
 | Between-wafer error contribution      | 0.0360      |
