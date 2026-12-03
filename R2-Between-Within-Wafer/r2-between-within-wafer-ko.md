@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 11 | Created: 2026-12-01 | Updated: 2026-12-03 02:08 UTC
+Version 12 | Created: 2026-12-01 | Updated: 2026-12-03 02:35 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -179,7 +179,7 @@ f = \frac{\sigma^2_{\mathrm{between}}}{\sigma^2_{\mathrm{between}} + \sigma^2_{\
 
 ```math
 \sum_{i=1}^{M} \left( \bar{y}_{i\cdot} - \hat{y}_{iw} \right)^2 = \sum_{i=1}^{M} \left( \bar{y}_{i\cdot} - \bar{\hat{y}}_{i\cdot} \right)^2
-\hspace{19em} (14)
+\hspace{19em} (14)\ \text{🌳}
 ```
 
 - 식 (14): SSE_all 과 SSE_dev 는 측정 위치 예측값만으로 정해지므로, $`f \gt 0`$ 에서 식 (11) 의 양변이 같으려면 두 R2_avgw 의 SSE_avgw 가 같아야 한다. 정리의 조건 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 은 식 (14) 를 만족하는 한 경우여서 충분조건이며, 필요충분조건은 식 (14) 이다.
