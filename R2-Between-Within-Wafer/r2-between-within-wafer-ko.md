@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 9 | Created: 2026-12-01 | Updated: 2026-12-03 00:06 UTC
+Version 10 | Created: 2026-12-01 | Updated: 2026-12-03 01:38 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -146,7 +146,7 @@ R2_all 의 설명하지 못한 비율은 식 (11) 을 1 에서 빼어 아래 식
 
 ### 5.1 Weight of the Between-Wafer Term
 
-가중치 $`f`$ 는 between-wafer variance fraction 이다. $`f`$ 는 측정값만으로 정해지며, 전체 변동 $`\mathrm{SST}_{\mathrm{all}}`$ 가운데 wafer 평균이 서로 달라 생기는 비율이다. [B.1](#b1-sums-of-squares) 의 식 (13) 으로 $`\mathrm{SST}_{\mathrm{all}}`$ 은 $`N\, \mathrm{SST}_{\mathrm{avgw}}`$ 와 $`\mathrm{SST}_{\mathrm{dev}}`$ 의 합이므로, $`1 - f`$ 는 wafer 안의 spatial deviation 이 차지하는 비율이다.
+가중치 $`f`$ 는 between-wafer variance fraction 이다. $`f`$ 는 측정값만으로 정해지며, 전체 변동 $`\mathrm{SST}_{\mathrm{all}}`$ 가운데 wafer 평균이 서로 달라 생기는 비율이다. [B.1](#b1-sums-of-squares) 의 식 (17) 로 $`\mathrm{SST}_{\mathrm{all}}`$ 은 $`N\, \mathrm{SST}_{\mathrm{avgw}}`$ 와 $`\mathrm{SST}_{\mathrm{dev}}`$ 의 합이므로, $`1 - f`$ 는 wafer 안의 spatial deviation 이 차지하는 비율이다.
 
 - $`f`$ 가 1 에 가까우면 wafer 사이 변동이 크고, R2_all 은 R2_avgw 에 가깝다.
 - $`f`$ 가 0 에 가까우면 wafer 안 변동이 크고, R2_all 은 R2_dev 에 가깝다.
@@ -157,7 +157,7 @@ R2_all 의 설명하지 못한 비율은 식 (11) 을 1 에서 빼어 아래 식
 식 (12) 의 첫 항 $`f (1 - R^2_{\mathrm{avgw}})`$ 는 wafer 평균을 맞히지 못해 생긴 share 이고, 둘째 항 $`(1 - f)(1 - R^2_{\mathrm{dev}})`$ 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 share 이다. 두 share 를 $`1 - R^2_{\mathrm{all}}`$ 로 나누면, R2_all 을 낮추는 예측오차 가운데 어느 쪽이 얼마를 차지하는지가 비율로 나온다.
 
 - R2_avgw 가 높아도 $`1 - f`$ 가 크고 R2_dev 가 낮으면, R2_all 을 낮추는 것은 within-wafer share 이다.
-- 두 share 는 식 (2) 의 SSE_all 을 [B.1](#b1-sums-of-squares) 의 식 (14) 대로 $`N\, \mathrm{SSE}_{\mathrm{avgw}}`$ 와 $`\mathrm{SSE}_{\mathrm{dev}}`$ 로 나눈 것을 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나눈 값과 같다.
+- 두 share 는 식 (2) 의 SSE_all 을 [B.1](#b1-sums-of-squares) 의 식 (18) 대로 $`N\, \mathrm{SSE}_{\mathrm{avgw}}`$ 와 $`\mathrm{SSE}_{\mathrm{dev}}`$ 로 나눈 것을 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나눈 값과 같다.
 
 ### 5.3 Separately Predicted Wafer Average
 
@@ -200,7 +200,7 @@ Table 3. Sums of squares and R2 of the example
 
 - 식 (11): 0.8043 × 0.9392 + 0.1957 × 0.9167 = 0.9348 이 R2_all 과 같다.
 - 곱 0.9392 × 0.9167 = 0.8610 은 R2_all 과 다르다.
-- [B.1](#b1-sums-of-squares) 의 식 (13): 2 × 24.6667 + 12 = 61.3333 이 SST_all 과 같다.
+- [B.1](#b1-sums-of-squares) 의 식 (17): 2 × 24.6667 + 12 = 61.3333 이 SST_all 과 같다.
 
 Goal 의 항목 2 인 성립 조건은 따로 구한 wafer 평균 예측값으로 확인한다. Table 2 의 Predicted wafer average 로 구한 SSE_avgw 는 0.25 + 1 + 0.25 = 1.5 여서, 이 예에서는 측정 위치 예측값의 평균으로 구한 1.5 와 우연히 같다. 그래서 두 R2_avgw 가 0.9392 로 같고, 5.3 의 어긋남은 0 이다.
 
@@ -261,33 +261,80 @@ Table 4 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_w
 식 (1) 의 $`y_{ij} - \bar{y}`$ 를 $`(\bar{y}_{i\cdot} - \bar{y}) + (y_{ij} - \bar{y}_{i\cdot})`$ 로 나누어 제곱을 전개하면 아래 식 (13) 이다.
 
 ```math
-\mathrm{SST}_{\mathrm{all}} = N\, \mathrm{SST}_{\mathrm{avgw}} + \mathrm{SST}_{\mathrm{dev}}
+\mathrm{SST}_{\mathrm{all}} = \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \bar{y}_{i\cdot} - \bar{y} \right)^2 + 2 \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \bar{y}_{i\cdot} - \bar{y} \right) \left( y_{ij} - \bar{y}_{i\cdot} \right) + \sum_{i=1}^{M} \sum_{j=1}^{N} \left( y_{ij} - \bar{y}_{i\cdot} \right)^2
 \hspace{19em} (13)
 ```
 
-- 식 (13): wafer 마다 $`\sum_j (y_{ij} - \bar{y}_{i\cdot}) = 0`$ 이어서 교차항이 0 이다. 첫 항의 합은 측정 위치 $`N`$ 곳에서 같은 값이 되풀이되어 식 (4) 의 $`N`$ 배이고, 둘째 항의 합은 식 (7) 이다.
+- 식 (13): 두 괄호의 합을 제곱하면 첫 괄호의 제곱, 두 괄호 곱의 2 배, 둘째 괄호의 제곱의 합이므로, 이중합을 세 항으로 나누었다.
 
-$`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면 식 (2) 의 $`y_{ij} - \hat{y}_{ij}`$ 는 $`(\bar{y}_{i\cdot} - \hat{y}_{iw}) + (y_{ij} - \bar{y}_{i\cdot} - \hat{y}_{ij} + \bar{\hat{y}}_{i\cdot})`$ 이고, 같은 방법으로 전개하면 아래 식 (14) 이다.
+식 (13) 의 첫 항에서 $`\bar{y}_{i\cdot} - \bar{y}`$ 은 wafer 번호 $`i`$ 에만 따라 정해지고 측정 위치 번호 $`j`$ 를 갖지 않는다. 그래서 안쪽 합 $`\sum_{j=1}^{N}`$ 은 같은 값을 $`N`$ 번 더한다.
 
 ```math
-\mathrm{SSE}_{\mathrm{all}} = N\, \mathrm{SSE}_{\mathrm{avgw}} + \mathrm{SSE}_{\mathrm{dev}}
+\sum_{i=1}^{M} \sum_{j=1}^{N} \left( \bar{y}_{i\cdot} - \bar{y} \right)^2 = \sum_{i=1}^{M} N \left( \bar{y}_{i\cdot} - \bar{y} \right)^2
 \hspace{19em} (14)
 ```
 
-- 식 (14): 둘째 괄호는 wafer 마다 $`j`$ 에 대해 더하면 0 이어서 교차항이 0 이다. 첫 항의 합은 식 (5) 의 $`N`$ 배이고, 둘째 항의 합은 식 (8) 이다.
-
-### B.2 Weighted Average
-
-식 (14) 를 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나누면 아래 식 (15) 이다.
+- 식 (14): $`j`$ 에 따라 바뀌지 않는 값 $`(\bar{y}_{i\cdot} - \bar{y})^2`$ 을 $`j = 1`$ 부터 $`N`$ 까지 더하면 그 값의 $`N`$ 배이다.
 
 ```math
-\frac{\mathrm{SSE}_{\mathrm{all}}}{\mathrm{SST}_{\mathrm{all}}} = \frac{N\, \mathrm{SST}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{all}}} \cdot \frac{\mathrm{SSE}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{avgw}}} + \frac{\mathrm{SST}_{\mathrm{dev}}}{\mathrm{SST}_{\mathrm{all}}} \cdot \frac{\mathrm{SSE}_{\mathrm{dev}}}{\mathrm{SST}_{\mathrm{dev}}}
+\sum_{i=1}^{M} \sum_{j=1}^{N} \left( \bar{y}_{i\cdot} - \bar{y} \right)^2 = N \sum_{i=1}^{M} \left( \bar{y}_{i\cdot} - \bar{y} \right)^2
 \hspace{19em} (15)
 ```
 
-- 식 (15): 첫 항은 $`\mathrm{SST}_{\mathrm{avgw}}`$, 둘째 항은 $`\mathrm{SST}_{\mathrm{dev}}`$ 를 곱하고 나누었다.
+- 식 (15): 모든 wafer 에 같은 상수 $`N`$ 을 합 밖으로 꺼냈다.
 
-식 (15) 의 첫 분수는 식 (10) 의 $`f`$ 이고, 식 (13) 으로 $`\mathrm{SST}_{\mathrm{dev}} / \mathrm{SST}_{\mathrm{all}} = 1 - f`$ 이다. 남은 분수는 식 (3), 식 (6), 식 (9) 로 각 R² 를 1 에서 뺀 값이므로 식 (12) 가 성립한다.
+식 (15) 의 오른쪽 변에 남은 합은 아래 식 (4) 의 $`\mathrm{SST}_{\mathrm{avgw}}`$ 이다.
+
+```math
+\mathrm{SST}_{\mathrm{avgw}} := \sum_{i=1}^{M} \left( \bar{y}_{i\cdot} - \bar{y} \right)^2
+\hspace{19em} (4)
+```
+
+```math
+\sum_{i=1}^{M} \sum_{j=1}^{N} \left( \bar{y}_{i\cdot} - \bar{y} \right)^2 = N\, \mathrm{SST}_{\mathrm{avgw}}
+\hspace{19em} (16)
+```
+
+- 식 (16): 식 (15) 의 오른쪽 합에 식 (4) 를 넣었다.
+
+식 (13) 의 나머지 두 항은 아래 두 항목이다.
+
+- 둘째 항은 0 이다. $`j`$ 를 갖지 않는 $`\bar{y}_{i\cdot} - \bar{y}`$ 를 안쪽 합 밖으로 꺼내면 $`\sum_{j} (y_{ij} - \bar{y}_{i\cdot})`$ 이 남고, $`\bar{y}_{i\cdot}`$ 이 wafer $`i`$ 의 측정값 $`N`$ 개의 평균이어서 이 합은 $`N \bar{y}_{i\cdot} - N \bar{y}_{i\cdot} = 0`$ 이다.
+- 셋째 항은 아래 식 (7) 의 $`\mathrm{SST}_{\mathrm{dev}}`$ 이다.
+
+```math
+\mathrm{SST}_{\mathrm{dev}} := \sum_{i=1}^{M} \sum_{j=1}^{N} \left( y_{ij} - \bar{y}_{i\cdot} \right)^2
+\hspace{19em} (7)
+```
+
+식 (13) 의 첫 항에 식 (16) 을, 둘째 항에 0 을, 셋째 항에 식 (7) 을 넣으면 아래 식 (17) 이 성립한다.
+
+```math
+\mathrm{SST}_{\mathrm{all}} = N\, \mathrm{SST}_{\mathrm{avgw}} + \mathrm{SST}_{\mathrm{dev}}
+\hspace{19em} (17)
+```
+
+$`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면 식 (2) 의 $`y_{ij} - \hat{y}_{ij}`$ 는 $`(\bar{y}_{i\cdot} - \hat{y}_{iw}) + (y_{ij} - \bar{y}_{i\cdot} - \hat{y}_{ij} + \bar{\hat{y}}_{i\cdot})`$ 이고, 같은 방법으로 전개하면 아래 식 (18) 이다.
+
+```math
+\mathrm{SSE}_{\mathrm{all}} = N\, \mathrm{SSE}_{\mathrm{avgw}} + \mathrm{SSE}_{\mathrm{dev}}
+\hspace{19em} (18)
+```
+
+- 식 (18): 둘째 괄호는 wafer 마다 $`j`$ 에 대해 더하면 0 이어서 교차항이 0 이다. 첫 항의 합은 식 (5) 의 $`N`$ 배이고, 둘째 항의 합은 식 (8) 이다.
+
+### B.2 Weighted Average
+
+식 (18) 을 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나누면 아래 식 (19) 이다.
+
+```math
+\frac{\mathrm{SSE}_{\mathrm{all}}}{\mathrm{SST}_{\mathrm{all}}} = \frac{N\, \mathrm{SST}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{all}}} \cdot \frac{\mathrm{SSE}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{avgw}}} + \frac{\mathrm{SST}_{\mathrm{dev}}}{\mathrm{SST}_{\mathrm{all}}} \cdot \frac{\mathrm{SSE}_{\mathrm{dev}}}{\mathrm{SST}_{\mathrm{dev}}}
+\hspace{19em} (19)
+```
+
+- 식 (19): 첫 항은 $`\mathrm{SST}_{\mathrm{avgw}}`$, 둘째 항은 $`\mathrm{SST}_{\mathrm{dev}}`$ 를 곱하고 나누었다.
+
+식 (19) 의 첫 분수는 식 (10) 의 $`f`$ 이고, 식 (17) 로 $`\mathrm{SST}_{\mathrm{dev}} / \mathrm{SST}_{\mathrm{all}} = 1 - f`$ 이다. 남은 분수는 식 (3), 식 (6), 식 (9) 로 각 R² 를 1 에서 뺀 값이므로 식 (12) 가 성립한다.
 
 ```math
 1 - R^2_{\mathrm{all}} = f \left( 1 - R^2_{\mathrm{avgw}} \right) + (1 - f) \left( 1 - R^2_{\mathrm{dev}} \right)
