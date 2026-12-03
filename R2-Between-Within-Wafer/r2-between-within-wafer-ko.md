@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 12 | Created: 2026-12-01 | Updated: 2026-12-03 02:35 UTC
+Version 13 | Created: 2026-12-01 | Updated: 2026-12-03 05:03 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -137,7 +137,7 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 증명은 [B.1](#b1-sums-of-squares) 과 [B.2](#b2-weighted-average) 에 있다.
 
 - 식 (11) 은 $`0 \lt f \lt 1`$ 인 가중 평균이어서 $`\min(R^2_{\mathrm{avgw}}, R^2_{\mathrm{dev}}) \le R^2_{\mathrm{all}} \le \max(R^2_{\mathrm{avgw}}, R^2_{\mathrm{dev}})`$ 이며, 곱 R2_avgw × R2_dev 와는 다르다.
-- 식 (11) 을 $`R^2_{\mathrm{all}} - R^2_{\mathrm{dev}} = f (R^2_{\mathrm{avgw}} - R^2_{\mathrm{dev}})`$ 로 옮겨 적으면, R2_all 은 R2_dev 에서 R2_avgw 쪽으로 두 값의 차이의 $`f`$ 배만큼 옮겨 간 값이다.
+- 식 (11) 을 $`R^2_{\mathrm{all}} - R^2_{\mathrm{dev}} = f (R^2_{\mathrm{avgw}} - R^2_{\mathrm{dev}})`$ 로 옮겨 적으면, R2_all 은 R2_dev 에서 R2_avgw 쪽으로 두 값의 차이의 $`f`$ 배만큼 옮겨 간 값이다. 그래서 R2_avgw 가 높고 $`f`$ 가 크면, R2_dev 가 낮아도 R2_all 이 높게 나온다.
 
 ## 5. Practical Interpretation
 
@@ -166,12 +166,20 @@ f = \frac{\sigma^2_{\mathrm{between}}}{\sigma^2_{\mathrm{between}} + \sigma^2_{\
 
 ### 5.2 Error Contribution and Error Fraction
 
-식 (12) 의 첫 항 $`f (1 - R^2_{\mathrm{avgw}})`$ 는 wafer 평균을 맞히지 못해 생긴 between-wafer error contribution 이고, 둘째 항 $`(1 - f)(1 - R^2_{\mathrm{dev}})`$ 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 within-wafer error contribution 이다. 두 error contribution 의 합은 $`1 - R^2_{\mathrm{all}}`$ 이다.
+식 (12) 의 첫 항 $`f (1 - R^2_{\mathrm{avgw}})`$ 는 wafer 평균을 맞히지 못해 생긴 between-wafer error contribution 이고, 둘째 항 $`(1 - f)(1 - R^2_{\mathrm{dev}})`$ 는 wafer 안의 측정 위치 사이 차이를 맞히지 못해 생긴 within-wafer error contribution 이다. 같은 두 SSE 성분을 $`\mathrm{SST}_{\mathrm{all}}`$ 대신 $`\mathrm{SSE}_{\mathrm{all}}`$ 로 나누면 error fraction 이며, 두 정의는 아래 Table 2 이다.
 
-- 두 error contribution 은 식 (2) 의 SSE_all 을 [B.1](#b1-sums-of-squares) 의 식 (21) 대로 $`N\, \mathrm{SSE}_{\mathrm{avgw}}`$ 와 $`\mathrm{SSE}_{\mathrm{dev}}`$ 로 나눈 것을 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나눈 값, 곧 $`N\, \mathrm{SSE}_{\mathrm{avgw}} / \mathrm{SST}_{\mathrm{all}}`$ 과 $`\mathrm{SSE}_{\mathrm{dev}} / \mathrm{SST}_{\mathrm{all}}`$ 이다.
-- 같은 두 SSE 를 $`\mathrm{SST}_{\mathrm{all}}`$ 대신 $`\mathrm{SSE}_{\mathrm{all}}`$ 로 나눈 $`N\, \mathrm{SSE}_{\mathrm{avgw}} / \mathrm{SSE}_{\mathrm{all}}`$ 과 $`\mathrm{SSE}_{\mathrm{dev}} / \mathrm{SSE}_{\mathrm{all}}`$ 을 between-wafer error fraction 과 within-wafer error fraction 이라 하며, 두 error fraction 의 합은 1 이다. Error fraction 은 error contribution 을 $`1 - R^2_{\mathrm{all}}`$ 로 나눈 값이어서, R2_all 을 낮추는 예측오차 가운데 어느 쪽이 얼마를 차지하는지를 보인다.
+Table 2. Error contribution and error fraction
+
+| Name               | Between-wafer                                                      | Within-wafer                                                  | Sum                        |
+| :----------------: | :----------------------------------------------------------------: | :-----------------------------------------------------------: | :------------------------: |
+| Error contribution | $`N\, \mathrm{SSE}_{\mathrm{avgw}} / \mathrm{SST}_{\mathrm{all}}`$ | $`\mathrm{SSE}_{\mathrm{dev}} / \mathrm{SST}_{\mathrm{all}}`$ | $`1 - R^2_{\mathrm{all}}`$ |
+| Error fraction     | $`N\, \mathrm{SSE}_{\mathrm{avgw}} / \mathrm{SSE}_{\mathrm{all}}`$ | $`\mathrm{SSE}_{\mathrm{dev}} / \mathrm{SSE}_{\mathrm{all}}`$ | 1                          |
+
+- [B.1](#b1-sums-of-squares) 의 식 (21) 대로 $`\mathrm{SSE}_{\mathrm{all}} = N\, \mathrm{SSE}_{\mathrm{avgw}} + \mathrm{SSE}_{\mathrm{dev}}`$ 이므로, between-wafer 열의 SSE 에는 $`N`$ 을 곱한다. $`\mathrm{SSE}_{\mathrm{avgw}}`$ 는 측정 위치 예측값의 평균으로 구한 값이다.
+- Error contribution 행은 식 (21) 을 $`\mathrm{SST}_{\mathrm{all}}`$ 로 나눈 것이어서 식 (12) 의 두 항과 같다.
+- Error fraction 은 error contribution 을 $`1 - R^2_{\mathrm{all}}`$ 로 나눈 값이며, $`\mathrm{SSE}_{\mathrm{all}} \gt 0`$ 일 때만 정의된다. 전체 제곱오차 가운데 각 성분이 차지하는 비율이어서, R2_all 을 낮추는 예측오차 가운데 어느 쪽이 얼마를 차지하는지를 보인다.
 - R2_avgw 가 높아도 $`1 - f`$ 가 크고 R2_dev 가 낮으면, R2_all 을 낮추는 것은 within-wafer error contribution 이다.
-- Test 데이터에서는 SSE 가 SST 보다 커서 R² 가 음수일 수 있다. 그때 $`1 - R^2`$ 가 1 보다 커서 error contribution 이 1 을 넘을 수 있지만, 식 (12) 와 error fraction 의 합이 1 인 것은 그대로 성립한다.
+- Test 데이터에서는 SSE 가 SST 보다 커서 R² 가 음수일 수 있고, 그때 $`1 - R^2`$ 와 error contribution 은 1 을 넘을 수 있다. 그래서 0 과 1 사이의 비율로 읽을 수 있는 것은 $`1 - R^2`$ 가 아니라 error fraction 이다. 식 (12) 와 error fraction 의 합이 1 인 것은 R² 가 음수여도 성립한다.
 
 ### 5.3 Separately Predicted Wafer Average
 
@@ -197,9 +205,9 @@ f = \frac{\sigma^2_{\mathrm{between}}}{\sigma^2_{\mathrm{between}} + \sigma^2_{\
 
 ## 6. Worked Example
 
-Wafer 3 장, 측정 위치 2 곳의 측정값과 예측값으로 Goal 의 세 항목을 차례로 계산한다. 입력은 아래 Table 2 이다.
+Wafer 3 장, 측정 위치 2 곳의 측정값과 예측값으로 Goal 의 세 항목을 차례로 계산한다. 입력은 아래 Table 3 이다.
 
-Table 2. Measured and predicted values of the example
+Table 3. Measured and predicted values of the example
 
 | Wafer i | y_i1 | y_i2 | Predicted y_i1 | Predicted y_i2 | Wafer average | Mean of location predictions | Predicted wafer average |
 | :-----: | :--: | :--: | :------------: | :------------: | :-----------: | :--------------------------: | :---------------------: |
@@ -210,9 +218,9 @@ Table 2. Measured and predicted values of the example
 - Predicted wafer average 열은 측정 위치 예측과 따로 구한 wafer 평균 예측값이다. Wafer 2 와 3 에서 측정 위치 예측값의 평균과 다르다.
 - 전체 평균은 86 / 6 = 14.3333 이다.
 
-Goal 의 항목 1 인 항등식은 식 (1) 부터 식 (11) 로 구한 아래 Table 3 의 값으로 확인한다.
+Goal 의 항목 1 인 항등식은 식 (1) 부터 식 (11) 로 구한 아래 Table 4 의 값으로 확인한다.
 
-Table 3. Sums of squares and R2 of the example
+Table 4. Sums of squares and R2 of the example
 
 | Quantity | Calculation                                         | Value   |
 | :------: | :-------------------------------------------------: | :-----: |
@@ -233,7 +241,7 @@ Table 3. Sums of squares and R2 of the example
 
 Goal 의 항목 2 인 성립 조건은 따로 구한 wafer 평균 예측값으로 확인한다.
 
-- Table 2 의 Predicted wafer average 로 구한 SSE_avgw 는 0.25 + 1 + 0 = 1.25 이고 R2_avgw 는 1 - 1.25 / 24.6667 = 0.9493 이다. 측정 위치 예측값의 평균으로 구한 1.5 와 달라 식 (14) 가 성립하지 않는다.
+- Table 3 의 Predicted wafer average 로 구한 SSE_avgw 는 0.25 + 1 + 0 = 1.25 이고 R2_avgw 는 1 - 1.25 / 24.6667 = 0.9493 이다. 측정 위치 예측값의 평균으로 구한 1.5 와 달라 식 (14) 가 성립하지 않는다.
 - 식 (11) 의 오른쪽 변은 0.8043 × 0.9493 + 0.1957 × 0.9167 = 0.9429 여서, R2_all 0.9348 과 0.8043 × (0.9493 - 0.9392) = 0.0082 만큼 어긋난다.
 - 식 (15) 로 고친 예측값은 wafer 2 에서 12.5, 13.5, wafer 3 에서 16, 20 이고, wafer 1 은 그대로이다. 고친 예측값의 SSE_all 은 3.5, R2_all 은 1 - 3.5 / 61.3333 = 0.9429 로 위의 오른쪽 변과 같다.
 - Wafer 3 의 Predicted wafer average 가 17.5 이면 SSE_avgw 는 0.25 + 1 + 0.25 = 1.5 로 측정 위치 예측값의 평균으로 구한 값과 같아, $`\hat{y}_{iw}`$ 가 wafer 2 와 3 에서 측정 위치 예측값의 평균과 달라도 식 (11) 이 성립한다. 정리의 조건이 충분조건일 뿐임을 보이는 예이다.
@@ -247,9 +255,9 @@ Goal 의 항목 3 인 두 error contribution 은 식 (12) 로 구한다.
 
 ## 7. Application
 
-반도체 wafer 44 장의 측정 위치 13 곳에서 측정한 값과 예측값 ([data/u0_actuals_and_predictions.csv](data/u0_actuals_and_predictions.csv)) 에 식 (11) 과 식 (12) 를 적용하면 아래 Table 4 이다.
+반도체 wafer 44 장의 측정 위치 13 곳에서 측정한 값과 예측값 ([data/u0_actuals_and_predictions.csv](data/u0_actuals_and_predictions.csv)) 에 식 (11) 과 식 (12) 를 적용하면 아래 Table 5 이다.
 
-Table 4. Between-wafer and within-wafer decomposition of the measured data
+Table 5. Between-wafer and within-wafer decomposition of the measured data
 
 | Quantity                              | Value       |
 | :-----------------------------------: | :---------: |
@@ -271,12 +279,13 @@ Table 4. Between-wafer and within-wafer decomposition of the measured data
 
 - 측정값 $`y_{ij}`$ 는 `true_p1` 부터 `true_p13`, 측정 위치 예측값 $`\hat{y}_{ij}`$ 는 `pred_p1` 부터 `pred_p13`, 따로 구한 wafer 평균 예측값은 `pred_avg` 열이다.
 - 식 (11): 측정 위치 예측값의 평균으로 구한 R2_avgw 를 넣으면 0.6666 × 0.9460 + 0.3334 × 0.5721 = 0.8213 이 R2_all 과 같다. `pred_avg` 로 구한 0.9436 을 넣으면 0.8197 이어서, 5.3 대로 0.6666 × (0.9460 - 0.9436) = 0.0016 만큼 어긋난다. 식 (15) 로 `pred_avg` 에 맞추어 고친 예측값의 R2_all 은 이 0.8197 과 같다.
+- 식 (11) 을 옮겨 적은 꼴로 보면, R2_all 0.8213 은 R2_dev 0.5721 에 0.6666 × (0.9460 - 0.5721) = 0.2493 을 더한 값이다. R2_dev 가 낮아도 R2_avgw 가 높고 $`f`$ 가 커서 R2_all 이 높게 나온다.
 - 식 (13): 541.5980 / (541.5980 + 270.8967) = 0.6666 이 $`f`$ 와 같다. Wafer 평균의 분산이 spatial deviation 의 분산의 약 두 배이다.
 - 식 (12): 설명하지 못한 비율 0.1787 가운데 within-wafer error contribution 이 0.1427 이고, within-wafer error fraction 은 0.7985 이다. R2_avgw 는 0.95 근처로 높지만 R2_dev 가 0.5721 로 낮아, R2_all 을 낮추는 것은 주로 wafer 안의 측정 위치 사이 차이를 맞히지 못한 오차이다.
 - 그래서 이 데이터에서 R2_all 을 올리려면 wafer 평균보다 wafer 안의 측정 위치 사이 차이를 맞히는 예측을 먼저 고쳐야 한다. R2_dev 를 0.1 올리면 R2_all 이 0.3334 × 0.1 = 0.0333 오르고, R2_avgw 를 0.01 올리면 0.6666 × 0.01 = 0.0067 오른다.
 - 두 error contribution 은 개선 가능량 (improvement potential) 이기도 하다. R2_dev 를 1 까지 올리면 R2_all 이 최대 0.1427, R2_avgw 를 1 까지 올리면 최대 0.0360 오른다. 각 R² 를 올리는 데 드는 비용은 이 문서가 다루지 않는다.
 
-Table 4 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_within.py) 로 구했다. 이 script 는 CSV 에서 제곱합, $`f`$, 네 R², 두 error contribution, 두 error fraction 과 `pred_avg` 에 맞추어 고친 예측값의 R2_all 을 계산해 출력하며, 문서 folder 에서 `python3 src/r2_between_within.py` 로 실행한다.
+Table 5 의 값은 같은 folder 의 [src/r2_between_within.py](src/r2_between_within.py) 로 구했다. 이 script 는 CSV 에서 제곱합, $`f`$, 네 R², 두 error contribution, 두 error fraction 과 `pred_avg` 에 맞추어 고친 예측값의 R2_all 을 계산해 출력하며, 문서 folder 에서 `python3 src/r2_between_within.py` 로 실행한다.
 
 ---
 
