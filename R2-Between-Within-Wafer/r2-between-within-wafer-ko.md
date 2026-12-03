@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 17 | Created: 2026-12-01 | Updated: 2026-12-03 16:32 UTC
+Version 18 | Created: 2026-12-01 | Updated: 2026-12-03 17:03 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -124,7 +124,7 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 - 그래서 모든 측정 위치의 예측값이 같은 크기만큼 어긋나 예측오차가 wafer 안에서 일정하면, 괄호 안은 0 이 되어 $`\mathrm{SSE}_{\mathrm{dev}}`$ 에 들어가지 않는다.
 
 > **Theorem: Between-wafer and within-wafer decomposition**<br>
-> Wafer 평균 예측값이 측정 위치 예측값의 평균, 곧 모든 wafer 에서 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면, 측정값만으로 정해지는 가중치 $`f`$ 로 R2_all 은 R2_avgw 와 R2_dev 의 가중 평균이다.
+> 측정값만으로 정해지는 가중치 $`f`$ 로 R2_all 은 R2_avgw 와 R2_dev 의 가중 평균이다.
 > ```math
 > f := \frac{N\, \mathrm{SST}_{\mathrm{avgw}}}{\mathrm{SST}_{\mathrm{all}}}
 > \hspace{19em} (10)
@@ -133,6 +133,7 @@ SST, SSE 의 아래첨자 $`\mathrm{all}`$ 은 측정값 $`MN`$ 개, $`\mathrm{a
 > R^2_{\mathrm{all}} = f\, R^2_{\mathrm{avgw}} + (1 - f)\, R^2_{\mathrm{dev}}
 > \hspace{19em} (11)\ \text{🌳}
 > ```
+> 이 항등식은 wafer 평균 예측값이 측정 위치 예측값의 평균, 곧 모든 wafer 에서 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 이면 언제나 성립한다. 측정 위치 예측과 따로 예측한 $`\hat{y}_{iw}`$ 를 쓰면, $`\hat{y}_{iw}`$ 로 구한 SSE_avgw 가 $`\bar{\hat{y}}_{i\cdot}`$ 로 구한 SSE_avgw 와 같을 때에만 성립한다.
 
 증명은 [B.1](#b1-sums-of-squares) 과 [B.2](#b2-weighted-average) 에 있다.
 
@@ -183,15 +184,25 @@ Table 2. Error contribution and error fraction
 
 ### 5.3 Separately Predicted Wafer Average
 
-식 (11) 은 R2_avgw 를 측정 위치 예측값의 평균 $`\bar{\hat{y}}_{i\cdot}`$ 으로 구하면 언제나 성립하고, 측정 위치 예측과 따로 예측한 $`\hat{y}_{iw}`$ 로 구하면 아래 식 (14) 가 성립할 때에만 성립한다.
+R2_avgw 는 식 (5) 의 wafer 평균 예측값으로 무엇을 쓰느냐에 따라 R2_avgw, $`\bar{\hat{y}}_{i\cdot}`$ 와 R2_avgw, $`\hat{y}_{iw}`$ 의 두 경우로 나뉘며, 식 (11) 의 성립 여부는 두 경우에서 다르다.
+
+#### R2_avgw with $`\bar{\hat{y}}_{i\cdot}`$
+
+R2_avgw, $`\bar{\hat{y}}_{i\cdot}`$ 는 측정 위치 예측값의 평균 $`\bar{\hat{y}}_{i\cdot}`$ 을 wafer 평균 예측값으로 쓴 R2_avgw 이며, 이것을 넣은 식 (11) 은 언제나 성립한다.
+
+- [B.1](#b1-sums-of-squares) 의 식 (21) 이 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 에서 성립하므로, R2_avgw, $`\hat{y}_{iw}`$ 와의 차이가 아무리 커도 이 경우의 식 (11) 은 바뀌지 않는다.
+
+#### R2_avgw with $`\hat{y}_{iw}`$
+
+R2_avgw, $`\hat{y}_{iw}`$ 는 측정 위치 예측과 따로 예측한 $`\hat{y}_{iw}`$ 를 쓴 R2_avgw 이며, 이것을 넣은 식 (11) 은 아래 식 (14) 가 성립할 때에만 성립한다.
 
 ```math
 \sum_{i=1}^{M} \left( \bar{y}_{i\cdot} - \hat{y}_{iw} \right)^2 = \sum_{i=1}^{M} \left( \bar{y}_{i\cdot} - \bar{\hat{y}}_{i\cdot} \right)^2
-\hspace{19em} (14)\ \text{🌳}
+\hspace{19em} (14)
 ```
 
 - 식 (14): SSE_all 과 SSE_dev 는 측정 위치 예측값만으로 정해지므로, $`f \gt 0`$ 에서 식 (11) 의 양변이 같으려면 두 R2_avgw 의 SSE_avgw 가 같아야 한다. 정리의 조건 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 은 식 (14) 를 만족하는 한 경우여서 충분조건이며, 필요충분조건은 식 (14) 이다.
-- 식 (14) 가 성립하지 않으면 오른쪽 변은 두 R2_avgw 의 차이에 $`f`$ 를 곱한 만큼 R2_all 과 어긋난다. 따로 예측한 wafer 평균이 측정 위치 예측값의 평균보다 wafer 평균을 잘 맞히면 오른쪽 변이 R2_all 보다 크고, 못 맞히면 작다.
+- 식 (14) 가 성립하지 않으면 오른쪽 변은 R2_all 과 $`f`$ × (R2_avgw, $`\hat{y}_{iw}`$ − R2_avgw, $`\bar{\hat{y}}_{i\cdot}`$) 만큼 어긋나므로, 두 R2_avgw 의 차이가 클수록 어긋남도 커진다. 따로 예측한 wafer 평균이 측정 위치 예측값의 평균보다 wafer 평균을 잘 맞히면 오른쪽 변이 R2_all 보다 크고, 못 맞히면 작다.
 
 따로 예측한 $`\hat{y}_{iw}`$ 를 그대로 쓰려면, 측정 위치 예측값을 아래 식 (15) 로 고쳐 그 wafer 평균을 $`\hat{y}_{iw}`$ 에 맞춘다. 이를 prediction reconciliation 이라 한다.
 
@@ -201,7 +212,7 @@ Table 2. Error contribution and error fraction
 ```
 
 - 식 (15): 고친 예측값 $`\hat{y}'_{ij}`$ 의 wafer 평균은 $`\hat{y}_{iw}`$ 이고 spatial deviation 은 고치기 전과 같아, SSE_dev 와 R2_dev 가 바뀌지 않는다.
-- 그래서 고친 예측값으로 구한 R2_all 은 $`\hat{y}_{iw}`$ 로 구한 R2_avgw 를 넣은 식 (11) 의 오른쪽 변과 같다.
+- 그래서 고친 예측값 $`\hat{y}'_{ij}`$ 로 구한 R2_all 을 쓰면, R2_avgw, $`\hat{y}_{iw}`$ 를 넣어도 두 R2_avgw 의 차이와 상관없이 식 (11) 이 성립한다.
 
 ## 6. Worked Example
 
