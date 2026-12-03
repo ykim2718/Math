@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 20 | Created: 2026-12-01 | Updated: 2026-12-03 17:10 UTC
+Version 21 | Created: 2026-12-01 | Updated: 2026-12-03 17:16 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -202,7 +202,7 @@ R2_avgw, $`\hat{y}_{iw}`$ 는 측정 위치 예측과 따로 예측한 $`\hat{y}
 ```
 
 - 식 (14): SSE_all 과 SSE_dev 는 측정 위치 예측값만으로 정해지므로, $`f \gt 0`$ 에서 식 (11) 의 양변이 같으려면 두 R2_avgw 의 SSE_avgw 가 같아야 한다. 정리의 조건 $`\hat{y}_{iw} = \bar{\hat{y}}_{i\cdot}`$ 은 식 (14) 를 만족하는 한 경우여서 충분조건이며, 필요충분조건은 식 (14) 이다.
-- 식 (14) 가 성립하지 않으면 식 (11) 의 오른쪽 변은 R2_all 과 $`f`$ × (R2_avgw, $`\hat{y}_{iw}`$ − R2_avgw, $`\bar{\hat{y}}_{i\cdot}`$) 만큼 어긋나므로, 두 R2_avgw 의 차이가 클수록 어긋남도 커진다. 따로 예측한 wafer 평균이 측정 위치 예측값의 평균보다 wafer 평균을 잘 맞히면 오른쪽 변이 R2_all 보다 크고, 못 맞히면 작다. 즉, 잘 맞히면 R2_all 을 크게 예상하고, 못 맞히면 R2_all 을 작게 예상한다.
+- 식 (14) 가 성립하지 않으면 식 (11) 의 오른쪽 변은 R2_all 과 $`f`$ × (R2_avgw, $`\hat{y}_{iw}`$ − R2_avgw, $`\bar{\hat{y}}_{i\cdot}`$) 만큼 어긋나므로, 두 R2_avgw 의 차이가 클수록 어긋남도 커진다. 따로 예측한 wafer 평균이 측정 위치 예측값의 평균보다 wafer 평균을 잘 맞히면 오른쪽 변이 R2_all 보다 크고, 못 맞히면 작다. 즉, 잘 맞히면 R2_all 을 실제보다 크게 예상하고, 못 맞히면 R2_all 을 실제보다 작게 예상한다.
 
 따로 예측한 $`\hat{y}_{iw}`$ 를 그대로 쓰려면, 측정 위치 예측값을 아래 식 (15) 로 고쳐 그 wafer 평균을 $`\hat{y}_{iw}`$ 에 맞춘다. 이를 prediction reconciliation 이라 한다.
 
