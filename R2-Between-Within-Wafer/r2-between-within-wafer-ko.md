@@ -1,5 +1,5 @@
 # R2 Decomposition into Between-Wafer and Within-Wafer
-Version 16 | Created: 2026-12-01 | Updated: 2026-12-03 16:30 UTC
+Version 17 | Created: 2026-12-01 | Updated: 2026-12-03 16:32 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -259,23 +259,23 @@ Goal 의 항목 3 인 두 error contribution 은 식 (12) 로 구한다.
 
 Table 5. Between-wafer and within-wafer decomposition of the measured data
 
-| Quantity                         | Values used | Value       |
-| :------------------------------: | :---------: | :---------: |
-| SST_all                          | Measured    | 464746.9398 |
-| N SST_avgw                       | Measured    | 309794.0560 |
-| SST_dev                          | Measured    | 154952.8842 |
-| σ²_between                       | Measured    | 541.5980    |
-| σ²_within                        | Measured    | 270.8967    |
-| f                                | Measured    | 0.6666      |
-| R2_all                           | Predicted   | 0.8213      |
-| R2_avgw                          | Predicted   | 0.9460      |
-| R2_avgw, `pred_avg`              | Predicted   | 0.9436      |
-| R2_dev                           | Predicted   | 0.5721      |
-| Between-wafer error contribution | Predicted   | 0.0360      |
-| Within-wafer error contribution  | Predicted   | 0.1427      |
-| Between-wafer error fraction     | Predicted   | 0.2015      |
-| Within-wafer error fraction      | Predicted   | 0.7985      |
-| R2_all, reconciled to `pred_avg` | Predicted   | 0.8197      |
+| Quantity                            | Values used | Value       |
+| :---------------------------------: | :---------: | :---------: |
+| SST_all                             | Measured    | 464746.9398 |
+| N SST_avgw                          | Measured    | 309794.0560 |
+| SST_dev                             | Measured    | 154952.8842 |
+| σ²_between                          | Measured    | 541.5980    |
+| σ²_within                           | Measured    | 270.8967    |
+| f                                   | Measured    | 0.6666      |
+| R2_all                              | Predicted   | 0.8213      |
+| R2_avgw, $`\bar{\hat{y}}_{i\cdot}`$ | Predicted   | 0.9460      |
+| R2_avgw, $`\hat{y}_{iw}`$           | Predicted   | 0.9436      |
+| R2_dev                              | Predicted   | 0.5721      |
+| Between-wafer error contribution    | Predicted   | 0.0360      |
+| Within-wafer error contribution     | Predicted   | 0.1427      |
+| Between-wafer error fraction        | Predicted   | 0.2015      |
+| Within-wafer error fraction         | Predicted   | 0.7985      |
+| R2_all, reconciled to `pred_avg`    | Predicted   | 0.8197      |
 
 - 측정값 $`y_{ij}`$ 는 `true_p1` 부터 `true_p13`, 측정 위치 예측값 $`\hat{y}_{ij}`$ 는 `pred_p1` 부터 `pred_p13`, 따로 구한 wafer 평균 예측값은 `pred_avg` 열이다.
 - 식 (11): 측정 위치 예측값의 평균으로 구한 R2_avgw 를 넣으면 0.6666 × 0.9460 + 0.3334 × 0.5721 = 0.8213 이 R2_all 과 같다. `pred_avg` 로 구한 0.9436 을 넣으면 0.8197 이어서, 5.3 대로 0.6666 × (0.9460 - 0.9436) = 0.0016 만큼 어긋난다. 식 (15) 로 `pred_avg` 에 맞추어 고친 예측값의 R2_all 은 이 0.8197 과 같다.
