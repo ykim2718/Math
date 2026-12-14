@@ -1,23 +1,24 @@
 # F1-Score from Recall, False Positive Rate and Anomaly Ratio
-Version 5 | Created: 2026-12-14 | Updated: 2026-12-14 14:38 UTC
+Version 6 | Created: 2026-12-14 | Updated: 2026-12-14 15:12 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
 - [3. Notations and Assumptions](#3-notations-and-assumptions)
 - [4. Definitions](#4-definitions)
 - [5. Practical Interpretation](#5-practical-interpretation)
-    - [5.1 Precision Form](#51-precision-form)
-    - [5.2 Recall-FPR Form](#52-recall-fpr-form)
+    - [5.1 Recall-FPR Form](#51-recall-fpr-form)
+    - [5.2 Precision Form](#52-precision-form)
 - [6. Worked Example](#6-worked-example)
     - [6.1 F1-Score from Recall, FPR and Anomaly Ratio](#61-f1-score-from-recall-fpr-and-anomaly-ratio)
     - [6.2 Anomaly Ratio Needed for an F1-Score Target](#62-anomaly-ratio-needed-for-an-f1-score-target)
 - [7. Application](#7-application)
     - [7.1 F1-Score Target for FDC](#71-f1-score-target-for-fdc)
-    - [7.2 Interactive Heatmap on GitHub Pages](#72-interactive-heatmap-on-github-pages)
+    - [7.2 Conditions Where Equation (7) Fails](#72-conditions-where-equation-7-fails)
 - [Appendix A. Terminology](#appendix-a-terminology)
 - [Appendix B. Derivation](#appendix-b-derivation)
     - [B.1 F1-Score in Recall, FPR and Anomaly Ratio](#b1-f1-score-in-recall-fpr-and-anomaly-ratio)
     - [B.2 Minimum Anomaly Ratio for an F1-Score Target](#b2-minimum-anomaly-ratio-for-an-f1-score-target)
+- [Appendix C. Confusion Matrix](#appendix-c-confusion-matrix)
 
 ## 1. Purpose
 
@@ -40,7 +41,7 @@ Version 5 | Created: 2026-12-14 | Updated: 2026-12-14 14:38 UTC
 
 1. F1-score 는 Recall $R$, FPR $F$, anomaly ratio $p$ 의 함수 $2R / (1 + R + F(1-p)/p)$ 로 구한다.
 2. $F$ 가 0 보다 크면 F1-score 는 $p$ 가 커질수록 커지며, $p$ 가 0 에 가까우면 0 에 가깝고 $p$ 가 1 에 가까우면 $2R/(1+R)$ 에 가깝다.
-    - Anomaly ratio 는 평가 데이터의 구성 특성이므로, 같은 model 의 F1-score 가 평가 데이터마다 달라진다.
+    - Anomaly ratio 는 평가 데이터를 고를 때 정해지는 값이므로, 같은 model 의 F1-score 가 평가 데이터마다 달라진다.
 3. F1-score 목표값 $\tau$ 가 $2R/(1+R)$ 보다 작으면 $\tau$ 는 $p$ 가 $F / (F + 2R/\tau - 1 - R)$ 이상일 때 이루어지며, $F \gt 0$ 이고 $\tau$ 가 $2R/(1+R)$ 이상이면 어떤 $p$ 로도 이루어지지 않는다.
 
 ## 3. Notations and Assumptions
@@ -67,7 +68,7 @@ Table 1. Symbols
 
 - 평가 데이터에는 abnormal 데이터와 normal 데이터가 모두 있다 ($0 \lt p \lt 1$).
 - $R$ 이 0 보다 크다.
-- $R$ 과 $F$ 는 평가 데이터의 anomaly ratio 와 무관하다고 가정한다. 이 가정은 abnormal 데이터끼리, normal 데이터끼리의 구성이 평가 데이터마다 같을 때 성립한다.
+- $R$ 과 $F$ 는 $p$ 와 무관하다. 이 가정은 평가 데이터마다 $p$ 만 다르고, abnormal 데이터의 구성과 normal 데이터의 구성은 같을 때 성립한다.
 
 ## 4. Definitions
 
@@ -95,33 +96,19 @@ Table 1. Symbols
 > \mathrm{Prec} := \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}} \hspace{19em} (6)
 > ```
 
-식 (3) 의 분모는 abnormal 데이터의 개수 $pN$ 이고, 식 (4) 의 분모는 normal 데이터의 개수 $(1-p)N$ 이다.
+네 개수 $\mathrm{TP}$, $\mathrm{FN}$, $\mathrm{FP}$, $\mathrm{TN}$ 의 배치는 [Appendix C](#appendix-c-confusion-matrix) 에 있다.
 
 ## 5. Practical Interpretation
 
-F1-score 는 $R$, $F$, $p$ 세 값만으로 정해지며, 식 (1) 에 식 (2) 부터 식 (6) 을 넣으면 아래이다.
+F1-score 는 $R$, $F$, $p$ 세 값만으로 정해지며, $\mathrm{Prec}$ 없이 쓰는 꼴과 $\mathrm{Prec}$ 을 거쳐 쓰는 꼴이 있다.
+
+### 5.1 Recall-FPR Form
+
+식 (1) 에 식 (2) 부터 식 (6) 을 넣으면 $\mathrm{Prec}$ 없이 $R$, $F$, $p$ 로 쓴 F1-score 는 아래이다. 유도는 [B.1](#b1-f1-score-in-recall-fpr-and-anomaly-ratio) 에 있다.
 
 ```math
 F_1(R, F, p) = \frac{2R}{1 + R + F(1-p)/p} \hspace{19em} (7)
 ```
-
-유도는 [B.1](#b1-f1-score-in-recall-fpr-and-anomaly-ratio) 에 있다.
-
-### 5.1 Precision Form
-
-$\mathrm{Prec}$ 과 $R$ 으로 쓴 F1-score 는 식 (1) 이다. $\mathrm{Prec}$ 을 $R$, $F$, $p$ 로 쓰면 아래이다.
-
-```math
-\mathrm{Prec} = \frac{Rp}{Rp + F(1-p)} \hspace{19em} (8)
-```
-
-- 분자 $Rp$ 는 전체 데이터 가운데 $\mathrm{TP}$ 의 비율이고, 분모의 $F(1-p)$ 는 전체 데이터 가운데 $\mathrm{FP}$ 의 비율이다.
-- $p$ 가 $F/(F+R)$ 보다 작으면 $F(1-p) \gt Rp$ 이어서 $\mathrm{FP}$ 의 개수가 $\mathrm{TP}$ 의 개수보다 크고, $\mathrm{Prec}$ 이 0.5 보다 작다.
-- $p$ 가 작을수록 $\mathrm{Prec}$ 이 낮아지고 식 (1) 의 F1-score 도 낮아진다.
-
-### 5.2 Recall-FPR Form
-
-$\mathrm{Prec}$ 없이 $R$, $F$, $p$ 로 쓴 F1-score 는 식 (7) 이다. 식 (7) 의 $p$ 에 대한 성질은 아래이다.
 
 - $F \gt 0$ 이면 식 (7) 의 분모에서 $F(1-p)/p$ 가 $p$ 가 커질수록 작아지므로, F1-score 는 $p$ 가 커질수록 커진다.
 - $F \gt 0$ 이면 $p$ 가 0 에 가까울 때 $F(1-p)/p$ 가 한없이 커져 F1-score 는 0 에 가깝다.
@@ -135,11 +122,25 @@ $R$ 을 x 축, $F$ 를 y 축에 두고 $p$ 마다 식 (7) 의 F1-score 를 색�
 Fig 1. F1-score over recall and false positive rate for four anomaly ratios
 
 - 네 panel 모두 x 축의 $R$ 은 50% 에서 100%, y 축의 $F$ 는 0% 에서 5% 이다.
+- 흰 점선은 F1-score 가 0.2, 0.4, 0.6, 0.8, 0.9, 0.95 인 등고선이다.
 - (a) $p = 0.1\%$: F1-score 가 0.2 를 넘는 영역은 $F$ 가 1% 미만인 띠뿐이다.
 - (b) $p = 1\%$: $R = 95\%$, $F = 1\%$ 의 점에서 F1-score 는 0.646 이다.
 - (c) $p = 10\%$: 같은 점에서 F1-score 는 0.931 이다.
 - (d) $p = 50\%$: 같은 점에서 F1-score 는 0.969 이며, 등고선이 세로에 가까워 F1-score 가 주로 $R$ 에 따라 정해진다.
-- 흰 점선은 F1-score 가 0.2, 0.4, 0.6, 0.8, 0.9, 0.95 인 등고선이다.
+- Fig 1 은 같은 folder 의 [src/f1_score_heatmap_figure.py](src/f1_score_heatmap_figure.py) 로 그린다. `python3 src/f1_score_heatmap_figure.py --output-folder f1-score-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
+- $p$, $R$, $F$ 를 slider 로 바꾸며 F1-score 와 precision 을 보는 interactive heatmap 은 [f1-score.html](f1-score.html) 이며, GitHub Pages 의 [https://ykim2718.github.io/Math/F1-Score/f1-score.html](https://ykim2718.github.io/Math/F1-Score/f1-score.html) 로 연다.
+
+### 5.2 Precision Form
+
+식 (1) 의 $\mathrm{Prec}$ 을 $R$, $F$, $p$ 로 쓰면 아래이다.
+
+```math
+\mathrm{Prec} = \frac{Rp}{Rp + F(1-p)} \hspace{19em} (8)
+```
+
+- 분자 $Rp$ 는 전체 데이터 가운데 $\mathrm{TP}$ 의 비율이고, 분모의 $F(1-p)$ 는 전체 데이터 가운데 $\mathrm{FP}$ 의 비율이다.
+- $p$ 가 $F/(F+R)$ 보다 작으면 $F(1-p) \gt Rp$ 이어서 $\mathrm{FP}$ 의 개수가 $\mathrm{TP}$ 의 개수보다 크고, $\mathrm{Prec}$ 이 0.5 보다 작다.
+- $F \gt 0$ 이면 $p$ 가 작을수록 $\mathrm{Prec}$ 이 낮아지고 식 (1) 의 F1-score 도 낮아진다.
 
 ## 6. Worked Example
 
@@ -151,15 +152,14 @@ Fig 1. F1-score over recall and false positive rate for four anomaly ratios
 
 Table 2. Confusion matrix counts for N = 10,000 Runs at R = 95% and F = 1%
 
-| $p$  | Normal Runs | Abnormal Runs | $\mathrm{TP}$ | $\mathrm{FN}$ | $\mathrm{FP}$ | $\mathrm{TN}$ |
-| :--: | :---------: | :-----------: | :-----------: | :-----------: | :-----------: | :-----------: |
-| 0.1% | 9,990       | 10            | 9.5           | 0.5           | 99.9          | 9,890.1       |
-| 1%   | 9,900       | 100           | 95            | 5             | 99            | 9,801         |
-| 10%  | 9,000       | 1,000         | 950           | 50            | 90            | 8,910         |
-| 50%  | 5,000       | 5,000         | 4,750         | 250           | 50            | 4,950         |
+| $p$  | Abnormal Runs | Normal Runs | $\mathrm{TP}$ | $\mathrm{FN}$ | $\mathrm{FP}$ | $\mathrm{TN}$ |
+| :--: | :-----------: | :---------: | :-----------: | :-----------: | :-----------: | :-----------: |
+| 0.1% | 10            | 9,990       | 9.5           | 0.5           | 99.9          | 9,890.1       |
+| 1%   | 100           | 9,900       | 95            | 5             | 99            | 9,801         |
+| 10%  | 1,000         | 9,000       | 950           | 50            | 90            | 8,910         |
+| 50%  | 5,000         | 5,000       | 4,750         | 250           | 50            | 4,950         |
 
-- Abnormal Runs 는 $pN$, Normal Runs 는 $(1-p)N$ 이다.
-- $\mathrm{TP}$ 는 $R \cdot pN$, $\mathrm{FP}$ 는 $F \cdot (1-p)N$ 이며, 기댓값이므로 정수가 아닐 수 있다.
+- Abnormal Runs 는 식 (5) 의 $pN$ 이다. $\mathrm{TP}$ 와 $\mathrm{FP}$ 는 [B.1](#b1-f1-score-in-recall-fpr-and-anomaly-ratio) 의 식 (10) 과 식 (11) 로 구한 기댓값이어서 정수가 아닐 수 있다.
 - $p$ 가 0.1% 이면 $\mathrm{FP}$ 99.9 개가 $\mathrm{TP}$ 9.5 개의 10 배를 넘는다.
 
 Table 2 의 개수로 식 (6) 과 식 (1) 을 계산한 값과, 개수 없이 식 (7) 로 계산한 값은 아래 Table 3 이다.
@@ -189,7 +189,7 @@ F1-score 목표값을 $\tau = 0.95$ 로 두면 아래이다.
 
 - $R = 0.95$, $F = 0.01$ 이면 $2R/\tau - 1 - R = 2 - 1.95 = 0.05$ 이고 $p_{\min} = 0.01 / 0.06 = 0.1667$ 이다. 평가 데이터의 16.7% 이상이 abnormal 데이터여야 F1-score 0.95 를 이룬다.
 - $F$ 를 0.001 로 낮추면 $p_{\min} = 0.001 / 0.051 = 0.0196$ 으로, 2.0% 이상이면 된다.
-- $\tau$ 가 상한 $2R/(1+R) = 0.974$ 이상이면 $2R/\tau - 1 - R$ 이 0 이하가 되어, $R = 0.95$ 이고 $F \gt 0$ 인 model 은 어떤 평가 데이터에서도 그 목표를 이루지 못한다.
+- $R = 0.95$ 이면 상한 $2R/(1+R)$ 이 0.974 이므로, $\tau$ 를 0.974 이상으로 두면 Summary 3 대로 $F \gt 0$ 인 model 은 어떤 $p$ 로도 목표를 이루지 못한다.
 
 ## 7. Application
 
@@ -197,22 +197,18 @@ F1-score 목표값을 $\tau = 0.95$ 로 두면 아래이다.
 
 FDC (fault detection and classification) model 의 정량 개발 목표로 F1-score 를 정할 때는 평가 데이터의 anomaly ratio 를 함께 정한다.
 
-- 식 (7) 에서 F1-score 는 $p$ 에 따라 달라지므로, $p$ 를 정하지 않은 "F1-score 0.95 이상" 으로는 같은 model 도 평가 데이터에 따라 목표를 넘기도 하고 못 미치기도 한다. 꼭지 6.1 의 model 은 $p$ 가 50% 인 평가 데이터에서 0.969 로 목표를 넘고, $p$ 가 1% 인 평가 데이터에서 0.646 으로 목표에 못 미친다.
-- 평가 데이터의 $p$ 가 실제 공정의 $p$ 와 다르면, 평가 데이터에서 구한 F1-score 는 실제 공정의 F1-score 가 아니다. 실제 공정의 $p$ 를 알면, 평가 데이터에서 구한 $R$ 과 $F$ 를 그 $p$ 와 함께 식 (7) 에 넣어 실제 공정의 F1-score 를 구한다.
+- 식 (7) 에서 F1-score 는 $p$ 에 따라 달라진다. 그래서 $p$ 를 정하지 않은 목표 "F1-score 0.95 이상" 은 같은 model 이 평가 데이터에 따라 넘기도 하고 못 미치기도 한다.
+- [꼭지 6.1](#61-f1-score-from-recall-fpr-and-anomaly-ratio) 의 model 은 $p$ 가 50% 이면 0.969 로 목표를 넘고, $p$ 가 1% 이면 0.646 으로 목표에 못 미친다.
+- 평가 데이터에서 구한 F1-score 는 평가 데이터의 $p$ 에서 성립하는 값이다. 공정에서 abnormal Run 의 비율을 알면, 평가 데이터에서 구한 $R$ 과 $F$ 를 그 비율을 $p$ 로 삼아 식 (7) 에 넣어 공정의 F1-score 를 구한다.
 - 목표값 $\tau$ 를 정했으면 식 (9) 로 그 목표가 이루어지는 $p$ 의 범위를 먼저 확인한다.
 
-식 (7) 은 아래 조건에서 깨진다.
+### 7.2 Conditions Where Equation (7) Fails
 
-- $p = 0$ 이면 abnormal 데이터가 없어 식 (3) 의 $R$ 이 정의되지 않는다.
-- $p = 1$ 이면 normal 데이터가 없어 식 (4) 의 $F$ 가 정의되지 않는다.
+식 (7) 은 [꼭지 3](#3-notations-and-assumptions) 의 가정 $0 \lt p \lt 1$ 과 $R \gt 0$ 가운데 하나가 깨지면 성립하지 않는다.
+
+- $p = 0$ 이면 식 (3) 의 분모 $\mathrm{TP} + \mathrm{FN} = pN$ 이 0 이어서 $R$ 이 정의되지 않는다.
+- $p = 1$ 이면 식 (4) 의 분모 $\mathrm{FP} + \mathrm{TN} = (1-p)N$ 이 0 이어서 $F$ 가 정의되지 않는다.
 - $R = 0$ 이면 $\mathrm{TP} = 0$ 이다. $\mathrm{FP} \gt 0$ 이면 $\mathrm{Prec}$ 도 0 이어서 식 (1) 의 분모 $\mathrm{Prec} + R$ 이 0 이 되고, $\mathrm{FP} = 0$ 이면 식 (6) 의 분모가 0 이어서 $\mathrm{Prec}$ 이 정의되지 않는다.
-
-### 7.2 Interactive Heatmap on GitHub Pages
-
-GitHub 은 markdown 안의 JavaScript 를 실행하지 않으므로, Fig 1 처럼 $p$ 를 몇 개로 고정한 그림만 이 문서에 둔다.
-
-- [f1-score.html](f1-score.html) 은 $p$, $R$, $F$ 를 slider 로 바꾸며 식 (7) 의 F1-score 와 식 (8) 의 $\mathrm{Prec}$ 을 보는 interactive heatmap 이며, [https://ykim2718.github.io/Math/F1-Score/f1-score.html](https://ykim2718.github.io/Math/F1-Score/f1-score.html) 로 연다.
-- Fig 1 은 같은 folder 의 [src/f1_score_heatmap_figure.py](src/f1_score_heatmap_figure.py) 로 그린다. `python3 src/f1_score_heatmap_figure.py --output-folder f1-score-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 
 ---
 
@@ -223,6 +219,8 @@ GitHub 은 markdown 안의 JavaScript 를 실행하지 않으므로, Fig 1 처�
 - **FDC (fault detection and classification)**: 공정 장비의 sensor 데이터로 abnormal Run 을 찾아내고 그 종류를 가리는 일.
 - **FPR (false positive rate)**: Table 1 의 $F$.
 - **GitHub Pages**: GitHub 저장소의 HTML 파일을 web page 로 여는 GitHub 의 hosting 기능.
+- **PR-AUC (area under the precision-recall curve)**: threshold 를 바꾸며 얻은 ($R$, $\mathrm{Prec}$) 점을 이은 곡선 아래의 면적.
+- **ROC-AUC (area under the receiver operating characteristic curve)**: threshold 를 바꾸며 얻은 ($F$, $R$) 점을 이은 곡선 아래의 면적.
 - **Run**: 반도체 공정에서 장비가 wafer 한 장 또는 한 묶음을 처리하는 한 번의 작업.
 - **조화평균 (harmonic mean)**: 두 양수 $a$, $b$ 에 대해 $2ab/(a+b)$ 로 구하는 평균. 두 값 가운데 작은 값에 가깝다.
 
@@ -230,6 +228,7 @@ GitHub 은 markdown 안의 JavaScript 를 실행하지 않으므로, Fig 1 처�
 
 - $:=$: 영어로 "is defined as", 한국어로 "로 정의한다" 라 읽는다.
 - $p_{\min}$: 영어로 "p min", 한국어로 "p 최소" 라 읽는다.
+- $\iff$: 영어로 "if and only if", 한국어로 "필요충분조건" 또는 "동치" 라 읽는다.
 
 ## Appendix B. Derivation
 
@@ -302,3 +301,17 @@ p_{\min} = \frac{F}{F + 2R/\tau - 1 - R} \hspace{19em} (9)
 ```
 
 $2R/\tau - 1 - R \gt 0$ 이므로 $p_{\min} \lt 1$ 이고, 목표는 $p_{\min} \le p \lt 1$ 인 $p$ 에서 이루어진다. $F = 0$ 이면 식 (16) 의 왼쪽 변이 0 이므로, 목표는 $\tau \le 2R/(1+R)$ 일 때 모든 $p$ 에서 이루어진다.
+
+## Appendix C. Confusion Matrix
+
+실제 class 와 판정한 class 로 나눈 네 개수 $\mathrm{TP}$, $\mathrm{FN}$, $\mathrm{FP}$, $\mathrm{TN}$ 을 표로 그리면 아래 Fig 2 이다.
+
+<img src="f1-score-ko_fig/confusion-matrix.svg" width="700" style="max-width: 100%;" alt="Fig 2">
+
+Fig 2. Confusion matrix of TP, FN, FP and TN
+
+- 행은 실제 class, 열은 판정한 class 이다.
+- 첫 행 $\mathrm{TP} + \mathrm{FN}$ 은 abnormal 데이터의 개수 $pN$ 이고, 식 (3) 의 $R$ 은 이 행에서 $\mathrm{TP}$ 의 비율이다.
+- 둘째 행 $\mathrm{FP} + \mathrm{TN}$ 은 normal 데이터의 개수 $(1-p)N$ 이고, 식 (4) 의 $F$ 는 이 행에서 $\mathrm{FP}$ 의 비율이다.
+- 첫 열 $\mathrm{TP} + \mathrm{FP}$ 는 abnormal 로 판정한 데이터의 개수이고, 식 (6) 의 $\mathrm{Prec}$ 은 이 열에서 $\mathrm{TP}$ 의 비율이다.
+- Fig 2 는 같은 folder 의 [src/confusion_matrix_figure.py](src/confusion_matrix_figure.py) 로 그린다. `python3 src/confusion_matrix_figure.py --output-folder f1-score-ko_fig` 로 실행하며, matplotlib 이 필요하다.
