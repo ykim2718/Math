@@ -1,5 +1,5 @@
 # Math
-Version 4 | Created: 2026-11-16 | Updated: 2026-12-14 13:52 UTC
+Version 5 | Created: 2026-11-16 | Updated: 2026-12-14 14:38 UTC
 
 ## 1. Scope
 
@@ -54,3 +54,10 @@ Table 1. Math documents
 | [ZScore/z-score-ceiling.md](ZScore/z-score-ceiling.md) | It derives the ceiling that bounds every classical z-score at (n-1)/sqrt(n), shows that the bound is attained rather than approached, and works out the sample sizes at which a rule set at a fixed cut-off can no longer flag anything. |
 
 - SPC 의 관리도, 공정 능력 지수, wafer uniformity index, multivariate SPC 문서는 [SPC/README.md](SPC/README.md) 가 모아 둔다.
+
+## 3. GitHub Pages
+
+이 저장소의 HTML 파일은 GitHub Pages 로 연다.
+
+- 저장소의 Settings 에서 Pages 를 열고, Source 를 `Deploy from a branch`, Branch 를 `main`, folder 를 `/ (root)` 로 두어 켠다.
+- 저장소 맨 위의 빈 파일 `.nojekyll` 은 Pages 가 `.md` 파일을 Jekyll 로 build 하지 않고 그대로 올리게 한다.

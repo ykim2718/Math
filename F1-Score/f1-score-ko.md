@@ -1,5 +1,5 @@
 # F1-Score from Recall, False Positive Rate and Anomaly Ratio
-Version 4 | Created: 2026-12-14 | Updated: 2026-12-14 14:33 UTC
+Version 5 | Created: 2026-12-14 | Updated: 2026-12-14 14:38 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -47,28 +47,27 @@ Version 4 | Created: 2026-12-14 | Updated: 2026-12-14 14:33 UTC
 
 Table 1. Symbols
 
-| Symbol          | Meaning                                                              | Shape  | Assumption                  |
-| :-------------: | :------------------------------------------------------------------: | :----: | :-------------------------: |
-| $\mathrm{TP}$   | 실제로 abnormal 인 데이터를 abnormal 로 판정한 개수 (true positive)  | scalar | $\mathrm{TP} \ge 0$         |
-| $\mathrm{FN}$   | 실제로 abnormal 인 데이터를 normal 로 판정한 개수 (false negative)   | scalar | $\mathrm{FN} \ge 0$         |
-| $\mathrm{FP}$   | 실제로 normal 인 데이터를 abnormal 로 판정한 개수 (false positive)   | scalar | $\mathrm{FP} \ge 0$         |
-| $\mathrm{TN}$   | 실제로 normal 인 데이터를 normal 로 판정한 개수 (true negative)      | scalar | $\mathrm{TN} \ge 0$         |
-| $N$             | 평가 데이터의 전체 개수                                              | scalar | $N \gt 0$                   |
-| $R$             | 실제로 abnormal 인 데이터 가운데 abnormal 로 판정한 비율 (Recall)    | scalar | $0 \lt R \le 1$             |
-| $F$             | 실제로 normal 인 데이터 가운데 abnormal 로 판정한 비율 (FPR)         | scalar | $0 \le F \le 1$             |
-| $p$             | 평가 데이터 가운데 실제로 abnormal 인 데이터의 비율 (anomaly ratio)  | scalar | $0 \lt p \lt 1$             |
-| $\mathrm{Prec}$ | abnormal 로 판정한 데이터 가운데 실제로 abnormal 인 비율 (precision) | scalar | $0 \le \mathrm{Prec} \le 1$ |
-| $\tau$          | 사람이 정한 F1-score 목표값                                          | scalar | $0 \lt \tau \lt 1$          |
-| $p_{\min}$      | $p$ 가 이 값 이상이면 F1-score 가 $\tau$ 이상이 되는 anomaly ratio   | scalar | $\tau \lt 2R/(1+R)$         |
+| Symbol          | Meaning                                                              | Shape  | Assumption                         |
+| :-------------: | :------------------------------------------------------------------: | :----: | :--------------------------------: |
+| $\mathrm{TP}$   | 실제로 abnormal 인 데이터를 abnormal 로 판정한 개수 (true positive)  | scalar | $\mathrm{TP} \ge 0$                |
+| $\mathrm{FN}$   | 실제로 abnormal 인 데이터를 normal 로 판정한 개수 (false negative)   | scalar | $\mathrm{FN} \ge 0$                |
+| $\mathrm{FP}$   | 실제로 normal 인 데이터를 abnormal 로 판정한 개수 (false positive)   | scalar | $\mathrm{FP} \ge 0$                |
+| $\mathrm{TN}$   | 실제로 normal 인 데이터를 normal 로 판정한 개수 (true negative)      | scalar | $\mathrm{TN} \ge 0$                |
+| $N$             | 평가 데이터의 전체 개수                                              | scalar | $N \gt 0$                          |
+| $R$             | 실제로 abnormal 인 데이터 가운데 abnormal 로 판정한 비율 (Recall)    | scalar | $0 \lt R \le 1$                    |
+| $F$             | 실제로 normal 인 데이터 가운데 abnormal 로 판정한 비율 (FPR)         | scalar | $0 \le F \le 1$                    |
+| $p$             | 평가 데이터 가운데 실제로 abnormal 인 데이터의 비율 (anomaly ratio)  | scalar | $0 \lt p \lt 1$                    |
+| $\mathrm{Prec}$ | abnormal 로 판정한 데이터 가운데 실제로 abnormal 인 비율 (precision) | scalar | $0 \le \mathrm{Prec} \le 1$        |
+| $\tau$          | 사람이 정한 F1-score 목표값                                          | scalar | $0 \lt \tau \lt 1$                 |
+| $p_{\min}$      | $p$ 가 이 값 이상이면 F1-score 가 $\tau$ 이상이 되는 anomaly ratio   | scalar | $F \gt 0$ 이고 $\tau \lt 2R/(1+R)$ |
 
-- 이 문서의 기호에는 hat 이 붙은 것이 없다.
 - 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
 이 문서의 식은 아래 가정에서 성립한다.
 
 - 평가 데이터에는 abnormal 데이터와 normal 데이터가 모두 있다 ($0 \lt p \lt 1$).
-- $R$ 이 0 보다 크다. $R = 0$ 이면 $\mathrm{TP} = 0$ 이어서 $\mathrm{Prec}$ 과 $R$ 이 모두 0 이고, 식 (1) 의 분모 $\mathrm{Prec} + R$ 이 0 이 된다.
-- $R$ 과 $F$ 는 평가 데이터의 anomaly ratio 와 무관하다. $R$ 은 abnormal 데이터 안에서, $F$ 는 normal 데이터 안에서만 센 비율이기 때문이다.
+- $R$ 이 0 보다 크다.
+- $R$ 과 $F$ 는 평가 데이터의 anomaly ratio 와 무관하다고 가정한다. 이 가정은 abnormal 데이터끼리, normal 데이터끼리의 구성이 평가 데이터마다 같을 때 성립한다.
 
 ## 4. Definitions
 
@@ -110,18 +109,19 @@ F_1(R, F, p) = \frac{2R}{1 + R + F(1-p)/p} \hspace{19em} (7)
 
 ### 5.1 Precision Form
 
-식 (1) 은 F1-score 를 $\mathrm{Prec}$ 과 $R$ 으로 적는다. $\mathrm{Prec}$ 은 $R$, $F$, $p$ 로 아래이다.
+$\mathrm{Prec}$ 과 $R$ 으로 쓴 F1-score 는 식 (1) 이다. $\mathrm{Prec}$ 을 $R$, $F$, $p$ 로 쓰면 아래이다.
 
 ```math
 \mathrm{Prec} = \frac{Rp}{Rp + F(1-p)} \hspace{19em} (8)
 ```
 
 - 분자 $Rp$ 는 전체 데이터 가운데 $\mathrm{TP}$ 의 비율이고, 분모의 $F(1-p)$ 는 전체 데이터 가운데 $\mathrm{FP}$ 의 비율이다.
-- $p$ 가 작으면 normal 데이터가 많아, 같은 $F$ 에서도 $\mathrm{FP}$ 의 개수가 $\mathrm{TP}$ 의 개수보다 커진다. 그래서 $\mathrm{Prec}$ 이 낮아지고 식 (1) 의 F1-score 도 낮아진다.
+- $p$ 가 $F/(F+R)$ 보다 작으면 $F(1-p) \gt Rp$ 이어서 $\mathrm{FP}$ 의 개수가 $\mathrm{TP}$ 의 개수보다 크고, $\mathrm{Prec}$ 이 0.5 보다 작다.
+- $p$ 가 작을수록 $\mathrm{Prec}$ 이 낮아지고 식 (1) 의 F1-score 도 낮아진다.
 
 ### 5.2 Recall-FPR Form
 
-식 (7) 은 F1-score 를 $\mathrm{Prec}$ 없이 $R$, $F$, $p$ 로 직접 적는다. $p$ 에 대한 성질은 아래이다.
+$\mathrm{Prec}$ 없이 $R$, $F$, $p$ 로 쓴 F1-score 는 식 (7) 이다. 식 (7) 의 $p$ 에 대한 성질은 아래이다.
 
 - $F \gt 0$ 이면 식 (7) 의 분모에서 $F(1-p)/p$ 가 $p$ 가 커질수록 작아지므로, F1-score 는 $p$ 가 커질수록 커진다.
 - $F \gt 0$ 이면 $p$ 가 0 에 가까울 때 $F(1-p)/p$ 가 한없이 커져 F1-score 는 0 에 가깝다.
@@ -147,31 +147,31 @@ Fig 1. F1-score over recall and false positive rate for four anomaly ratios
 
 ### 6.1 F1-Score from Recall, FPR and Anomaly Ratio
 
-이 절은 Goal 1 과 Goal 2 를 계산한다. Anomaly ratio 만 바꾼 네 평가 데이터에서 confusion matrix 의 네 개수는 아래 Table 2 이다.
+이 절은 Goal 1 을 계산하고 Goal 2 를 보인다. Anomaly ratio 만 바꾼 네 평가 데이터에서 confusion matrix 의 네 개수는 아래 Table 2 이다.
 
-Table 2. Confusion matrix counts for N = 10,000 runs at R = 95 % and F = 1 %
+Table 2. Confusion matrix counts for N = 10,000 Runs at R = 95% and F = 1%
 
-| $p$   | Normal runs | Anomaly runs | $\mathrm{TP}$ | $\mathrm{FN}$ | $\mathrm{FP}$ | $\mathrm{TN}$ |
-| :---: | :---------: | :----------: | :-----------: | :-----------: | :-----------: | :-----------: |
-| 0.1 % | 9,990       | 10           | 9.5           | 0.5           | 99.9          | 9,890.1       |
-| 1 %   | 9,900       | 100          | 95            | 5             | 99            | 9,801         |
-| 10 %  | 9,000       | 1,000        | 950           | 50            | 90            | 8,910         |
-| 50 %  | 5,000       | 5,000        | 4,750         | 250           | 50            | 4,950         |
+| $p$  | Normal Runs | Abnormal Runs | $\mathrm{TP}$ | $\mathrm{FN}$ | $\mathrm{FP}$ | $\mathrm{TN}$ |
+| :--: | :---------: | :-----------: | :-----------: | :-----------: | :-----------: | :-----------: |
+| 0.1% | 9,990       | 10            | 9.5           | 0.5           | 99.9          | 9,890.1       |
+| 1%   | 9,900       | 100           | 95            | 5             | 99            | 9,801         |
+| 10%  | 9,000       | 1,000         | 950           | 50            | 90            | 8,910         |
+| 50%  | 5,000       | 5,000         | 4,750         | 250           | 50            | 4,950         |
 
-- Anomaly runs 는 $pN$, normal runs 는 $(1-p)N$ 이다.
+- Abnormal Runs 는 $pN$, Normal Runs 는 $(1-p)N$ 이다.
 - $\mathrm{TP}$ 는 $R \cdot pN$, $\mathrm{FP}$ 는 $F \cdot (1-p)N$ 이며, 기댓값이므로 정수가 아닐 수 있다.
 - $p$ 가 0.1% 이면 $\mathrm{FP}$ 99.9 개가 $\mathrm{TP}$ 9.5 개의 10 배를 넘는다.
 
 Table 2 의 개수로 식 (6) 과 식 (1) 을 계산한 값과, 개수 없이 식 (7) 로 계산한 값은 아래 Table 3 이다.
 
-Table 3. Precision and F1-score at R = 95 % and F = 1 %
+Table 3. Precision and F1-score at R = 95% and F = 1%
 
-| $p$   | $\mathrm{Prec}$ by (6) | $F_1$ by (1) | $F_1$ by (7) |
-| :---: | :--------------------: | :----------: | :----------: |
-| 0.1 % | 8.68 %                 | 0.159        | 0.159        |
-| 1 %   | 48.97 %                | 0.646        | 0.646        |
-| 10 %  | 91.35 %                | 0.931        | 0.931        |
-| 50 %  | 98.96 %                | 0.969        | 0.969        |
+| $p$  | $\mathrm{Prec}$ by (6) | $F_1$ by (1) | $F_1$ by (7) |
+| :--: | :--------------------: | :----------: | :----------: |
+| 0.1% | 8.68%                  | 0.159        | 0.159        |
+| 1%   | 48.97%                 | 0.646        | 0.646        |
+| 10%  | 91.35%                 | 0.931        | 0.931        |
+| 50%  | 98.96%                 | 0.969        | 0.969        |
 
 - 두 계산의 F1-score 는 네 $p$ 에서 모두 같다 (Goal 1).
 - $R$ 과 $F$ 가 같아도 F1-score 는 $p$ 가 0.1% 일 때 0.159, 50% 일 때 0.969 로 6 배 넘게 다르다 (Goal 2).
@@ -205,35 +205,23 @@ FDC (fault detection and classification) model 의 정량 개발 목표로 F1-sc
 
 - $p = 0$ 이면 abnormal 데이터가 없어 식 (3) 의 $R$ 이 정의되지 않는다.
 - $p = 1$ 이면 normal 데이터가 없어 식 (4) 의 $F$ 가 정의되지 않는다.
-- $R = 0$ 이면 $\mathrm{TP} = 0$ 이어서 식 (1) 의 분모 $\mathrm{Prec} + R$ 이 0 이 된다.
+- $R = 0$ 이면 $\mathrm{TP} = 0$ 이다. $\mathrm{FP} \gt 0$ 이면 $\mathrm{Prec}$ 도 0 이어서 식 (1) 의 분모 $\mathrm{Prec} + R$ 이 0 이 되고, $\mathrm{FP} = 0$ 이면 식 (6) 의 분모가 0 이어서 $\mathrm{Prec}$ 이 정의되지 않는다.
 
 ### 7.2 Interactive Heatmap on GitHub Pages
 
-GitHub 은 markdown 안의 JavaScript 를 실행하지 않으므로, Fig 1 처럼 $p$ 를 몇 개로 고정한 그림만 이 문서에 둔다. $p$, $R$, $F$ 를 slider 로 바꾸며 식 (7) 의 F1-score 와 식 (8) 의 $\mathrm{Prec}$ 을 보는 interactive heatmap 은 HTML 파일로 두고 GitHub Pages 로 연다.
+GitHub 은 markdown 안의 JavaScript 를 실행하지 않으므로, Fig 1 처럼 $p$ 를 몇 개로 고정한 그림만 이 문서에 둔다.
 
-이 문서의 folder 구성은 아래이다.
-
-```text
-F1-Score/
-├── f1-score-ko.md
-├── f1-score.html
-├── f1-score-ko_fig/f1-score-heatmap.svg
-└── src/f1_score_heatmap_figure.py
-```
-
-- [f1-score.html](f1-score.html) 은 Plotly.js 를 CDN 에서 불러 식 (7) 을 browser 안에서 계산하며, 별도의 backend server 가 없다.
-- GitHub Pages 는 저장소의 Settings 에서 Pages 를 열고, Source 를 `Deploy from a branch`, Branch 를 `main`, folder 를 `/ (root)` 로 두어 켠다. 저장소 맨 위의 빈 파일 `.nojekyll` 은 Pages 가 `.md` 파일을 Jekyll 로 build 하지 않고 그대로 올리게 한다.
-- 켠 뒤의 주소는 [https://ykim2718.github.io/Math/F1-Score/f1-score.html](https://ykim2718.github.io/Math/F1-Score/f1-score.html) 이다.
+- [f1-score.html](f1-score.html) 은 $p$, $R$, $F$ 를 slider 로 바꾸며 식 (7) 의 F1-score 와 식 (8) 의 $\mathrm{Prec}$ 을 보는 interactive heatmap 이며, [https://ykim2718.github.io/Math/F1-Score/f1-score.html](https://ykim2718.github.io/Math/F1-Score/f1-score.html) 로 연다.
 - Fig 1 은 같은 folder 의 [src/f1_score_heatmap_figure.py](src/f1_score_heatmap_figure.py) 로 그린다. `python3 src/f1_score_heatmap_figure.py --output-folder f1-score-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 
 ---
 
 ## Appendix A. Terminology
 
-- **anomaly ratio**: 평가 데이터 가운데 실제로 abnormal 인 데이터의 비율. Prevalence, positive class ratio 라고도 한다.
+- **anomaly ratio**: Table 1 의 $p$. Prevalence, positive class ratio 라고도 한다.
 - **confusion matrix**: 실제 class 와 판정한 class 의 조합마다 데이터 개수를 센 표. 두 class 이면 $\mathrm{TP}$, $\mathrm{FN}$, $\mathrm{FP}$, $\mathrm{TN}$ 네 칸이다.
 - **FDC (fault detection and classification)**: 공정 장비의 sensor 데이터로 abnormal Run 을 찾아내고 그 종류를 가리는 일.
-- **FPR (false positive rate)**: 실제로 normal 인 데이터 가운데 abnormal 로 판정한 비율.
+- **FPR (false positive rate)**: Table 1 의 $F$.
 - **GitHub Pages**: GitHub 저장소의 HTML 파일을 web page 로 여는 GitHub 의 hosting 기능.
 - **Run**: 반도체 공정에서 장비가 wafer 한 장 또는 한 묶음을 처리하는 한 번의 작업.
 - **조화평균 (harmonic mean)**: 두 양수 $a$, $b$ 에 대해 $2ab/(a+b)$ 로 구하는 평균. 두 값 가운데 작은 값에 가깝다.
@@ -260,10 +248,6 @@ F1-Score/
 - 식 (11): 식 (2) 와 식 (5) 에서 $\mathrm{FP} + \mathrm{TN} = (1-p)N$ 이고, 이를 식 (4) 에 넣는다.
 
 식 (10) 과 식 (11) 을 식 (6) 에 넣고 분자와 분모를 $N \gt 0$ 으로 나누면 식 (8) 이 성립한다.
-
-```math
-\mathrm{Prec} = \frac{Rp}{Rp + F(1-p)} \hspace{19em} (8)
-```
 
 ```math
 \frac{1}{F_1} = \frac{1}{2} \left( \frac{1}{R} + \frac{1}{\mathrm{Prec}} \right) \hspace{19em} (12)
@@ -317,4 +301,4 @@ $F \gt 0$ 이면 식 (16) 의 왼쪽 변은 양수이므로, $2R/\tau - 1 - R \l
 p_{\min} = \frac{F}{F + 2R/\tau - 1 - R} \hspace{19em} (9)
 ```
 
-$\tau \lt 2R/(1+R)$ 이면 $2R/\tau - 1 - R \gt 0$ 이므로 $p_{\min} \lt 1$ 이고, 목표는 $p_{\min} \le p \lt 1$ 인 $p$ 에서 이루어진다. $F = 0$ 이면 식 (16) 의 왼쪽 변이 0 이므로, 목표는 $\tau \le 2R/(1+R)$ 일 때 모든 $p$ 에서 이루어진다.
+$2R/\tau - 1 - R \gt 0$ 이므로 $p_{\min} \lt 1$ 이고, 목표는 $p_{\min} \le p \lt 1$ 인 $p$ 에서 이루어진다. $F = 0$ 이면 식 (16) 의 왼쪽 변이 0 이므로, 목표는 $\tau \le 2R/(1+R)$ 일 때 모든 $p$ 에서 이루어진다.
