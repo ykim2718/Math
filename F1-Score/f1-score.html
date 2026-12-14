@@ -28,7 +28,7 @@
   <div class="row"><b>Recall R (x axis)</b><b id="rText"></b></div>
   <input id="rSlider" type="range" min="50" max="100" step="0.5">
   <div class="row"><b>False positive rate F (y axis)</b><b id="fText"></b></div>
-  <input id="fSlider" type="range" min="0" max="10" step="0.1">
+  <input id="fSlider" type="range" min="0" max="5" step="0.1">
   <div class="stats">
     <div>F1-score<span id="f1Text"></span></div>
     <div>Precision<span id="precText"></span></div>
@@ -40,7 +40,7 @@
 const P_MIN = 0.001, P_MAX = 0.5;             // anomaly ratio range, log-scaled on the slider
 const DEFAULT = { r: 95, f: 1, p: 0.01 };      // percent for r and f, fraction for p
 const R_AXIS = [...Array(101).keys()].map(i => 50 + i * 0.5);   // recall 50..100 %
-const F_AXIS = [...Array(101).keys()].map(i => i * 0.1);        // FPR 0..10 %
+const F_AXIS = [...Array(101).keys()].map(i => i * 0.05);       // FPR 0..5 %
 const LEVELS = [0.2, 0.4, 0.6, 0.8, 0.9, 0.95];
 
 function f1(r, f, p) {                         // r, f, p as fractions
@@ -63,7 +63,7 @@ function draw() {
   const zPoint = f1(r / 100, f / 100, p);
   const heat = { type: 'heatmap', x: R_AXIS, y: F_AXIS, z: z, zmin: 0, zmax: 1, colorscale: 'Jet',
                  colorbar: { title: 'F1-score' },
-                 hovertemplate: 'R = %{x:.1f} %<br>F = %{y:.1f} %<br>F1 = %{z:.3f}<extra></extra>' };
+                 hovertemplate: 'R = %{x:.1f} %<br>F = %{y:.2f} %<br>F1 = %{z:.3f}<extra></extra>' };
   const lines = LEVELS.map(level => ({ type: 'contour', x: R_AXIS, y: F_AXIS, z: z, showscale: false,
       contours: { start: level, end: level, size: 1, coloring: 'none', showlabels: true,
                   labelfont: { color: 'white' } },
@@ -74,7 +74,7 @@ function draw() {
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 50 }, showlegend: false,
                    xaxis: { title: 'Recall R (%)', range: [50, 100] },
-                   yaxis: { title: 'False positive rate F (%)', range: [0, 10] } };
+                   yaxis: { title: 'False positive rate F (%)', range: [0, 5] } };
   Plotly.react('chart', [heat, ...lines, marker], layout, { responsive: true });
   document.getElementById('pText').textContent = (p * 100).toPrecision(2) + ' %';
   document.getElementById('rText').textContent = r.toFixed(1) + ' %';
