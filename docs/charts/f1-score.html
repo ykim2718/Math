@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F1-score over Recall and FPR</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #1e1e1e; color: #eee; }
+  .card { max-width: 760px; margin: 0 auto; background: #262626; border-radius: 12px; padding: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; }
+  input[type=range] { width: 100%; }
+  .stats { display: flex; gap: 48px; margin-top: 16px; }
+  .stats div span { display: block; font-size: 28px; font-weight: 600; }
+  button { width: 100%; margin-top: 16px; padding: 8px; border-radius: 16px; background: none; color: #eee;
+           border: 1px solid #888; cursor: pointer; }
+  #chart { width: 100%; height: 560px; }
+  code { color: #9cdcfe; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>F1-score over Recall and FPR</h2>
+  <p><code>F1 = 2Rp / ((1 + R)p + F(1 - p))</code>, R: recall, F: false positive rate, p: anomaly ratio</p>
+  <div class="row"><b>Anomaly ratio p</b><b id="pText"></b></div>
+  <input id="pSlider" type="range" min="0" max="1000" step="1">
+  <div id="chart"></div>
+  <div class="row"><b>Recall R (x axis)</b><b id="rText"></b></div>
+  <input id="rSlider" type="range" min="50" max="100" step="0.5">
+  <div class="row"><b>False positive rate F (y axis)</b><b id="fText"></b></div>
+  <input id="fSlider" type="range" min="0" max="10" step="0.1">
+  <div class="stats">
+    <div>F1-score<span id="f1Text"></span></div>
+    <div>Precision<span id="precText"></span></div>
+  </div>
+  <button id="reset">Reset to R = 95 %, F = 1 %, p = 1 %</button>
+</div>
+<script>
+// Grid and defaults
+const P_MIN = 0.001, P_MAX = 0.5;             // anomaly ratio range, log-scaled on the slider
+const DEFAULT = { r: 95, f: 1, p: 0.01 };      // percent for r and f, fraction for p
+const R_AXIS = [...Array(101).keys()].map(i => 50 + i * 0.5);   // recall 50..100 %
+const F_AXIS = [...Array(101).keys()].map(i => i * 0.1);        // FPR 0..10 %
+const LEVELS = [0.2, 0.4, 0.6, 0.8, 0.9, 0.95];
+
+function f1(r, f, p) {                         // r, f, p as fractions
+  const d = (1 + r) * p + f * (1 - p);
+  return d === 0 ? NaN : 2 * r * p / d;
+}
+function precision(r, f, p) {
+  const d = r * p + f * (1 - p);
+  return d === 0 ? NaN : r * p / d;
+}
+const pSlider = document.getElementById('pSlider');
+const rSlider = document.getElementById('rSlider');
+const fSlider = document.getElementById('fSlider');
+const sliderToP = v => Number((P_MIN * Math.pow(P_MAX / P_MIN, v / 1000)).toPrecision(2));  // 2 significant digits
+const pToSlider = p => Math.round(1000 * Math.log(p / P_MIN) / Math.log(P_MAX / P_MIN));
+
+function draw() {
+  const p = sliderToP(+pSlider.value), r = +rSlider.value, f = +fSlider.value;
+  const z = F_AXIS.map(fv => R_AXIS.map(rv => f1(rv / 100, fv / 100, p)));
+  const zPoint = f1(r / 100, f / 100, p);
+  const heat = { type: 'heatmap', x: R_AXIS, y: F_AXIS, z: z, zmin: 0, zmax: 1, colorscale: 'Jet',
+                 colorbar: { title: 'F1-score' },
+                 hovertemplate: 'R = %{x:.1f} %<br>F = %{y:.1f} %<br>F1 = %{z:.3f}<extra></extra>' };
+  const lines = LEVELS.map(level => ({ type: 'contour', x: R_AXIS, y: F_AXIS, z: z, showscale: false,
+      contours: { start: level, end: level, size: 1, coloring: 'none', showlabels: true,
+                  labelfont: { color: 'white' } },
+      line: { color: 'white', dash: 'dash', width: 1 }, hoverinfo: 'skip' }));
+  const marker = { type: 'scatter', mode: 'markers+text', x: [r], y: [f], text: [zPoint.toFixed(3)],
+                   textposition: 'top left', textfont: { color: 'white', size: 16 },
+                   marker: { size: 14, color: 'black', line: { color: 'white', width: 2 } }, hoverinfo: 'skip' };
+  const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
+                   margin: { l: 60, r: 10, t: 10, b: 50 }, showlegend: false,
+                   xaxis: { title: 'Recall R (%)', range: [50, 100] },
+                   yaxis: { title: 'False positive rate F (%)', range: [0, 10] } };
+  Plotly.react('chart', [heat, ...lines, marker], layout, { responsive: true });
+  document.getElementById('pText').textContent = (p * 100).toPrecision(2) + ' %';
+  document.getElementById('rText').textContent = r.toFixed(1) + ' %';
+  document.getElementById('fText').textContent = f.toFixed(1) + ' %';
+  document.getElementById('f1Text').textContent = zPoint.toFixed(4);
+  document.getElementById('precText').textContent = (precision(r / 100, f / 100, p) * 100).toFixed(2) + ' %';
+}
+function reset() {
+  pSlider.value = pToSlider(DEFAULT.p); rSlider.value = DEFAULT.r; fSlider.value = DEFAULT.f; draw();
+}
+[pSlider, rSlider, fSlider].forEach(s => s.addEventListener('input', draw));
+document.getElementById('reset').addEventListener('click', reset);
+reset();
+</script>
+</body>
+</html>
