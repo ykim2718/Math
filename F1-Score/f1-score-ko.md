@@ -1,5 +1,5 @@
 # F1-Score from Recall, False Positive Rate and Anomaly Ratio
-Version 3 | Created: 2026-12-14 | Updated: 2026-12-14 14:27 UTC
+Version 4 | Created: 2026-12-14 | Updated: 2026-12-14 14:33 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -134,6 +134,7 @@ $R$ 을 x 축, $F$ 를 y 축에 두고 $p$ 마다 식 (7) 의 F1-score 를 색�
 
 Fig 1. F1-score over recall and false positive rate for four anomaly ratios
 
+- 네 panel 모두 x 축의 $R$ 은 50% 에서 100%, y 축의 $F$ 는 0% 에서 5% 이다.
 - (a) $p = 0.1\%$: F1-score 가 0.2 를 넘는 영역은 $F$ 가 1% 미만인 띠뿐이다.
 - (b) $p = 1\%$: $R = 95\%$, $F = 1\%$ 의 점에서 F1-score 는 0.646 이다.
 - (c) $p = 10\%$: 같은 점에서 F1-score 는 0.931 이다.
