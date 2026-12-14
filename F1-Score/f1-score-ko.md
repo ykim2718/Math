@@ -1,5 +1,5 @@
 # F1-Score from Recall, False Positive Rate and Anomaly Ratio
-Version 1 | Created: 2026-12-14 | Updated: 2026-12-14 13:52 UTC
+Version 2 | Created: 2026-12-14 | Updated: 2026-12-14 14:12 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -38,10 +38,10 @@ Version 1 | Created: 2026-12-14 | Updated: 2026-12-14 13:52 UTC
 
 ## 2. Summary
 
-1. F1-score 는 Recall $R$, FPR $F$, anomaly ratio $p$ 의 함수 $2Rp / ((1+R)p + F(1-p))$ 로 구한다.
-2. $R$ 과 $F$ 를 고정하면 F1-score 는 $p$ 가 커질수록 커지며, $p$ 가 0 에 가까우면 0 에 가깝고 $p$ 가 1 에 가까우면 $2R/(1+R)$ 에 가깝다.
+1. F1-score 는 Recall $R$, FPR $F$, anomaly ratio $p$ 의 함수 $2Rp / ((1+R-F)p + F)$ 로 구한다.
+2. $R$ 과 $F$ 가 0 보다 크면 F1-score 는 $p$ 가 커질수록 커지며, $p$ 가 0 에 가까우면 0 에 가깝고 $p$ 가 1 에 가까우면 $2R/(1+R)$ 에 가깝다.
     - Anomaly ratio 는 평가 데이터의 구성 특성이므로, 같은 model 의 F1-score 가 평가 데이터마다 달라진다.
-3. F1-score 목표값 $\tau$ 는 $p$ 가 $\tau F / (2R - \tau(1+R) + \tau F)$ 이상일 때 이루어지며, $\tau$ 가 $2R/(1+R)$ 이상이면 어떤 $p$ 로도 이루어지지 않는다.
+3. F1-score 목표값 $\tau$ 는 $p$ 가 $\tau F / (2R - \tau(1+R) + \tau F)$ 이상일 때 이루어지며, $F \gt 0$ 이고 $\tau$ 가 $2R/(1+R)$ 이상이면 어떤 $p$ 로도 이루어지지 않는다.
 
 ## 3. Notations and Assumptions
 
@@ -103,7 +103,7 @@ Table 1. Symbols
 F1-score 는 $R$, $F$, $p$ 세 값만으로 정해지며, 식 (1) 에 식 (2) 부터 식 (6) 을 넣으면 아래이다.
 
 ```math
-F_1(R, F, p) = \frac{2Rp}{(1+R)p + F(1-p)} \hspace{19em} (7)
+F_1(R, F, p) = \frac{2Rp}{(1+R-F)p + F} \hspace{19em} (7)
 ```
 
 유도는 [B.1](#b1-f1-score-in-recall-fpr-and-anomaly-ratio) 에 있다.
@@ -118,16 +118,16 @@ F_1(R, F, p) = \frac{2Rp}{(1+R)p + F(1-p)} \hspace{19em} (7)
 
 - 분자 $Rp$ 는 전체 데이터 가운데 $\mathrm{TP}$ 의 비율이고, 분모의 $F(1-p)$ 는 전체 데이터 가운데 $\mathrm{FP}$ 의 비율이다.
 - $p$ 가 작으면 normal 데이터가 많아, 같은 $F$ 에서도 $\mathrm{FP}$ 의 개수가 $\mathrm{TP}$ 의 개수보다 커진다. 그래서 $\mathrm{Prec}$ 이 낮아지고 식 (1) 의 F1-score 도 낮아진다.
-- 식 (8) 은 $Rp + F(1-p) \gt 0$, 곧 $R$ 과 $F$ 가 동시에 0 이 아닐 때 성립한다.
 
 ### 5.2 Recall-FPR Form
 
-식 (7) 은 F1-score 를 $\mathrm{Prec}$ 없이 $R$, $F$, $p$ 로 직접 적는다. 분모를 $(1+R-F)p + F$ 로 다시 쓰면 $p$ 에 대한 성질이 드러난다.
+식 (7) 은 F1-score 를 $\mathrm{Prec}$ 없이 $R$, $F$, $p$ 로 직접 적는다. $p$ 에 대한 성질은 아래이다.
 
-- $F \gt 0$ 이면 F1-score 는 $p$ 가 커질수록 커진다. $p$ 에 대한 미분이 $2RF / ((1+R-F)p + F)^2 \gt 0$ 이기 때문이다.
-- $p$ 가 0 에 가까우면 F1-score 는 0 에 가깝다.
+- $R \gt 0$ 이고 $F \gt 0$ 이면 F1-score 는 $p$ 가 커질수록 커진다. $p$ 에 대한 미분이 $2RF / ((1+R-F)p + F)^2 \gt 0$ 이기 때문이다.
+- $F \gt 0$ 이면 $p$ 가 0 에 가까울 때 F1-score 는 0 에 가깝다.
 - $p$ 가 1 에 가까우면 F1-score 는 $2R/(1+R)$ 에 가깝다. 이 값은 $F$ 와 무관한 F1-score 의 상한이다.
 - $F = 0$ 이면 F1-score 는 $p$ 와 무관하게 $2R/(1+R)$ 이다.
+- $R = 0$ 이면 F1-score 는 $p$ 와 무관하게 0 이다.
 
 $R$ 을 x 축, $F$ 를 y 축에 두고 $p$ 마다 식 (7) 의 F1-score 를 색으로 그리면 아래 Fig 1 이다.
 
@@ -195,13 +195,14 @@ p_{\min} = \frac{\tau F}{2R - \tau(1+R) + \tau F} \hspace{19em} (9)
 
 FDC (fault detection and classification) model 의 정량 개발 목표로 F1-score 를 정할 때는 평가 데이터의 anomaly ratio 를 함께 정한다.
 
-- 식 (7) 에서 F1-score 는 $p$ 에 따라 달라지므로, $p$ 를 정하지 않은 "F1-score 0.95 이상" 은 서로 다른 model 을 같은 기준으로 견주지 못한다. 꼭지 6.1 의 model 은 $p$ 가 50% 인 평가 데이터에서 0.969 로 목표를 넘고, $p$ 가 1% 인 평가 데이터에서 0.646 으로 목표에 못 미친다.
+- 식 (7) 에서 F1-score 는 $p$ 에 따라 달라지므로, $p$ 를 정하지 않은 "F1-score 0.95 이상" 으로는 같은 model 도 평가 데이터에 따라 목표를 넘기도 하고 못 미치기도 한다. 꼭지 6.1 의 model 은 $p$ 가 50% 인 평가 데이터에서 0.969 로 목표를 넘고, $p$ 가 1% 인 평가 데이터에서 0.646 으로 목표에 못 미친다.
 - 평가 데이터의 $p$ 가 실제 공정의 $p$ 와 다르면, 평가 데이터에서 구한 F1-score 는 실제 공정의 F1-score 가 아니다. 실제 공정의 $p$ 를 알면, 평가 데이터에서 구한 $R$ 과 $F$ 를 그 $p$ 와 함께 식 (7) 에 넣어 실제 공정의 F1-score 를 구한다.
 - 목표값 $\tau$ 를 정했으면 식 (9) 로 그 목표가 이루어지는 $p$ 의 범위를 먼저 확인한다.
 
 식 (7) 은 아래 조건에서 깨진다.
 
 - $p = 0$ 이면 abnormal 데이터가 없어 식 (3) 의 $R$ 이 정의되지 않는다.
+- $p = 1$ 이면 normal 데이터가 없어 식 (4) 의 $F$ 가 정의되지 않는다.
 - $R = 0$ 이고 $F = 0$ 이면 abnormal 로 판정한 데이터가 없어 식 (6) 의 $\mathrm{Prec}$ 이 정의되지 않는다.
 
 ### 7.2 Interactive Heatmap on GitHub Pages
@@ -244,8 +245,6 @@ F1-Score/
 
 ### B.1 F1-Score in Recall, FPR and Anomaly Ratio
 
-식 (2), 식 (3), 식 (5) 에서 $\mathrm{TP} + \mathrm{FN} = pN$ 이므로 $\mathrm{TP}$ 는 아래이다.
-
 ```math
 \mathrm{TP} = RpN \hspace{19em} (10)
 ```
@@ -253,72 +252,66 @@ F1-Score/
 - 식 (10): 식 (5) 의 $\mathrm{TP} + \mathrm{FN} = pN$ 을 식 (3) 에 넣는다.
 
 ```math
-\mathrm{FP} = F(1-p)N \hspace{19em} (11)
+\mathrm{FN} = (1-R)pN \hspace{19em} (11)
 ```
 
-- 식 (11): 식 (2) 와 식 (5) 에서 $\mathrm{FP} + \mathrm{TN} = (1-p)N$ 이고, 이를 식 (4) 에 넣는다.
+- 식 (11): 식 (5) 의 $\mathrm{TP} + \mathrm{FN} = pN$ 에서 식 (10) 을 뺀다.
 
 ```math
-\mathrm{Prec} = \frac{RpN}{RpN + F(1-p)N} \hspace{19em} (12)
+\mathrm{FP} = F(1-p)N \hspace{19em} (12)
 ```
 
-- 식 (12): 식 (10) 과 식 (11) 을 식 (6) 에 넣는다.
+- 식 (12): 식 (2) 와 식 (5) 에서 $\mathrm{FP} + \mathrm{TN} = (1-p)N$ 이고, 이를 식 (4) 에 넣는다.
 
 ```math
-\mathrm{Prec} = \frac{Rp}{Rp + F(1-p)} \hspace{19em} (13)
+\mathrm{Prec} = \frac{RpN}{RpN + F(1-p)N} \hspace{19em} (13)
 ```
 
-- 식 (13): 분자와 분모를 $N \gt 0$ 으로 나눈다.
+- 식 (13): 식 (10) 과 식 (12) 를 식 (6) 에 넣는다.
 
-따라서 식 (8) 이 성립한다.
+분자와 분모를 $N \gt 0$ 으로 나누면 식 (8) 이 성립한다.
 
 ```math
 \mathrm{Prec} = \frac{Rp}{Rp + F(1-p)} \hspace{19em} (8)
 ```
 
 ```math
-F_1 = \frac{2R}{1 + R / \mathrm{Prec}} \hspace{19em} (14)
+F_1 = \frac{2\,\mathrm{TP}}{2\,\mathrm{TP} + \mathrm{FP} + \mathrm{FN}} \hspace{19em} (14)
 ```
 
-- 식 (14): 식 (1) 의 분자와 분모를 $\mathrm{Prec} \gt 0$ 으로 나눈다. $\mathrm{Prec} = 0$ 이면 $R = 0$ 이고 식 (1) 과 식 (7) 이 모두 0 이다.
+- 식 (14): 식 (1) 에 식 (3) 과 식 (6) 을 넣고, 분자와 분모에 $(\mathrm{TP}+\mathrm{FP})(\mathrm{TP}+\mathrm{FN})/\mathrm{TP}$ 를 곱한다. $\mathrm{TP} = 0$ 이면 $R = 0$ 이고 식 (14) 와 식 (7) 이 모두 0 이다.
 
 ```math
-F_1 = \frac{2R}{1 + (Rp + F(1-p)) / p} \hspace{19em} (15)
+F_1 = \frac{2RpN}{2RpN + F(1-p)N + (1-R)pN} \hspace{19em} (15)
 ```
 
-- 식 (15): 식 (13) 에서 $R / \mathrm{Prec} = (Rp + F(1-p)) / p$ 이다.
+- 식 (15): 식 (10), 식 (11), 식 (12) 를 식 (14) 에 넣는다.
+
+분자와 분모를 $N \gt 0$ 으로 나누고 분모를 $2Rp + (1-R)p + F(1-p) = (1+R-F)p + F$ 로 정리하면 식 (7) 이 성립한다.
 
 ```math
-F_1 = \frac{2Rp}{p + Rp + F(1-p)} \hspace{19em} (16)
-```
-
-- 식 (16): 분자와 분모에 $p \gt 0$ 을 곱한다.
-
-따라서 식 (7) 이 성립한다.
-
-```math
-F_1(R, F, p) = \frac{2Rp}{(1+R)p + F(1-p)} \hspace{19em} (7)
+F_1(R, F, p) = \frac{2Rp}{(1+R-F)p + F} \hspace{19em} (7)
 ```
 
 ### B.2 Minimum Anomaly Ratio for an F1-Score Target
 
 ```math
-F_1(R, F, p) \ge \tau \iff 2Rp \ge \tau \left( (1+R-F)p + F \right) \hspace{19em} (17)
+F_1(R, F, p) \ge \tau \iff 2Rp \ge \tau \left( (1+R-F)p + F \right) \hspace{19em} (16)
 ```
 
-- 식 (17): 식 (7) 의 분모를 $(1+R-F)p + F$ 로 다시 쓰고, 양수인 분모를 양변에 곱한다.
+- 식 (16): 식 (7) 의 양수인 분모를 양변에 곱한다.
 
 ```math
-2Rp \ge \tau \left( (1+R-F)p + F \right) \iff \left( 2R - \tau(1+R) + \tau F \right) p \ge \tau F \hspace{19em} (18)
+2Rp \ge \tau \left( (1+R-F)p + F \right) \iff \left( 2R - \tau(1+R) + \tau F \right) p \ge \tau F \hspace{19em} (17)
 ```
 
-- 식 (18): $p$ 가 든 항을 왼쪽 변으로 모은다.
+- 식 (17): $p$ 가 든 항을 왼쪽 변으로 모은다.
 
 ```math
-\left( 2R - \tau(1+R) + \tau F \right) p \ge \tau F \iff p \ge \frac{\tau F}{2R - \tau(1+R) + \tau F} \hspace{19em} (19)
+\left( 2R - \tau(1+R) + \tau F \right) p \ge \tau F \iff p \ge \frac{\tau F}{2R - \tau(1+R) + \tau F} \hspace{19em} (18)
 ```
 
-- 식 (19): $2R - \tau(1+R) + \tau F \gt 0$ 일 때 양변을 그 값으로 나눈다. $\tau \lt 2R/(1+R)$ 이면 $2R - \tau(1+R) \gt 0$ 이므로 이 조건이 성립한다.
+- 식 (18): $2R - \tau(1+R) + \tau F \gt 0$ 일 때 양변을 그 값으로 나눈다. $\tau \lt 2R/(1+R)$ 이면 $2R - \tau(1+R) \gt 0$ 이므로 이 조건이 성립한다.
 
 따라서 식 (9) 가 성립한다.
 
@@ -326,4 +319,4 @@ F_1(R, F, p) \ge \tau \iff 2Rp \ge \tau \left( (1+R-F)p + F \right) \hspace{19em
 p_{\min} = \frac{\tau F}{2R - \tau(1+R) + \tau F} \hspace{19em} (9)
 ```
 
-$p_{\min} \lt 1$ 은 $\tau F \lt 2R - \tau(1+R) + \tau F$, 곧 $\tau \lt 2R/(1+R)$ 과 같다. 그래서 $\tau$ 가 $2R/(1+R)$ 이상이면 $0 \lt p \lt 1$ 인 어떤 $p$ 로도 목표를 이루지 못한다.
+$F \gt 0$ 이면 $p_{\min} \lt 1$ 은 $\tau F \lt 2R - \tau(1+R) + \tau F$, 곧 $\tau \lt 2R/(1+R)$ 과 같다. 그래서 $F \gt 0$ 이고 $\tau$ 가 $2R/(1+R)$ 이상이면 $0 \lt p \lt 1$ 인 어떤 $p$ 로도 목표를 이루지 못한다. $F = 0$ 이면 식 (7) 이 $p$ 와 무관하게 $2R/(1+R)$ 이므로, 목표는 $\tau \le 2R/(1+R)$ 일 때 모든 $p$ 에서 이루어진다.
