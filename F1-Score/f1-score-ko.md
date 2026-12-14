@@ -1,5 +1,5 @@
 # F1-Score from Recall, False Positive Rate and Anomaly Ratio
-Version 0 | Created: 2026-12-14 | Updated: 2026-12-14 05:36 UTC
+Version 1 | Created: 2026-12-14 | Updated: 2026-12-14 13:52 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -208,22 +208,19 @@ FDC (fault detection and classification) model 의 정량 개발 목표로 F1-sc
 
 GitHub 은 markdown 안의 JavaScript 를 실행하지 않으므로, Fig 1 처럼 $p$ 를 몇 개로 고정한 그림만 이 문서에 둔다. $p$, $R$, $F$ 를 slider 로 바꾸며 식 (7) 의 F1-score 와 식 (8) 의 $\mathrm{Prec}$ 을 보는 interactive heatmap 은 HTML 파일로 두고 GitHub Pages 로 연다.
 
-이 저장소의 파일 구성은 아래이다.
+이 문서의 folder 구성은 아래이다.
 
 ```text
-Math/
-├── F1-Score/
-│   ├── f1-score-ko.md
-│   ├── f1-score-ko_fig/f1-score-heatmap.svg
-│   └── src/f1_score_heatmap_figure.py
-└── docs/
-    ├── index.html
-    └── charts/f1-score.html
+F1-Score/
+├── f1-score-ko.md
+├── f1-score.html
+├── f1-score-ko_fig/f1-score-heatmap.svg
+└── src/f1_score_heatmap_figure.py
 ```
 
-- `docs/charts/f1-score.html` 은 Plotly.js 를 CDN 에서 불러 식 (7) 을 browser 안에서 계산하며, 별도의 backend server 가 없다.
-- GitHub Pages 는 저장소의 Settings 에서 Pages 를 열고, Source 를 `Deploy from a branch`, Branch 를 `main`, folder 를 `/docs` 로 두어 켠다.
-- 켠 뒤의 주소는 [https://ykim2718.github.io/Math/charts/f1-score.html](https://ykim2718.github.io/Math/charts/f1-score.html) 이다.
+- [f1-score.html](f1-score.html) 은 Plotly.js 를 CDN 에서 불러 식 (7) 을 browser 안에서 계산하며, 별도의 backend server 가 없다.
+- GitHub Pages 는 저장소의 Settings 에서 Pages 를 열고, Source 를 `Deploy from a branch`, Branch 를 `main`, folder 를 `/ (root)` 로 두어 켠다. 저장소 맨 위의 빈 파일 `.nojekyll` 은 Pages 가 `.md` 파일을 Jekyll 로 build 하지 않고 그대로 올리게 한다.
+- 켠 뒤의 주소는 [https://ykim2718.github.io/Math/F1-Score/f1-score.html](https://ykim2718.github.io/Math/F1-Score/f1-score.html) 이다.
 - Fig 1 은 같은 folder 의 [src/f1_score_heatmap_figure.py](src/f1_score_heatmap_figure.py) 로 그린다. `python3 src/f1_score_heatmap_figure.py --output-folder f1-score-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 
 ---
