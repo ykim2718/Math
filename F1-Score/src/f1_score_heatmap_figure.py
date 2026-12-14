@@ -6,7 +6,7 @@ F1 = 2 R p / ((1 + R) p + F (1 - p)). Each panel fixes p and colors the (R, F) p
 with contour lines at a few F1 levels and a marker at R = 95 %, F = 1 %.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.0+20261214"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.1+20261214"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -24,7 +24,7 @@ FONT_SIZES: dict = {'text': 12.0, 'axis_label': 14.0, 'text_box': 12.0, 'pane_ca
 DPI: int = 300
 ANOMALY_RATIOS: tuple = (0.001, 0.01, 0.1, 0.5)
 RECALL_RANGE: tuple = (0.5, 1.0)
-FPR_RANGE: tuple = (0.0, 0.1)
+FPR_RANGE: tuple = (0.0, 0.05)
 GRID_POINTS: int = 301
 CONTOUR_LEVELS: tuple = (0.2, 0.4, 0.6, 0.8, 0.9, 0.95)
 MARKER_POINT: tuple = (0.95, 0.01)    # (recall, FPR) of the worked example
