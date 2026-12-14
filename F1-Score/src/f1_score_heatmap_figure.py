@@ -6,7 +6,7 @@ F1 = 2 R p / ((1 + R) p + F (1 - p)). Each panel fixes p and colors the (R, F) p
 with contour lines at a few F1 levels and a marker at R = 95 %, F = 1 %.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.1+20261214"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.2+20261214"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -15,8 +15,9 @@ import sys
 import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib.colors import TABLEAU_COLORS
+from matplotlib.transforms import Bbox
 
-__all__ = ['f1_score', 'draw_heatmaps']
+__all__ = ['f1_score', 'content_bbox', 'draw_heatmaps']
 
 FIGSIZE: tuple = (11.0, 10.0)
 REFERENCE_WIDTH: float = 11.0    # the width FONT_SIZES were chosen for
@@ -49,6 +50,23 @@ def f1_score(recall: np.ndarray = None, fpr: np.ndarray = None, p: float = None)
     return 2.0 * recall * p / denominator
 
 
+def content_bbox(fig: plt.Figure = None, margin: float = None) -> Bbox:
+    """Return the drawn pixels' extent in inches, widened by margin on all four sides."""
+    if fig is None or margin is None:
+        raise ValueError('fig and margin are both required.')
+    fig.canvas.draw()
+    rgba = np.asarray(fig.canvas.buffer_rgba())
+    drawn = np.any(rgba[:, :, :3] < 250, axis=2)
+    rows, cols = np.nonzero(drawn)
+    if rows.size == 0:
+        raise ValueError('the figure has no drawn pixels.')
+    if rows.min() == 0 or cols.min() == 0 or rows.max() == rgba.shape[0] - 1 or cols.max() == rgba.shape[1] - 1:
+        raise ValueError('drawn content touches the figure edge and may be clipped; widen the subplot margins.')
+    dpi, height = fig.dpi, rgba.shape[0]
+    return Bbox.from_extents(cols.min() / dpi - margin, (height - 1 - rows.max()) / dpi - margin,
+                             (cols.max() + 1) / dpi + margin, (height - rows.min()) / dpi + margin)
+
+
 def draw_heatmaps(output_folder: pathlib.Path = None) -> pathlib.Path:
     """Draw one heatmap panel per anomaly ratio, save the smaller of SVG and PNG, and return its path."""
     if output_folder is None:
@@ -79,13 +97,15 @@ def draw_heatmaps(output_folder: pathlib.Path = None) -> pathlib.Path:
         ax.set_ylabel('False positive rate F (%)')
         ax.text(0.5, -0.26, f"({chr(ord('a') + index)}) p = {p * 100:g} %", transform=ax.transAxes, ha='center',
                 va='top', fontsize=FONT_SIZES['pane_caption'] * scale)
-    fig.subplots_adjust(left=0.08, right=0.86, bottom=0.11, top=0.97, wspace=0.28, hspace=0.42)
-    cbar_ax = fig.add_axes((0.89, 0.11, 0.025, 0.86))
+    fig.subplots_adjust(left=0.08, right=0.86, bottom=0.14, top=0.97, wspace=0.28, hspace=0.42)
+    cbar_ax = fig.add_axes((0.89, 0.14, 0.025, 0.83))
     fig.colorbar(image, cax=cbar_ax, label='F1-score')
+    margin = max(FONT_SIZES.values()) * scale / 72.0    # inch; the largest text size on all four sides
+    bbox = content_bbox(fig=fig, margin=margin)
     paths = []
     for fmt in FORMATS:
         path = output_folder / f"{FILE_STEM}.{fmt}"
-        fig.savefig(path, dpi=DPI)
+        fig.savefig(path, dpi=DPI, bbox_inches=bbox)
         paths.append(path)
     plt.close(fig)
     kept = min(paths, key=lambda path: path.stat().st_size)
