@@ -1,5 +1,5 @@
 # APC Performance Metrics
-Version 2 | Created: 2026-12-14 | Updated: 2026-12-15 00:06 UTC
+Version 3 | Created: 2026-12-14 | Updated: 2026-12-15 00:07 UTC
 
 - [1. Scope](#1-scope)
 - [2. Selection Criteria](#2-selection-criteria)
