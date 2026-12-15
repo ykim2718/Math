@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Draw the F1-score over recall and false positive rate as heatmaps, one panel per anomaly ratio.
 
-The F1-score is computed from recall R, false positive rate F and anomaly ratio p by
-F1 = 2 R p / ((1 + R) p + F (1 - p)). Each panel fixes p and colors the (R, F) plane by F1,
-with contour lines at a few F1 levels and a marker at R = 95 %, F = 1 %.
+The F1-score is computed from recall R, false positive rate f and anomaly ratio p by
+F1 = 2 R p / ((1 + R) p + f (1 - p)). Each panel fixes p and colors the (R, f) plane by F1,
+with contour lines at a few F1 levels and a marker at R = 95 %, f = 1 %.
 """
 __author__ = 'yRocket'
 __version__ = "0.0.2+20261214"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
@@ -94,7 +94,7 @@ def draw_heatmaps(output_folder: pathlib.Path = None) -> pathlib.Path:
                     fontsize=FONT_SIZES['text_box'] * scale, fontweight='bold',
                     bbox={'boxstyle': 'round', 'facecolor': 'black', 'alpha': 0.6, 'edgecolor': 'none'})
         ax.set_xlabel('Recall R (%)')
-        ax.set_ylabel('False positive rate F (%)')
+        ax.set_ylabel('False positive rate f (%)')
         ax.text(0.5, -0.26, f"({chr(ord('a') + index)}) p = {p * 100:g} %", transform=ax.transAxes, ha='center',
                 va='top', fontsize=FONT_SIZES['pane_caption'] * scale)
     fig.subplots_adjust(left=0.08, right=0.86, bottom=0.14, top=0.97, wspace=0.28, hspace=0.42)

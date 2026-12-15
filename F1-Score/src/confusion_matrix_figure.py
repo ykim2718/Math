@@ -3,7 +3,7 @@
 
 Rows are the actual class (abnormal, normal) and columns the judged class (abnormal, normal).
 Each cell shows its count name and meaning. Row sums give pN and (1 - p)N, and the ratios
-recall R, false positive rate F and precision Prec are drawn beside the row or column they read.
+recall R, false positive rate f and precision P are drawn beside the row or column they read.
 """
 __author__ = 'yRocket'
 __version__ = "0.0.0+20261214"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
@@ -34,8 +34,8 @@ CELLS: dict = {  # (row, column) -> (name, meaning, color)
     (1, 1): ('TN', 'true negative', TABLEAU_COLORS['tab:blue']),
 }
 CLASSES: tuple = ('Abnormal', 'Normal')
-ROW_NOTES: tuple = ('TP + FN = pN\nR = TP / (TP + FN)', 'FP + TN = (1 - p)N\nF = FP / (FP + TN)')
-COLUMN_NOTE: str = 'Prec = TP / (TP + FP)'
+ROW_NOTES: tuple = ('TP + FN = pN\nR = TP / (TP + FN)', 'FP + TN = (1 - p)N\nf = FP / (FP + TN)')
+COLUMN_NOTE: str = 'P = TP / (TP + FP)'
 FORMATS: tuple = ('svg', 'png')
 FILE_STEM: str = 'confusion-matrix'
 
