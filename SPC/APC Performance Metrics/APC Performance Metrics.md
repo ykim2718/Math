@@ -1,5 +1,5 @@
 # APC Performance Metrics
-Version 1 | Created: 2026-12-14 | Updated: 2026-12-14 23:53 UTC
+Version 2 | Created: 2026-12-14 | Updated: 2026-12-15 00:06 UTC
 
 - [1. Scope](#1-scope)
 - [2. Selection Criteria](#2-selection-criteria)
@@ -30,7 +30,7 @@ APC (Advanced Process Control) 의 성능은 두 가지 관점에서 평가한�
 
 이 문서는 공정능력 지수에서 출발해 APC 전용 후보 지표 여섯 개를 정의하고, 선정 조건에 비추어
 비교한 뒤, 최종 지표와 목표값을 제안한다. 공정능력 지수 자체의 정의와 해석은
-[Process Capability Indices](Process-Capability-Index/process-capability-index-ko.md) 를 따른다.
+[Process Capability Indices](../Process-Capability-Index/process-capability-index-ko.md) 를 따른다.
 
 ## 2. Selection Criteria
 
