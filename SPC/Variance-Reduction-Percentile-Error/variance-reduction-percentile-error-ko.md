@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 55 | Created: 2026-12-17 | Updated: 2026-12-17 17:30 CST
+Version 56 | Created: 2026-12-17 | Updated: 2026-12-17 17:32 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -10,6 +10,7 @@ Version 55 | Created: 2026-12-17 | Updated: 2026-12-17 17:30 CST
     - [5.2. Within-Wafer Variance Prediction Accuracy](#52-within-wafer-variance-prediction-accuracy)
     - [5.3. Combined Improvement](#53-combined-improvement)
     - [5.4. Percentile NU Prediction Error Reduction](#54-percentile-nu-prediction-error-reduction)
+    - [5.5. Exact Mean Prediction](#55-exact-mean-prediction)
 - [6. Worked Example](#6-worked-example)
     - [6.1. Baseline Example](#61-baseline-example)
     - [6.2. Three Improvement Cases](#62-three-improvement-cases)
@@ -223,7 +224,6 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \r
 - $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는 NU 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\mu,\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mathrm{base}}$ 가 $e_{\sigma,\mathrm{base}}$ 와 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
 - 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이다.
 - 식 (13), (14) 에서 $\left| e_{\mu,\mathrm{base}} \right| / \left| e_{\sigma,\mathrm{base}} \right| = \left| \delta_{\mu,\mathrm{base}} \right| / \left| \delta_{\sigma,\mathrm{base}} \right|$ 이다. 예를 들어 $|\delta_{\mu,\mathrm{base}}|$ 가 1% 이고 $|\delta_{\sigma,\mathrm{base}}|$ 가 10% 에서 30% 이면 이 비는 1/10 에서 1/30 이다.
-- 두 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$ 이면, 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}} \delta_\sigma$ 이고 1차 근사가 필요 없다. 성분별 비례 축소에서 식 (2) 는 $r_\sigma = 1 - c_\sigma^2$ 이므로 모든 wafer 에서 $e_{\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이고, $r$ 대신 $r_\sigma$ 를 넣은 식 (22) 부터 식 (25) 까지가 등식으로 성립한다. 이때 식 (1) 의 분모 $\mathrm{Var}(\delta_{\mu,\mathrm{base}})$ 가 0 이어서 $r_\mu$ 는 정의되지 않는다.
 
 ### 5.3. Combined Improvement
 
@@ -286,6 +286,34 @@ Table 2. Percentile NU prediction error reduction for a given variance reduction
 | 90% | 68.38%    | 0.3162                                       |
 
 $r = 50\%$ 이면 $P_q$ NU 예측의 절대오차는 29.29% 줄고, $P_q$ NU 예측의 절대오차를 50% 줄이려면 $r = 75\%$ 가 필요하다.
+
+### 5.5. Exact Mean Prediction
+
+어느 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_\mu = 0$ 이면, 그 model 에서 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}} \delta_\sigma$ 이고 1차 근사가 필요 없다. 평균을 정확히 예측하는 model 에 따라 아래 세 경우로 나뉜다.
+
+#### Baseline Model Only
+
+$\delta_{\mu,\mathrm{base}} = 0$ 이고 $\delta_{\mu,\mathrm{model}} \ne 0$ 인 경우이다.
+
+- 식 (13) 에서 $e_{\mu,\mathrm{base}} = 0$ 이므로 1차 근사 없이 $e_{\mathrm{base}} = e_{\sigma,\mathrm{base}}$ 이다.
+- 성분별 비례 축소에서는 $\delta_{\mu,\mathrm{model}} = c_\mu \delta_{\mu,\mathrm{base}} = 0$ 이므로, 이 경우는 성분별 비례 축소를 따르지 않는다. 식 (1) 의 분모 $\mathrm{Var}(\delta_{\mu,\mathrm{base}})$ 가 0 이어서 $r_\mu$ 는 정의되지 않는다.
+- $\delta_{\sigma,\mathrm{model}} = c_\sigma \delta_{\sigma,\mathrm{base}}$ 이면 식 (16) 에서 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma} e_{\mathrm{base}} - NU_{\mathrm{true}} \delta_{\mu,\mathrm{model}}$ 이다. Proposed Model 이 Baseline Model 에 없던 평균 예측오차를 더하므로 식 (22) 부터 식 (25) 까지는 성립하지 않고, $r_{P_q}$ 는 식 (7) 로 구한다.
+
+#### Proposed Model Only
+
+$\delta_{\mu,\mathrm{base}} \ne 0$ 이고 $\delta_{\mu,\mathrm{model}} = 0$ 인 경우이다.
+
+- 식 (1) 의 분자가 0 이므로 $r_\mu = 1$ 이고, 성분별 비례 축소에서 $c_\mu = 0$ 이다.
+- Proposed Model 은 1차 근사 없이 $e_{\mathrm{model}} = NU_{\mathrm{true}} \delta_{\sigma,\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\sigma,\mathrm{base}}$ 이다. 이 값은 식 (17) 에 $r_\mu = 1$ 을 넣은 값과 같다.
+- Baseline Model 은 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mu,\mathrm{base}}$ 이므로, $E^q_{\mathrm{model}}$ 을 $E^q_{\mathrm{base}}$ 로 나눈 값은 $e_{\mu,\mathrm{base}}$ 에 따라 달라진다. $r_\sigma \lt 1$ 이면 $r_\mu \ne r_\sigma$ 이므로 식 (22) 부터 식 (25) 까지는 성립하지 않고, $r_{P_q}$ 는 식 (7) 로 구한다.
+
+#### Both Models
+
+$\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$ 인 경우이다.
+
+- 두 model 모두 1차 근사 없이 $e = NU_{\mathrm{true}} \delta_\sigma$ 이다. 성분별 비례 축소에서 식 (2) 는 $r_\sigma = 1 - c_\sigma^2$ 이므로, 모든 wafer 에서 $e_{\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이다.
+- $r$ 대신 $r_\sigma$ 를 넣은 식 (22) 부터 식 (25) 까지가 등식으로 성립한다.
+- 식 (1) 의 분모 $\mathrm{Var}(\delta_{\mu,\mathrm{base}})$ 가 0 이어서 $r_\mu$ 는 정의되지 않는다.
 
 ## 6. Worked Example
 
@@ -397,7 +425,7 @@ Table 7. Comparison of the three improvement targets on $P_q$ and $r_{P_q}$
 
 $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 - 0.30)^2 = 51\%$ 가 필요하다. 이 값은 $r_\mu = r_\sigma = 51\%$ 인 성분별 비례 축소에서 성립하고, 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $r_\sigma = 51\%$ 만으로도 근사적으로 성립한다.
 
-두 model 이 평균을 정확히 예측한 경우 ([5.2](#52-within-wafer-variance-prediction-accuracy)), $E^q_{\mathrm{base}} = 2.621\%p$ 와 $E^q_{\mathrm{model}} = 1.7\%p$ 에서 식 (7) 의 $r_{P_q}$ 는 35.14% 이다. 이 경우 식 (25) 는 $r$ 대신 $r_\sigma$ 를 넣은 등식이므로 $r_\sigma = 1 - (1 - 0.3514)^2 = 57.93\%$ 이다.
+두 model 이 평균을 정확히 예측한 경우 ([5.5](#55-exact-mean-prediction)), $E^q_{\mathrm{base}} = 2.621\%p$ 와 $E^q_{\mathrm{model}} = 1.7\%p$ 에서 식 (7) 의 $r_{P_q}$ 는 35.14% 이다. 이 경우 식 (25) 는 $r$ 대신 $r_\sigma$ 를 넣은 등식이므로 $r_\sigma = 1 - (1 - 0.3514)^2 = 57.93\%$ 이다.
 
 ### 7.3. Conditions Where the Relation Fails
 
@@ -411,9 +439,9 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 
 ### 7.4. Interactive Simulation
 
-세 경우를 직접 바꾸어 계산해 보는 interactive chart 는 [GitHub Pages](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 에서 연다.
+개선 경우를 직접 바꾸어 계산해 보는 interactive chart 는 [GitHub Pages](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 에서 연다.
 
-- 경우는 between-wafer 평균만 개선, within-wafer 분산만 개선, between-wafer 평균과 within-wafer 분산을 함께 개선, 두 model 이 평균을 정확히 예측하여 $\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$ 인 within-wafer 분산만 개선 ([5.2](#52-within-wafer-variance-prediction-accuracy)) 가운데 하나를 고른다.
+- 경우는 between-wafer 평균만 개선, within-wafer 분산만 개선, between-wafer 평균과 within-wafer 분산을 함께 개선, 두 model 이 평균을 정확히 예측하여 $\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$ 인 within-wafer 분산만 개선 ([5.5](#55-exact-mean-prediction)) 가운데 하나를 고른다.
 - 개선하는 성분의 VRR $r$ 과 $q$ (90, 95, 99) 를 고르면, 개선하는 성분의 예측 상대오차에 $\sqrt{1 - r}$ 을 곱하고 식 (15) 로 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
 - Wafer 는 Table 3 의 5 개 wafer 와 무작위 wafer 가운데 고른다. 무작위 wafer 는 $NU_{\mathrm{true}}$ 를 2% 에서 4% 사이 균등분포로, $\delta_{\mu,\mathrm{base}}$ 와 $\delta_{\sigma,\mathrm{base}}$ 를 평균 0 인 정규분포로 만들며, wafer 수와 두 표준편차를 바꿀 수 있다.
 - Chart 에는 wafer 마다 $|e_{\mathrm{base}}|$ 와 $|e_{\mathrm{model}}|$ 이 점으로, 식 (22) 가 직선으로 그려지고, $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$, $\Delta E^q$, $r_{P_q}$, 식 (24) 의 값, $r_e$ 가 함께 나온다.
