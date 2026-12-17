@@ -34,7 +34,7 @@
   <p class="note">Each wafer error follows eq. (15): <code>e = NU_true (d_sigma - d_mu) / (1 + d_mu)</code>.
      The improved prediction keeps the relative error scaled by <code>sqrt(1 - r)</code>:
      <code>d_mu,model = c_mu d_mu,base</code>, <code>d_sigma,model = c_sigma d_sigma,base</code>.
-     The dotted blue line is eq. (22), <code>E_model = sqrt(1 - r) E_base</code>.</p>
+     The dotted blue line is eq. (22), <code>E_model &asymp; sqrt(1 - r) E_base</code>.</p>
 
   <div class="cases">
     <label><input type="radio" name="case" value="mu">Between-wafer only</label>
@@ -65,12 +65,12 @@
   </div>
 
   <div class="stats">
-    <div>Baseline E^q<span id="baseText"></span></div>
-    <div>Model E^q<span id="modelText"></span></div>
-    <div>Change &Delta;E^q<span id="deltaText"></span></div>
-    <div>r_Pq = 1 - E_model^q / E_base^q<span id="ratioText"></span></div>
-    <div>r_Pq &asymp; 1 - sqrt(1 - r)<span id="eqText"></span></div>
-    <div>Effective NU prediction VRR r_e<span id="reText"></span></div>
+    <div>Baseline E^q (4)<span id="baseText"></span></div>
+    <div>Model E^q (5)<span id="modelText"></span></div>
+    <div>Change &Delta;E^q (6)<span id="deltaText"></span></div>
+    <div>r_Pq = 1 - E_model^q / E_base^q (7)<span id="ratioText"></span></div>
+    <div>r_Pq &asymp; 1 - sqrt(1 - r) (24)<span id="eqText"></span></div>
+    <div>Effective NU prediction VRR r_e (3)<span id="reText"></span></div>
   </div>
   <button id="reset">Reset to Table 3, between-wafer and within-wafer, r = 75 %, q = 90</button>
 </div>
