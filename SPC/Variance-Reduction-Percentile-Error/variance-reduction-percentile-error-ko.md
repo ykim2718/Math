@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 32 | Created: 2026-12-17 | Updated: 2026-12-17 13:57 CST
+Version 33 | Created: 2026-12-17 | Updated: 2026-12-17 14:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -403,6 +403,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 
 특수 기호는 아래처럼 읽는다.
 
+- $\delta_{\mu}$, $\delta_{\sigma}$: 영어로 "delta mu", "delta sigma", 한국어로 "델타 뮤", "델타 시그마" 라 읽는다. 아래첨자 base, model 이 붙으면 그 뒤에 "base", "model" 을 이어 읽는다.
 - $\left| e_{\mathrm{base}} \right|$: 영어로 "absolute value of e base", 한국어로 "e base 의 절댓값" 이라 읽는다.
 - $\sqrt{1 - r}$: 영어로 "square root of one minus r", 한국어로 "1 빼기 r 의 제곱근" 이라 읽는다.
 - $E^q$: 영어로 "E superscript q", 한국어로 "E 위첨자 q" 라 읽는다. 위첨자 $q$ 는 거듭제곱이 아니라 percentile 수준이다.
