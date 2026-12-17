@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 25 | Created: 2026-12-17 | Updated: 2026-12-17 12:32 CST
+Version 26 | Created: 2026-12-17 | Updated: 2026-12-17 12:38 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -79,8 +79,8 @@ Table 1. Symbols
 | $\delta_{\mu,\mathrm{model}}$    | wafer 하나에서 Proposed Model 의 $\mu$ 예측 상대오차                                                | scalar | -                 | 없음                                    |
 | $\delta_{\sigma,\mathrm{base}}$  | wafer 하나에서 Baseline Model 의 $\sigma$ 예측 상대오차                                             | scalar | -                 | 없음                                    |
 | $\delta_{\sigma,\mathrm{model}}$ | wafer 하나에서 Proposed Model 의 $\sigma$ 예측 상대오차                                             | scalar | -                 | 없음                                    |
-| $e_{\mu,\mathrm{base}}$          | Baseline Model 의 NU 예측오차 가운데 $\mu$ 의 상대 예측오차로 생긴 성분                             | scalar | %p                | 없음                                    |
-| $e_{\sigma,\mathrm{base}}$       | Baseline Model 의 NU 예측오차 가운데 $\sigma$ 의 상대 예측오차로 생긴 성분                          | scalar | %p                | 없음                                    |
+| $e_{\mu,\mathrm{base}}$          | Baseline Model 의 NU 예측오차 가운데 $\mu$ 의 예측 상대오차로 생긴 성분                             | scalar | %p                | 없음                                    |
+| $e_{\sigma,\mathrm{base}}$       | Baseline Model 의 NU 예측오차 가운데 $\sigma$ 의 예측 상대오차로 생긴 성분                          | scalar | %p                | 없음                                    |
 | $\mathrm{Var}(\cdot)$            | N 개 wafer 의 값으로 구한 분산                                                                      | scalar | 인자 단위의 제곱  | $\mathrm{Var}(e_{\mathrm{base}}) \gt 0$ |
 | $\mathrm{Cov}(\cdot, \cdot)$     | N 개 wafer 의 값으로 구한 공분산                                                                    | scalar | 두 인자 단위의 곱 | 없음                                    |
 | $V_\mu$                          | $\mathrm{Var}(e_{\mu,\mathrm{base}})$                                                               | scalar | %p²               | 없음                                    |
@@ -171,11 +171,11 @@ Table 1. Symbols
 
 NU 예측오차가 양수이면 과대예측, 음수이면 과소예측이다. $\Delta E^q \lt 0$ 이면 $r_{P_q} \gt 0$ 이고, $P_q$ NU 예측의 절대오차가 줄어든 것이다.
 
-Within-wafer 분산 $\sigma^2$ 의 상대 예측오차는 $(1 + \delta_\sigma)^2 - 1 = 2\delta_\sigma + \delta_\sigma^2$ 이므로, $|\delta_\sigma| \ll 1$ 이면 $2\delta_\sigma$ 이다. 식 (2) 는 두 분산의 비이므로 2 배가 약분되어, $r_\sigma$ 를 $\sigma^2$ 의 상대 예측오차로 정의해도 이 근사에서 값이 같다.
+Within-wafer 분산 $\sigma^2$ 의 예측 상대오차는 $(1 + \delta_\sigma)^2 - 1 = 2\delta_\sigma + \delta_\sigma^2$ 이므로, $|\delta_\sigma| \ll 1$ 이면 $2\delta_\sigma$ 이다. 식 (2) 는 두 분산의 비이므로 2 배가 약분되어, $r_\sigma$ 를 $\sigma^2$ 의 예측 상대오차로 정의해도 이 근사에서 값이 같다.
 
 ## 5. Practical Interpretation
 
-Wafer 하나에서 NU 예측오차는 $\mu$ 와 $\sigma$ 의 상대 예측오차로 아래처럼 적힌다 (유도는 [B.1](#b1-equation-15)).
+Wafer 하나에서 NU 예측오차는 $\mu$ 와 $\sigma$ 의 예측 상대오차로 아래처럼 적힌다 (유도는 [B.1](#b1-equation-15)).
 
 ```math
 e = NU_{\mathrm{true}}\, \frac{\delta_\sigma - \delta_\mu}{1 + \delta_\mu} \hspace{19em} (15)
@@ -304,7 +304,7 @@ Table 3. Five-wafer example of the Baseline Model
 - Wafer 3 은 $\delta_{\mu,\mathrm{base}} = \delta_{\sigma,\mathrm{base}}$ 여서 두 성분이 상쇄되어 $e_{\mathrm{base}} = 0$ 인 wafer 이다.
 - $|e_{\mathrm{base}}|$ 를 오름차순으로 놓으면 0.0000, 0.3265, 0.4490, 0.6471, 1.0500 이고, P90 의 위치는 $0.9 \times (5 - 1) = 3.6$ 이므로 $E_{\mathrm{base}}^{90} = 0.6471 + 0.6 \times (1.0500 - 0.6471) = 0.8888\%p$ 이다.
 
-세 경우 모두 개선하는 성분의 VRR 을 75% 로 두어 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이고, within-wafer 분산만 개선하면 그 반대이며, 둘 다 개선하면 두 상대 예측오차가 모두 0.5 배이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
+세 경우 모두 개선하는 성분의 VRR 을 75% 로 두어 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이고, within-wafer 분산만 개선하면 그 반대이며, 둘 다 개선하면 두 예측 상대오차가 모두 0.5 배이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
 
 Table 4. Proposed Model NU prediction error in the three cases (%p)
 
@@ -316,7 +316,7 @@ Table 4. Proposed Model NU prediction error in the three cases (%p)
 | 4     | -0.3636                    | -0.1224                               | -0.1616           |
 | 5     | 1.0500                     | 0.5250                                | 0.5250            |
 
-Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 상대 예측오차가 같은 배율로 줄어 상쇄가 남는다.
+Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
 
 세 경우의 P90 을 식 (6), (7) 로, 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
 
@@ -385,7 +385,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 - 두 성분이 상쇄되던 wafer 에서 한쪽만 개선하면 예측의 절대오차가 커진다. Table 4 의 wafer 3 이 그 경우이다.
 - $|\delta_\mu|$ 가 커서 1차 근사가 깨지면 식 (16) 의 상대오차 $\delta_\mu$ 가 커진다. 이때는 식 (15) 로 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
 - Proposed Model 이 모든 wafer 의 NU 예측오차에 같은 값을 더하면 (bias 이동), $\mathrm{Var}(e_{\mathrm{model}}) = \mathrm{Var}(e_{\mathrm{base}})$ 여서 $r_e = 0$ 이지만 $E^q_{\mathrm{model}}$ 은 달라진다. Table 3 의 $e_{\mathrm{base}}$ 에 모두 0.5 를 더하면 $E_{\mathrm{model}}^{90}$ 은 1.3096%p 로, $E_{\mathrm{base}}^{90}$ 의 0.8888%p 보다 크다.
-- 상대 예측오차가 wafer 마다 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라질 수 있다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (5) 대로 직접 계산한다.
+- 예측 상대오차가 wafer 마다 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라질 수 있다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (5) 대로 직접 계산한다.
 
 ---
 
@@ -400,7 +400,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 - **NU**: Non-Uniformity. Wafer 하나에서 두께의 표준편차를 평균으로 나눈 백분율.
 - **percentile**: N 개 값을 오름차순으로 놓고 0 부터 센 위치 $(q/100)(N - 1)$ 에서 이웃한 두 값을 선형 보간한 값.
 - **Proposed Model**: Baseline Model 과 견주는 새 예측 model.
-- **relative prediction error**: 상대 예측오차. 예측값을 실측값으로 나눈 값에서 1 을 뺀 값.
+- **relative prediction error**: 예측 상대오차. 예측값을 실측값으로 나눈 값에서 1 을 뺀 값.
 - **VRR**: variance reduction ratio. 줄인 뒤의 분산을 줄이기 전의 분산으로 나눈 값을 1 에서 뺀 값.
 - **within-wafer variation**: wafer 하나의 측정 위치마다 구한 두께의 분산 $\sigma^2$. 이 문서에서는 위치별 두께 분산의 예측 정확도가 개선 대상이다.
 
