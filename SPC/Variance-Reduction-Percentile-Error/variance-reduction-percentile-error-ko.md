@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 14 | Created: 2026-12-17 | Updated: 2026-12-17 09:27 CST
+Version 15 | Created: 2026-12-17 | Updated: 2026-12-17 09:30 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -28,11 +28,11 @@ Version 14 | Created: 2026-12-17 | Updated: 2026-12-17 09:27 CST
 
 **Problem Statement**:
 
-- Proposed Model 이 Baseline Model 보다 분산을 줄인 비율 (variance reduction ratio, VRR) 로 NU (Non-Uniformity) 예측의 절대오차 (absolute error) 의 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
+- Proposed Model 이 Baseline Model 보다 분산을 줄인 비율 (variance reduction ratio, VRR) 로 NU (Non-Uniformity) 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
 
 **Goal**:
 
-1. VRR 과 $P_q$ 예측의 절대오차의 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
+1. VRR 과 $P_q$ 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
 2. 분산 감소 대상을 wafer 안의 예측 두께와 wafer 사이의 NU 예측오차로 나누어 관계식을 각각 구한다.
 
 **Non-Goal**:
@@ -44,7 +44,7 @@ Version 14 | Created: 2026-12-17 | Updated: 2026-12-17 09:27 CST
 
 ## 2. Summary
 
-1. NU 예측오차가 모든 wafer 에서 같은 배율로 줄면, NU 예측오차 분산의 VRR $r$ 과 $P_q$ 예측의 절대오차의 감소율 $r_{P_q}$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 성립한다.
+1. NU 예측오차가 모든 wafer 에서 같은 배율로 줄면, NU 예측오차 분산의 VRR $r$ 과 $P_q$ 예측의 절대오차에서 구한 감소율 $r_{P_q}$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 성립한다.
     - 감소량은 $q$ 마다의 Baseline Model $P_q$ 예측의 절대오차에 비례하므로 $q$ 마다 다르다.
 2. 1 의 관계식은 wafer 사이의 NU 예측오차 분산을 줄일 때 성립하고, wafer 안의 예측 두께 분산을 줄일 때는 성립하지 않는다.
     - Wafer 안의 예측 두께 분산을 줄이면 모든 wafer 의 NU 예측오차가 음의 방향으로 옮겨 가므로, Baseline Model 이 NU 를 과소예측한 wafer 에서는 예측의 절대오차가 커진다.
@@ -109,7 +109,7 @@ Table 1. Symbols
 > ```
 
 > **Definition: Percentile error reduction**<br>
-> $P_q$ 예측의 절대오차의 변화량 $\Delta E^q$ 는 $E^q_{\mathrm{model}}$ 에서 $E^q_{\mathrm{base}}$ 를 뺀 값이고, 감소율 $r_{P_q}$ 는 $E^q_{\mathrm{model}}$ 이 $E^q_{\mathrm{base}}$ 보다 줄어든 비율이다.
+> $P_q$ 예측의 절대오차에서 구한 변화량 $\Delta E^q$ 는 $E^q_{\mathrm{model}}$ 에서 $E^q_{\mathrm{base}}$ 를 뺀 값이고, 감소율 $r_{P_q}$ 는 $E^q_{\mathrm{model}}$ 이 $E^q_{\mathrm{base}}$ 보다 줄어든 비율이다.
 > ```math
 > \Delta E^q := E^q_{\mathrm{model}} - E^q_{\mathrm{base}} \hspace{19em} (5)
 > ```
@@ -243,7 +243,7 @@ Table 4. P90 under the two variance reduction targets
 | Predicted thickness variance | 1.6                           | 2.3                            | 0.7                  | -43.75%      |
 | NU prediction error variance | 1.6                           | 0.8                            | -0.8                 | 50.00%       |
 
-예측 두께 분산을 줄인 경우에는 과소예측한 wafer 2, 4 의 예측의 절대오차가 1.0 에서 2.0, 2.5 로 커져 P90 이 43.75% 커진다. NU 예측오차 분산을 줄인 경우의 감소율 50.00% 는 식 (17) 의 $1 - \sqrt{1 - 0.75}$ 와 같다.
+예측 두께 분산을 줄인 경우에는 과소예측한 wafer 2, 4 에서 예측의 절대오차가 1.0 에서 2.0, 2.5 로 커져 P90 이 43.75% 커진다. NU 예측오차 분산을 줄인 경우의 감소율 50.00% 는 식 (17) 의 $1 - \sqrt{1 - 0.75}$ 와 같다.
 
 ### 6.2. P95 Relation
 
