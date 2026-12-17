@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 31 | Created: 2026-12-17 | Updated: 2026-12-17 13:15 CST
+Version 32 | Created: 2026-12-17 | Updated: 2026-12-17 13:57 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -306,13 +306,13 @@ Table 3. Five-wafer example of the Baseline Model
 
 Table 4. Proposed Model NU prediction error in the three cases (%p)
 
-| Wafer | Mean only ($r_\mu = 75\%$) | Within-wafer only ($r_\sigma = 75\%$) | Both ($r = 75\%$) |
-| :---: | :------------------------: | :-----------------------------------: | :---------------: |
-| 1     | 0.4242                     | 0.2449                                | 0.2222            |
-| 2     | -0.6238                    | -0.3529                               | -0.3267           |
-| 3     | 0.0490                     | -0.0481                               | 0.0000            |
-| 4     | -0.3636                    | -0.1224                               | -0.1616           |
-| 5     | 1.0500                     | 0.5250                                | 0.5250            |
+| Wafer | Between-wafer only ($r_\mu = 75\%$) | Within-wafer only ($r_\sigma = 75\%$) | Both ($r = 75\%$) |
+| :---: | :---------------------------------: | :-----------------------------------: | :---------------: |
+| 1     | 0.4242                              | 0.2449                                | 0.2222            |
+| 2     | -0.6238                             | -0.3529                               | -0.3267           |
+| 3     | 0.0490                              | -0.0481                               | 0.0000            |
+| 4     | -0.3636                             | -0.1224                               | -0.1616           |
+| 5     | 1.0500                              | 0.5250                                | 0.5250            |
 
 Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
 
@@ -320,11 +320,11 @@ Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상
 
 Table 5. P90 and effective NU prediction VRR in the three cases
 
-| Case              | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ | $r_e$  |
-| :---------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: | :----: |
-| Mean only         | 0.8888                        | 0.8795                         | -0.0093              | 1.05%        | 1.43%  |
-| Within-wafer only | 0.8888                        | 0.4562                         | -0.4326              | 48.68%       | 73.77% |
-| Both              | 0.8888                        | 0.4457                         | -0.4431              | 49.86%       | 74.95% |
+| Case               | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ | $r_e$  |
+| :----------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: | :----: |
+| Between-wafer only | 0.8888                        | 0.8795                         | -0.0093              | 1.05%        | 1.43%  |
+| Within-wafer only  | 0.8888                        | 0.4562                         | -0.4326              | 48.68%       | 73.77% |
+| Both               | 0.8888                        | 0.4457                         | -0.4431              | 49.86%       | 74.95% |
 
 - 평균만 개선하면 $V_\mu$ 가 $V_\sigma$ 의 1.2% 여서 $r_{P_{90}}$ 이 1.05% 에 그친다.
 - Within-wafer 분산만 개선한 경우의 $r_{P_{90}}$ 48.68% 는 $1 - \sqrt{1 - 0.75} = 50\%$ 에 가깝다. 차이는 wafer 3 처럼 $e_{\mu,\mathrm{base}}$ 를 무시할 수 없는 wafer 에서 생긴다.
@@ -362,7 +362,7 @@ Proposed Model 의 성능을 VRR 로 보고할 때 세 개선 대상을 견주�
 
 Table 7. Comparison of the three improvement targets
 
-| Item                                    | Mean only             | Within-wafer only                       | Both with the same $r$    |
+| Item                                    | Between-wafer only    | Within-wafer only                       | Both with the same $r$    |
 | :-------------------------------------: | :-------------------: | :-------------------------------------: | :-----------------------: |
 | Guaranteed $P_q$ reduction              | 없음                  | 평균 성분이 매우 작으면 근사적으로 있음 | 성분별 비례 축소에서 있음 |
 | Model $P_q$ from Baseline $P_q$ and VRR | 불가능                | 평균 성분이 매우 작으면 근사적으로 가능 | 성분별 비례 축소에서 가능 |
