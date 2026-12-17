@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 11 | Created: 2026-12-17 | Updated: 2026-12-17 08:45 CST
+Version 12 | Created: 2026-12-17 | Updated: 2026-12-17 08:48 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -305,7 +305,7 @@ $P_q$ 절대예측오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0.30)
 - **NU**: Non-Uniformity. Wafer 하나에서 두께의 표준편차를 평균으로 나눈 백분율.
 - **percentile**: N 개 값을 오름차순으로 놓았을 때 그 값 이하인 값의 비율이 $q$% 가 되는 값.
 - **Proposed Model**: Baseline Model 과 견주는 새 예측 model.
-- **VRR**: variance reduction ratio. Proposed Model 의 분산이 Baseline Model 의 분산보다 줄어든 비율.
+- **VRR**: variance reduction ratio. 줄인 뒤의 분산을 줄이기 전의 분산으로 나눈 값을 1 에서 뺀 값.
 
 특수 기호는 아래처럼 읽는다.
 
