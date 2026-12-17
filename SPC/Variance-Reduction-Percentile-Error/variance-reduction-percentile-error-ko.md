@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 44 | Created: 2026-12-17 | Updated: 2026-12-17 16:00 CST
+Version 45 | Created: 2026-12-17 | Updated: 2026-12-17 16:01 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -39,7 +39,7 @@ Version 44 | Created: 2026-12-17 | Updated: 2026-12-17 16:00 CST
 **Goal**:
 
 1. Between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variation 의 특성인 위치별 두께 분산의 예측으로 나누어 관계식을 각각 구하고, 둘을 함께 개선한 경우의 관계식을 구한다.
-2. 두 특성의 VRR (variance reduction ratio) 과 $P_{q}$ NU 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
+2. Goal 1 의 세 경우 (between-wafer 평균만 개선, within-wafer 분산만 개선, 둘 다 개선) 마다 VRR (variance reduction ratio) 과 $P_{q}$ NU 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
 
 **Non-Goal**:
 
