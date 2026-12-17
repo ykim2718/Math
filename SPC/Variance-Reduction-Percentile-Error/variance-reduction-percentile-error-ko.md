@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 27 | Created: 2026-12-17 | Updated: 2026-12-17 12:41 CST
+Version 28 | Created: 2026-12-17 | Updated: 2026-12-17 13:07 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -50,7 +50,7 @@ Version 27 | Created: 2026-12-17 | Updated: 2026-12-17 12:41 CST
 
 1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분에서 평균이 만든 성분을 뺀 값이다.
     - 평균 예측과 within-wafer 분산 예측 가운데 한쪽만 개선하면 그 성분만 줄어, 두 성분이 서로 상쇄되던 wafer 에서는 예측의 절대오차가 커질 수 있다.
-    - 둘을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
+    - 둘을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 NU 예측의 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
 2. 두 특성의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
     - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면, within-wafer 분산 예측만 개선해도 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다.
 
@@ -226,7 +226,7 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \r
 
 ### 5.3. Combined Improvement
 
-$r_\mu$ 와 $r_\sigma$ 가 다르면 식 (17) 의 두 성분이 다른 배율로 줄고, 실효 VRR 은 아래이다 (유도는 [B.4](#b4-equation-20)).
+$r_\mu$ 와 $r_\sigma$ 가 다르면 식 (17) 의 두 성분이 다른 배율로 줄고, NU 예측의 실효 VRR 은 아래이다 (유도는 [B.4](#b4-equation-20)).
 
 ```math
 r_e \approx 1 - \frac{(1 - r_\sigma) V_\sigma + (1 - r_\mu) V_\mu - 2 \sqrt{(1 - r_\sigma)(1 - r_\mu)}\, C_{\sigma\mu}}{V_\sigma + V_\mu - 2 C_{\sigma\mu}} \hspace{19em} (20)
@@ -318,7 +318,7 @@ Table 4. Proposed Model NU prediction error in the three cases (%p)
 
 Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
 
-세 경우의 P90 을 식 (6), (7) 로, 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
+세 경우의 P90 을 식 (6), (7) 로, NU 예측의 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
 
 Table 5. P90 and effective VRR in the three cases
 
