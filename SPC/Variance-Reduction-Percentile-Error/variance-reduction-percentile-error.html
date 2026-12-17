@@ -40,15 +40,17 @@
     <label><input type="radio" name="case" value="both">Between-wafer and within-wafer</label>
   </div>
 
-  <div class="row"><b>VRR r of the improved prediction</b><b id="rText"></b></div>
-  <input id="rSlider" type="range" min="0" max="99" step="1">
-
   <div class="row">
     <b>Percentile q <select id="qSelect"><option>90</option><option>95</option><option>99</option></select></b>
     <b>Wafers <select id="dataSelect">
       <option value="table3">Table 3 (5 wafers)</option>
       <option value="random">Random wafers</option></select></b>
   </div>
+
+  <div id="chart"></div>
+
+  <div class="row"><b>VRR r of the improved prediction</b><b id="rText"></b></div>
+  <input id="rSlider" type="range" min="0" max="99" step="1">
 
   <div id="randomPanel">
     <div class="row"><b>Number of wafers N</b><b id="nText"></b></div>
@@ -59,8 +61,6 @@
     <input id="ssSlider" type="range" min="0" max="0.40" step="0.01">
     <button id="resample">New random sample</button>
   </div>
-
-  <div id="chart"></div>
 
   <div class="stats">
     <div>Baseline E^q<span id="baseText"></span></div>
