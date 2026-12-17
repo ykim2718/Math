@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 53 | Created: 2026-12-17 | Updated: 2026-12-17 17:23 CST
+Version 54 | Created: 2026-12-17 | Updated: 2026-12-17 17:23 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -223,7 +223,7 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \r
 - $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는 NU 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\mu,\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mathrm{base}}$ 가 $e_{\sigma,\mathrm{base}}$ 와 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
 - 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이다.
 - 식 (13), (14) 에서 $\left| e_{\mu,\mathrm{base}} \right| / \left| e_{\sigma,\mathrm{base}} \right| = \left| \delta_{\mu,\mathrm{base}} \right| / \left| \delta_{\sigma,\mathrm{base}} \right|$ 이다. 예를 들어 $|\delta_{\mu,\mathrm{base}}|$ 가 1% 이고 $|\delta_{\sigma,\mathrm{base}}|$ 가 10% 에서 30% 이면 이 비는 1/10 에서 1/30 이다.
-- 두 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$ 이면, 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}}\, \delta_\sigma$ 이고 1차 근사가 필요 없다. 성분별 비례 축소에서 식 (2) 는 $r_\sigma = 1 - c_\sigma^2$ 이므로 모든 wafer 에서 $e_{\mathrm{model}} = \sqrt{1 - r_\sigma}\, e_{\mathrm{base}}$ 이고, $r$ 대신 $r_\sigma$ 를 넣은 식 (22) 부터 식 (25) 까지가 등식으로 성립한다. 이때 식 (1) 의 분모 $\mathrm{Var}(\delta_{\mu,\mathrm{base}})$ 가 0 이어서 $r_\mu$ 는 정의되지 않는다.
+- 두 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$ 이면, 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}} \delta_\sigma$ 이고 1차 근사가 필요 없다. 성분별 비례 축소에서 식 (2) 는 $r_\sigma = 1 - c_\sigma^2$ 이므로 모든 wafer 에서 $e_{\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이고, $r$ 대신 $r_\sigma$ 를 넣은 식 (22) 부터 식 (25) 까지가 등식으로 성립한다. 이때 식 (1) 의 분모 $\mathrm{Var}(\delta_{\mu,\mathrm{base}})$ 가 0 이어서 $r_\mu$ 는 정의되지 않는다.
 
 ### 5.3. Combined Improvement
 
