@@ -40,6 +40,7 @@
     <label><input type="radio" name="case" value="mu">Between-wafer only</label>
     <label><input type="radio" name="case" value="sigma">Within-wafer only</label>
     <label><input type="radio" name="case" value="both">Between-wafer and within-wafer</label>
+    <label><input type="radio" name="case" value="exact">Within-wafer only, mean predicted exactly (d_mu = 0)</label>
   </div>
 
   <div class="row">
@@ -72,7 +73,7 @@
     <div>r_Pq &asymp; 1 - sqrt(1 - r) (24)<span id="eqText"></span></div>
     <div>Effective NU prediction VRR r_e (3)<span id="reText"></span></div>
   </div>
-  <button id="reset">Reset to Table 3, between-wafer and within-wafer, r = 75 %, q = 90</button>
+  <button id="reset">Reset to Table 3, between-wafer and within-wafer, r = 75 %, q = 95</button>
 </div>
 <script>
 // Table 3 of variance-reduction-percentile-error-ko.md: NU_true (%), d_mu,base, d_sigma,base
@@ -107,9 +108,11 @@ function draw() {
   const kase = document.querySelector('input[name=case]:checked').value;
   const r = +$('rSlider').value / 100, q = +$('qSelect').value, c = Math.sqrt(1 - r);
   const cmu = kase === 'sigma' ? 1 : c, csg = kase === 'mu' ? 1 : c;
+  const exact = kase === 'exact';                // both models predict the mean exactly: d_mu,base = d_mu,model = 0
   const isRandom = $('dataSelect').value === 'random';
   $('randomPanel').style.display = isRandom ? 'block' : 'none';
-  const w = isRandom ? randomWafers(+$('nSlider').value, +$('smSlider').value, +$('ssSlider').value) : TABLE3;
+  const w0 = isRandom ? randomWafers(+$('nSlider').value, +$('smSlider').value, +$('ssSlider').value) : TABLE3;
+  const w = exact ? { ...w0, dmu: w0.dmu.map(() => 0) } : w0;
 
   const eb = w.nu.map((nu, i) => nuError(nu, w.dmu[i], w.dsg[i]));
   const em = w.nu.map((nu, i) => nuError(nu, cmu * w.dmu[i], csg * w.dsg[i]));
