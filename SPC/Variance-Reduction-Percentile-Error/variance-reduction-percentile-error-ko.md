@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 39 | Created: 2026-12-17 | Updated: 2026-12-17 14:27 CST
+Version 40 | Created: 2026-12-17 | Updated: 2026-12-17 14:59 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -314,11 +314,11 @@ Table 4. Proposed Model NU prediction error $e_{\mathrm{model}}$ in the three ca
 | 4     | -0.3636                             | -0.1224                               | -0.1616           |
 | 5     | 1.0500                              | 0.5250                                | 0.5250            |
 
-Wafer 3 에서 Between-wafer 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
+Wafer 3 에서 Between-wafer 평균만 개선하거나 within-wafer 분산만 개선하면 $\delta_{\mu,\mathrm{model}} \ne \delta_{\sigma,\mathrm{model}}$ 이 되어, NU 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 $\delta_{\mu,\mathrm{model}} = \delta_{\sigma,\mathrm{model}} = 0.02$ 여서 $e_{\mathrm{model}} = 0$ 이다.
 
 세 경우의 P90 을 식 (6), (7) 로, NU 예측의 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
 
-Table 5. P90 and effective NU prediction VRR in the three cases
+Table 5. P90 NU prediction absolute error $E^{90}$ and effective NU prediction VRR $r_e$ in the three cases
 
 | Case               | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ | $r_e$  |
 | :----------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: | :----: |
