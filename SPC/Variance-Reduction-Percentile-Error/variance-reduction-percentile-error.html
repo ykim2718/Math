@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baseline P95 vs. Improved Model P95</title>
+<title>Baseline P95 vs. Proposed Model P95</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #1e1e1e; color: #eee; }
@@ -21,7 +21,7 @@
 </head>
 <body>
 <div class="card">
-  <h2>Baseline P95 vs. Improved Model P95</h2>
+  <h2>Baseline P95 vs. Proposed Model P95</h2>
   <p>Proportional error reduction: <code>E95_model = sqrt(1 - r) E95_base</code>,
      <code>r_P95 = 1 - sqrt(1 - r)</code>, r: variance reduction ratio of the NU prediction error</p>
   <div id="chart"></div>
@@ -51,7 +51,7 @@ function draw() {
   const m = c * e;
   const identity = { type: 'scatter', mode: 'lines', x: [0, AXIS_MAX], y: [0, AXIS_MAX], name: 'No Improvement (y = x)',
                      line: { color: '#9e9e9e', dash: 'dash', width: 2 }, hoverinfo: 'skip' };
-  const model = { type: 'scatter', mode: 'lines', x: [0, AXIS_MAX], y: [0, c * AXIS_MAX], name: 'Improved Model',
+  const model = { type: 'scatter', mode: 'lines', x: [0, AXIS_MAX], y: [0, c * AXIS_MAX], name: 'Proposed Model',
                   line: { color: '#2a85dd', width: 4 },
                   hovertemplate: 'Baseline = %{x:.3f} %p<br>Model = %{y:.3f} %p<extra></extra>' };
   const drop = { type: 'scatter', mode: 'lines', x: [e, e], y: [m, e], line: { color: '#22a84a', width: 4 },
