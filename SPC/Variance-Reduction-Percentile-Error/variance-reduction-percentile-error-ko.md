@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 42 | Created: 2026-12-17 | Updated: 2026-12-17 15:28 CST
+Version 43 | Created: 2026-12-17 | Updated: 2026-12-17 15:33 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -358,7 +358,7 @@ Fig 1. Percentile NU prediction absolute error under proportional error reductio
 
 Proposed Model 의 성능을 VRR 로 보고할 때 세 개선 대상을 견주면 아래 Table 7 이다.
 
-Table 7. Comparison of the three improvement targets
+Table 7. Comparison of the three improvement targets on $P_q$ and $r_{P_q}$
 
 | Item                                    | Between-wafer only    | Within-wafer only                       | Both with the same $r$    |
 | :-------------------------------------: | :-------------------: | :-------------------------------------: | :-----------------------: |
