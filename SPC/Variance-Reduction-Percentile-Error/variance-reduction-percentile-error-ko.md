@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 48 | Created: 2026-12-17 | Updated: 2026-12-17 16:11 CST
+Version 49 | Created: 2026-12-17 | Updated: 2026-12-17 16:21 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -18,6 +18,7 @@ Version 48 | Created: 2026-12-17 | Updated: 2026-12-17 16:11 CST
     - [7.1. Choice of Improvement Target](#71-choice-of-improvement-target)
     - [7.2. Required VRR for a Target Reduction](#72-required-vrr-for-a-target-reduction)
     - [7.3. Conditions Where the Relation Fails](#73-conditions-where-the-relation-fails)
+    - [7.4. Interactive Simulation](#74-interactive-simulation)
 - [Appendix A. Terminology](#appendix-a-terminology)
 - [Appendix B. Derivation](#appendix-b-derivation)
     - [B.1. Equation (15)](#b1-equation-15)
@@ -52,7 +53,7 @@ Version 48 | Created: 2026-12-17 | Updated: 2026-12-17 16:11 CST
 1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분에서 평균이 만든 성분을 뺀 값이다.
     - 평균 예측과 within-wafer 분산 예측 가운데 한쪽만 개선하면 그 성분만 줄어, 두 성분이 서로 상쇄되던 wafer 에서는 NU 예측의 절대오차가 커질 수 있다.
     - Between-wafer 평균과 within-wafer 분산을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 NU 예측의 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
-2. 두 특성의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
+2. Between-wafer 평균 예측과 within-wafer 분산 예측의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
     - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면, within-wafer 분산 예측만 개선해도 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다.
     - Between-wafer 평균만 개선하면 $P_q$ NU 예측의 절대오차가 준다는 보장이 없다.
 
@@ -308,13 +309,13 @@ Table 3. Five-wafer example of the Baseline Model
 
 Table 4. Proposed Model NU prediction error $e_{\mathrm{model}}$ in the three cases (%p)
 
-| Wafer | Between-wafer only ($r_\mu = 75\%$) | Within-wafer only ($r_\sigma = 75\%$) | Both ($r = 75\%$) |
-| :---: | :---------------------------------: | :-----------------------------------: | :---------------: |
-| 1     | 0.4242                              | 0.2449                                | 0.2222            |
-| 2     | -0.6238                             | -0.3529                               | -0.3267           |
-| 3     | 0.0490                              | -0.0481                               | 0.0000            |
-| 4     | -0.3636                             | -0.1224                               | -0.1616           |
-| 5     | 1.0500                              | 0.5250                                | 0.5250            |
+| Wafer | Between-wafer only ($r_\mu = 75\%$) | Within-wafer only ($r_\sigma = 75\%$) | Between-wafer and within-wafer ($r_\mu = r_\sigma = 75\%$) |
+| :---: | :---------------------------------: | :-----------------------------------: | :--------------------------------------------------------: |
+| 1     | 0.4242                              | 0.2449                                | 0.2222                                                     |
+| 2     | -0.6238                             | -0.3529                               | -0.3267                                                    |
+| 3     | 0.0490                              | -0.0481                               | 0.0000                                                     |
+| 4     | -0.3636                             | -0.1224                               | -0.1616                                                    |
+| 5     | 1.0500                              | 0.5250                                | 0.5250                                                     |
 
 아래에서 상쇄는 두 성분 $e_{\sigma,\mathrm{base}} = NU_{\mathrm{true}} \delta_{\sigma,\mathrm{base}}$ (식 (14)) 와 $e_{\mu,\mathrm{base}} = NU_{\mathrm{true}} \delta_{\mu,\mathrm{base}}$ (식 (13)) 를 빼서 그 차이가 줄어드는 일을 가리킨다.
 
@@ -322,11 +323,11 @@ Table 4. Proposed Model NU prediction error $e_{\mathrm{model}}$ in the three ca
 
 Table 5. P90 NU prediction absolute error $E^{90}$ and effective NU prediction VRR $r_e$ in the three cases
 
-| Case               | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ | $r_e$  |
-| :----------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: | :----: |
-| Between-wafer only | 0.8888                        | 0.8795                         | -0.0093              | 1.05%        | 1.43%  |
-| Within-wafer only  | 0.8888                        | 0.4562                         | -0.4326              | 48.68%       | 73.77% |
-| Both               | 0.8888                        | 0.4457                         | -0.4431              | 49.86%       | 74.95% |
+| Case                           | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ | $r_e$  |
+| :----------------------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: | :----: |
+| Between-wafer only             | 0.8888                        | 0.8795                         | -0.0093              | 1.05%        | 1.43%  |
+| Within-wafer only              | 0.8888                        | 0.4562                         | -0.4326              | 48.68%       | 73.77% |
+| Between-wafer and within-wafer | 0.8888                        | 0.4457                         | -0.4431              | 49.86%       | 74.95% |
 
 #### Between-Wafer Only
 
@@ -342,7 +343,7 @@ Within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5 \delta
 - Wafer 3 에서 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0481%p 로 커진다.
 - $r_{P_{90}}$ 48.68% 는 $1 - \sqrt{1 - 0.75} = 50\%$ 에 가깝다. 차이는 wafer 3 처럼 $e_{\mu,\mathrm{base}}$ 를 무시할 수 없는 wafer 에서 생긴다.
 
-#### Both
+#### Between-Wafer and Within-Wafer
 
 Between-wafer 평균과 within-wafer 분산을 함께 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5 \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = 0.5 \delta_{\sigma,\mathrm{base}}$ 이다.
 
@@ -371,7 +372,6 @@ Fig 1. Percentile NU prediction absolute error under proportional error reductio
 - (a) 회색 점선은 $E^q_{\mathrm{model}} = E^q_{\mathrm{base}}$ 이고, 실선은 $r = 25\%$, $50\%$, $75\%$ 에서 식 (22) 의 기울기 $\sqrt{1 - r}$ 인 직선이다. 검은 점선과 두 점은 Table 6 의 값이며, 빨간 세로선의 길이가 감소량 $0.805\%p$ 이다.
 - (b) 식 (24) 의 $r_{P_q}$ 는 회색 점선 $r_{P_q} = r$ 보다 아래에 있고, 두 검은 점은 Table 2 의 $r = 50\%$, $75\%$ 행이다.
 - Fig 1 은 같은 folder 의 [src/variance_reduction_percentile_figure.py](src/variance_reduction_percentile_figure.py) 로 그린다. `python3 src/variance_reduction_percentile_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
-- $r$ 과 $E_{\mathrm{base}}^{95}$ 를 바꾸며 $E_{\mathrm{model}}^{95}$ 과 감소량, 감소율을 보는 interactive chart 는 [variance-reduction-percentile-error.html](variance-reduction-percentile-error.html) 이며, [GitHub Pages](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 에서 연다.
 
 ## 7. Application
 
@@ -381,11 +381,11 @@ Proposed Model 의 성능을 VRR 로 보고할 때 세 개선 대상을 견주�
 
 Table 7. Comparison of the three improvement targets on $P_q$ and $r_{P_q}$
 
-| Item                                    | Between-wafer only    | Within-wafer only                       | Both with the same $r$    |
-| :-------------------------------------: | :-------------------: | :-------------------------------------: | :-----------------------: |
-| Guaranteed $P_q$ reduction              | 없음                  | 평균 성분이 매우 작으면 근사적으로 있음 | 성분별 비례 축소에서 있음 |
-| Model $P_q$ from Baseline $P_q$ and VRR | 불가능                | 평균 성분이 매우 작으면 근사적으로 가능 | 성분별 비례 축소에서 가능 |
-| $r_{P_q}$ across $q$                    | $q$ 마다 다를 수 있음 | 평균 성분이 매우 작으면 근사적으로 같음 | 성분별 비례 축소에서 같음 |
+| Item                                    | Between-wafer only    | Within-wafer only                       | Between-wafer and within-wafer with the same $r$ |
+| :-------------------------------------: | :-------------------: | :-------------------------------------: | :----------------------------------------------: |
+| Guaranteed $P_q$ reduction              | 없음                  | 평균 성분이 매우 작으면 근사적으로 있음 | 성분별 비례 축소에서 있음                        |
+| Model $P_q$ from Baseline $P_q$ and VRR | 불가능                | 평균 성분이 매우 작으면 근사적으로 가능 | 성분별 비례 축소에서 가능                        |
+| $r_{P_q}$ across $q$                    | $q$ 마다 다를 수 있음 | 평균 성분이 매우 작으면 근사적으로 같음 | 성분별 비례 축소에서 같음                        |
 
 평균 성분이 매우 작다는 것은 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 라는 뜻이다.
 
@@ -402,6 +402,16 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 - $|\delta_\mu|$ 가 커서 1차 근사가 깨지면 식 (16) 의 상대오차 $\delta_\mu$ 가 커진다. 이때는 식 (15) 로 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
 - Proposed Model 이 모든 wafer 의 NU 예측오차에 같은 값을 더하면 (bias 이동), $\mathrm{Var}(e_{\mathrm{model}}) = \mathrm{Var}(e_{\mathrm{base}})$ 여서 $r_e = 0$ 이지만 $E^q_{\mathrm{model}}$ 은 달라진다. Table 3 의 $e_{\mathrm{base}}$ 에 모두 0.5 를 더하면 $E_{\mathrm{model}}^{90}$ 은 1.3096%p 로, $E_{\mathrm{base}}^{90}$ 의 0.8888%p 보다 크다.
 - 예측 상대오차가 wafer 마다 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라질 수 있다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (5) 대로 직접 계산한다.
+
+### 7.4. Interactive Simulation
+
+세 경우를 직접 바꾸어 계산해 보는 interactive chart 는 [GitHub Pages](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 에서 연다.
+
+- 경우는 between-wafer 평균만 개선, within-wafer 분산만 개선, between-wafer 평균과 within-wafer 분산을 함께 개선 가운데 하나를 고른다.
+- 개선하는 성분의 VRR $r$ 과 $q$ (90, 95, 99) 를 고르면, 개선하는 성분의 예측 상대오차에 $\sqrt{1 - r}$ 을 곱하고 식 (15) 로 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
+- Wafer 는 Table 3 의 5 개 wafer 와 무작위 wafer 가운데 고른다. 무작위 wafer 는 $NU_{\mathrm{true}}$ 를 2% 에서 4% 사이 균등분포로, $\delta_{\mu,\mathrm{base}}$ 와 $\delta_{\sigma,\mathrm{base}}$ 를 평균 0 인 정규분포로 만들며, wafer 수와 두 표준편차를 바꿀 수 있다.
+- Chart 에는 wafer 마다 $|e_{\mathrm{base}}|$ 와 $|e_{\mathrm{model}}|$ 이 점으로, 식 (22) 가 직선으로 그려지고, $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$, $\Delta E^q$, $r_{P_q}$, 식 (24) 의 값, $r_e$ 가 함께 나온다.
+- Table 3 의 wafer 에서 $r = 75\%$, $q = 90$ 으로 두면 세 경우의 값이 Table 5 와 같다.
 
 ---
 
