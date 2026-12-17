@@ -1,12 +1,12 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 30 | Created: 2026-12-17 | Updated: 2026-12-17 13:12 CST
+Version 31 | Created: 2026-12-17 | Updated: 2026-12-17 13:15 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
 - [3. Notations and Assumptions](#3-notations-and-assumptions)
 - [4. Definitions](#4-definitions)
 - [5. Practical Interpretation](#5-practical-interpretation)
-    - [5.1. Mean Prediction Accuracy](#51-mean-prediction-accuracy)
+    - [5.1. Between-Wafer Mean Prediction Accuracy](#51-between-wafer-mean-prediction-accuracy)
     - [5.2. Within-Wafer Variance Prediction Accuracy](#52-within-wafer-variance-prediction-accuracy)
     - [5.3. Combined Improvement](#53-combined-improvement)
     - [5.4. Percentile NU Prediction Error Reduction](#54-percentile-nu-prediction-error-reduction)
@@ -117,7 +117,7 @@ Table 1. Symbols
 > ```
 
 > **Definition: Effective NU prediction VRR**<br>
-> NU 예측의 실효 VRR $r_e$ 는 N 개 wafer 에서 Proposed Model 의 NU 예측오차 분산이 Baseline Model 의 NU 예측오차 분산보다 줄어든 비율이다. NU 는 두께 표준편차를 두께 평균으로 나눈 값이므로, $r_e$ 에는 wafer 별 두께 평균 예측과 두께 분산 예측의 개선이 함께 들어간다.
+> NU 예측의 실효 VRR $r_e$ 는 N 개 wafer 에서 Proposed Model 의 NU 예측오차 분산이 Baseline Model 의 NU 예측오차 분산보다 줄어든 비율이다. NU 는 within-wafer 특성인 두께 표준편차를 between-wafer 특성인 두께 평균으로 나눈 백분율이므로, $r_e$ 에는 wafer 별 두께 평균 예측과 두께 분산 예측의 개선이 함께 들어간다.
 > ```math
 > r_e := 1 - \frac{\mathrm{Var}(e_{\mathrm{model}})}{\mathrm{Var}(e_{\mathrm{base}})} \hspace{19em} (3)
 > ```
@@ -167,8 +167,6 @@ Table 1. Symbols
 > e_{\sigma,\mathrm{base}} := NU_{\mathrm{true}}\, \delta_{\sigma,\mathrm{base}} \hspace{19em} (14)
 > ```
 
-식 (8) 의 NU 는 wafer 하나에서 구한다. Between-wafer 특성인 $\mu$ 는 식 (8) 의 분모, within-wafer 특성인 $\sigma$ 는 분자이므로, 두 예측 정확도가 모두 NU 예측오차에 들어간다.
-
 NU 예측오차가 양수이면 과대예측, 음수이면 과소예측이다. $\Delta E^q \lt 0$ 이면 $r_{P_q} \gt 0$ 이고, $P_q$ NU 예측의 절대오차가 줄어든 것이다.
 
 Within-wafer 분산 $\sigma^2$ 의 예측 상대오차는 $(1 + \delta_\sigma)^2 - 1 = 2\delta_\sigma + \delta_\sigma^2$ 이므로, $|\delta_\sigma| \ll 1$ 이면 $2\delta_\sigma$ 이다. 식 (2) 는 두 분산의 비이므로 2 배가 약분되어, $r_\sigma$ 를 $\sigma^2$ 의 예측 상대오차로 정의해도 이 근사에서 값이 같다.
@@ -195,7 +193,7 @@ e \approx NU_{\mathrm{true}} \left( \delta_\sigma - \delta_\mu \right) \hspace{1
 e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma}\, e_{\sigma,\mathrm{base}} - \sqrt{1 - r_\mu}\, e_{\mu,\mathrm{base}} \hspace{19em} (17)
 ```
 
-### 5.1. Mean Prediction Accuracy
+### 5.1. Between-Wafer Mean Prediction Accuracy
 
 $r_\sigma = 0$ 이고 $r_\mu \gt 0$ 이면, Proposed Model 의 NU 예측오차는 아래이다 (유도는 [B.3](#b3-equations-18-19)).
 
@@ -320,7 +318,7 @@ Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상
 
 세 경우의 P90 을 식 (6), (7) 로, NU 예측의 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
 
-Table 5. P90 and effective VRR in the three cases
+Table 5. P90 and effective NU prediction VRR in the three cases
 
 | Case              | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ | $r_e$  |
 | :---------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: | :----: |
@@ -353,7 +351,6 @@ Fig 1. Percentile NU prediction absolute error under proportional error reductio
 
 - (a) 회색 점선은 $E^q_{\mathrm{model}} = E^q_{\mathrm{base}}$ 이고, 실선은 $r = 25\%$, $50\%$, $75\%$ 에서 식 (22) 의 기울기 $\sqrt{1 - r}$ 인 직선이다. 검은 점선과 두 점은 Table 6 의 값이며, 빨간 세로선의 길이가 감소량 $0.805\%p$ 이다.
 - (b) 식 (24) 의 $r_{P_q}$ 는 회색 점선 $r_{P_q} = r$ 보다 아래에 있고, 두 검은 점은 Table 2 의 $r = 50\%$, $75\%$ 행이다.
-- Fig 1 의 $r$ 은 $r_\mu = r_\sigma$ 일 때 두 VRR 의 공통값이다.
 - Fig 1 은 같은 folder 의 [src/variance_reduction_percentile_figure.py](src/variance_reduction_percentile_figure.py) 로 그린다. `python3 src/variance_reduction_percentile_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 - $r$ 과 $E_{\mathrm{base}}^{95}$ 를 바꾸며 $E_{\mathrm{model}}^{95}$ 과 감소량, 감소율을 보는 interactive chart 는 [variance-reduction-percentile-error.html](variance-reduction-percentile-error.html) 이며, [GitHub Pages](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 에서 연다.
 
