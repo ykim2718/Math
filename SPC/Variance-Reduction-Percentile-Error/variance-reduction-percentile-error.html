@@ -9,8 +9,8 @@
   body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #1e1e1e; color: #eee; }
   .card { max-width: 820px; margin: 0 auto; background: #262626; border-radius: 12px; padding: 16px; }
   .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; gap: 12px; }
-  .cases { display: flex; gap: 8px; margin-top: 12px; }
-  .cases label { flex: 1; text-align: center; padding: 8px; border: 1px solid #666; border-radius: 8px; cursor: pointer; }
+  .cases { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .cases label { flex: 1 1 30%; text-align: center; padding: 8px; border: 1px solid #666; border-radius: 8px; cursor: pointer; }
   .cases input { display: none; }
   .cases label:has(input:checked) { background: #2a85dd; border-color: #2a85dd; }
   input[type=range] { width: 100%; }
@@ -40,7 +40,9 @@
     <label><input type="radio" name="case" value="mu">Between-wafer only</label>
     <label><input type="radio" name="case" value="sigma">Within-wafer only</label>
     <label><input type="radio" name="case" value="both">Between-wafer and within-wafer</label>
-    <label><input type="radio" name="case" value="exact">Within-wafer only, mean predicted exactly (d_mu = 0)</label>
+    <label><input type="radio" name="case" value="base0">Mean predicted exactly by Baseline only (d_mu,base = 0)</label>
+    <label><input type="radio" name="case" value="model0">Mean predicted exactly by Proposed only (d_mu,model = 0)</label>
+    <label><input type="radio" name="case" value="both0">Mean predicted exactly by both (d_mu,base = d_mu,model = 0)</label>
   </div>
 
   <div class="row">
@@ -108,14 +110,17 @@ function draw() {
   const kase = document.querySelector('input[name=case]:checked').value;
   const r = +$('rSlider').value / 100, q = +$('qSelect').value, c = Math.sqrt(1 - r);
   const cmu = kase === 'sigma' ? 1 : c, csg = kase === 'mu' ? 1 : c;
-  const exact = kase === 'exact';                // both models predict the mean exactly: d_mu,base = d_mu,model = 0
   const isRandom = $('dataSelect').value === 'random';
   $('randomPanel').style.display = isRandom ? 'block' : 'none';
   const w0 = isRandom ? randomWafers(+$('nSlider').value, +$('smSlider').value, +$('ssSlider').value) : TABLE3;
-  const w = exact ? { ...w0, dmu: w0.dmu.map(() => 0) } : w0;
+  const w = w0;
+  // section 5.5: base0 = Baseline exact, Proposed keeps d_mu; model0 = Proposed exact; both0 = both exact
+  const zero = w.dmu.map(() => 0);
+  const dmuB = kase === 'base0' || kase === 'both0' ? zero : w.dmu;
+  const dmuM = kase === 'base0' ? w.dmu : kase === 'model0' || kase === 'both0' ? zero : w.dmu.map(d => cmu * d);
 
-  const eb = w.nu.map((nu, i) => nuError(nu, w.dmu[i], w.dsg[i]));
-  const em = w.nu.map((nu, i) => nuError(nu, cmu * w.dmu[i], csg * w.dsg[i]));
+  const eb = w.nu.map((nu, i) => nuError(nu, dmuB[i], w.dsg[i]));
+  const em = w.nu.map((nu, i) => nuError(nu, dmuM[i], csg * w.dsg[i]));
   const ab = eb.map(Math.abs), am = em.map(Math.abs);
   const Eb = percentile(ab, q), Em = percentile(am, q);
   const vb = variance(eb), re = vb > 0 ? 1 - variance(em) / vb : NaN;
