@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 34 | Created: 2026-12-17 | Updated: 2026-12-17 14:02 CST
+Version 35 | Created: 2026-12-17 | Updated: 2026-12-17 14:09 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -298,7 +298,7 @@ Table 3. Five-wafer example of the Baseline Model
 | 4     | 100.0                      | 4.0                           | 4.0                      | -0.02                        | -0.10                           | -0.3265                  | -0.32                                                   |
 | 5     | 100.0                      | 3.5                           | 3.5                      | 0.00                         | 0.30                            | 1.0500                   | 1.05                                                    |
 
-- $e_{\mathrm{base}}$ 는 식 (15) 로, 마지막 열은 식 (13), (14), (16) 으로 구한다. 두 열의 차이는 식 (16) 의 1차 근사가 만든 것이며, 차이가 가장 큰 wafer 2 에서 0.0129%p 이다.
+- $e_{\mathrm{base}}$ 는 식 (15) 로, 마지막 열은 식 (13), (14), (16) 으로 구한다.
 - Wafer 3 은 $\delta_{\mu,\mathrm{base}} = \delta_{\sigma,\mathrm{base}}$ 여서 두 성분이 상쇄되어 $e_{\mathrm{base}} = 0$ 인 wafer 이다.
 - $|e_{\mathrm{base}}|$ 를 오름차순으로 놓으면 0.0000, 0.3265, 0.4490, 0.6471, 1.0500 이고, P90 의 위치는 $0.9 \times (5 - 1) = 3.6$ 이므로 $E_{\mathrm{base}}^{90} = 0.6471 + 0.6 \times (1.0500 - 0.6471) = 0.8888\%p$ 이다.
 
