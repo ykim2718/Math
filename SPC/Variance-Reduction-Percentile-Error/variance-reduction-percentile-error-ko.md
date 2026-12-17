@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 28 | Created: 2026-12-17 | Updated: 2026-12-17 13:07 CST
+Version 29 | Created: 2026-12-17 | Updated: 2026-12-17 13:08 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -49,7 +49,7 @@ Version 28 | Created: 2026-12-17 | Updated: 2026-12-17 13:07 CST
 ## 2. Summary
 
 1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분에서 평균이 만든 성분을 뺀 값이다.
-    - 평균 예측과 within-wafer 분산 예측 가운데 한쪽만 개선하면 그 성분만 줄어, 두 성분이 서로 상쇄되던 wafer 에서는 예측의 절대오차가 커질 수 있다.
+    - 평균 예측과 within-wafer 분산 예측 가운데 한쪽만 개선하면 그 성분만 줄어, 두 성분이 서로 상쇄되던 wafer 에서는 NU 예측의 절대오차가 커질 수 있다.
     - 둘을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 NU 예측의 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
 2. 두 특성의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
     - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면, within-wafer 분산 예측만 개선해도 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다.
@@ -122,11 +122,11 @@ Table 1. Symbols
 > r_e := 1 - \frac{\mathrm{Var}(e_{\mathrm{model}})}{\mathrm{Var}(e_{\mathrm{base}})} \hspace{19em} (3)
 > ```
 
-> **Definition: Absolute error**<br>
-> 예측의 절대오차는 wafer 하나에서 NU 예측오차의 절댓값 $\left| e_{\mathrm{base}} \right|$, $\left| e_{\mathrm{model}} \right|$ 이다.
+> **Definition: NU prediction absolute error**<br>
+> NU 예측의 절대오차는 wafer 하나에서 NU 예측값에서 NU 실측값을 뺀 NU 예측오차의 절댓값 $\left| e_{\mathrm{base}} \right|$, $\left| e_{\mathrm{model}} \right|$ 이며, 단위는 %p 이다.
 
 > **Definition: Percentile absolute error**<br>
-> $P_q$ NU 예측의 절대오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 에서 예측의 절대오차를 모아 구한 $q$ 번째 percentile 이다.
+> $P_q$ NU 예측의 절대오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 에서 NU 예측의 절대오차를 모아 구한 $q$ 번째 percentile 이다.
 > ```math
 > E^q_{\mathrm{base}} := P_q\left( \left| e_{\mathrm{base}} \right| \right) \hspace{19em} (4)
 > ```
@@ -205,8 +205,8 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} + \left( 1 - \sqrt{1 - r_\mu} \righ
 
 식 (18) 은 $e_{\mathrm{base}}$ 에 $e_{\mu,\mathrm{base}}$ 와 부호가 같은 값을 더한다.
 
-- $e_{\mu,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는, 더하는 값의 절댓값이 $2 \left| e_{\mathrm{base}} \right|$ 보다 작으면 예측의 절대오차가 준다.
-- $e_{\mu,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 같은 wafer 에서는 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\sigma,\mathrm{base}} \approx e_{\mathrm{base}} + e_{\mu,\mathrm{base}}$ 도 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
+- $e_{\mu,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는, 더하는 값의 절댓값이 $2 \left| e_{\mathrm{base}} \right|$ 보다 작으면 NU 예측의 절대오차가 준다.
+- $e_{\mu,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 같은 wafer 에서는 NU 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\sigma,\mathrm{base}} \approx e_{\mathrm{base}} + e_{\mu,\mathrm{base}}$ 도 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
 - 식 (18) 에 wafer 마다의 $e_{\mu,\mathrm{base}}$ 가 들어 있으므로, $E^q_{\mathrm{base}}$ 와 $r_\mu$ 만으로는 $E^q_{\mathrm{model}}$ 을 구할 수 없다.
 
 ### 5.2. Within-Wafer Variance Prediction Accuracy
@@ -219,8 +219,8 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \r
 
 식 (19) 는 $e_{\mathrm{base}}$ 에서 $e_{\sigma,\mathrm{base}}$ 와 부호가 같은 값을 뺀다.
 
-- $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 같은 wafer 에서는, 빼는 값의 절댓값이 $2 \left| e_{\mathrm{base}} \right|$ 보다 작으면 예측의 절대오차가 준다.
-- $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\mu,\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mathrm{base}}$ 가 $e_{\sigma,\mathrm{base}}$ 와 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
+- $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 같은 wafer 에서는, 빼는 값의 절댓값이 $2 \left| e_{\mathrm{base}} \right|$ 보다 작으면 NU 예측의 절대오차가 준다.
+- $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는 NU 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\mu,\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mathrm{base}}$ 가 $e_{\sigma,\mathrm{base}}$ 와 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
 - 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma}\, e_{\mathrm{base}}$ 이다.
 - 식 (13), (14) 에서 $\left| e_{\mu,\mathrm{base}} \right| / \left| e_{\sigma,\mathrm{base}} \right| = \left| \delta_{\mu,\mathrm{base}} \right| / \left| \delta_{\sigma,\mathrm{base}} \right|$ 이다. 예를 들어 $|\delta_{\mu,\mathrm{base}}|$ 가 1% 이고 $|\delta_{\sigma,\mathrm{base}}|$ 가 10% 에서 30% 이면 이 비는 1/10 에서 1/30 이다.
 
@@ -316,7 +316,7 @@ Table 4. Proposed Model NU prediction error in the three cases (%p)
 | 4     | -0.3636                    | -0.1224                               | -0.1616           |
 | 5     | 1.0500                     | 0.5250                                | 0.5250            |
 
-Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
+Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
 
 세 경우의 P90 을 식 (6), (7) 로, NU 예측의 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
 
@@ -382,7 +382,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 성분별 비례 축소, $r_\mu = r_\sigma$, 1차 근사 가운데 하나라도 성립하지 않으면 식 (21) 부터 식 (25) 까지가 성립하지 않는다.
 
 - $r_\mu \ne r_\sigma$ 이고 $e_{\mu,\mathrm{base}}$ 를 무시할 수 없으면 $e_{\mathrm{model}}$ 이 $e_{\mathrm{base}}$ 에 비례하지 않는다. 이때 식 (20) 으로 $r_e$ 는 구할 수 있지만, $r_{P_q} = 1 - \sqrt{1 - r_e}$ 는 성립하지 않는다.
-- 두 성분이 상쇄되던 wafer 에서 한쪽만 개선하면 예측의 절대오차가 커진다. Table 4 의 wafer 3 이 그 경우이다.
+- 두 성분이 상쇄되던 wafer 에서 한쪽만 개선하면 NU 예측의 절대오차가 커진다. Table 4 의 wafer 3 이 그 경우이다.
 - $|\delta_\mu|$ 가 커서 1차 근사가 깨지면 식 (16) 의 상대오차 $\delta_\mu$ 가 커진다. 이때는 식 (15) 로 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
 - Proposed Model 이 모든 wafer 의 NU 예측오차에 같은 값을 더하면 (bias 이동), $\mathrm{Var}(e_{\mathrm{model}}) = \mathrm{Var}(e_{\mathrm{base}})$ 여서 $r_e = 0$ 이지만 $E^q_{\mathrm{model}}$ 은 달라진다. Table 3 의 $e_{\mathrm{base}}$ 에 모두 0.5 를 더하면 $E_{\mathrm{model}}^{90}$ 은 1.3096%p 로, $E_{\mathrm{base}}^{90}$ 의 0.8888%p 보다 크다.
 - 예측 상대오차가 wafer 마다 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라질 수 있다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (5) 대로 직접 계산한다.
