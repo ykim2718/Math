@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 5 | Created: 2026-12-17 | Updated: 2026-12-17 02:29 CST
+Version 6 | Created: 2026-12-17 | Updated: 2026-12-17 08:18 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -30,22 +30,25 @@ Version 5 | Created: 2026-12-17 | Updated: 2026-12-17 02:29 CST
 
 - Improved Model 이 Baseline Model 보다 분산을 줄인 비율 (variance reduction ratio, VRR) 로 NU 절대예측오차의 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
 
-**Goal**:<br>
+**Goal**:
+
 1. VRR 과 $P_q$ 절대예측오차의 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
 2. 분산 감소 대상을 wafer 안의 예측 두께와 wafer 사이의 NU 예측오차로 나누어 관계식을 각각 구한다.
 
-**Non-Goal**:<br>
+**Non-Goal**:
+
+- 평균의 변동은 다루지 않는다.
 - VRR 을 APC (advanced process control) 지표로 고른 근거는 다루지 않는다. 그 근거는 [APC Performance Metrics](../APC%20Performance%20Metrics/apc-performance-metrics-ko.md) 에 있다.
 - Uniformity index 의 정의와 해석은 다루지 않는다. 그 내용은 [The Wafer Uniformity Index](../Uniformity/wafer-uniformity-index-ko.md) 에 있다.
 - Percentile 수준 $q$ 를 고르는 근거는 다루지 않는다.
 
 ## 2. Summary
 
-- 이 문서의 관계식은 NU 예측오차가 모든 wafer 에서 같은 배율로 줄면, NU 예측오차 분산의 VRR $r$ 과 $P_q$ 절대예측오차의 감소율 $r_{P_q}$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 성립함을 말한다.
-- 감소율은 $q$ 에 관계없이 같지만, 감소량은 $q$ 마다의 Baseline Model $P_q$ 절대예측오차에 비례하므로 $q$ 마다 다르다.
-- Wafer 안의 예측 두께 분산을 줄이면 모든 wafer 의 NU 예측오차가 음의 방향으로 옮겨 가므로, Baseline Model 이 NU 를 과소예측한 wafer 에서는 절대예측오차가 커진다.
-- 예측 두께 분산의 VRR 과 Baseline Model 의 $P_q$ 만으로는 Improved Model 의 $P_q$ 를 구할 수 없고, wafer 마다의 실측 NU 가 필요하다.
-- 두 관계식은 모두 가정을 둔 조건부 관계이므로, 실제 성능은 N 개 wafer 의 $P_q$ 를 직접 계산하여 확인한다.
+1. NU 예측오차가 모든 wafer 에서 같은 배율로 줄면, NU 예측오차 분산의 VRR $r$ 과 $P_q$ 절대예측오차의 감소율 $r_{P_q}$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 성립한다.
+    - 감소량은 $q$ 마다의 Baseline Model $P_q$ 절대예측오차에 비례하므로 $q$ 마다 다르다.
+2. Wafer 안의 예측 두께 분산을 줄이면 모든 wafer 의 NU 예측오차가 음의 방향으로 옮겨 가므로, Baseline Model 이 NU 를 과소예측한 wafer 에서는 절대예측오차가 커진다.
+    - 예측 두께 분산의 VRR 과 Baseline Model 의 $P_q$ 만으로는 Improved Model 의 $P_q$ 를 구할 수 없고, wafer 마다의 실측 NU 가 필요하다.
+    - Wafer 사이의 NU 예측오차 분산을 줄이면, NU 예측오차가 모든 wafer 에서 같은 배율로 줄 때 1 의 관계식이 성립한다.
 
 ## 3. Notations and Assumptions
 
