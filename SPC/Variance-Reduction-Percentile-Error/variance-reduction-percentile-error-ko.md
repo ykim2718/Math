@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 24 | Created: 2026-12-17 | Updated: 2026-12-17 12:31 CST
+Version 25 | Created: 2026-12-17 | Updated: 2026-12-17 12:32 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -69,18 +69,18 @@ Table 1. Symbols
 | $\mu_{\mathrm{pred,model}}$      | Proposed Model 의 예측 두께로 구한 $\mu$                                                            | scalar | nm                | $\mu_{\mathrm{pred,model}} \gt 0$       |
 | $\sigma_{\mathrm{pred,base}}$    | Baseline Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | nm                | $\sigma_{\mathrm{pred,base}} \ge 0$     |
 | $\sigma_{\mathrm{pred,model}}$   | Proposed Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | nm                | $\sigma_{\mathrm{pred,model}} \ge 0$    |
-| $NU$                             | wafer 하나에서 두께의 Non-Uniformity (%)                                                            | scalar | %                 | 없음                                    |
+| $NU$                             | wafer 하나에서 두께의 Non-Uniformity                                                                | scalar | %                 | 없음                                    |
 | $NU_{\mathrm{true}}$             | 실측 두께로 구한 $NU$                                                                               | scalar | %                 | 없음                                    |
 | $NU_{\mathrm{pred,base}}$        | Baseline Model 의 예측 두께로 구한 $NU$                                                             | scalar | %                 | 없음                                    |
 | $NU_{\mathrm{pred,model}}$       | Proposed Model 의 예측 두께로 구한 $NU$                                                             | scalar | %                 | 없음                                    |
-| $e_{\mathrm{base}}$              | wafer 하나에서 Baseline Model 의 NU 예측오차 (%p)                                                   | scalar | %p                | 없음                                    |
-| $e_{\mathrm{model}}$             | wafer 하나에서 Proposed Model 의 NU 예측오차 (%p)                                                   | scalar | %p                | 없음                                    |
+| $e_{\mathrm{base}}$              | wafer 하나에서 Baseline Model 의 NU 예측오차                                                        | scalar | %p                | 없음                                    |
+| $e_{\mathrm{model}}$             | wafer 하나에서 Proposed Model 의 NU 예측오차                                                        | scalar | %p                | 없음                                    |
 | $\delta_{\mu,\mathrm{base}}$     | wafer 하나에서 Baseline Model 의 $\mu$ 예측 상대오차                                                | scalar | -                 | 없음                                    |
 | $\delta_{\mu,\mathrm{model}}$    | wafer 하나에서 Proposed Model 의 $\mu$ 예측 상대오차                                                | scalar | -                 | 없음                                    |
 | $\delta_{\sigma,\mathrm{base}}$  | wafer 하나에서 Baseline Model 의 $\sigma$ 예측 상대오차                                             | scalar | -                 | 없음                                    |
 | $\delta_{\sigma,\mathrm{model}}$ | wafer 하나에서 Proposed Model 의 $\sigma$ 예측 상대오차                                             | scalar | -                 | 없음                                    |
-| $e_{\mu,\mathrm{base}}$          | Baseline Model 의 NU 예측오차 가운데 $\mu$ 의 상대 예측오차로 생긴 성분 (%p)                        | scalar | %p                | 없음                                    |
-| $e_{\sigma,\mathrm{base}}$       | Baseline Model 의 NU 예측오차 가운데 $\sigma$ 의 상대 예측오차로 생긴 성분 (%p)                     | scalar | %p                | 없음                                    |
+| $e_{\mu,\mathrm{base}}$          | Baseline Model 의 NU 예측오차 가운데 $\mu$ 의 상대 예측오차로 생긴 성분                             | scalar | %p                | 없음                                    |
+| $e_{\sigma,\mathrm{base}}$       | Baseline Model 의 NU 예측오차 가운데 $\sigma$ 의 상대 예측오차로 생긴 성분                          | scalar | %p                | 없음                                    |
 | $\mathrm{Var}(\cdot)$            | N 개 wafer 의 값으로 구한 분산                                                                      | scalar | 인자 단위의 제곱  | $\mathrm{Var}(e_{\mathrm{base}}) \gt 0$ |
 | $\mathrm{Cov}(\cdot, \cdot)$     | N 개 wafer 의 값으로 구한 공분산                                                                    | scalar | 두 인자 단위의 곱 | 없음                                    |
 | $V_\mu$                          | $\mathrm{Var}(e_{\mu,\mathrm{base}})$                                                               | scalar | %p²               | 없음                                    |
