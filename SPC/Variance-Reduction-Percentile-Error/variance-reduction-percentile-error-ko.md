@@ -1,13 +1,13 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 16 | Created: 2026-12-17 | Updated: 2026-12-17 09:32 CST
+Version 17 | Created: 2026-12-17 | Updated: 2026-12-17 11:17 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
 - [3. Notations and Assumptions](#3-notations-and-assumptions)
 - [4. Definitions](#4-definitions)
 - [5. Practical Interpretation](#5-practical-interpretation)
-    - [5.1. Predicted Thickness Variance Reduction](#51-predicted-thickness-variance-reduction)
-    - [5.2. NU Prediction Error Variance Reduction](#52-nu-prediction-error-variance-reduction)
+    - [5.1. Within-Wafer Variance Reduction](#51-within-wafer-variance-reduction)
+    - [5.2. Between-Wafer Variance Reduction](#52-between-wafer-variance-reduction)
 - [6. Worked Example](#6-worked-example)
     - [6.1. Two Variance Reduction Targets](#61-two-variance-reduction-targets)
     - [6.2. P95 Relation](#62-p95-relation)
@@ -28,12 +28,12 @@ Version 16 | Created: 2026-12-17 | Updated: 2026-12-17 09:32 CST
 
 **Problem Statement**:
 
-- Proposed Model 이 Baseline Model 보다 분산을 줄인 비율 (variance reduction ratio, VRR) 로 NU (Non-Uniformity) 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
+- 반도체 wafer 의 NU (Non-Uniformity) 를 예측하는 Proposed Model 이 Baseline Model 보다 분산을 줄인 비율 (variance reduction ratio, VRR) 로, 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
 
 **Goal**:
 
 1. VRR 과 $P_q$ 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
-2. 분산 감소 대상을 wafer 안의 예측 두께와 wafer 사이의 NU 예측오차로 나누어 관계식을 각각 구한다.
+2. 분산 감소 대상을 within-wafer 분산인 예측 두께 분산과 between-wafer 분산인 NU 예측오차 분산의 두 가지로 나누어 관계식을 각각 구한다.
 
 **Non-Goal**:
 
@@ -46,8 +46,8 @@ Version 16 | Created: 2026-12-17 | Updated: 2026-12-17 09:32 CST
 
 1. NU 예측오차가 모든 wafer 에서 같은 배율로 줄면, NU 예측오차 분산의 VRR $r$ 과 $P_q$ 예측의 절대오차에서 구한 감소율 $r_{P_q}$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 성립한다.
     - 감소량은 $q$ 마다의 Baseline Model $P_q$ 예측의 절대오차에 비례하므로 $q$ 마다 다르다.
-2. 1 의 관계식은 wafer 사이의 NU 예측오차 분산을 줄일 때 성립하고, wafer 안의 예측 두께 분산을 줄일 때는 성립하지 않는다.
-    - Wafer 안의 예측 두께 분산을 줄이면 모든 wafer 의 NU 예측오차가 음의 방향으로 옮겨 가므로, Baseline Model 이 NU 를 과소예측한 wafer 에서는 예측의 절대오차가 커진다.
+2. 1 의 관계식은 between-wafer 분산인 NU 예측오차 분산을 줄일 때 성립하고, within-wafer 분산인 예측 두께 분산을 줄일 때는 성립하지 않는다.
+    - 예측 두께 분산을 줄이면 모든 wafer 의 NU 예측오차가 음의 방향으로 옮겨 가므로, Baseline Model 이 NU 를 과소예측한 wafer 에서는 예측의 절대오차가 커진다.
     - 예측 두께 분산의 VRR 과 Baseline Model 의 $P_q$ 만으로는 Proposed Model 의 $P_q$ 를 구할 수 없고, wafer 마다의 실측 NU 가 필요하다.
 
 ## 3. Notations and Assumptions
@@ -85,13 +85,13 @@ Table 1. Symbols
 ## 4. Definitions
 
 > **Definition: Predicted thickness VRR**<br>
-> 예측 두께 분산의 VRR $r_{\mathrm{thk}}$ 는 wafer 하나에서 Proposed Model 이 예측한 두께의 분산이 Baseline Model 이 예측한 두께의 분산보다 줄어든 비율이다.
+> 예측 두께 분산의 VRR $r_{\mathrm{thk}}$ 는 within-wafer 분산의 VRR 로, wafer 하나에서 Proposed Model 이 예측한 두께의 분산이 Baseline Model 이 예측한 두께의 분산보다 줄어든 비율이다.
 > ```math
 > r_{\mathrm{thk}} := 1 - \frac{\sigma^2_{\mathrm{pred,model}}}{\sigma^2_{\mathrm{pred,base}}} \hspace{19em} (1)
 > ```
 
 > **Definition: NU prediction error VRR**<br>
-> NU 예측오차 분산의 VRR $r$ 은 N 개 wafer 에서 Proposed Model 의 NU 예측오차 분산이 Baseline Model 의 NU 예측오차 분산보다 줄어든 비율이다.
+> NU 예측오차 분산의 VRR $r$ 은 between-wafer 분산의 VRR 로, N 개 wafer 에서 Proposed Model 의 NU 예측오차 분산이 Baseline Model 의 NU 예측오차 분산보다 줄어든 비율이다.
 > ```math
 > r := 1 - \frac{\mathrm{Var}(e_{\mathrm{model}})}{\mathrm{Var}(e_{\mathrm{base}})} \hspace{19em} (2)
 > ```
@@ -129,11 +129,13 @@ Table 1. Symbols
 > e_{\mathrm{model}} := NU_{\mathrm{pred,model}} - NU_{\mathrm{true}} \hspace{19em} (9)
 > ```
 
+NU 의 정의는 within-wafer 와 between-wafer 로 나뉘지 않는다. 식 (7) 의 NU 는 wafer 하나에서 구하고, between-wafer 분산은 N 개 wafer 의 NU 예측오차로 구한다.
+
 NU 예측오차가 양수이면 과대예측, 음수이면 과소예측이다. $\Delta E^q \lt 0$ 이면 $r_{P_q} \gt 0$ 이고, $P_q$ 예측의 절대오차가 줄어든 것이다.
 
 ## 5. Practical Interpretation
 
-### 5.1. Predicted Thickness Variance Reduction
+### 5.1. Within-Wafer Variance Reduction
 
 두 model 의 $\mu_{\mathrm{pred}}$ 가 같으면, 식 (1), (7) 에서 Proposed Model 의 예측 NU 는 아래이다 (유도는 [B.1](#b1-equation-10)).
 
@@ -163,7 +165,7 @@ E^q_{\mathrm{model}} = P_q\left( \left| \sqrt{1 - r_{\mathrm{thk}}}\, e_{\mathrm
 - 과대예측한 wafer ($e_{\mathrm{base}} \gt 0$) 에서는 옮겨 간 양이 $2 e_{\mathrm{base}}$ 보다 작으면 예측의 절대오차가 줄고, 크면 커진다.
 - 식 (13) 에 wafer 마다의 $NU_{\mathrm{true}}$ 가 들어 있으므로, $E^q_{\mathrm{base}}$ 와 $r_{\mathrm{thk}}$ 만으로는 $E^q_{\mathrm{model}}$ 을 구할 수 없다.
 
-### 5.2. NU Prediction Error Variance Reduction
+### 5.2. Between-Wafer Variance Reduction
 
 비례 축소에서는 식 (2) 에서 $c = \sqrt{1 - r}$ 이므로, Proposed Model 의 NU 예측오차는 아래이다 (유도는 [B.4](#b4-equation-14)).
 
@@ -222,26 +224,26 @@ Goal 2 의 두 분산 감소 대상을 N = 5 개 wafer 의 같은 값으로 계�
 
 Table 3. Five-wafer example with a VRR of 75%
 
-| Wafer | $NU_{\mathrm{true}}$ (%) | $NU_{\mathrm{pred,base}}$ (%) | $e_{\mathrm{base}}$ (%p) | $NU_{\mathrm{pred,model}}$ (%) | $e_{\mathrm{model}}$, thickness (%p) | $e_{\mathrm{model}}$, NU error (%p) |
-| :---: | :----------------------: | :---------------------------: | :----------------------: | :----------------------------: | :----------------------------------: | :---------------------------------: |
-| 1     | 2.0                      | 3.0                           | 1.0                      | 1.50                           | -0.50                                | 0.5                                 |
-| 2     | 3.0                      | 2.0                           | -1.0                     | 1.00                           | -2.00                                | -0.5                                |
-| 3     | 2.5                      | 3.5                           | 1.0                      | 1.75                           | -0.75                                | 0.5                                 |
-| 4     | 4.0                      | 3.0                           | -1.0                     | 1.50                           | -2.50                                | -0.5                                |
-| 5     | 3.5                      | 5.5                           | 2.0                      | 2.75                           | -0.75                                | 1.0                                 |
+| Wafer | $NU_{\mathrm{true}}$ (%) | $NU_{\mathrm{pred,base}}$ (%) | $e_{\mathrm{base}}$ (%p) | $NU_{\mathrm{pred,model}}$ (%) | $e_{\mathrm{model}}$, within-wafer (%p) | $e_{\mathrm{model}}$, between-wafer (%p) |
+| :---: | :----------------------: | :---------------------------: | :----------------------: | :----------------------------: | :-------------------------------------: | :--------------------------------------: |
+| 1     | 2.0                      | 3.0                           | 1.0                      | 1.50                           | -0.50                                   | 0.5                                      |
+| 2     | 3.0                      | 2.0                           | -1.0                     | 1.00                           | -2.00                                   | -0.5                                     |
+| 3     | 2.5                      | 3.5                           | 1.0                      | 1.75                           | -0.75                                   | 0.5                                      |
+| 4     | 4.0                      | 3.0                           | -1.0                     | 1.50                           | -2.50                                   | -0.5                                     |
+| 5     | 3.5                      | 5.5                           | 2.0                      | 2.75                           | -0.75                                   | 1.0                                      |
 
 - $e_{\mathrm{base}}$ 는 식 (8) 로 구한다. $|e_{\mathrm{base}}|$ 를 오름차순으로 놓으면 1, 1, 1, 1, 2 이고, P90 의 위치는 $0.9 \times (5 - 1) = 3.6$ 이므로 $E_{\mathrm{base}}^{90} = 1 + 0.6 \times (2 - 1) = 1.6\%p$ 이다.
-- 예측 두께 분산을 줄인 경우 ($r_{\mathrm{thk}} = 75\%$): $NU_{\mathrm{pred,model}}$ 은 식 (10) 의 $0.5\, NU_{\mathrm{pred,base}}$ 이고, thickness 열의 $e_{\mathrm{model}}$ 은 식 (9) 로 구한다. 절댓값을 오름차순으로 놓으면 0.5, 0.75, 0.75, 2.0, 2.5 이므로 $E_{\mathrm{model}}^{90} = 2.0 + 0.6 \times (2.5 - 2.0) = 2.3\%p$ 이다.
-- NU 예측오차 분산을 줄인 경우 ($r = 75\%$, 비례 축소): NU error 열의 $e_{\mathrm{model}}$ 은 식 (14) 의 $0.5\, e_{\mathrm{base}}$ 이며, 그 분산은 $e_{\mathrm{base}}$ 분산의 0.25 배여서 식 (2) 의 $r = 75\%$ 와 맞는다. 절댓값은 0.5, 0.5, 0.5, 0.5, 1.0 이므로 $E_{\mathrm{model}}^{90} = 0.5 + 0.6 \times (1.0 - 0.5) = 0.8\%p$ 이고, 식 (15) 의 $0.5 \times 1.6$ 과 같다.
+- Within-wafer 분산인 예측 두께 분산을 줄인 경우 ($r_{\mathrm{thk}} = 75\%$): $NU_{\mathrm{pred,model}}$ 은 식 (10) 의 $0.5\, NU_{\mathrm{pred,base}}$ 이고, within-wafer 열의 $e_{\mathrm{model}}$ 은 식 (9) 로 구한다. 절댓값을 오름차순으로 놓으면 0.5, 0.75, 0.75, 2.0, 2.5 이므로 $E_{\mathrm{model}}^{90} = 2.0 + 0.6 \times (2.5 - 2.0) = 2.3\%p$ 이다.
+- Between-wafer 분산인 NU 예측오차 분산을 줄인 경우 ($r = 75\%$, 비례 축소): between-wafer 열의 $e_{\mathrm{model}}$ 은 식 (14) 의 $0.5\, e_{\mathrm{base}}$ 이며, 그 분산은 $e_{\mathrm{base}}$ 분산의 0.25 배여서 식 (2) 의 $r = 75\%$ 와 맞는다. 절댓값은 0.5, 0.5, 0.5, 0.5, 1.0 이므로 $E_{\mathrm{model}}^{90} = 0.5 + 0.6 \times (1.0 - 0.5) = 0.8\%p$ 이고, 식 (15) 의 $0.5 \times 1.6$ 과 같다.
 
 두 경우의 P90 을 식 (5), (6) 으로 견주면 아래 Table 4 이다.
 
 Table 4. P90 under the two variance reduction targets
 
-| Target                       | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ |
-| :--------------------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: |
-| Predicted thickness variance | 1.6                           | 2.3                            | 0.7                  | -43.75%      |
-| NU prediction error variance | 1.6                           | 0.8                            | -0.8                 | 50.00%       |
+| Target                             | $E_{\mathrm{base}}^{90}$ (%p) | $E_{\mathrm{model}}^{90}$ (%p) | $\Delta E^{90}$ (%p) | $r_{P_{90}}$ |
+| :--------------------------------: | :---------------------------: | :----------------------------: | :------------------: | :----------: |
+| Within-wafer: predicted thickness  | 1.6                           | 2.3                            | 0.7                  | -43.75%      |
+| Between-wafer: NU prediction error | 1.6                           | 0.8                            | -0.8                 | 50.00%       |
 
 예측 두께 분산을 줄인 경우에는 과소예측한 wafer 2, 4 에서 예측의 절대오차가 1.0 에서 2.0, 2.5 로 커져 P90 이 43.75% 커진다. NU 예측오차 분산을 줄인 경우의 감소율 50.00% 는 식 (17) 의 $1 - \sqrt{1 - 0.75}$ 와 같다.
 
@@ -277,12 +279,13 @@ Proposed Model 의 성능을 VRR 로 보고할 때 두 분산 감소 대상을 �
 
 Table 6. Comparison of the two variance reduction targets
 
-| Item                                    | Predicted thickness variance | NU prediction error variance |
-| :-------------------------------------: | :--------------------------: | :--------------------------: |
-| Variance target                         | wafer 안의 예측 두께         | wafer 사이의 NU 예측오차     |
-| Guaranteed $P_q$ reduction              | 없음                         | 비례 축소에서 있음           |
-| Model $P_q$ from Baseline $P_q$ and VRR | 불가능                       | 비례 축소에서 가능           |
-| $r_{P_q}$ across $q$                    | $q$ 마다 다를 수 있음        | 비례 축소에서 같음           |
+| Item                                    | Within-wafer variance  | Between-wafer variance |
+| :-------------------------------------: | :--------------------: | :--------------------: |
+| Variance target                         | 예측 두께              | NU 예측오차            |
+| Values in one variance                  | wafer 하나의 측정 위치 | N 개 wafer             |
+| Guaranteed $P_q$ reduction              | 없음                   | 비례 축소에서 있음     |
+| Model $P_q$ from Baseline $P_q$ and VRR | 불가능                 | 비례 축소에서 가능     |
+| $r_{P_q}$ across $q$                    | $q$ 마다 다를 수 있음  | 비례 축소에서 같음     |
 
 ### 7.2. Required VRR for a Target Reduction
 
@@ -303,10 +306,12 @@ $P_q$ 예측의 절대오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0
 - **absolute error**: 예측의 절대오차. 예측값에서 실측값을 뺀 값의 절댓값.
 - **APC**: advanced process control. 공정 data 로 다음 공정의 조건을 조정하는 제어.
 - **Baseline Model**: 견주는 기준인 기존 예측 model.
+- **between-wafer variance**: N 개 wafer 에서 wafer 마다 하나씩 구한 값의 분산. 이 문서에서는 NU 예측오차의 분산이다.
 - **NU**: Non-Uniformity. Wafer 하나에서 두께의 표준편차를 평균으로 나눈 백분율.
 - **percentile**: N 개 값을 오름차순으로 놓고 0 부터 센 위치 $(q/100)(N - 1)$ 에서 이웃한 두 값을 선형 보간한 값.
 - **Proposed Model**: Baseline Model 과 견주는 새 예측 model.
 - **VRR**: variance reduction ratio. 줄인 뒤의 분산을 줄이기 전의 분산으로 나눈 값을 1 에서 뺀 값.
+- **within-wafer variance**: wafer 하나의 측정 위치마다 구한 값의 분산. 이 문서에서는 예측 두께의 분산이다.
 
 특수 기호는 아래처럼 읽는다.
 
