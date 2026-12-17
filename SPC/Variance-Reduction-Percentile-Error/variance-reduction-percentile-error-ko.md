@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 38 | Created: 2026-12-17 | Updated: 2026-12-17 14:21 CST
+Version 39 | Created: 2026-12-17 | Updated: 2026-12-17 14:27 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -304,7 +304,7 @@ Table 3. Five-wafer example of the Baseline Model
 
 세 경우 모두 개선하는 성분의 VRR 이 75% 인 경우 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. Between-wafer 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이고, within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5\, \delta_{\sigma,\mathrm{base}}$, $\delta_{\mu,\mathrm{model}} = \delta_{\mu,\mathrm{base}}$ 이며, 둘 다 개선하면 두 예측 상대오차가 모두 0.5 배이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
 
-Table 4. Proposed Model NU prediction error in the three cases (%p)
+Table 4. Proposed Model NU prediction error $e_{\mathrm{model}}$ in the three cases (%p)
 
 | Wafer | Between-wafer only ($r_\mu = 75\%$) | Within-wafer only ($r_\sigma = 75\%$) | Both ($r = 75\%$) |
 | :---: | :---------------------------------: | :-----------------------------------: | :---------------: |
