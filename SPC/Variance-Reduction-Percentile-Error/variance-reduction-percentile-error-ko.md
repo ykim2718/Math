@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 23 | Created: 2026-12-17 | Updated: 2026-12-17 12:28 CST
+Version 24 | Created: 2026-12-17 | Updated: 2026-12-17 12:31 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -58,41 +58,41 @@ Version 23 | Created: 2026-12-17 | Updated: 2026-12-17 12:28 CST
 
 Table 1. Symbols
 
-| Symbol                           | Meaning                                                                                             | Shape  | Assumption                              |
-| :------------------------------: | :-------------------------------------------------------------------------------------------------: | :----: | :-------------------------------------: |
-| $N$                              | wafer 의 개수                                                                                       | scalar | $N \ge 2$                               |
-| $\mu$                            | wafer 하나에서 두께의 평균                                                                          | scalar | $\mu \gt 0$                             |
-| $\sigma$                         | wafer 하나에서 두께의 표준편차                                                                      | scalar | $\sigma \ge 0$                          |
-| $\mu_{\mathrm{true}}$            | 실측 두께로 구한 $\mu$                                                                              | scalar | $\mu_{\mathrm{true}} \gt 0$             |
-| $\sigma_{\mathrm{true}}$         | 실측 두께로 구한 $\sigma$                                                                           | scalar | $\sigma_{\mathrm{true}} \gt 0$          |
-| $\mu_{\mathrm{pred,base}}$       | Baseline Model 의 예측 두께로 구한 $\mu$                                                            | scalar | $\mu_{\mathrm{pred,base}} \gt 0$        |
-| $\mu_{\mathrm{pred,model}}$      | Proposed Model 의 예측 두께로 구한 $\mu$                                                            | scalar | $\mu_{\mathrm{pred,model}} \gt 0$       |
-| $\sigma_{\mathrm{pred,base}}$    | Baseline Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | $\sigma_{\mathrm{pred,base}} \ge 0$     |
-| $\sigma_{\mathrm{pred,model}}$   | Proposed Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | $\sigma_{\mathrm{pred,model}} \ge 0$    |
-| $NU$                             | wafer 하나에서 두께의 Non-Uniformity (%)                                                            | scalar | 없음                                    |
-| $NU_{\mathrm{true}}$             | 실측 두께로 구한 $NU$                                                                               | scalar | 없음                                    |
-| $NU_{\mathrm{pred,base}}$        | Baseline Model 의 예측 두께로 구한 $NU$                                                             | scalar | 없음                                    |
-| $NU_{\mathrm{pred,model}}$       | Proposed Model 의 예측 두께로 구한 $NU$                                                             | scalar | 없음                                    |
-| $e_{\mathrm{base}}$              | wafer 하나에서 Baseline Model 의 NU 예측오차 (%p)                                                   | scalar | 없음                                    |
-| $e_{\mathrm{model}}$             | wafer 하나에서 Proposed Model 의 NU 예측오차 (%p)                                                   | scalar | 없음                                    |
-| $\delta_{\mu,\mathrm{base}}$     | wafer 하나에서 Baseline Model 의 $\mu$ 예측 상대오차                                                | scalar | 없음                                    |
-| $\delta_{\mu,\mathrm{model}}$    | wafer 하나에서 Proposed Model 의 $\mu$ 예측 상대오차                                                | scalar | 없음                                    |
-| $\delta_{\sigma,\mathrm{base}}$  | wafer 하나에서 Baseline Model 의 $\sigma$ 예측 상대오차                                             | scalar | 없음                                    |
-| $\delta_{\sigma,\mathrm{model}}$ | wafer 하나에서 Proposed Model 의 $\sigma$ 예측 상대오차                                             | scalar | 없음                                    |
-| $e_{\mu,\mathrm{base}}$          | Baseline Model 의 NU 예측오차 가운데 $\mu$ 의 상대 예측오차로 생긴 성분 (%p)                        | scalar | 없음                                    |
-| $e_{\sigma,\mathrm{base}}$       | Baseline Model 의 NU 예측오차 가운데 $\sigma$ 의 상대 예측오차로 생긴 성분 (%p)                     | scalar | 없음                                    |
-| $\mathrm{Var}(\cdot)$            | N 개 wafer 의 값으로 구한 분산                                                                      | scalar | $\mathrm{Var}(e_{\mathrm{base}}) \gt 0$ |
-| $\mathrm{Cov}(\cdot, \cdot)$     | N 개 wafer 의 값으로 구한 공분산                                                                    | scalar | 없음                                    |
-| $V_\mu$                          | $\mathrm{Var}(e_{\mu,\mathrm{base}})$                                                               | scalar | 없음                                    |
-| $V_\sigma$                       | $\mathrm{Var}(e_{\sigma,\mathrm{base}})$                                                            | scalar | 없음                                    |
-| $C_{\sigma\mu}$                  | $\mathrm{Cov}(e_{\sigma,\mathrm{base}}, e_{\mu,\mathrm{base}})$                                     | scalar | 없음                                    |
-| $c_\mu$                          | 성분별 비례 축소에서 $\delta_{\mu,\mathrm{model}}$ 을 $\delta_{\mu,\mathrm{base}}$ 로 나눈 값       | scalar | $c_\mu \ge 0$                           |
-| $c_\sigma$                       | 성분별 비례 축소에서 $\delta_{\sigma,\mathrm{model}}$ 을 $\delta_{\sigma,\mathrm{base}}$ 로 나눈 값 | scalar | $c_\sigma \ge 0$                        |
-| $r$                              | $r_\mu = r_\sigma$ 일 때 두 VRR 의 공통값                                                           | scalar | 없음                                    |
-| $q$                              | percentile 수준 (P90 이면 90)                                                                       | scalar | $0 \le q \le 100$                       |
-| $P_q(\cdot)$                     | N 개 값을 오름차순으로 놓고 0 부터 센 위치 $(q/100)(N - 1)$ 에서 이웃한 두 값을 선형 보간한 값      | scalar | 없음                                    |
+| Symbol                           | Meaning                                                                                             | Shape  | Unit              | Assumption                              |
+| :------------------------------: | :-------------------------------------------------------------------------------------------------: | :----: | :---------------: | :-------------------------------------: |
+| $N$                              | wafer 의 개수                                                                                       | scalar | -                 | $N \ge 2$                               |
+| $\mu$                            | wafer 하나에서 두께의 평균                                                                          | scalar | nm                | $\mu \gt 0$                             |
+| $\sigma$                         | wafer 하나에서 두께의 표준편차                                                                      | scalar | nm                | $\sigma \ge 0$                          |
+| $\mu_{\mathrm{true}}$            | 실측 두께로 구한 $\mu$                                                                              | scalar | nm                | $\mu_{\mathrm{true}} \gt 0$             |
+| $\sigma_{\mathrm{true}}$         | 실측 두께로 구한 $\sigma$                                                                           | scalar | nm                | $\sigma_{\mathrm{true}} \gt 0$          |
+| $\mu_{\mathrm{pred,base}}$       | Baseline Model 의 예측 두께로 구한 $\mu$                                                            | scalar | nm                | $\mu_{\mathrm{pred,base}} \gt 0$        |
+| $\mu_{\mathrm{pred,model}}$      | Proposed Model 의 예측 두께로 구한 $\mu$                                                            | scalar | nm                | $\mu_{\mathrm{pred,model}} \gt 0$       |
+| $\sigma_{\mathrm{pred,base}}$    | Baseline Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | nm                | $\sigma_{\mathrm{pred,base}} \ge 0$     |
+| $\sigma_{\mathrm{pred,model}}$   | Proposed Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | nm                | $\sigma_{\mathrm{pred,model}} \ge 0$    |
+| $NU$                             | wafer 하나에서 두께의 Non-Uniformity (%)                                                            | scalar | %                 | 없음                                    |
+| $NU_{\mathrm{true}}$             | 실측 두께로 구한 $NU$                                                                               | scalar | %                 | 없음                                    |
+| $NU_{\mathrm{pred,base}}$        | Baseline Model 의 예측 두께로 구한 $NU$                                                             | scalar | %                 | 없음                                    |
+| $NU_{\mathrm{pred,model}}$       | Proposed Model 의 예측 두께로 구한 $NU$                                                             | scalar | %                 | 없음                                    |
+| $e_{\mathrm{base}}$              | wafer 하나에서 Baseline Model 의 NU 예측오차 (%p)                                                   | scalar | %p                | 없음                                    |
+| $e_{\mathrm{model}}$             | wafer 하나에서 Proposed Model 의 NU 예측오차 (%p)                                                   | scalar | %p                | 없음                                    |
+| $\delta_{\mu,\mathrm{base}}$     | wafer 하나에서 Baseline Model 의 $\mu$ 예측 상대오차                                                | scalar | -                 | 없음                                    |
+| $\delta_{\mu,\mathrm{model}}$    | wafer 하나에서 Proposed Model 의 $\mu$ 예측 상대오차                                                | scalar | -                 | 없음                                    |
+| $\delta_{\sigma,\mathrm{base}}$  | wafer 하나에서 Baseline Model 의 $\sigma$ 예측 상대오차                                             | scalar | -                 | 없음                                    |
+| $\delta_{\sigma,\mathrm{model}}$ | wafer 하나에서 Proposed Model 의 $\sigma$ 예측 상대오차                                             | scalar | -                 | 없음                                    |
+| $e_{\mu,\mathrm{base}}$          | Baseline Model 의 NU 예측오차 가운데 $\mu$ 의 상대 예측오차로 생긴 성분 (%p)                        | scalar | %p                | 없음                                    |
+| $e_{\sigma,\mathrm{base}}$       | Baseline Model 의 NU 예측오차 가운데 $\sigma$ 의 상대 예측오차로 생긴 성분 (%p)                     | scalar | %p                | 없음                                    |
+| $\mathrm{Var}(\cdot)$            | N 개 wafer 의 값으로 구한 분산                                                                      | scalar | 인자 단위의 제곱  | $\mathrm{Var}(e_{\mathrm{base}}) \gt 0$ |
+| $\mathrm{Cov}(\cdot, \cdot)$     | N 개 wafer 의 값으로 구한 공분산                                                                    | scalar | 두 인자 단위의 곱 | 없음                                    |
+| $V_\mu$                          | $\mathrm{Var}(e_{\mu,\mathrm{base}})$                                                               | scalar | %p²               | 없음                                    |
+| $V_\sigma$                       | $\mathrm{Var}(e_{\sigma,\mathrm{base}})$                                                            | scalar | %p²               | 없음                                    |
+| $C_{\sigma\mu}$                  | $\mathrm{Cov}(e_{\sigma,\mathrm{base}}, e_{\mu,\mathrm{base}})$                                     | scalar | %p²               | 없음                                    |
+| $c_\mu$                          | 성분별 비례 축소에서 $\delta_{\mu,\mathrm{model}}$ 을 $\delta_{\mu,\mathrm{base}}$ 로 나눈 값       | scalar | -                 | $c_\mu \ge 0$                           |
+| $c_\sigma$                       | 성분별 비례 축소에서 $\delta_{\sigma,\mathrm{model}}$ 을 $\delta_{\sigma,\mathrm{base}}$ 로 나눈 값 | scalar | -                 | $c_\sigma \ge 0$                        |
+| $r$                              | $r_\mu = r_\sigma$ 일 때 두 VRR 의 공통값                                                           | scalar | -                 | 없음                                    |
+| $q$                              | percentile 수준 (P90 이면 90)                                                                       | scalar | -                 | $0 \le q \le 100$                       |
+| $P_q(\cdot)$                     | N 개 값을 오름차순으로 놓고 0 부터 센 위치 $(q/100)(N - 1)$ 에서 이웃한 두 값을 선형 보간한 값      | scalar | 인자의 단위       | 없음                                    |
 
-아래첨자 pred 는 예측값, true 는 실측값을 뜻하므로 hat 을 붙이지 않는다. 이 문서에 hat 을 붙인 기호는 없다. 아래첨자 base 는 Baseline Model, model 은 Proposed Model 을 뜻한다. 아래첨자 base 와 model 을 뗀 $e$, $\delta_\mu$, $\delta_\sigma$, $NU_{\mathrm{pred}}$, $\mu_{\mathrm{pred}}$, $\sigma_{\mathrm{pred}}$ 는 두 model 에 모두 성립하는 식에 쓴다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
+아래첨자 pred 는 예측값, true 는 실측값을 뜻하므로 hat 을 붙이지 않는다. 이 문서에 hat 을 붙인 기호는 없다. 아래첨자 base 는 Baseline Model, model 은 Proposed Model 을 뜻한다. 아래첨자 base 와 model 을 뗀 $e$, $\delta_\mu$, $\delta_\sigma$, $NU_{\mathrm{pred}}$, $\mu_{\mathrm{pred}}$, $\sigma_{\mathrm{pred}}$ 는 두 model 에 모두 성립하는 식에 쓴다. Unit 열의 - 는 단위가 없는 값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
 문서의 식은 아래 가정에서 성립한다.
 
