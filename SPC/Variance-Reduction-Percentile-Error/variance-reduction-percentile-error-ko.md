@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 37 | Created: 2026-12-17 | Updated: 2026-12-17 14:14 CST
+Version 38 | Created: 2026-12-17 | Updated: 2026-12-17 14:21 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -302,7 +302,7 @@ Table 3. Five-wafer example of the Baseline Model
 - Wafer 3 은 $\delta_{\mu,\mathrm{base}} = \delta_{\sigma,\mathrm{base}}$ 여서 두 성분이 상쇄되어 $e_{\mathrm{base}} = 0$ 인 wafer 이다.
 - $|e_{\mathrm{base}}|$ 를 오름차순으로 놓으면 0.0000, 0.3265, 0.4490, 0.6471, 1.0500 이고, P90 의 위치는 $0.9 \times (5 - 1) = 3.6$ 이므로 $E_{\mathrm{base}}^{90} = 0.6471 + 0.6 \times (1.0500 - 0.6471) = 0.8888\%p$ 이다.
 
-세 경우 모두 개선하는 성분의 VRR 을 75% 로 두어 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. Between-wafer 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이고, within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5\, \delta_{\sigma,\mathrm{base}}$, $\delta_{\mu,\mathrm{model}} = \delta_{\mu,\mathrm{base}}$ 이며, 둘 다 개선하면 두 예측 상대오차가 모두 0.5 배이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
+세 경우 모두 개선하는 성분의 VRR 이 75% 인 경우 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. Between-wafer 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이고, within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5\, \delta_{\sigma,\mathrm{base}}$, $\delta_{\mu,\mathrm{model}} = \delta_{\mu,\mathrm{base}}$ 이며, 둘 다 개선하면 두 예측 상대오차가 모두 0.5 배이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
 
 Table 4. Proposed Model NU prediction error in the three cases (%p)
 
