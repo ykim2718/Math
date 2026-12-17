@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 15 | Created: 2026-12-17 | Updated: 2026-12-17 09:30 CST
+Version 16 | Created: 2026-12-17 | Updated: 2026-12-17 09:32 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -56,7 +56,7 @@ Table 1. Symbols
 
 | Symbol                         | Meaning                                                                                        | Shape  | Assumption                              |
 | :----------------------------: | :--------------------------------------------------------------------------------------------: | :----: | :-------------------------------------: |
-| $N$                            | wafer 의 개수                                                                                  | scalar | $N \ge 1$                               |
+| $N$                            | wafer 의 개수                                                                                  | scalar | $N \ge 2$                               |
 | $\mu$                          | wafer 하나에서 두께의 평균                                                                     | scalar | $\mu \gt 0$                             |
 | $\sigma$                       | wafer 하나에서 두께의 표준편차                                                                 | scalar | $\sigma \ge 0$                          |
 | $\mu_{\mathrm{pred}}$          | wafer 하나에서 예측 두께의 평균                                                                | scalar | $\mu_{\mathrm{pred}} \gt 0$             |
@@ -100,7 +100,7 @@ Table 1. Symbols
 > 예측의 절대오차는 wafer 하나에서 NU 예측오차의 절댓값 $\left| e_{\mathrm{base}} \right|$, $\left| e_{\mathrm{model}} \right|$ 이다.
 
 > **Definition: Percentile absolute error**<br>
-> $P_q$ 예측의 절대오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 의 NU 예측오차 절댓값으로 구한 $q$ 번째 percentile 이다.
+> $P_q$ 예측의 절대오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 에서 예측의 절대오차를 모아 구한 $q$ 번째 percentile 이다.
 > ```math
 > E^q_{\mathrm{base}} := P_q\left( \left| e_{\mathrm{base}} \right| \right) \hspace{19em} (3)
 > ```
@@ -109,7 +109,7 @@ Table 1. Symbols
 > ```
 
 > **Definition: Percentile error reduction**<br>
-> $P_q$ 예측의 절대오차에서 구한 변화량 $\Delta E^q$ 는 $E^q_{\mathrm{model}}$ 에서 $E^q_{\mathrm{base}}$ 를 뺀 값이고, 감소율 $r_{P_q}$ 는 $E^q_{\mathrm{model}}$ 이 $E^q_{\mathrm{base}}$ 보다 줄어든 비율이다.
+> $P_q$ 예측의 절대오차에서 구한 변화량 $\Delta E^q$ 는 $E^q_{\mathrm{model}}$ 에서 $E^q_{\mathrm{base}}$ 를 뺀 값이고, $\Delta E^q \lt 0$ 일 때 $-\Delta E^q$ 를 감소량이라 한다. 감소율 $r_{P_q}$ 는 $E^q_{\mathrm{model}}$ 이 $E^q_{\mathrm{base}}$ 보다 줄어든 비율이다.
 > ```math
 > \Delta E^q := E^q_{\mathrm{model}} - E^q_{\mathrm{base}} \hspace{19em} (5)
 > ```
@@ -212,7 +212,7 @@ Table 2. Percentile error reduction for a given variance reduction
 | 80% | 55.28%    | 0.4472                                       |
 | 90% | 68.38%    | 0.3162                                       |
 
-$r_{P_q}$ 열은 모든 $q$ 에 쓰인다. 분산을 50% 줄이면 $P_q$ 예측의 절대오차는 29.29% 줄고, $P_q$ 예측의 절대오차를 50% 줄이려면 분산을 75% 줄여야 한다.
+분산을 50% 줄이면 $P_q$ 예측의 절대오차는 29.29% 줄고, $P_q$ 예측의 절대오차를 50% 줄이려면 분산을 75% 줄여야 한다.
 
 ## 6. Worked Example
 
@@ -293,7 +293,7 @@ $P_q$ 예측의 절대오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0
 비례 축소가 성립하지 않으면 식 (14) 부터 식 (18) 까지가 성립하지 않는다.
 
 - Proposed Model 이 모든 wafer 의 NU 예측오차에 같은 값을 더하면 (bias 이동), $\mathrm{Var}(e_{\mathrm{model}}) = \mathrm{Var}(e_{\mathrm{base}})$ 여서 $r = 0$ 이지만 $E^q_{\mathrm{model}}$ 은 달라진다. Table 3 의 $e_{\mathrm{base}}$ 에 모두 0.5 를 더하면 $E_{\mathrm{model}}^{90}$ 은 2.1%p 로, $E_{\mathrm{base}}^{90}$ 의 1.6%p 보다 크다.
-- 예측의 절대오차가 큰 wafer 와 작은 wafer 의 예측오차가 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라질 수 있다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (4) 대로 직접 계산한다.
+- 예측의 절대오차가 큰 wafer 와 작은 wafer 의 NU 예측오차가 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라질 수 있다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (4) 대로 직접 계산한다.
 
 ---
 
@@ -304,7 +304,7 @@ $P_q$ 예측의 절대오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0
 - **APC**: advanced process control. 공정 data 로 다음 공정의 조건을 조정하는 제어.
 - **Baseline Model**: 견주는 기준인 기존 예측 model.
 - **NU**: Non-Uniformity. Wafer 하나에서 두께의 표준편차를 평균으로 나눈 백분율.
-- **percentile**: N 개 값을 오름차순으로 놓았을 때 그 값 이하인 값의 비율이 $q$% 가 되는 값.
+- **percentile**: N 개 값을 오름차순으로 놓고 0 부터 센 위치 $(q/100)(N - 1)$ 에서 이웃한 두 값을 선형 보간한 값.
 - **Proposed Model**: Baseline Model 과 견주는 새 예측 model.
 - **VRR**: variance reduction ratio. 줄인 뒤의 분산을 줄이기 전의 분산으로 나눈 값을 1 에서 뺀 값.
 
