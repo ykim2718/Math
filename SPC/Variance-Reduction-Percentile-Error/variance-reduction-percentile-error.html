@@ -27,13 +27,13 @@
   <div id="chart"></div>
   <div class="row"><b>Variance Reduction Ratio r</b><b id="rText"></b></div>
   <input id="rSlider" type="range" min="0" max="100" step="1">
-  <div class="row"><b>Baseline P95 Absolute Error (x axis)</b><b id="eText"></b></div>
+  <div class="row"><b>Baseline P95 NU Prediction Absolute Error (x axis)</b><b id="eText"></b></div>
   <input id="eSlider" type="range" min="0.01" max="5" step="0.01">
   <div class="stats">
     <div>Baseline P95<span id="baseText"></span></div>
     <div>Model P95<span id="modelText"></span></div>
-    <div>P95 Error Reduction<span id="deltaText"></span></div>
-    <div>P95 Error Reduction Ratio<span id="ratioText"></span></div>
+    <div>P95 NU Prediction Error Reduction<span id="deltaText"></span></div>
+    <div>P95 NU Prediction Error Reduction Ratio<span id="ratioText"></span></div>
   </div>
   <button id="reset">Reset to r = 50 %, Baseline P95 = 2.62 %p</button>
 </div>
@@ -64,8 +64,8 @@ function draw() {
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 50 },
                    legend: { orientation: 'h', x: 0, y: 1.08 },
-                   xaxis: { title: 'Baseline P95 Error (%p)', range: [0, AXIS_MAX], gridcolor: '#444', zeroline: false },
-                   yaxis: { title: 'Model P95 Error (%p)', range: [0, AXIS_MAX], gridcolor: '#444', zeroline: false } };
+                   xaxis: { title: 'Baseline P95 NU Prediction Error (%p)', range: [0, AXIS_MAX], gridcolor: '#444', zeroline: false },
+                   yaxis: { title: 'Model P95 NU Prediction Error (%p)', range: [0, AXIS_MAX], gridcolor: '#444', zeroline: false } };
   Plotly.react('chart', [identity, model, guides, drop, points], layout, { responsive: true });
   document.getElementById('rText').textContent = (r * 100).toFixed(0) + ' %';
   document.getElementById('eText').textContent = e.toFixed(2) + ' %p';
