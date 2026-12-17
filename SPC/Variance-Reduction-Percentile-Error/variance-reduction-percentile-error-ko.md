@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 47 | Created: 2026-12-17 | Updated: 2026-12-17 16:05 CST
+Version 48 | Created: 2026-12-17 | Updated: 2026-12-17 16:11 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -38,8 +38,8 @@ Version 47 | Created: 2026-12-17 | Updated: 2026-12-17 16:05 CST
 
 **Goal**:
 
-1. Between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variation 의 특성인 위치별 두께 분산의 예측으로 나누어 관계식을 각각 구하고, 둘을 함께 개선한 경우의 관계식을 구한다.
-2. Goal 1 의 세 경우 (between-wafer 평균만 개선, within-wafer 분산만 개선, 둘 다 개선) 마다 VRR (variance reduction ratio) 과 $P_{q}$ NU 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
+1. Between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variation 의 특성인 위치별 두께 분산의 예측으로 나누어 관계식을 각각 구하고, wafer 평균 두께의 예측과 위치별 두께 분산의 예측을 함께 개선한 경우의 관계식을 구한다.
+2. Goal 1 의 세 경우 (between-wafer 평균만 개선, within-wafer 분산만 개선, between-wafer 평균과 within-wafer 분산을 함께 개선) 마다 VRR (variance reduction ratio) 과 $P_{q}$ NU 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
 
 **Non-Goal**:
 
@@ -51,7 +51,7 @@ Version 47 | Created: 2026-12-17 | Updated: 2026-12-17 16:05 CST
 
 1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분에서 평균이 만든 성분을 뺀 값이다.
     - 평균 예측과 within-wafer 분산 예측 가운데 한쪽만 개선하면 그 성분만 줄어, 두 성분이 서로 상쇄되던 wafer 에서는 NU 예측의 절대오차가 커질 수 있다.
-    - 둘을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 NU 예측의 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
+    - Between-wafer 평균과 within-wafer 분산을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 NU 예측의 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
 2. 두 특성의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
     - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면, within-wafer 분산 예측만 개선해도 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다.
     - Between-wafer 평균만 개선하면 $P_q$ NU 예측의 절대오차가 준다는 보장이 없다.
@@ -344,14 +344,14 @@ Within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5 \delta
 
 #### Both
 
-둘 다 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5 \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = 0.5 \delta_{\sigma,\mathrm{base}}$ 이다.
+Between-wafer 평균과 within-wafer 분산을 함께 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5 \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = 0.5 \delta_{\sigma,\mathrm{base}}$ 이다.
 
 - Wafer 3 에서 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남아, $e_{\mathrm{model}} = 0$ 이다.
 - $r_{P_{90}}$ 49.86% 와 $r_e$ 74.95% 는 식 (24) 의 50% 와 $r = 75\%$ 에 가깝다. 차이는 식 (15) 의 분모 $1 + \delta_\mu$ 를 1 로 둔 1차 근사에서 생긴다.
 
 ### 6.3. P95 Relation
 
-Goal 2 의 관계식을 $q = 95$, $r = 52\%$, $E_{\mathrm{base}}^{95} = 2.620\%p$ 에서 계산하면, 식 (22), (23), (24) 에서 아래 Table 6 이다.
+Between-wafer 평균과 within-wafer 분산을 함께 개선하여 두 VRR 이 $r_\mu = r_\sigma = r = 52\%$ 로 같은 경우, Goal 2 의 관계식을 $q = 95$, $E_{\mathrm{base}}^{95} = 2.620\%p$ 에서 계산하면 식 (22), (23), (24) 에서 아래 Table 6 이다.
 
 Table 6. Worked example for P95 ($E^{95}$, $\Delta E^{95}$, $r_{P_{95}}$)
 
