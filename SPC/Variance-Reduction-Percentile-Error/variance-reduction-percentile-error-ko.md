@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 46 | Created: 2026-12-17 | Updated: 2026-12-17 16:03 CST
+Version 47 | Created: 2026-12-17 | Updated: 2026-12-17 16:05 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -98,7 +98,7 @@ Table 1. Symbols
 
 - $r_\mu$ 와 $r_\sigma$ 는 0 이상 1 이하이다. 분산이 늘어 두 VRR 이 음수인 경우는 다루지 않는다. $r_e$ 는 두 VRR 과 두 성분의 분산, 공분산으로 정해지며 음수일 수 있다.
 - 모든 wafer 에서 $\left| \delta_{\mu,\mathrm{base}} \right| \ll 1$ 이고 $\left| \delta_{\mu,\mathrm{model}} \right| \ll 1$ 이다. 이 문서는 이 조건에서 쓰는 근사를 1차 근사라 부른다.
-- 모든 wafer 에서 $\delta_{\mu,\mathrm{model}} = c_\mu\, \delta_{\mu,\mathrm{base}}$ 이고 $\delta_{\sigma,\mathrm{model}} = c_\sigma\, \delta_{\sigma,\mathrm{base}}$ 이며, $c_\mu$ 와 $c_\sigma$ 가 wafer 마다 같다. 이 문서는 이 조건을 성분별 비례 축소라 부른다.
+- 모든 wafer 에서 $\delta_{\mu,\mathrm{model}} = c_\mu \delta_{\mu,\mathrm{base}}$ 이고 $\delta_{\sigma,\mathrm{model}} = c_\sigma \delta_{\sigma,\mathrm{base}}$ 이며, $c_\mu$ 와 $c_\sigma$ 가 wafer 마다 같다. 이 문서는 이 조건을 성분별 비례 축소라 부른다.
 - $\mathrm{Var}(\delta_{\mu,\mathrm{base}}) \gt 0$ 이고 $\mathrm{Var}(\delta_{\sigma,\mathrm{base}}) \gt 0$ 이다. 이 두 값이 VRR 의 분모이다.
 - Baseline Model 의 $|e_{\mathrm{base}}|$ 로 구한 $P_q$ 는 0 보다 크다. 이 값이 감소율의 분모이다.
 
@@ -219,7 +219,7 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \r
 
 - $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 같은 wafer 에서는, 빼는 값의 절댓값이 $2 \left| e_{\mathrm{base}} \right|$ 보다 작으면 NU 예측의 절대오차가 준다.
 - $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는 NU 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\mu,\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mathrm{base}}$ 가 $e_{\sigma,\mathrm{base}}$ 와 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
-- 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma}\, e_{\mathrm{base}}$ 이다.
+- 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이다.
 - 식 (13), (14) 에서 $\left| e_{\mu,\mathrm{base}} \right| / \left| e_{\sigma,\mathrm{base}} \right| = \left| \delta_{\mu,\mathrm{base}} \right| / \left| \delta_{\sigma,\mathrm{base}} \right|$ 이다. 예를 들어 $|\delta_{\mu,\mathrm{base}}|$ 가 1% 이고 $|\delta_{\sigma,\mathrm{base}}|$ 가 10% 에서 30% 이면 이 비는 1/10 에서 1/30 이다.
 
 ### 5.3. Combined Improvement
@@ -316,7 +316,7 @@ Table 4. Proposed Model NU prediction error $e_{\mathrm{model}}$ in the three ca
 | 4     | -0.3636                             | -0.1224                               | -0.1616           |
 | 5     | 1.0500                              | 0.5250                                | 0.5250            |
 
-아래에서 상쇄는 두 성분 $e_{\sigma,\mathrm{base}} = NU_{\mathrm{true}}\,\delta_{\sigma,\mathrm{base}}$ (식 (14)) 와 $e_{\mu,\mathrm{base}} = NU_{\mathrm{true}}\,\delta_{\mu,\mathrm{base}}$ (식 (13)) 를 빼서 그 차이가 줄어드는 일을 가리킨다.
+아래에서 상쇄는 두 성분 $e_{\sigma,\mathrm{base}} = NU_{\mathrm{true}} \delta_{\sigma,\mathrm{base}}$ (식 (14)) 와 $e_{\mu,\mathrm{base}} = NU_{\mathrm{true}} \delta_{\mu,\mathrm{base}}$ (식 (13)) 를 빼서 그 차이가 줄어드는 일을 가리킨다.
 
 세 경우의 P90 을 식 (6), (7) 로, NU 예측의 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
 
@@ -330,21 +330,21 @@ Table 5. P90 NU prediction absolute error $E^{90}$ and effective NU prediction V
 
 #### Between-Wafer Only
 
-Between-wafer 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이다.
+Between-wafer 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5 \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이다.
 
 - Wafer 3 에서 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0490%p 로 커진다.
 - $V_\mu$ 가 $V_\sigma$ 의 1.2% 여서 $r_{P_{90}}$ 이 1.05% 에 그친다.
 
 #### Within-Wafer Only
 
-Within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5\, \delta_{\sigma,\mathrm{base}}$, $\delta_{\mu,\mathrm{model}} = \delta_{\mu,\mathrm{base}}$ 이다.
+Within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5 \delta_{\sigma,\mathrm{base}}$, $\delta_{\mu,\mathrm{model}} = \delta_{\mu,\mathrm{base}}$ 이다.
 
 - Wafer 3 에서 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0481%p 로 커진다.
 - $r_{P_{90}}$ 48.68% 는 $1 - \sqrt{1 - 0.75} = 50\%$ 에 가깝다. 차이는 wafer 3 처럼 $e_{\mu,\mathrm{base}}$ 를 무시할 수 없는 wafer 에서 생긴다.
 
 #### Both
 
-둘 다 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = 0.5\, \delta_{\sigma,\mathrm{base}}$ 이다.
+둘 다 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5 \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = 0.5 \delta_{\sigma,\mathrm{base}}$ 이다.
 
 - Wafer 3 에서 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남아, $e_{\mathrm{model}} = 0$ 이다.
 - $r_{P_{90}}$ 49.86% 와 $r_e$ 74.95% 는 식 (24) 의 50% 와 $r = 75\%$ 에 가깝다. 차이는 식 (15) 의 분모 $1 + \delta_\mu$ 를 1 로 둔 1차 근사에서 생긴다.
@@ -464,7 +464,7 @@ e = NU_{\mathrm{true}}\, \frac{\delta_\sigma - \delta_\mu}{1 + \delta_\mu} \hspa
 \mathrm{Var}(\delta_{\mu,\mathrm{model}}) = c_\mu^2\, \mathrm{Var}(\delta_{\mu,\mathrm{base}}) \hspace{19em} (29)
 ```
 
-- 식 (29): 성분별 비례 축소의 $\delta_{\mu,\mathrm{model}} = c_\mu\, \delta_{\mu,\mathrm{base}}$ 에, 상수를 곱한 값의 분산은 그 상수의 제곱 배라는 분산의 성질을 쓴다.
+- 식 (29): 성분별 비례 축소의 $\delta_{\mu,\mathrm{model}} = c_\mu \delta_{\mu,\mathrm{base}}$ 에, 상수를 곱한 값의 분산은 그 상수의 제곱 배라는 분산의 성질을 쓴다.
 
 ```math
 c_\mu = \sqrt{1 - r_\mu} \hspace{19em} (30)
@@ -582,7 +582,7 @@ P_q\left( \left| e_{\mathrm{model}} \right| \right) = \sqrt{1 - r}\, P_q\left( \
 
 - 식 (42): 0 이상의 상수를 곱해도 N 개 값의 순서가 바뀌지 않고, 선형 보간은 이웃한 두 값의 가중 평균이므로 상수를 $P_q$ 밖으로 꺼낼 수 있다.
 
-식 (4), (5) 에서 식 (42) 의 양변은 $E^q_{\mathrm{model}}$ 과 $\sqrt{1 - r}\, E^q_{\mathrm{base}}$ 이므로 식 (22) 가 성립한다.
+식 (4), (5) 에서 식 (42) 의 양변은 $E^q_{\mathrm{model}}$ 과 $\sqrt{1 - r} E^q_{\mathrm{base}}$ 이므로 식 (22) 가 성립한다.
 
 ```math
 E^q_{\mathrm{model}} = \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
