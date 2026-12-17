@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 6 | Created: 2026-12-17 | Updated: 2026-12-17 08:18 CST
+Version 7 | Created: 2026-12-17 | Updated: 2026-12-17 08:22 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -28,7 +28,7 @@ Version 6 | Created: 2026-12-17 | Updated: 2026-12-17 08:18 CST
 
 **Problem Statement**:
 
-- Improved Model 이 Baseline Model 보다 분산을 줄인 비율 (variance reduction ratio, VRR) 로 NU 절대예측오차의 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
+- Improved Model 이 Baseline Model 보다 분산을 줄인 비율 (variance reduction ratio, VRR) 로 NU (Non-Uniformity) 절대예측오차의 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
 
 **Goal**:
 
@@ -46,9 +46,9 @@ Version 6 | Created: 2026-12-17 | Updated: 2026-12-17 08:18 CST
 
 1. NU 예측오차가 모든 wafer 에서 같은 배율로 줄면, NU 예측오차 분산의 VRR $r$ 과 $P_q$ 절대예측오차의 감소율 $r_{P_q}$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 성립한다.
     - 감소량은 $q$ 마다의 Baseline Model $P_q$ 절대예측오차에 비례하므로 $q$ 마다 다르다.
-2. Wafer 안의 예측 두께 분산을 줄이면 모든 wafer 의 NU 예측오차가 음의 방향으로 옮겨 가므로, Baseline Model 이 NU 를 과소예측한 wafer 에서는 절대예측오차가 커진다.
+2. 1 의 관계식은 wafer 사이의 NU 예측오차 분산을 줄일 때 성립하고, wafer 안의 예측 두께 분산을 줄일 때는 성립하지 않는다.
+    - Wafer 안의 예측 두께 분산을 줄이면 모든 wafer 의 NU 예측오차가 음의 방향으로 옮겨 가므로, Baseline Model 이 NU 를 과소예측한 wafer 에서는 절대예측오차가 커진다.
     - 예측 두께 분산의 VRR 과 Baseline Model 의 $P_q$ 만으로는 Improved Model 의 $P_q$ 를 구할 수 없고, wafer 마다의 실측 NU 가 필요하다.
-    - Wafer 사이의 NU 예측오차 분산을 줄이면, NU 예측오차가 모든 wafer 에서 같은 배율로 줄 때 1 의 관계식이 성립한다.
 
 ## 3. Notations and Assumptions
 
@@ -62,7 +62,7 @@ Table 1. Symbols
 | $\mu_{\mathrm{pred}}$          | wafer 하나에서 예측 두께의 평균                                                                | scalar | $\mu_{\mathrm{pred}} \gt 0$             |
 | $\sigma_{\mathrm{pred,base}}$  | wafer 하나에서 Baseline Model 이 예측한 두께의 표준편차                                        | scalar | $\sigma_{\mathrm{pred,base}} \gt 0$     |
 | $\sigma_{\mathrm{pred,model}}$ | wafer 하나에서 Improved Model 이 예측한 두께의 표준편차                                        | scalar | $\sigma_{\mathrm{pred,model}} \ge 0$    |
-| $NU$                           | wafer 하나에서 두께의 non-uniformity (%)                                                       | scalar | 없음                                    |
+| $NU$                           | wafer 하나에서 두께의 Non-Uniformity (%)                                                       | scalar | 없음                                    |
 | $NU_{\mathrm{true}}$           | 실측 두께로 구한 $NU$                                                                          | scalar | 없음                                    |
 | $NU_{\mathrm{pred,base}}$      | Baseline Model 의 예측 두께로 구한 $NU$                                                        | scalar | 없음                                    |
 | $NU_{\mathrm{pred,model}}$     | Improved Model 의 예측 두께로 구한 $NU$                                                        | scalar | 없음                                    |
@@ -255,8 +255,6 @@ Table 5. Worked example for P95
 | $\Delta E^{95}$           | -0.805%p |
 | $r_{P_{95}}$              | 30.72%   |
 
-감소율 30.72% 는 P90, P99 에서도 같지만, 감소량은 식 (16) 에 따라 $q$ 마다의 $E^q_{\mathrm{base}}$ 에 비례한다.
-
 식 (15), (17) 을 그리면 아래 Fig 1 이다.
 
 <img src="variance-reduction-percentile-error-ko_fig/variance-reduction-percentile-error.svg" width="800" style="max-width: 100%;" alt="Fig 1">
@@ -264,7 +262,7 @@ Table 5. Worked example for P95
 Fig 1. Percentile absolute prediction error under proportional error reduction
 
 - (a) 회색 점선은 $E^q_{\mathrm{model}} = E^q_{\mathrm{base}}$ 이고, 실선은 $r = 25\%$, $50\%$, $75\%$ 에서 식 (15) 의 기울기 $\sqrt{1 - r}$ 인 직선이다. 검은 점선과 두 점은 Table 5 의 값이며, 빨간 세로선의 길이가 감소량 $0.805\%p$ 이다.
-- (b) 식 (17) 의 $r_{P_q}$ 는 회색 점선 $r_{P_q} = r$ 보다 아래에 있고, $r = 50\%$ 에서 29.29%, $r = 75\%$ 에서 50.00% 이다.
+- (b) 식 (17) 의 $r_{P_q}$ 는 회색 점선 $r_{P_q} = r$ 보다 아래에 있고, 두 검은 점은 Table 2 의 $r = 50\%$, $75\%$ 행이다.
 - Fig 1 은 같은 folder 의 [src/variance_reduction_percentile_figure.py](src/variance_reduction_percentile_figure.py) 로 그린다. `python3 src/variance_reduction_percentile_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 - $r$ 과 $E_{\mathrm{base}}^{95}$ 를 바꾸며 $E_{\mathrm{model}}^{95}$ 과 감소량, 감소율을 보는 interactive chart 는 [variance-reduction-percentile-error.html](variance-reduction-percentile-error.html) 이며, [GitHub Pages](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 에서 연다.
 
@@ -283,8 +281,6 @@ Table 6. Comparison of the two variance reduction targets
 | Model $P_q$ from Baseline $P_q$ and VRR | 불가능                       | 비례 축소에서 가능           |
 | $r_{P_q}$ across $q$                    | $q$ 마다 다를 수 있음        | 비례 축소에서 같음           |
 
-예측 두께 분산의 VRR 로 Improved Model 의 $P_q$ 를 구하려면 식 (13) 대로 wafer 마다의 $NU_{\mathrm{true}}$ 와 $e_{\mathrm{base}}$ 가 필요하다.
-
 ### 7.2. Required VRR for a Target Reduction
 
 $P_q$ 절대예측오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0.30)^2 = 51\%$ 의 NU 예측오차 분산 감소가 필요하다. 이 값은 비례 축소에서만 성립한다.
@@ -294,7 +290,7 @@ $P_q$ 절대예측오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0.30)
 비례 축소가 성립하지 않으면 식 (14) 부터 식 (18) 까지가 성립하지 않는다.
 
 - Improved Model 이 모든 wafer 의 NU 예측오차에 같은 값을 더하면 (bias 이동), $\mathrm{Var}(e_{\mathrm{model}}) = \mathrm{Var}(e_{\mathrm{base}})$ 여서 $r = 0$ 이지만 $E^q_{\mathrm{model}}$ 은 달라진다. Table 3 의 $e_{\mathrm{base}}$ 에 모두 0.5 를 더하면 $E_{\mathrm{model}}^{90}$ 은 2.1%p 로, $E_{\mathrm{base}}^{90}$ 의 1.6%p 보다 크다.
-- 절대예측오차가 큰 wafer 와 작은 wafer 의 예측오차가 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라진다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (4) 대로 직접 계산한다.
+- 절대예측오차가 큰 wafer 와 작은 wafer 의 예측오차가 서로 다른 배율로 줄면 $r_{P_q}$ 가 $q$ 마다 달라질 수 있다. 이때는 P90, P95, P99 를 N 개 wafer 의 $|e_{\mathrm{model}}|$ 로 식 (4) 대로 직접 계산한다.
 
 ---
 
@@ -304,7 +300,7 @@ $P_q$ 절대예측오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0.30)
 - **APC**: advanced process control. 공정 data 로 다음 공정의 조건을 조정하는 제어.
 - **Baseline Model**: 견주는 기준인 기존 예측 model.
 - **Improved Model**: Baseline Model 과 견주는 새 예측 model.
-- **NU**: non-uniformity. Wafer 하나에서 두께의 표준편차를 평균으로 나눈 백분율.
+- **NU**: Non-Uniformity. Wafer 하나에서 두께의 표준편차를 평균으로 나눈 백분율.
 - **percentile**: N 개 값을 오름차순으로 놓았을 때 그 값 이하인 값의 비율이 $q$% 가 되는 값.
 - **VRR**: variance reduction ratio. Improved Model 의 분산이 Baseline Model 의 분산보다 줄어든 비율.
 
