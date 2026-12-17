@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 18 | Created: 2026-12-17 | Updated: 2026-12-17 11:59 CST
+Version 19 | Created: 2026-12-17 | Updated: 2026-12-17 12:11 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -9,6 +9,7 @@ Version 18 | Created: 2026-12-17 | Updated: 2026-12-17 11:59 CST
     - [5.1. Mean Prediction Accuracy](#51-mean-prediction-accuracy)
     - [5.2. Within-Wafer Variance Prediction Accuracy](#52-within-wafer-variance-prediction-accuracy)
     - [5.3. Combined Improvement](#53-combined-improvement)
+    - [5.4. Percentile Error Reduction](#54-percentile-error-reduction)
 - [6. Worked Example](#6-worked-example)
     - [6.1. Three Improvement Cases](#61-three-improvement-cases)
     - [6.2. P95 Relation](#62-p95-relation)
@@ -30,27 +31,28 @@ Version 18 | Created: 2026-12-17 | Updated: 2026-12-17 11:59 CST
 
 **Problem Statement**:
 
-- 반도체 wafer 의 NU (Non-Uniformity) 를 예측하는 Proposed Model 이 wafer 평균 두께와 within-wafer 분산의 예측 정확도를 Baseline Model 보다 개선한 정도를 분산을 줄인 비율 (variance reduction ratio, VRR) 로 나타낼 때, 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_q$) 이 얼마나 줄어드는지를 구하는 식이 없다.
+- 반도체 wafer 의 증착 박막 두께를 예측할때, wafer 의 위치별 두께를 예측한다.
+- 예측결과는 wafer 별 NU (Non-Uniformity)로 표현된다.
+- Proposed Model 이 Between-wafer 특성인 wafer 별 평균두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, 예측의 절대오차 (absolute error) 에서 구한 q 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계 식이 없다.
 
 **Goal**:
 
-1. VRR 과 $P_q$ 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
-2. 개선 대상을 between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variance 인 두께 분산의 예측으로 나누어 관계식을 각각 구하고, 둘을 함께 개선한 경우의 관계식을 구한다.
+1. Between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variation의 특성인 위치별 두께의 예측으로 나누어 관계식을 각각 구하고, 둘을 함께 개선한 경우의 관계식을 구한다.
+2. 두 특성의 VRR (variance reduction ratio) 과 $P_{q}$ 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. q 는 90, 95, 99 같은 임의의 percentile 수준이다.
 
 **Non-Goal**:
 
-- 예측 두께의 분산 자체를 줄이는 경우는 다루지 않는다.
 - VRR 을 APC (advanced process control) 지표로 고른 근거는 다루지 않는다. 그 근거는 [APC Performance Metrics](../APC%20Performance%20Metrics/apc-performance-metrics-ko.md) 에 있다.
 - Uniformity index 의 정의와 해석은 다루지 않는다. 그 내용은 [The Wafer Uniformity Index](../Uniformity/wafer-uniformity-index-ko.md) 에 있다.
 - Percentile 수준 $q$ 를 고르는 근거는 다루지 않는다.
 
 ## 2. Summary
 
-1. Wafer 평균 두께와 두께 표준편차의 상대 예측오차를 모든 wafer 에서 같은 VRR $r$ 로 줄이면, $P_q$ 예측의 절대오차에서 구한 감소율 $r_{P_q}$ 와 $r$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 1차 근사 (first-order approximation) 로 성립한다.
+1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분과 평균이 만든 성분의 차이이므로, 평균 예측과 within-wafer 예측을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 실효 VRR $r_e$ 만큼 줄어든다.
+    - 한쪽만 개선하면 두 성분이 서로 상쇄되던 wafer 에서 예측의 절대오차가 커질 수 있다.
+2. 두 특성의 VRR 이 같은 $r$ 이면, $P_q$ 예측의 절대오차에서 구한 감소율 $r_{P_q}$ 와 $r$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 1차 근사로 성립한다.
     - 감소량은 $q$ 마다의 Baseline Model $P_q$ 예측의 절대오차에 비례하므로 $q$ 마다 다르다.
-2. 평균 예측의 VRR $r_\mu$ 와 within-wafer 분산 예측의 VRR $r_\sigma$ 가 다르면, NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 실효 VRR $r_e$ 만큼 줄어든다.
-    - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이어서, $P_q$ 는 주로 within-wafer 분산의 예측 정확도로 정해진다.
-    - 두 성분이 서로 상쇄되던 wafer 에서는 한쪽만 개선하면 예측의 절대오차가 커질 수 있다.
+    - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이어서, $P_q$ 는 주로 within-wafer 분산 예측의 정확도로 정해진다.
 
 ## 3. Notations and Assumptions
 
@@ -219,7 +221,7 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \r
 
 - $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 같은 wafer 에서는, 빼는 값의 절댓값이 $2 \left| e_{\mathrm{base}} \right|$ 보다 작으면 예측의 절대오차가 준다.
 - $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\mu,\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mathrm{base}}$ 가 $e_{\sigma,\mathrm{base}}$ 와 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
-- 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma}\, e_{\mathrm{base}}$ 이다. 이때 $P_q$ 예측의 절대오차의 감소율은 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다 ([B.6](#b6-equations-22-23-24) 의 유도에서 $\sqrt{1 - r}$ 대신 $\sqrt{1 - r_\sigma}$ 를 쓴다).
+- 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma}\, e_{\mathrm{base}}$ 이다.
 - 식 (13), (14) 에서 $\left| e_{\mu,\mathrm{base}} \right| / \left| e_{\sigma,\mathrm{base}} \right| = \left| \delta_{\mu,\mathrm{base}} \right| / \left| \delta_{\sigma,\mathrm{base}} \right|$ 이다. 예를 들어 $|\delta_{\mu,\mathrm{base}}|$ 가 1% 이고 $|\delta_{\sigma,\mathrm{base}}|$ 가 10% 에서 30% 이면 이 비는 1/10 에서 1/30 이다.
 
 ### 5.3. Combined Improvement
@@ -230,13 +232,13 @@ $r_\mu$ 와 $r_\sigma$ 가 다르면 식 (17) 의 두 성분이 다른 배율로
 r_e \approx 1 - \frac{(1 - r_\sigma) V_\sigma + (1 - r_\mu) V_\mu - 2 \sqrt{(1 - r_\sigma)(1 - r_\mu)}\, C_{\sigma\mu}}{V_\sigma + V_\mu - 2 C_{\sigma\mu}} \hspace{19em} (20)
 ```
 
-식 (20) 은 NU 예측오차 분산의 감소만 준다. $r_\mu \ne r_\sigma$ 이면 식 (17) 의 $e_{\mathrm{model}}$ 이 $e_{\mathrm{base}}$ 에 비례하지 않으므로, $r_e$ 만으로는 $E^q_{\mathrm{model}}$ 을 구할 수 없다.
-
 $r_\mu = r_\sigma = r$ 이면 식 (17) 의 두 배율이 같아, Proposed Model 의 NU 예측오차는 아래이다 (유도는 [B.5](#b5-equation-21)). 식 (20) 에 $r_\mu = r_\sigma = r$ 을 넣으면 $r_e \approx r$ 이다.
 
 ```math
 e_{\mathrm{model}} \approx \sqrt{1 - r}\, e_{\mathrm{base}} \hspace{19em} (21)
 ```
+
+### 5.4. Percentile Error Reduction
 
 식 (21) 의 근사를 등식으로 두면, Proposed Model 의 $P_q$ 예측의 절대오차와 그 변화량, 감소율은 아래이다 (유도는 [B.6](#b6-equations-22-23-24)).
 
@@ -261,6 +263,8 @@ r = 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
 - 식 (24) 에 $q$ 가 없으므로 감소율은 P90, P95, P99 에서 같다.
 - 식 (23) 의 감소량은 $E^q_{\mathrm{base}}$ 에 비례하므로 $q$ 마다 다르다.
 - $0 \lt r \lt 1$ 이면 $\sqrt{1 - r} \gt 1 - r$ 이므로 $r_{P_q} \lt r$ 이다.
+- 식 (20) 은 NU 예측오차 분산의 감소만 준다. $r_\mu \ne r_\sigma$ 이면 식 (17) 의 $e_{\mathrm{model}}$ 이 $e_{\mathrm{base}}$ 에 비례하지 않으므로, $r_e$ 만으로는 $E^q_{\mathrm{model}}$ 을 구할 수 없다.
+- 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 within-wafer 분산 예측만 개선해도 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma}\, e_{\mathrm{base}}$ 이므로, $r$ 대신 $r_\sigma$ 를 넣은 식 (22), (23), (24) 가 근사적으로 성립한다.
 
 식 (24) 로 구한 $r$ 마다의 감소율은 아래 Table 2 이다.
 
@@ -285,7 +289,7 @@ $r = 50\%$ 이면 $P_q$ 예측의 절대오차는 29.29% 줄고, $P_q$ 예측의
 
 ### 6.1. Three Improvement Cases
 
-Goal 2 의 세 경우를 N = 5 개 wafer 의 같은 Baseline Model 값으로 계산한다. 모든 wafer 에서 $\mu_{\mathrm{true}} = 100$ nm 이고, Baseline Model 의 예측값은 식 (11), (12) 에서 $\mu_{\mathrm{pred,base}} = 100 \left( 1 + \delta_{\mu,\mathrm{base}} \right)$ nm, $\sigma_{\mathrm{pred,base}} = \sigma_{\mathrm{true}} \left( 1 + \delta_{\sigma,\mathrm{base}} \right)$ 이다.
+Goal 1 의 세 경우를 N = 5 개 wafer 의 같은 Baseline Model 값으로 계산한다. 모든 wafer 에서 $\mu_{\mathrm{true}} = 100$ nm 이고, Baseline Model 의 예측값은 식 (11), (12) 에서 $\mu_{\mathrm{pred,base}} = 100 \left( 1 + \delta_{\mu,\mathrm{base}} \right)$ nm, $\sigma_{\mathrm{pred,base}} = \sigma_{\mathrm{true}} \left( 1 + \delta_{\sigma,\mathrm{base}} \right)$ 이다.
 
 Table 3. Five-wafer example of the Baseline Model
 
@@ -331,7 +335,7 @@ Table 5. P90 and effective VRR in the three cases
 
 ### 6.2. P95 Relation
 
-Goal 1 의 관계식을 $q = 95$, $r = 52\%$, $E_{\mathrm{base}}^{95} = 2.620\%p$ 에서 계산하면, 식 (22), (23), (24) 에서 아래 Table 6 이다.
+Goal 2 의 관계식을 $q = 95$, $r = 52\%$, $E_{\mathrm{base}}^{95} = 2.620\%p$ 에서 계산하면, 식 (22), (23), (24) 에서 아래 Table 6 이다.
 
 Table 6. Worked example for P95
 
@@ -399,7 +403,7 @@ $P_q$ 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 - 0
 - **Proposed Model**: Baseline Model 과 견주는 새 예측 model.
 - **relative prediction error**: 상대 예측오차. 예측값을 실측값으로 나눈 값에서 1 을 뺀 값.
 - **VRR**: variance reduction ratio. 줄인 뒤의 분산을 줄이기 전의 분산으로 나눈 값을 1 에서 뺀 값.
-- **within-wafer variance**: wafer 하나의 측정 위치마다 구한 두께의 분산 $\sigma^2$. 이 문서에서는 $\sigma^2$ 의 예측 정확도가 개선 대상이다.
+- **within-wafer variation**: wafer 하나의 측정 위치마다 구한 두께의 분산 $\sigma^2$. 이 문서에서는 위치별 두께의 예측 정확도가 개선 대상이다.
 
 특수 기호는 아래처럼 읽는다.
 
