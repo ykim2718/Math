@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 10 | Created: 2026-12-17 | Updated: 2026-12-17 08:41 CST
+Version 11 | Created: 2026-12-17 | Updated: 2026-12-17 08:45 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -73,7 +73,7 @@ Table 1. Symbols
 | $P_q(\cdot)$                   | N 개 값을 오름차순으로 놓고 0 부터 센 위치 $(q/100)(N - 1)$ 에서 이웃한 두 값을 선형 보간한 값 | scalar | 없음                                    |
 | $c$                            | 비례 축소에서 $e_{\mathrm{model}}$ 을 $e_{\mathrm{base}}$ 로 나눈 값                           | scalar | $c \ge 0$                               |
 
-아래첨자 pred 는 예측값, true 는 실측값을 뜻하므로 hat 을 붙이지 않는다. 이 문서에 hat 을 붙인 기호는 없다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
+아래첨자 pred 는 예측값, true 는 실측값을 뜻하므로 hat 을 붙이지 않는다. 이 문서에 hat 을 붙인 기호는 없다. 아래첨자 base 는 Baseline Model, model 은 Proposed Model 을 뜻한다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
 문서의 식은 아래 가정에서 성립한다.
 
