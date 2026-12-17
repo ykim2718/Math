@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 29 | Created: 2026-12-17 | Updated: 2026-12-17 13:08 CST
+Version 30 | Created: 2026-12-17 | Updated: 2026-12-17 13:12 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -9,7 +9,7 @@ Version 29 | Created: 2026-12-17 | Updated: 2026-12-17 13:08 CST
     - [5.1. Mean Prediction Accuracy](#51-mean-prediction-accuracy)
     - [5.2. Within-Wafer Variance Prediction Accuracy](#52-within-wafer-variance-prediction-accuracy)
     - [5.3. Combined Improvement](#53-combined-improvement)
-    - [5.4. Percentile Error Reduction](#54-percentile-error-reduction)
+    - [5.4. Percentile NU Prediction Error Reduction](#54-percentile-nu-prediction-error-reduction)
 - [6. Worked Example](#6-worked-example)
     - [6.1. Three Improvement Cases](#61-three-improvement-cases)
     - [6.2. P95 Relation](#62-p95-relation)
@@ -33,7 +33,7 @@ Version 29 | Created: 2026-12-17 | Updated: 2026-12-17 13:08 CST
 
 - 반도체 wafer 의 증착 박막 두께를 예측할 때, wafer 의 위치별 두께를 예측한다.
 - 예측 결과는 wafer 별 NU (Non-Uniformity) 로 표현된다.
-- Proposed Model 이 Between-wafer 특성인 wafer 별 평균 두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계식이 없다.
+- Proposed Model 이 Between-wafer 특성인 wafer 별 평균 두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, NU 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계식이 없다.
 
 **Goal**:
 
@@ -125,7 +125,7 @@ Table 1. Symbols
 > **Definition: NU prediction absolute error**<br>
 > NU 예측의 절대오차는 wafer 하나에서 NU 예측값에서 NU 실측값을 뺀 NU 예측오차의 절댓값 $\left| e_{\mathrm{base}} \right|$, $\left| e_{\mathrm{model}} \right|$ 이며, 단위는 %p 이다.
 
-> **Definition: Percentile absolute error**<br>
+> **Definition: Percentile NU prediction absolute error**<br>
 > $P_q$ NU 예측의 절대오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 에서 NU 예측의 절대오차를 모아 구한 $q$ 번째 percentile 이다.
 > ```math
 > E^q_{\mathrm{base}} := P_q\left( \left| e_{\mathrm{base}} \right| \right) \hspace{19em} (4)
@@ -134,7 +134,7 @@ Table 1. Symbols
 > E^q_{\mathrm{model}} := P_q\left( \left| e_{\mathrm{model}} \right| \right) \hspace{19em} (5)
 > ```
 
-> **Definition: Percentile error reduction**<br>
+> **Definition: Percentile NU prediction error reduction**<br>
 > $P_q$ NU 예측의 절대오차에서 구한 변화량 $\Delta E^q$ 는 $E^q_{\mathrm{model}}$ 에서 $E^q_{\mathrm{base}}$ 를 뺀 값이고, $\Delta E^q \lt 0$ 일 때 $-\Delta E^q$ 를 감소량이라 한다. 감소율 $r_{P_q}$ 는 $E^q_{\mathrm{model}}$ 이 $E^q_{\mathrm{base}}$ 보다 줄어든 비율이다.
 > ```math
 > \Delta E^q := E^q_{\mathrm{model}} - E^q_{\mathrm{base}} \hspace{19em} (6)
@@ -238,7 +238,7 @@ $r_\mu = r_\sigma = r$ 이면 식 (17) 의 두 배율이 같아, Proposed Model 
 e_{\mathrm{model}} \approx \sqrt{1 - r}\, e_{\mathrm{base}} \hspace{19em} (21)
 ```
 
-### 5.4. Percentile Error Reduction
+### 5.4. Percentile NU Prediction Error Reduction
 
 식 (21) 의 근사를 등식으로 두면, Proposed Model 의 $P_q$ NU 예측의 절대오차와 그 변화량, 감소율은 아래이다 (유도는 [B.6](#b6-equations-22-23-24)).
 
@@ -267,7 +267,7 @@ r = 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
 
 식 (24) 로 구한 $r$ 마다의 감소율은 아래 Table 2 이다.
 
-Table 2. Percentile error reduction for a given variance reduction
+Table 2. Percentile NU prediction error reduction for a given variance reduction
 
 | $r$ | $r_{P_q}$ | $E^q_{\mathrm{model}} / E^q_{\mathrm{base}}$ |
 | :-: | :-------: | :------------------------------------------: |
@@ -349,7 +349,7 @@ Table 6. Worked example for P95
 
 <img src="variance-reduction-percentile-error-ko_fig/variance-reduction-percentile-error.svg" width="800" style="max-width: 100%;" alt="Fig 1">
 
-Fig 1. Percentile absolute error under proportional error reduction
+Fig 1. Percentile NU prediction absolute error under proportional error reduction
 
 - (a) 회색 점선은 $E^q_{\mathrm{model}} = E^q_{\mathrm{base}}$ 이고, 실선은 $r = 25\%$, $50\%$, $75\%$ 에서 식 (22) 의 기울기 $\sqrt{1 - r}$ 인 직선이다. 검은 점선과 두 점은 Table 6 의 값이며, 빨간 세로선의 길이가 감소량 $0.805\%p$ 이다.
 - (b) 식 (24) 의 $r_{P_q}$ 는 회색 점선 $r_{P_q} = r$ 보다 아래에 있고, 두 검은 점은 Table 2 의 $r = 50\%$, $75\%$ 행이다.
@@ -392,7 +392,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 ## Appendix A. Terminology
 
 - **%p**: percentage point. 두 백분율 (%) 의 값을 그대로 뺀 차이.
-- **absolute error**: 예측의 절대오차. 예측값에서 실측값을 뺀 값의 절댓값.
+- **absolute error**: 절대오차. 예측값에서 실측값을 뺀 값의 절댓값.
 - **APC**: advanced process control. 공정 data 로 다음 공정의 조건을 조정하는 제어.
 - **Baseline Model**: 견주는 기준인 기존 예측 model.
 - **between-wafer variation**: N 개 wafer 에서 wafer 마다 하나씩 구한 값의 분산. 이 문서에서는 wafer 평균 두께 $\mu$ 의 wafer 사이 변동이며, $\mu$ 의 예측 정확도가 개선 대상이다.

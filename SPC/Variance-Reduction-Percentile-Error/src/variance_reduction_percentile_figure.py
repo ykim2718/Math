@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Draw the percentile absolute error of a proposed model against that of the baseline.
+"""Draw the percentile NU prediction absolute error of a proposed model against that of the baseline.
 
 r is the common VRR of the relative prediction errors of the wafer mean and the within-wafer standard
 deviation (r_mu = r_sigma). Under proportional error reduction every NU prediction error then shrinks
-by sqrt(1 - r), so the q-th percentile of the absolute error shrinks by the same factor for every q:
+by sqrt(1 - r), so the q-th percentile of the NU prediction absolute error shrinks by the same factor for every q:
 E_model = sqrt(1 - r) E_base and r_P = 1 - sqrt(1 - r). Panel (a) draws E_model over E_base for a few variance reduction ratios with
 the worked example of Table 6 marked; panel (b) draws r_P over r with the 50 % and 75 % points marked.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.4+20261217"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.5+20261217"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -117,11 +117,11 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     ax_b.set_aspect('equal')
     ax_b.grid(alpha=0.3)
     ax_b.set_xlabel('Variance reduction ratio r (%)')
-    ax_b.set_ylabel(r'Percentile error reduction $r_{P_q}$ (%)')
+    ax_b.set_ylabel(r'Percentile NU prediction error reduction $r_{P_q}$ (%)')
     ax_b.legend(loc='upper left', fontsize=FONT_SIZES['text'] * scale * 0.9)
 
-    for index, (ax, caption) in enumerate(zip((ax_a, ax_b), ('Baseline vs. model percentile error',
-                                                             'Percentile error reduction'))):
+    for index, (ax, caption) in enumerate(zip((ax_a, ax_b), ('Baseline vs. model percentile NU prediction error',
+                                                             'Percentile NU prediction error reduction'))):
         ax.text(0.5, -0.17, f"({chr(ord('a') + index)}) {caption}", transform=ax.transAxes, ha='center', va='top',
                 fontsize=FONT_SIZES['pane_caption'] * scale)
     fig.subplots_adjust(left=0.07, right=0.97, bottom=0.2, top=0.96, wspace=0.25)
@@ -143,7 +143,7 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=f"{pathlib.Path(__file__).name} {__version__}\n"
-                    'Draw the model percentile error over the baseline and the percentile reduction over r.',
+                    'Draw the model percentile NU prediction error over the baseline and its reduction over r.',
         formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('-v', '--version', action='version', version=__version__)
     parser.add_argument('--output-folder', type=pathlib.Path, help='folder that receives the figure')
