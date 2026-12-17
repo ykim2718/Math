@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 57 | Created: 2026-12-17 | Updated: 2026-12-17 17:40 CST
+Version 58 | Created: 2026-12-17 | Updated: 2026-12-17 17:45 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -224,6 +224,7 @@ e_{\mathrm{model}} \approx e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \r
 - $e_{\sigma,\mathrm{base}}$ 와 $e_{\mathrm{base}}$ 의 부호가 반대인 wafer 에서는 NU 예측의 절대오차가 커진다. 이 wafer 에서는 $e_{\mu,\mathrm{base}} \approx e_{\sigma,\mathrm{base}} - e_{\mathrm{base}}$ 가 $e_{\sigma,\mathrm{base}}$ 와 같은 부호여서, 두 성분이 서로 상쇄되던 wafer 이다.
 - 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $e_{\mathrm{base}} \approx e_{\sigma,\mathrm{base}}$ 이므로, 식 (19) 는 $e_{\mathrm{model}} \approx \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이다.
 - 식 (13), (14) 에서 $\left| e_{\mu,\mathrm{base}} \right| / \left| e_{\sigma,\mathrm{base}} \right| = \left| \delta_{\mu,\mathrm{base}} \right| / \left| \delta_{\sigma,\mathrm{base}} \right|$ 이다. 예를 들어 $|\delta_{\mu,\mathrm{base}}|$ 가 1% 이고 $|\delta_{\sigma,\mathrm{base}}|$ 가 10% 에서 30% 이면 이 비는 1/10 에서 1/30 이다.
+- 성분별 비례 축소에서 $r_\mu = 0$ 이면 식 (1) 에서 $c_\mu = 1$ 이므로, 모든 wafer 에서 $\delta_{\mu,\mathrm{model}} = \delta_{\mu,\mathrm{base}}$ 이다. 이때 식 (15) 의 분모 $1 + \delta_\mu$ 가 두 model 에서 같으므로, 식 (19) 는 1차 근사 없이 $e_{\mathrm{model}} = e_{\mathrm{base}} - \left( 1 - \sqrt{1 - r_\sigma} \right) NU_{\mathrm{true}} \delta_{\sigma,\mathrm{base}} / \left( 1 + \delta_{\mu,\mathrm{base}} \right)$ 로 성립한다. 그래도 $e_{\mathrm{model}}$ 은 $e_{\mathrm{base}}$ 에 비례하지 않으므로, $E^q_{\mathrm{model}}$ 과 $E^q_{\mathrm{base}}$ 의 관계는 $e_{\mu,\mathrm{base}}$ 에 따라 달라진다.
 
 ### 5.3. Combined Improvement
 
