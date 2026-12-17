@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 19 | Created: 2026-12-17 | Updated: 2026-12-17 12:11 CST
+Version 20 | Created: 2026-12-17 | Updated: 2026-12-17 12:17 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -38,7 +38,7 @@ Version 19 | Created: 2026-12-17 | Updated: 2026-12-17 12:11 CST
 **Goal**:
 
 1. Between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variation의 특성인 위치별 두께의 예측으로 나누어 관계식을 각각 구하고, 둘을 함께 개선한 경우의 관계식을 구한다.
-2. 두 특성의 VRR (variance reduction ratio) 과 $P_{q}$ 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. q 는 90, 95, 99 같은 임의의 percentile 수준이다.
+2. 두 특성의 VRR (variance reduction ratio) 과 $P_{q}$  NU 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. q 는 90, 95, 99 같은 임의의 percentile 수준이다.
 
 **Non-Goal**:
 
@@ -48,11 +48,11 @@ Version 19 | Created: 2026-12-17 | Updated: 2026-12-17 12:11 CST
 
 ## 2. Summary
 
-1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분과 평균이 만든 성분의 차이이므로, 평균 예측과 within-wafer 예측을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 실효 VRR $r_e$ 만큼 줄어든다.
-    - 한쪽만 개선하면 두 성분이 서로 상쇄되던 wafer 에서 예측의 절대오차가 커질 수 있다.
-2. 두 특성의 VRR 이 같은 $r$ 이면, $P_q$ 예측의 절대오차에서 구한 감소율 $r_{P_q}$ 와 $r$ 사이에 $r_{P_q} = 1 - \sqrt{1 - r}$ 가 $q$ 에 관계없이 1차 근사로 성립한다.
-    - 감소량은 $q$ 마다의 Baseline Model $P_q$ 예측의 절대오차에 비례하므로 $q$ 마다 다르다.
-    - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이어서, $P_q$ 는 주로 within-wafer 분산 예측의 정확도로 정해진다.
+1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분에서 평균이 만든 성분을 뺀 값이다.
+    - 평균 예측과 위치별 두께 예측 가운데 한쪽만 개선하면 그 성분만 줄어, 두 성분이 서로 상쇄되던 wafer 에서는 예측의 절대오차가 커질 수 있다.
+    - 둘을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
+2. 두 특성의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
+    - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면, 위치별 두께 예측만 개선해도 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다.
 
 ## 3. Notations and Assumptions
 
@@ -126,7 +126,7 @@ Table 1. Symbols
 > 예측의 절대오차는 wafer 하나에서 NU 예측오차의 절댓값 $\left| e_{\mathrm{base}} \right|$, $\left| e_{\mathrm{model}} \right|$ 이다.
 
 > **Definition: Percentile absolute error**<br>
-> $P_q$ 예측의 절대오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 에서 예측의 절대오차를 모아 구한 $q$ 번째 percentile 이다.
+> $P_q$ NU 예측의 절대오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 에서 예측의 절대오차를 모아 구한 $q$ 번째 percentile 이다.
 > ```math
 > E^q_{\mathrm{base}} := P_q\left( \left| e_{\mathrm{base}} \right| \right) \hspace{19em} (4)
 > ```
@@ -135,7 +135,7 @@ Table 1. Symbols
 > ```
 
 > **Definition: Percentile error reduction**<br>
-> $P_q$ 예측의 절대오차에서 구한 변화량 $\Delta E^q$ 는 $E^q_{\mathrm{model}}$ 에서 $E^q_{\mathrm{base}}$ 를 뺀 값이고, $\Delta E^q \lt 0$ 일 때 $-\Delta E^q$ 를 감소량이라 한다. 감소율 $r_{P_q}$ 는 $E^q_{\mathrm{model}}$ 이 $E^q_{\mathrm{base}}$ 보다 줄어든 비율이다.
+> $P_q$ NU 예측의 절대오차에서 구한 변화량 $\Delta E^q$ 는 $E^q_{\mathrm{model}}$ 에서 $E^q_{\mathrm{base}}$ 를 뺀 값이고, $\Delta E^q \lt 0$ 일 때 $-\Delta E^q$ 를 감소량이라 한다. 감소율 $r_{P_q}$ 는 $E^q_{\mathrm{model}}$ 이 $E^q_{\mathrm{base}}$ 보다 줄어든 비율이다.
 > ```math
 > \Delta E^q := E^q_{\mathrm{model}} - E^q_{\mathrm{base}} \hspace{19em} (6)
 > ```
@@ -169,7 +169,7 @@ Table 1. Symbols
 
 식 (8) 의 NU 는 wafer 하나에서 구한다. Between-wafer 특성인 $\mu$ 는 식 (8) 의 분모, within-wafer 특성인 $\sigma$ 는 분자이므로, 두 예측 정확도가 모두 NU 예측오차에 들어간다.
 
-NU 예측오차가 양수이면 과대예측, 음수이면 과소예측이다. $\Delta E^q \lt 0$ 이면 $r_{P_q} \gt 0$ 이고, $P_q$ 예측의 절대오차가 줄어든 것이다.
+NU 예측오차가 양수이면 과대예측, 음수이면 과소예측이다. $\Delta E^q \lt 0$ 이면 $r_{P_q} \gt 0$ 이고, $P_q$ NU 예측의 절대오차가 줄어든 것이다.
 
 Within-wafer 분산 $\sigma^2$ 의 상대 예측오차는 $(1 + \delta_\sigma)^2 - 1 = 2\delta_\sigma + \delta_\sigma^2$ 이므로, $|\delta_\sigma| \ll 1$ 이면 $2\delta_\sigma$ 이다. 식 (2) 는 두 분산의 비이므로 2 배가 약분되어, $r_\sigma$ 를 $\sigma^2$ 의 상대 예측오차로 정의해도 이 근사에서 값이 같다.
 
@@ -240,7 +240,7 @@ e_{\mathrm{model}} \approx \sqrt{1 - r}\, e_{\mathrm{base}} \hspace{19em} (21)
 
 ### 5.4. Percentile Error Reduction
 
-식 (21) 의 근사를 등식으로 두면, Proposed Model 의 $P_q$ 예측의 절대오차와 그 변화량, 감소율은 아래이다 (유도는 [B.6](#b6-equations-22-23-24)).
+식 (21) 의 근사를 등식으로 두면, Proposed Model 의 $P_q$ NU 예측의 절대오차와 그 변화량, 감소율은 아래이다 (유도는 [B.6](#b6-equations-22-23-24)).
 
 ```math
 E^q_{\mathrm{model}} = \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
@@ -283,7 +283,7 @@ Table 2. Percentile error reduction for a given variance reduction
 | 80% | 55.28%    | 0.4472                                       |
 | 90% | 68.38%    | 0.3162                                       |
 
-$r = 50\%$ 이면 $P_q$ 예측의 절대오차는 29.29% 줄고, $P_q$ 예측의 절대오차를 50% 줄이려면 $r = 75\%$ 가 필요하다.
+$r = 50\%$ 이면 $P_q$ NU 예측의 절대오차는 29.29% 줄고, $P_q$ NU 예측의 절대오차를 50% 줄이려면 $r = 75\%$ 가 필요하다.
 
 ## 6. Worked Example
 
@@ -376,7 +376,7 @@ Table 7. Comparison of the three improvement targets
 
 ### 7.2. Required VRR for a Target Reduction
 
-$P_q$ 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 - 0.30)^2 = 51\%$ 가 필요하다. 이 값은 $r_\mu = r_\sigma = 51\%$ 인 성분별 비례 축소에서 성립하고, 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $r_\sigma = 51\%$ 만으로도 근사적으로 성립한다.
+$P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 - 0.30)^2 = 51\%$ 가 필요하다. 이 값은 $r_\mu = r_\sigma = 51\%$ 인 성분별 비례 축소에서 성립하고, 모든 wafer 에서 $\left| e_{\mu,\mathrm{base}} \right| \ll \left| e_{\sigma,\mathrm{base}} \right|$ 이면 $r_\sigma = 51\%$ 만으로도 근사적으로 성립한다.
 
 ### 7.3. Conditions Where the Relation Fails
 
