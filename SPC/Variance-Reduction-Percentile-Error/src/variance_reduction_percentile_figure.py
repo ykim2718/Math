@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the percentile absolute error of an improved model against that of the baseline.
+"""Draw the percentile absolute error of a proposed model against that of the baseline.
 
 Under proportional error reduction every NU prediction error shrinks by sqrt(1 - r), so the q-th
 percentile of the absolute error shrinks by the same factor for every q: E_model = sqrt(1 - r) E_base
@@ -7,7 +7,7 @@ and r_P = 1 - sqrt(1 - r). Panel (a) draws E_model over E_base for a few varianc
 the worked example of Table 5 marked; panel (b) draws r_P over r with the 50 % and 75 % points marked.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.2+20261217"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.3+20261217"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
