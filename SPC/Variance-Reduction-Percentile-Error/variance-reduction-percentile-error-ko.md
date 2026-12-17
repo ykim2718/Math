@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 45 | Created: 2026-12-17 | Updated: 2026-12-17 16:01 CST
+Version 46 | Created: 2026-12-17 | Updated: 2026-12-17 16:03 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -54,6 +54,7 @@ Version 45 | Created: 2026-12-17 | Updated: 2026-12-17 16:01 CST
     - 둘을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 NU 예측의 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
 2. 두 특성의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
     - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면, within-wafer 분산 예측만 개선해도 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다.
+    - Between-wafer 평균만 개선하면 $P_q$ NU 예측의 절대오차가 준다는 보장이 없다.
 
 ## 3. Notations and Assumptions
 
