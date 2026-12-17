@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 41 | Created: 2026-12-17 | Updated: 2026-12-17 15:05 CST
+Version 42 | Created: 2026-12-17 | Updated: 2026-12-17 15:28 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -66,9 +66,7 @@ Table 1. Symbols
 | $\mu_{\mathrm{true}}$            | 실측 두께로 구한 $\mu$                                                                              | scalar | nm                | $\mu_{\mathrm{true}} \gt 0$             |
 | $\sigma_{\mathrm{true}}$         | 실측 두께로 구한 $\sigma$                                                                           | scalar | nm                | $\sigma_{\mathrm{true}} \gt 0$          |
 | $\mu_{\mathrm{pred,base}}$       | Baseline Model 의 예측 두께로 구한 $\mu$                                                            | scalar | nm                | $\mu_{\mathrm{pred,base}} \gt 0$        |
-| $\mu_{\mathrm{pred,model}}$      | Proposed Model 의 예측 두께로 구한 $\mu$                                                            | scalar | nm                | $\mu_{\mathrm{pred,model}} \gt 0$       |
 | $\sigma_{\mathrm{pred,base}}$    | Baseline Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | nm                | $\sigma_{\mathrm{pred,base}} \ge 0$     |
-| $\sigma_{\mathrm{pred,model}}$   | Proposed Model 의 예측 두께로 구한 $\sigma$                                                         | scalar | nm                | $\sigma_{\mathrm{pred,model}} \ge 0$    |
 | $NU$                             | wafer 하나에서 두께의 Non-Uniformity                                                                | scalar | %                 | 없음                                    |
 | $NU_{\mathrm{true}}$             | 실측 두께로 구한 $NU$                                                                               | scalar | %                 | 없음                                    |
 | $NU_{\mathrm{pred,base}}$        | Baseline Model 의 예측 두께로 구한 $NU$                                                             | scalar | %                 | 없음                                    |
@@ -334,7 +332,7 @@ Table 5. P90 NU prediction absolute error $E^{90}$ and effective NU prediction V
 
 Goal 2 의 관계식을 $q = 95$, $r = 52\%$, $E_{\mathrm{base}}^{95} = 2.620\%p$ 에서 계산하면, 식 (22), (23), (24) 에서 아래 Table 6 이다.
 
-Table 6. Worked example for P95
+Table 6. Worked example for P95 ($E^{95}$, $\Delta E^{95}$, $r_{P_{95}}$)
 
 | Item                      | Value    |
 | :-----------------------: | :------: |
