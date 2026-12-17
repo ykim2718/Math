@@ -38,7 +38,7 @@
   <button id="reset">Reset to r = 50 %, Baseline P95 = 2.62 %p</button>
 </div>
 <script>
-// Default r = 50 % is the APC target of apc-performance-metrics-ko.md; e follows Table 3
+// Default r = 50 % is the APC target of apc-performance-metrics-ko.md; e follows Table 5
 const DEFAULT = { r: 50, e: 2.62 };           // r in percent, e in %p
 const AXIS_MAX = 5;                            // %p
 
@@ -47,7 +47,7 @@ const eSlider = document.getElementById('eSlider');
 
 function draw() {
   const r = +rSlider.value / 100, e = +eSlider.value;
-  const c = Math.sqrt(1 - r);                  // ratio Model / Baseline, eq. (14)
+  const c = Math.sqrt(1 - r);                  // ratio Model / Baseline, eq. (15)
   const m = c * e;
   const identity = { type: 'scatter', mode: 'lines', x: [0, AXIS_MAX], y: [0, AXIS_MAX], name: 'No Improvement (y = x)',
                      line: { color: '#9e9e9e', dash: 'dash', width: 2 }, hoverinfo: 'skip' };
