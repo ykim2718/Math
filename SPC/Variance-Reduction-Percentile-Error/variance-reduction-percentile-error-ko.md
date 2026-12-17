@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 21 | Created: 2026-12-17 | Updated: 2026-12-17 12:21 CST
+Version 22 | Created: 2026-12-17 | Updated: 2026-12-17 12:24 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -31,14 +31,14 @@ Version 21 | Created: 2026-12-17 | Updated: 2026-12-17 12:21 CST
 
 **Problem Statement**:
 
-- 반도체 wafer 의 증착 박막 두께를 예측할때, wafer 의 위치별 두께를 예측한다.
-- 예측결과는 wafer 별 NU (Non-Uniformity)로 표현된다.
-- Proposed Model 이 Between-wafer 특성인 wafer 별 평균두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, 예측의 절대오차 (absolute error) 에서 구한 q 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계 식이 없다.
+- 반도체 wafer 의 증착 박막 두께를 예측할 때, wafer 의 위치별 두께를 예측한다.
+- 예측결과는 wafer 별 NU (Non-Uniformity) 로 표현된다.
+- Proposed Model 이 Between-wafer 특성인 wafer 별 평균 두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계 식이 없다.
 
 **Goal**:
 
-1. Between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variation의 특성인 위치별 두께의 예측으로 나누어 관계식을 각각 구하고, 둘을 함께 개선한 경우의 관계식을 구한다.
-2. 두 특성의 VRR (variance reduction ratio) 과 $P_{q}$  NU 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. q 는 90, 95, 99 같은 임의의 percentile 수준이다.
+1. Between-wafer variation 의 특성인 wafer 평균 두께의 예측과 within-wafer variation 의 특성인 위치별 두께 분산의 예측으로 나누어 관계식을 각각 구하고, 둘을 함께 개선한 경우의 관계식을 구한다.
+2. 두 특성의 VRR (variance reduction ratio) 과 $P_{q}$ NU 예측의 절대오차에서 구한 감소량, 감소율 사이의 관계식을 구한다. $q$ 는 90, 95, 99 같은 임의의 percentile 수준이다.
 
 **Non-Goal**:
 
@@ -402,7 +402,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 - **Proposed Model**: Baseline Model 과 견주는 새 예측 model.
 - **relative prediction error**: 상대 예측오차. 예측값을 실측값으로 나눈 값에서 1 을 뺀 값.
 - **VRR**: variance reduction ratio. 줄인 뒤의 분산을 줄이기 전의 분산으로 나눈 값을 1 에서 뺀 값.
-- **within-wafer variation**: wafer 하나의 측정 위치마다 구한 두께의 분산 $\sigma^2$. 이 문서에서는 위치별 두께의 예측 정확도가 개선 대상이다.
+- **within-wafer variation**: wafer 하나의 측정 위치마다 구한 두께의 분산 $\sigma^2$. 이 문서에서는 위치별 두께 분산의 예측 정확도가 개선 대상이다.
 
 특수 기호는 아래처럼 읽는다.
 
