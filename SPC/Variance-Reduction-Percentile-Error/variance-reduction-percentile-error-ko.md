@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 12 | Created: 2026-12-17 | Updated: 2026-12-17 08:48 CST
+Version 13 | Created: 2026-12-17 | Updated: 2026-12-17 09:25 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -97,7 +97,7 @@ Table 1. Symbols
 > ```
 
 > **Definition: Absolute prediction error**<br>
-> 절대예측오차 (absolute error) 는 wafer 하나에서 NU 예측오차의 절댓값 $\left| e_{\mathrm{base}} \right|$, $\left| e_{\mathrm{model}} \right|$ 이다.
+> 절대예측오차 (absolute prediction error) 는 wafer 하나에서 NU 예측오차의 절댓값 $\left| e_{\mathrm{base}} \right|$, $\left| e_{\mathrm{model}} \right|$ 이다.
 
 > **Definition: Percentile absolute prediction error**<br>
 > $P_q$ 절대예측오차 $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$ 은 N 개 wafer 의 NU 예측오차 절댓값으로 구한 $q$ 번째 percentile 이다.
@@ -300,6 +300,7 @@ $P_q$ 절대예측오차를 30% 줄이려면 식 (18) 에서 $r = 1 - (1 - 0.30)
 ## Appendix A. Terminology
 
 - **%p**: percentage point. 두 백분율 (%) 의 값을 그대로 뺀 차이.
+- **absolute prediction error**: 절대예측오차. 예측값에서 실측값을 뺀 값의 절댓값.
 - **APC**: advanced process control. 공정 data 로 다음 공정의 조건을 조정하는 제어.
 - **Baseline Model**: 견주는 기준인 기존 예측 model.
 - **NU**: Non-Uniformity. Wafer 하나에서 두께의 표준편차를 평균으로 나눈 백분율.
