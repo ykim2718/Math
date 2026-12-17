@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 51 | Created: 2026-12-17 | Updated: 2026-12-17 16:59 CST
+Version 52 | Created: 2026-12-17 | Updated: 2026-12-17 17:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -622,7 +622,7 @@ r_{P_q} \approx 1 - \sqrt{1 - r} \hspace{19em} (24)
 - 식 (43): 식 (24) 에서 $\sqrt{1 - r}$ 를 좌변으로, $r_{P_q}$ 를 우변으로 옮긴다.
 
 ```math
-1 - r = \left( 1 - r_{P_q} \right)^2 \hspace{19em} (44)
+1 - r \approx \left( 1 - r_{P_q} \right)^2 \hspace{19em} (44)
 ```
 
 - 식 (44): 식 (43) 의 양변이 0 이상이므로 양변을 제곱한다.
