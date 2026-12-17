@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 36 | Created: 2026-12-17 | Updated: 2026-12-17 14:10 CST
+Version 37 | Created: 2026-12-17 | Updated: 2026-12-17 14:14 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -302,7 +302,7 @@ Table 3. Five-wafer example of the Baseline Model
 - Wafer 3 은 $\delta_{\mu,\mathrm{base}} = \delta_{\sigma,\mathrm{base}}$ 여서 두 성분이 상쇄되어 $e_{\mathrm{base}} = 0$ 인 wafer 이다.
 - $|e_{\mathrm{base}}|$ 를 오름차순으로 놓으면 0.0000, 0.3265, 0.4490, 0.6471, 1.0500 이고, P90 의 위치는 $0.9 \times (5 - 1) = 3.6$ 이므로 $E_{\mathrm{base}}^{90} = 0.6471 + 0.6 \times (1.0500 - 0.6471) = 0.8888\%p$ 이다.
 
-세 경우 모두 개선하는 성분의 VRR 을 75% 로 두어 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이고, within-wafer 분산만 개선하면 그 반대이며, 둘 다 개선하면 두 예측 상대오차가 모두 0.5 배이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
+세 경우 모두 개선하는 성분의 VRR 을 75% 로 두어 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. Between-wafer 평균만 개선하면 $\delta_{\mu,\mathrm{model}} = 0.5\, \delta_{\mu,\mathrm{base}}$, $\delta_{\sigma,\mathrm{model}} = \delta_{\sigma,\mathrm{base}}$ 이고, within-wafer 분산만 개선하면 $\delta_{\sigma,\mathrm{model}} = 0.5\, \delta_{\sigma,\mathrm{base}}$, $\delta_{\mu,\mathrm{model}} = \delta_{\mu,\mathrm{base}}$ 이며, 둘 다 개선하면 두 예측 상대오차가 모두 0.5 배이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
 
 Table 4. Proposed Model NU prediction error in the three cases (%p)
 
@@ -314,7 +314,7 @@ Table 4. Proposed Model NU prediction error in the three cases (%p)
 | 4     | -0.3636                             | -0.1224                               | -0.1616           |
 | 5     | 1.0500                              | 0.5250                                | 0.5250            |
 
-Wafer 3 에서 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
+Wafer 3 에서 Between-wafer 평균만 개선하거나 within-wafer 분산만 개선하면 상쇄가 깨져 NU 예측의 절대오차가 0 에서 0.0490%p, 0.0481%p 로 커진다. 둘 다 개선하면 두 예측 상대오차가 같은 배율로 줄어 상쇄가 남는다.
 
 세 경우의 P90 을 식 (6), (7) 로, NU 예측의 실효 VRR 을 식 (3) 으로 구하면 아래 Table 5 이다.
 
@@ -326,7 +326,7 @@ Table 5. P90 and effective NU prediction VRR in the three cases
 | Within-wafer only  | 0.8888                        | 0.4562                         | -0.4326              | 48.68%       | 73.77% |
 | Both               | 0.8888                        | 0.4457                         | -0.4431              | 49.86%       | 74.95% |
 
-- 평균만 개선하면 $V_\mu$ 가 $V_\sigma$ 의 1.2% 여서 $r_{P_{90}}$ 이 1.05% 에 그친다.
+- Between-wafer 평균만 개선하면 $V_\mu$ 가 $V_\sigma$ 의 1.2% 여서 $r_{P_{90}}$ 이 1.05% 에 그친다.
 - Within-wafer 분산만 개선한 경우의 $r_{P_{90}}$ 48.68% 는 $1 - \sqrt{1 - 0.75} = 50\%$ 에 가깝다. 차이는 wafer 3 처럼 $e_{\mu,\mathrm{base}}$ 를 무시할 수 없는 wafer 에서 생긴다.
 - 둘 다 개선한 경우의 $r_{P_{90}}$ 49.86% 와 $r_e$ 74.95% 는 식 (24) 의 50% 와 $r = 75\%$ 에 가깝다. 차이는 식 (15) 의 분모 $1 + \delta_\mu$ 를 1 로 둔 1차 근사에서 생긴다.
 
