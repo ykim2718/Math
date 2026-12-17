@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 49 | Created: 2026-12-17 | Updated: 2026-12-17 16:21 CST
+Version 50 | Created: 2026-12-17 | Updated: 2026-12-17 16:56 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -53,7 +53,7 @@ Version 49 | Created: 2026-12-17 | Updated: 2026-12-17 16:21 CST
 1. NU 예측오차는 1차 근사 (first-order approximation) 에서 표준편차가 만든 성분에서 평균이 만든 성분을 뺀 값이다.
     - 평균 예측과 within-wafer 분산 예측 가운데 한쪽만 개선하면 그 성분만 줄어, 두 성분이 서로 상쇄되던 wafer 에서는 NU 예측의 절대오차가 커질 수 있다.
     - Between-wafer 평균과 within-wafer 분산을 함께 개선하면 NU 예측오차의 분산은 두 성분의 분산과 공분산으로 정해지는 NU 예측의 실효 VRR $r_e$ 만큼 줄고, 두 VRR 이 같은 $r$ 이면 모든 wafer 의 NU 예측오차가 $\sqrt{1 - r}$ 배가 된다.
-2. Between-wafer 평균 예측과 within-wafer 분산 예측의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 $r_{P_q} = 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
+2. Between-wafer 평균 예측과 within-wafer 분산 예측의 VRR 이 같은 $r$ 이면 $P_q$ NU 예측의 절대오차에서 구한 감소율은 $q$ 에 관계없이 근사적으로 $r_{P_q} \approx 1 - \sqrt{1 - r}$ 이고, 감소량은 Baseline Model 의 $P_q$ NU 예측의 절대오차에 비례하여 $q$ 마다 다르다.
     - 모든 wafer 에서 평균이 만든 성분이 표준편차가 만든 성분보다 매우 작으면, within-wafer 분산 예측만 개선해도 $r_{P_q} \approx 1 - \sqrt{1 - r_\sigma}$ 이다.
     - Between-wafer 평균만 개선하면 $P_q$ NU 예측의 절대오차가 준다는 보장이 없다.
 
@@ -92,6 +92,7 @@ Table 1. Symbols
 | $r$                              | $r_\mu = r_\sigma$ 일 때 두 VRR 의 공통값                                                           | scalar | -                 | 없음                                    |
 | $q$                              | percentile 수준 (P90 이면 90)                                                                       | scalar | -                 | $0 \le q \le 100$                       |
 | $P_q(\cdot)$                     | N 개 값을 오름차순으로 놓고 0 부터 센 위치 $(q/100)(N - 1)$ 에서 이웃한 두 값을 선형 보간한 값      | scalar | 인자의 단위       | 없음                                    |
+| $r_{P_q}$                        | Proposed Model 의 $P_q$ NU 예측의 절대오차가 Baseline Model 보다 줄어든 비율                        | scalar | -                 | 없음                                    |
 
 아래첨자 pred 는 예측값, true 는 실측값을 뜻하므로 hat 을 붙이지 않는다. 이 문서에 hat 을 붙인 기호는 없다. 아래첨자 base 는 Baseline Model, model 은 Proposed Model 을 뜻한다. 아래첨자 base 와 model 을 뗀 $e$, $\delta_\mu$, $\delta_\sigma$, $NU_{\mathrm{pred}}$, $\mu_{\mathrm{pred}}$, $\sigma_{\mathrm{pred}}$ 는 두 model 에 모두 성립하는 식에 쓴다. Unit 열의 - 는 단위가 없는 값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
@@ -250,8 +251,10 @@ E^q_{\mathrm{model}} = \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
 ```
 
 ```math
-r_{P_q} = 1 - \sqrt{1 - r} \hspace{19em} (24)
+r_{P_q} \approx 1 - \sqrt{1 - r} \hspace{19em} (24)
 ```
+
+식 (24) 의 $r_{P_q}$ 는 식 (21) 의 근사에서 구한 근사값이다.
 
 목표 감소율 $r_{P_q}$ 에 필요한 VRR 은 식 (24) 를 $r$ 에 대해 푼 아래이다 (유도는 [B.7](#b7-equation-25)).
 
@@ -397,7 +400,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 
 성분별 비례 축소, $r_\mu = r_\sigma$, 1차 근사 가운데 하나라도 성립하지 않으면 식 (21) 부터 식 (25) 까지가 성립하지 않는다.
 
-- $r_\mu \ne r_\sigma$ 이고 $e_{\mu,\mathrm{base}}$ 를 무시할 수 없으면 $e_{\mathrm{model}}$ 이 $e_{\mathrm{base}}$ 에 비례하지 않는다. 이때 식 (20) 으로 $r_e$ 는 구할 수 있지만, $r_{P_q} = 1 - \sqrt{1 - r_e}$ 는 성립하지 않는다.
+- $r_\mu \ne r_\sigma$ 이고 $e_{\mu,\mathrm{base}}$ 를 무시할 수 없으면 $e_{\mathrm{model}}$ 이 $e_{\mathrm{base}}$ 에 비례하지 않는다. 이때 식 (20) 으로 $r_e$ 는 구할 수 있지만, 근사 $r_{P_q} \approx 1 - \sqrt{1 - r_e}$ 는 성립하지 않는다.
 - 두 성분이 상쇄되던 wafer 에서 한쪽만 개선하면 NU 예측의 절대오차가 커진다. Table 4 의 wafer 3 이 그 경우이다.
 - $|\delta_\mu|$ 가 커서 1차 근사가 깨지면 식 (16) 의 상대오차 $\delta_\mu$ 가 커진다. 이때는 식 (15) 로 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
 - Proposed Model 이 모든 wafer 의 NU 예측오차에 같은 값을 더하면 (bias 이동), $\mathrm{Var}(e_{\mathrm{model}}) = \mathrm{Var}(e_{\mathrm{base}})$ 여서 $r_e = 0$ 이지만 $E^q_{\mathrm{model}}$ 은 달라진다. Table 3 의 $e_{\mathrm{base}}$ 에 모두 0.5 를 더하면 $E_{\mathrm{model}}^{90}$ 은 1.3096%p 로, $E_{\mathrm{base}}^{90}$ 의 0.8888%p 보다 크다.
@@ -604,10 +607,10 @@ E^q_{\mathrm{model}} = \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
 \Delta E^q = \left( \sqrt{1 - r} - 1 \right) E^q_{\mathrm{base}} \hspace{19em} (23)
 ```
 
-식 (7) 에 식 (22) 를 넣고 $E^q_{\mathrm{base}}$ 를 약분하면 식 (24) 가 성립한다.
+식 (7) 에 식 (22) 를 넣고 $E^q_{\mathrm{base}}$ 를 약분하면 근사식 식 (24) 가 성립한다.
 
 ```math
-r_{P_q} = 1 - \sqrt{1 - r} \hspace{19em} (24)
+r_{P_q} \approx 1 - \sqrt{1 - r} \hspace{19em} (24)
 ```
 
 ### B.7. Equation (25)
