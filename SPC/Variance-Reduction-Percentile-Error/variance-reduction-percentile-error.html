@@ -43,7 +43,7 @@
   </div>
 
   <div class="row">
-    <b>Percentile q <select id="qSelect"><option>90</option><option>95</option><option>99</option></select></b>
+    <b>Percentile q <select id="qSelect"><option>90</option><option selected>95</option><option>99</option></select></b>
     <b>Wafers <select id="dataSelect">
       <option value="table3">Table 3 (5 wafers)</option>
       <option value="random">Random wafers</option></select></b>
@@ -77,7 +77,7 @@
 <script>
 // Table 3 of variance-reduction-percentile-error-ko.md: NU_true (%), d_mu,base, d_sigma,base
 const TABLE3 = { nu: [2.0, 3.0, 2.5, 4.0, 3.5], dmu: [-0.02, 0.02, 0.04, -0.02, 0.00], dsg: [0.20, -0.20, 0.04, -0.10, 0.30] };
-const DEFAULT = { kase: 'both', r: 75, q: '90', data: 'table3', n: 100, sm: 0.03, ss: 0.15 };
+const DEFAULT = { kase: 'both', r: 75, q: '95', data: 'table3', n: 100, sm: 0.03, ss: 0.15 };
 
 const $ = id => document.getElementById(id);
 let seed = 1;
