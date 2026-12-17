@@ -24,11 +24,13 @@
   #chart { width: 100%; height: 520px; }
   code { color: #9cdcfe; }
   p.note { font-size: 13px; color: #bbb; }
+  a.doc { display: inline-block; padding: 6px 16px; border-radius: 16px; border: 1px solid #2a85dd; color: #9cdcfe; text-decoration: none; }
 </style>
 </head>
 <body>
 <div class="card">
   <h2>Percentile NU Prediction Error in Three Improvement Cases</h2>
+  <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md" target="_blank" rel="noopener">Open the markdown document</a>
   <p class="note">Each wafer error follows eq. (15): <code>e = NU_true (d_sigma - d_mu) / (1 + d_mu)</code>.
      The improved prediction keeps the relative error scaled by <code>sqrt(1 - r)</code>:
      <code>d_mu,model = c_mu d_mu,base</code>, <code>d_sigma,model = c_sigma d_sigma,base</code>.
