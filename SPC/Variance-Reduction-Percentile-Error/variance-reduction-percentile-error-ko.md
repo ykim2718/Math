@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 22 | Created: 2026-12-17 | Updated: 2026-12-17 12:24 CST
+Version 23 | Created: 2026-12-17 | Updated: 2026-12-17 12:28 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -32,8 +32,8 @@ Version 22 | Created: 2026-12-17 | Updated: 2026-12-17 12:24 CST
 **Problem Statement**:
 
 - 반도체 wafer 의 증착 박막 두께를 예측할 때, wafer 의 위치별 두께를 예측한다.
-- 예측결과는 wafer 별 NU (Non-Uniformity) 로 표현된다.
-- Proposed Model 이 Between-wafer 특성인 wafer 별 평균 두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계 식이 없다.
+- 예측 결과는 wafer 별 NU (Non-Uniformity) 로 표현된다.
+- Proposed Model 이 Between-wafer 특성인 wafer 별 평균 두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계식이 없다.
 
 **Goal**:
 
@@ -75,10 +75,10 @@ Table 1. Symbols
 | $NU_{\mathrm{pred,model}}$       | Proposed Model 의 예측 두께로 구한 $NU$                                                             | scalar | 없음                                    |
 | $e_{\mathrm{base}}$              | wafer 하나에서 Baseline Model 의 NU 예측오차 (%p)                                                   | scalar | 없음                                    |
 | $e_{\mathrm{model}}$             | wafer 하나에서 Proposed Model 의 NU 예측오차 (%p)                                                   | scalar | 없음                                    |
-| $\delta_{\mu,\mathrm{base}}$     | wafer 하나에서 Baseline Model 이 $\mu$ 를 예측한 상대오차                                           | scalar | 없음                                    |
-| $\delta_{\mu,\mathrm{model}}$    | wafer 하나에서 Proposed Model 이 $\mu$ 를 예측한 상대오차                                           | scalar | 없음                                    |
-| $\delta_{\sigma,\mathrm{base}}$  | wafer 하나에서 Baseline Model 이 $\sigma$ 를 예측한 상대오차                                        | scalar | 없음                                    |
-| $\delta_{\sigma,\mathrm{model}}$ | wafer 하나에서 Proposed Model 이 $\sigma$ 를 예측한 상대오차                                        | scalar | 없음                                    |
+| $\delta_{\mu,\mathrm{base}}$     | wafer 하나에서 Baseline Model 의 $\mu$ 예측 상대오차                                                | scalar | 없음                                    |
+| $\delta_{\mu,\mathrm{model}}$    | wafer 하나에서 Proposed Model 의 $\mu$ 예측 상대오차                                                | scalar | 없음                                    |
+| $\delta_{\sigma,\mathrm{base}}$  | wafer 하나에서 Baseline Model 의 $\sigma$ 예측 상대오차                                             | scalar | 없음                                    |
+| $\delta_{\sigma,\mathrm{model}}$ | wafer 하나에서 Proposed Model 의 $\sigma$ 예측 상대오차                                             | scalar | 없음                                    |
 | $e_{\mu,\mathrm{base}}$          | Baseline Model 의 NU 예측오차 가운데 $\mu$ 의 상대 예측오차로 생긴 성분 (%p)                        | scalar | 없음                                    |
 | $e_{\sigma,\mathrm{base}}$       | Baseline Model 의 NU 예측오차 가운데 $\sigma$ 의 상대 예측오차로 생긴 성분 (%p)                     | scalar | 없음                                    |
 | $\mathrm{Var}(\cdot)$            | N 개 wafer 의 값으로 구한 분산                                                                      | scalar | $\mathrm{Var}(e_{\mathrm{base}}) \gt 0$ |
@@ -105,13 +105,13 @@ Table 1. Symbols
 ## 4. Definitions
 
 > **Definition: Mean prediction VRR**<br>
-> 평균 예측의 VRR $r_\mu$ 는 N 개 wafer 에서 Proposed Model 이 $\mu$ 를 예측한 상대오차의 분산이 Baseline Model 이 $\mu$ 를 예측한 상대오차의 분산보다 줄어든 비율이다.
+> 평균 예측의 VRR $r_\mu$ 는 N 개 wafer 에서 Proposed Model 의 $\mu$ 예측 상대오차의 분산이 Baseline Model 의 $\mu$ 예측 상대오차의 분산보다 줄어든 비율이다.
 > ```math
 > r_\mu := 1 - \frac{\mathrm{Var}(\delta_{\mu,\mathrm{model}})}{\mathrm{Var}(\delta_{\mu,\mathrm{base}})} \hspace{19em} (1)
 > ```
 
 > **Definition: Within-wafer variance prediction VRR**<br>
-> Within-wafer 분산 예측의 VRR $r_\sigma$ 는 N 개 wafer 에서 Proposed Model 이 $\sigma$ 를 예측한 상대오차의 분산이 Baseline Model 이 $\sigma$ 를 예측한 상대오차의 분산보다 줄어든 비율이다.
+> Within-wafer 분산 예측의 VRR $r_\sigma$ 는 N 개 wafer 에서 Proposed Model 의 $\sigma$ 예측 상대오차의 분산이 Baseline Model 의 $\sigma$ 예측 상대오차의 분산보다 줄어든 비율이다.
 > ```math
 > r_\sigma := 1 - \frac{\mathrm{Var}(\delta_{\sigma,\mathrm{model}})}{\mathrm{Var}(\delta_{\sigma,\mathrm{base}})} \hspace{19em} (2)
 > ```
