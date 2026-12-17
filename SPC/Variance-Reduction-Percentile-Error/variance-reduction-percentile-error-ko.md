@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 50 | Created: 2026-12-17 | Updated: 2026-12-17 16:56 CST
+Version 51 | Created: 2026-12-17 | Updated: 2026-12-17 16:59 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -240,14 +240,14 @@ e_{\mathrm{model}} \approx \sqrt{1 - r}\, e_{\mathrm{base}} \hspace{19em} (21)
 
 ### 5.4. Percentile NU Prediction Error Reduction
 
-식 (21) 의 근사를 등식으로 두면, Proposed Model 의 $P_q$ NU 예측의 절대오차와 그 변화량, 감소율은 아래이다 (유도는 [B.6](#b6-equations-22-23-24)).
+식 (21) 의 근사에서 Proposed Model 의 $P_q$ NU 예측의 절대오차와 그 변화량, 감소율은 아래 근사식이다 (유도는 [B.6](#b6-equations-22-23-24)).
 
 ```math
-E^q_{\mathrm{model}} = \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
+E^q_{\mathrm{model}} \approx \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
 ```
 
 ```math
-\Delta E^q = \left( \sqrt{1 - r} - 1 \right) E^q_{\mathrm{base}} \hspace{19em} (23)
+\Delta E^q \approx \left( \sqrt{1 - r} - 1 \right) E^q_{\mathrm{base}} \hspace{19em} (23)
 ```
 
 ```math
@@ -259,7 +259,7 @@ r_{P_q} \approx 1 - \sqrt{1 - r} \hspace{19em} (24)
 목표 감소율 $r_{P_q}$ 에 필요한 VRR 은 식 (24) 를 $r$ 에 대해 푼 아래이다 (유도는 [B.7](#b7-equation-25)).
 
 ```math
-r = 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
+r \approx 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
 ```
 
 - 식 (24) 에 $q$ 가 없으므로 감소율은 P90, P95, P99 에서 같다.
@@ -584,27 +584,27 @@ e_{\mathrm{model}} \approx \sqrt{1 - r}\, e_{\mathrm{base}} \hspace{19em} (21)
 ### B.6. Equations (22), (23), (24)
 
 ```math
-\left| e_{\mathrm{model}} \right| = \sqrt{1 - r}\, \left| e_{\mathrm{base}} \right| \hspace{19em} (41)
+\left| e_{\mathrm{model}} \right| \approx \sqrt{1 - r}\, \left| e_{\mathrm{base}} \right| \hspace{19em} (41)
 ```
 
-- 식 (41): 식 (21) 의 근사를 등식으로 두고 양변에 절댓값을 취하며, $\sqrt{1 - r} \ge 0$ 이다.
+- 식 (41): 식 (21) 의 양변에 절댓값을 취하며, $\sqrt{1 - r} \ge 0$ 이다.
 
 ```math
-P_q\left( \left| e_{\mathrm{model}} \right| \right) = \sqrt{1 - r}\, P_q\left( \left| e_{\mathrm{base}} \right| \right) \hspace{19em} (42)
+P_q\left( \left| e_{\mathrm{model}} \right| \right) \approx \sqrt{1 - r}\, P_q\left( \left| e_{\mathrm{base}} \right| \right) \hspace{19em} (42)
 ```
 
 - 식 (42): 0 이상의 상수를 곱해도 N 개 값의 순서가 바뀌지 않고, 선형 보간은 이웃한 두 값의 가중 평균이므로 상수를 $P_q$ 밖으로 꺼낼 수 있다.
 
-식 (4), (5) 에서 식 (42) 의 양변은 $E^q_{\mathrm{model}}$ 과 $\sqrt{1 - r} E^q_{\mathrm{base}}$ 이므로 식 (22) 가 성립한다.
+식 (4), (5) 에서 식 (42) 의 양변은 $E^q_{\mathrm{model}}$ 과 $\sqrt{1 - r} E^q_{\mathrm{base}}$ 이므로 근사식 식 (22) 가 성립한다.
 
 ```math
-E^q_{\mathrm{model}} = \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
+E^q_{\mathrm{model}} \approx \sqrt{1 - r}\, E^q_{\mathrm{base}} \hspace{19em} (22)
 ```
 
-식 (6) 에 식 (22) 를 넣고 $E^q_{\mathrm{base}}$ 로 묶으면 식 (23) 이 성립한다.
+식 (6) 에 식 (22) 를 넣고 $E^q_{\mathrm{base}}$ 로 묶으면 근사식 식 (23) 이 성립한다.
 
 ```math
-\Delta E^q = \left( \sqrt{1 - r} - 1 \right) E^q_{\mathrm{base}} \hspace{19em} (23)
+\Delta E^q \approx \left( \sqrt{1 - r} - 1 \right) E^q_{\mathrm{base}} \hspace{19em} (23)
 ```
 
 식 (7) 에 식 (22) 를 넣고 $E^q_{\mathrm{base}}$ 를 약분하면 근사식 식 (24) 가 성립한다.
@@ -616,7 +616,7 @@ r_{P_q} \approx 1 - \sqrt{1 - r} \hspace{19em} (24)
 ### B.7. Equation (25)
 
 ```math
-\sqrt{1 - r} = 1 - r_{P_q} \hspace{19em} (43)
+\sqrt{1 - r} \approx 1 - r_{P_q} \hspace{19em} (43)
 ```
 
 - 식 (43): 식 (24) 에서 $\sqrt{1 - r}$ 를 좌변으로, $r_{P_q}$ 를 우변으로 옮긴다.
@@ -627,8 +627,8 @@ r_{P_q} \approx 1 - \sqrt{1 - r} \hspace{19em} (24)
 
 - 식 (44): 식 (43) 의 양변이 0 이상이므로 양변을 제곱한다.
 
-따라서 식 (25) 가 성립한다.
+따라서 근사식 식 (25) 가 성립한다.
 
 ```math
-r = 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
+r \approx 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
 ```
