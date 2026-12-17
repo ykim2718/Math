@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 56 | Created: 2026-12-17 | Updated: 2026-12-17 17:32 CST
+Version 57 | Created: 2026-12-17 | Updated: 2026-12-17 17:40 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -441,7 +441,7 @@ $P_q$ NU 예측의 절대오차를 30% 줄이려면 식 (25) 에서 $r = 1 - (1 
 
 개선 경우를 직접 바꾸어 계산해 보는 interactive chart 는 [GitHub Pages](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 에서 연다.
 
-- 경우는 between-wafer 평균만 개선, within-wafer 분산만 개선, between-wafer 평균과 within-wafer 분산을 함께 개선, 두 model 이 평균을 정확히 예측하여 $\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$ 인 within-wafer 분산만 개선 ([5.5](#55-exact-mean-prediction)) 가운데 하나를 고른다.
+- 경우는 between-wafer 평균만 개선, within-wafer 분산만 개선, between-wafer 평균과 within-wafer 분산을 함께 개선, 그리고 [5.5](#55-exact-mean-prediction) 의 세 경우 ($\delta_{\mu,\mathrm{base}} = 0$, $\delta_{\mu,\mathrm{model}} = 0$, $\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$) 가운데 하나를 고른다. 5.5 의 세 경우에서는 $\delta_\sigma$ 에만 $\sqrt{1 - r}$ 을 곱하고, $\delta_{\mu,\mathrm{base}} = 0$ 인 경우의 $\delta_{\mu,\mathrm{model}}$ 은 wafer 의 $\delta_{\mu,\mathrm{base}}$ 값을 그대로 쓴다.
 - 개선하는 성분의 VRR $r$ 과 $q$ (90, 95, 99) 를 고르면, 개선하는 성분의 예측 상대오차에 $\sqrt{1 - r}$ 을 곱하고 식 (15) 로 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
 - Wafer 는 Table 3 의 5 개 wafer 와 무작위 wafer 가운데 고른다. 무작위 wafer 는 $NU_{\mathrm{true}}$ 를 2% 에서 4% 사이 균등분포로, $\delta_{\mu,\mathrm{base}}$ 와 $\delta_{\sigma,\mathrm{base}}$ 를 평균 0 인 정규분포로 만들며, wafer 수와 두 표준편차를 바꿀 수 있다.
 - Chart 에는 wafer 마다 $|e_{\mathrm{base}}|$ 와 $|e_{\mathrm{model}}|$ 이 점으로, 식 (22) 가 직선으로 그려지고, $E^q_{\mathrm{base}}$, $E^q_{\mathrm{model}}$, $\Delta E^q$, $r_{P_q}$, 식 (24) 의 값, $r_e$ 가 함께 나온다.
