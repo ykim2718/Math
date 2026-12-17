@@ -1,5 +1,5 @@
 # F1-Score from Recall, False Positive Rate and Anomaly Ratio
-Version 7 | Created: 2026-12-14 | Updated: 2026-12-15 02:36 UTC
+Version 8 | Created: 2026-12-14 | Updated: 2026-12-17 16:36 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -132,7 +132,7 @@ Fig 1. F1-score over recall and false positive rate for four anomaly ratios
 - (c) $p = 10\%$: 같은 점에서 F1-score 는 0.931 이다.
 - (d) $p = 50\%$: 같은 점에서 F1-score 는 0.969 이며, 등고선이 세로에 가까워 F1-score 가 주로 $R$ 에 따라 정해진다.
 - Fig 1 은 같은 folder 의 [src/f1_score_heatmap_figure.py](src/f1_score_heatmap_figure.py) 로 그린다. `python3 src/f1_score_heatmap_figure.py --output-folder f1-score-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
-- $p$, $R$, $f$ 를 slider 로 바꾸며 F1-score 와 precision 을 보는 interactive heatmap 은 [f1-score.html](f1-score.html) 이며, GitHub Pages 의 [https://ykim2718.github.io/Math/F1-Score/f1-score.html](https://ykim2718.github.io/Math/F1-Score/f1-score.html) 로 연다.
+- $p$, $R$, $f$ 를 slider 로 바꾸며 F1-score 와 precision 을 보는 interactive heatmap 은 GitHub Pages 의 [https://ykim2718.github.io/Math/F1-Score/f1-score.html](https://ykim2718.github.io/Math/F1-Score/f1-score.html) 로 연다.
 
 ### 5.2 Precision Form
 
