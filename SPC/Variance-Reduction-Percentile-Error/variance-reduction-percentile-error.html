@@ -35,11 +35,11 @@
     <div>P95 Error Reduction<span id="deltaText"></span></div>
     <div>P95 Error Reduction Ratio<span id="ratioText"></span></div>
   </div>
-  <button id="reset">Reset to r = 52 %, Baseline P95 = 2.62 %p</button>
+  <button id="reset">Reset to r = 50 %, Baseline P95 = 2.62 %p</button>
 </div>
 <script>
-// Defaults follow Table 3 of variance-reduction-percentile-error-ko.md
-const DEFAULT = { r: 52, e: 2.62 };            // r in percent, e in %p
+// Default r = 50 % is the APC target of apc-performance-metrics-ko.md; e follows Table 3
+const DEFAULT = { r: 50, e: 2.62 };           // r in percent, e in %p
 const AXIS_MAX = 5;                            // %p
 
 const rSlider = document.getElementById('rSlider');
