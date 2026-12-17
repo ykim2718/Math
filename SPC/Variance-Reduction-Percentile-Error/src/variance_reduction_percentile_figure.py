@@ -4,10 +4,10 @@
 Under proportional error reduction every NU prediction error shrinks by sqrt(1 - r), so the q-th
 percentile of the absolute error shrinks by the same factor for every q: E_model = sqrt(1 - r) E_base
 and r_P = 1 - sqrt(1 - r). Panel (a) draws E_model over E_base for a few variance reduction ratios with
-the worked example of Table 3 marked; panel (b) draws r_P over r with the 50 % and 75 % points marked.
+the worked example of Table 5 marked; panel (b) draws r_P over r with the 50 % and 75 % points marked.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.0+20261217"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.1+20261217"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -26,7 +26,7 @@ FONT_SIZES: dict = {'text': 12.0, 'axis_label': 14.0, 'text_box': 12.0, 'pane_ca
 DPI: int = 300
 AXIS_MAX: float = 5.0            # %p
 RATIOS: tuple = (0.25, 0.50, 0.75)
-EXAMPLE: tuple = (0.52, 2.62)    # (r, baseline percentile error in %p), Table 3
+EXAMPLE: tuple = (0.52, 2.62)    # (r, baseline percentile error in %p), Table 5
 MARKED_RATIOS: tuple = (0.50, 0.75)
 COLORS: list = list(TABLEAU_COLORS.values())
 FORMATS: tuple = ('svg', 'png')
@@ -34,7 +34,7 @@ FILE_STEM: str = 'variance-reduction-percentile-error'
 
 
 def percentile_ratio(r: np.ndarray = None) -> np.ndarray:
-    """Return E_model / E_base = sqrt(1 - r), eq. (14)."""
+    """Return E_model / E_base = sqrt(1 - r), eq. (15)."""
     if r is None:
         raise ValueError('r is required.')
     r = np.asarray(r, dtype=float)
@@ -44,7 +44,7 @@ def percentile_ratio(r: np.ndarray = None) -> np.ndarray:
 
 
 def percentile_reduction(r: np.ndarray = None) -> np.ndarray:
-    """Return r_P = 1 - sqrt(1 - r), eq. (16)."""
+    """Return r_P = 1 - sqrt(1 - r), eq. (17)."""
     return 1.0 - percentile_ratio(r=r)
 
 
