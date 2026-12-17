@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 3 | Created: 2026-12-17 | Updated: 2026-12-17 07:28 UTC
+Version 4 | Created: 2026-12-17 | Updated: 2026-12-17 07:34 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -236,7 +236,7 @@ Fig 1. Percentile absolute prediction error under proportional error reduction
 - (a) 검은 점선과 두 점은 Table 3 의 계산 예 ($r = 52\%$, $E^{95}_{\mathrm{base}} = 2.620\%p$) 이며, 빨간 세로선이 감소량 $0.805\%p$ 이다.
 - (b) 식 (16) 의 $r_{P_q}$ 는 $r$ 보다 항상 작고, $r = 50\%$ 에서 29.29%, $r = 75\%$ 에서 50.00% 이다.
 - Fig 1 은 같은 folder 의 [src/variance_reduction_percentile_figure.py](src/variance_reduction_percentile_figure.py) 로 그린다. `python3 src/variance_reduction_percentile_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
-- $q$, $r$, $E^q_{\mathrm{base}}$ 를 바꾸며 $E^q_{\mathrm{model}}$ 과 감소량, 감소율을 보는 interactive chart 는 [variance-reduction-percentile-error.html](variance-reduction-percentile-error.html) 이며, GitHub Pages 의 [https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 로 연다.
+- P95 ($q = 95$) 기준으로 $r$, $E^{95}_{\mathrm{base}}$ 를 바꾸며 $E^{95}_{\mathrm{model}}$ 과 감소량, 감소율을 보는 interactive chart 는 [variance-reduction-percentile-error.html](variance-reduction-percentile-error.html) 이며, GitHub Pages 의 [https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error.html) 로 연다.
 
 ## 6. Applicability and Limitations
 
