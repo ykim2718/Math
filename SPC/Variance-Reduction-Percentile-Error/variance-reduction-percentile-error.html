@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline Percentile vs. Improved Model Percentile</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #1e1e1e; color: #eee; }
+  .card { max-width: 760px; margin: 0 auto; background: #262626; border-radius: 12px; padding: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; }
+  input[type=range] { width: 100%; }
+  select { background: #1e1e1e; color: #eee; border: 1px solid #888; border-radius: 6px; padding: 2px 6px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; margin-top: 16px;
+           border-top: 1px solid #444; padding-top: 12px; }
+  .stats div span { display: block; font-size: 28px; font-weight: 600; }
+  button { width: 100%; margin-top: 16px; padding: 8px; border-radius: 16px; background: none; color: #eee;
+           border: 1px solid #888; cursor: pointer; }
+  #chart { width: 100%; height: 560px; }
+  code { color: #9cdcfe; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Baseline <span class="q"></span> vs. Improved Model <span class="q"></span></h2>
+  <p>Proportional error reduction: <code>E_model = sqrt(1 - r) E_base</code>,
+     <code>r_P = 1 - sqrt(1 - r)</code>, r: variance reduction ratio of the NU prediction error</p>
+  <div class="row"><b>Percentile level q</b>
+    <select id="qSelect"><option value="90">P90</option><option value="95">P95</option><option value="99">P99</option></select>
+  </div>
+  <div id="chart"></div>
+  <div class="row"><b>Variance Reduction Ratio r</b><b id="rText"></b></div>
+  <input id="rSlider" type="range" min="0" max="100" step="1">
+  <div class="row"><b>Baseline <span class="q"></span> Absolute Error (x axis)</b><b id="eText"></b></div>
+  <input id="eSlider" type="range" min="0.01" max="5" step="0.01">
+  <div class="stats">
+    <div>Baseline <span class="q" style="display:inline;font-size:inherit;font-weight:inherit"></span><span id="baseText"></span></div>
+    <div>Model <span class="q" style="display:inline;font-size:inherit;font-weight:inherit"></span><span id="modelText"></span></div>
+    <div><span class="q" style="display:inline;font-size:inherit;font-weight:inherit"></span> Error Reduction<span id="deltaText"></span></div>
+    <div><span class="q" style="display:inline;font-size:inherit;font-weight:inherit"></span> Error Reduction Ratio<span id="ratioText"></span></div>
+  </div>
+  <button id="reset">Reset to q = 95, r = 52 %, Baseline = 2.62 %p</button>
+</div>
+<script>
+// Defaults follow Table 3 of variance-reduction-percentile-error-ko.md
+const DEFAULT = { q: '95', r: 52, e: 2.62 };   // r in percent, e in %p
+const AXIS_MAX = 5;                            // %p
+
+const qSelect = document.getElementById('qSelect');
+const rSlider = document.getElementById('rSlider');
+const eSlider = document.getElementById('eSlider');
+
+function draw() {
+  const q = 'P' + qSelect.value, r = +rSlider.value / 100, e = +eSlider.value;
+  const c = Math.sqrt(1 - r);                  // ratio Model / Baseline, eq. (14)
+  const m = c * e;
+  const identity = { type: 'scatter', mode: 'lines', x: [0, AXIS_MAX], y: [0, AXIS_MAX], name: 'No Improvement (y = x)',
+                     line: { color: '#9e9e9e', dash: 'dash', width: 2 }, hoverinfo: 'skip' };
+  const model = { type: 'scatter', mode: 'lines', x: [0, AXIS_MAX], y: [0, c * AXIS_MAX], name: 'Improved Model',
+                  line: { color: '#2a85dd', width: 4 },
+                  hovertemplate: 'Baseline = %{x:.3f} %p<br>Model = %{y:.3f} %p<extra></extra>' };
+  const drop = { type: 'scatter', mode: 'lines', x: [e, e], y: [m, e], line: { color: '#22a84a', width: 4 },
+                 hoverinfo: 'skip', showlegend: false };
+  const guides = { type: 'scatter', mode: 'lines', x: [0, e, e], y: [m, m, 0],
+                   line: { color: '#6b8fb3', dash: 'dash', width: 1 }, hoverinfo: 'skip', showlegend: false };
+  const points = { type: 'scatter', mode: 'markers+text', x: [e, e], y: [e, m], text: ['', m.toFixed(3) + ' %p'],
+                   textposition: 'middle right', textfont: { color: '#2a85dd', size: 18 },
+                   marker: { size: [12, 16], color: ['#9e9e9e', '#2a85dd'] }, hoverinfo: 'skip', showlegend: false };
+  const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
+                   margin: { l: 60, r: 10, t: 10, b: 50 },
+                   legend: { orientation: 'h', x: 0, y: 1.08 },
+                   xaxis: { title: 'Baseline ' + q + ' Error (%p)', range: [0, AXIS_MAX], gridcolor: '#444', zeroline: false },
+                   yaxis: { title: 'Model ' + q + ' Error (%p)', range: [0, AXIS_MAX], gridcolor: '#444', zeroline: false } };
+  Plotly.react('chart', [identity, model, guides, drop, points], layout, { responsive: true });
+  document.querySelectorAll('.q').forEach(el => { el.textContent = q; });
+  document.getElementById('rText').textContent = (r * 100).toFixed(0) + ' %';
+  document.getElementById('eText').textContent = e.toFixed(2) + ' %p';
+  document.getElementById('baseText').textContent = e.toFixed(3) + ' %p';
+  document.getElementById('modelText').textContent = m.toFixed(3) + ' %p';
+  document.getElementById('deltaText').textContent = (e - m).toFixed(3) + ' %p';
+  document.getElementById('ratioText').textContent = ((1 - c) * 100).toFixed(2) + ' %';
+}
+function reset() {
+  qSelect.value = DEFAULT.q; rSlider.value = DEFAULT.r; eSlider.value = DEFAULT.e; draw();
+}
+[qSelect, rSlider, eSlider].forEach(s => s.addEventListener('input', draw));
+document.getElementById('reset').addEventListener('click', reset);
+reset();
+</script>
+</body>
+</html>
