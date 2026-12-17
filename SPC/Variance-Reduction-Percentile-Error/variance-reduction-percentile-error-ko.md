@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 26 | Created: 2026-12-17 | Updated: 2026-12-17 12:38 CST
+Version 27 | Created: 2026-12-17 | Updated: 2026-12-17 12:41 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -104,20 +104,20 @@ Table 1. Symbols
 
 ## 4. Definitions
 
-> **Definition: Mean prediction VRR**<br>
-> 평균 예측의 VRR $r_\mu$ 는 N 개 wafer 에서 Proposed Model 의 $\mu$ 예측 상대오차의 분산이 Baseline Model 의 $\mu$ 예측 상대오차의 분산보다 줄어든 비율이다.
+> **Definition: Between-wafer mean prediction VRR**<br>
+> Wafer 별 두께 평균 예측의 VRR $r_\mu$ 는 N 개 wafer 에서 Proposed Model 의 $\mu$ 예측 상대오차의 분산이 Baseline Model 의 $\mu$ 예측 상대오차의 분산보다 줄어든 비율이다.
 > ```math
 > r_\mu := 1 - \frac{\mathrm{Var}(\delta_{\mu,\mathrm{model}})}{\mathrm{Var}(\delta_{\mu,\mathrm{base}})} \hspace{19em} (1)
 > ```
 
 > **Definition: Within-wafer variance prediction VRR**<br>
-> Within-wafer 분산 예측의 VRR $r_\sigma$ 는 N 개 wafer 에서 Proposed Model 의 $\sigma$ 예측 상대오차의 분산이 Baseline Model 의 $\sigma$ 예측 상대오차의 분산보다 줄어든 비율이다.
+> Wafer 별 두께 분산 예측의 VRR $r_\sigma$ 는 N 개 wafer 에서 Proposed Model 의 $\sigma$ 예측 상대오차의 분산이 Baseline Model 의 $\sigma$ 예측 상대오차의 분산보다 줄어든 비율이다.
 > ```math
 > r_\sigma := 1 - \frac{\mathrm{Var}(\delta_{\sigma,\mathrm{model}})}{\mathrm{Var}(\delta_{\sigma,\mathrm{base}})} \hspace{19em} (2)
 > ```
 
-> **Definition: Effective VRR**<br>
-> 실효 VRR $r_e$ 는 N 개 wafer 에서 Proposed Model 의 NU 예측오차 분산이 Baseline Model 의 NU 예측오차 분산보다 줄어든 비율이다.
+> **Definition: Effective NU prediction VRR**<br>
+> NU 예측의 실효 VRR $r_e$ 는 N 개 wafer 에서 Proposed Model 의 NU 예측오차 분산이 Baseline Model 의 NU 예측오차 분산보다 줄어든 비율이다. NU 는 두께 표준편차를 두께 평균으로 나눈 값이므로, $r_e$ 에는 wafer 별 두께 평균 예측과 두께 분산 예측의 개선이 함께 들어간다.
 > ```math
 > r_e := 1 - \frac{\mathrm{Var}(e_{\mathrm{model}})}{\mathrm{Var}(e_{\mathrm{base}})} \hspace{19em} (3)
 > ```
