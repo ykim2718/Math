@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 68 | Created: 2026-12-17 | Updated: 2026-12-18 12:03 CST
+Version 69 | Created: 2026-12-17 | Updated: 2026-12-18 12:19 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -405,6 +405,8 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (B1)
 ```math
 R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b)} \right|}, \qquad e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \hspace{19em} (B2)
 ```
+
+$R_\sigma$ 는 Baseline 대비 감소율이므로, $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이다. 식 (B1) 에 의해 평균 두께 상대예측오차도 같으므로 Proposed Model 은 Baseline Model 과 같아지며, $E_{\mathrm{NU},i}^{(p)}(0) = E_{\mathrm{NU},i}^{(b)}$ 이다.
 
 ### B.3 Relationship between Within-Wafer Improvement and NU Improvement
 

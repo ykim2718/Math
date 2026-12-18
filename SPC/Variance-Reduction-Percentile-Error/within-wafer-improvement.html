@@ -29,7 +29,9 @@
   <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md#appendix-b-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
   <p class="note">Only the within-wafer prediction is improved, so both models share <code>e_mu</code> (Appendix B).
      The proposed error follows eq. (B4): <code>E_p = NU_true |(1 - R_sigma) e_sigma,b - e_mu| / (1 + e_mu)</code>,
-     and the baseline error is <code>E_p</code> at <code>R_sigma = 0</code>.
+     Since <code>R_sigma</code> is the reduction rate relative to the baseline, <code>R_sigma = 0</code> gives
+     <code>e_sigma,p = e_sigma,b</code>; with the shared <code>e_mu</code> (eq. (B1)) the proposed model equals the baseline,
+     so the baseline error is <code>E_p</code> at <code>R_sigma = 0</code> (Appendix B.2).
      The dotted blue line is the minimizer of eq. (B9), <code>R_sigma* = 1 - e_mu / e_sigma,b</code>, clipped to [0, 100] %.</p>
 
   <div id="chart"></div>
