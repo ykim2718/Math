@@ -28,21 +28,21 @@
   <h2>Within-Wafer Improvement Effect</h2>
   <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md#appendix-b-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
   <p class="note">Only the within-wafer prediction is improved, so both models share <code>e_mu</code> (Appendix B).
-     The proposed error follows eq. (B4): <code>E_p = NU_true |(1 - R_sigma) e_sigma,b - e_mu| / (1 + e_mu)</code>,
+     The proposed error follows eq. (B4): <code>E_p = NU_true |(1 - R_sigma) e_sigma,b - e_mu| / (1 + e_mu)</code>.
      Since <code>R_sigma</code> is the reduction rate relative to the baseline, <code>R_sigma = 0</code> gives
      <code>e_sigma,p = e_sigma,b</code>; with the shared <code>e_mu</code> (eq. (B1)) the proposed model equals the baseline,
      so substituting <code>R_sigma = 0</code> into eq. (B4) gives the baseline error <code>E_b</code> of eq. (B3) (Appendix B.2, B.3).
-     The dotted blue line is the minimizer of eq. (B9), <code>R_sigma* = 1 - e_mu / e_sigma,b</code>, clipped to [0, 100] %.</p>
+     The blue arrow under the x-axis marks the x position of the minimizer of eq. (B9), <code>R_sigma* = 1 - e_mu / e_sigma,b</code>, clipped to [0, 100] %.</p>
 
   <div id="chart"></div>
 
-  <div class="row"><b>True NU</b><b id="nuText"></b></div>
+  <div class="row"><b>True NU, NU<sub>i,true</sub></b><b id="nuText"></b></div>
   <input id="nuSlider" type="range" min="0.5" max="10" step="0.1">
-  <div class="row"><b>Mean relative prediction error e_mu</b><b id="muText"></b></div>
+  <div class="row"><b>Mean relative prediction error, e<sub>&mu;,i</sub></b><b id="muText"></b></div>
   <input id="muSlider" type="range" min="-10" max="10" step="0.5">
-  <div class="row"><b>Baseline std. dev. relative prediction error e_sigma,b</b><b id="sgText"></b></div>
+  <div class="row"><b>Baseline std. dev. relative prediction error, e<sub>&sigma;,i</sub><sup>(b)</sup></b><b id="sgText"></b></div>
   <input id="sgSlider" type="range" min="-30" max="30" step="0.5">
-  <div class="row"><b>Std. dev. relative prediction error reduction rate R_sigma</b><b id="rText"></b></div>
+  <div class="row"><b>Std. dev. relative prediction error reduction rate, R<sub>&sigma;</sub></b><b id="rText"></b></div>
   <input id="rSlider" type="range" min="0" max="100" step="1">
 
   <div class="stats">
@@ -83,13 +83,15 @@ function draw() {
   const point = { type: 'scatter', mode: 'markers', x: [r * 100], y: [Ep], name: 'Selected R_sigma', showlegend: false,
                   marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
                   hovertemplate: 'R_sigma = %{x:.0f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
-  const opt = { type: 'scatter', mode: 'lines', x: [rOpt * 100, rOpt * 100], y: [0, top], name: 'R_sigma*',
-                line: { color: '#2a85dd', dash: 'dot', width: 2 }, hoverinfo: 'skip', visible: !Number.isNaN(rOpt) };
+  const optArrow = Number.isNaN(rOpt) ? [] : [{          // R_sigma* is an x position only: arrow under the x-axis
+    x: rOpt * 100, xref: 'x', y: 0, yref: 'paper', yanchor: 'top',
+    text: `R<sub>&sigma;</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
+    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: 58 }];
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
-                   margin: { l: 60, r: 10, t: 10, b: 50 }, legend: { orientation: 'h', x: 0, y: 1.08 },
-                   xaxis: { title: 'Std. dev. error reduction rate R_sigma (%)', range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
+                   margin: { l: 60, r: 10, t: 10, b: 120 }, annotations: optArrow, legend: { orientation: 'h', x: 0, y: 1.08 },
+                   xaxis: { title: { text: 'Std. dev. error reduction rate R_sigma (%)', standoff: 70 }, range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
                    yaxis: { title: 'NU absolute prediction error (%p)', range: [0, top], gridcolor: '#444', zeroline: false } };
-  Plotly.react('chart', [base, opt, proposed, point], layout, { responsive: true });
+  Plotly.react('chart', [base, proposed, point], layout, { responsive: true });
 
   $('nuText').textContent = nu.toFixed(1) + ' %';
   $('muText').textContent = (emu * 100).toFixed(1) + ' %';
