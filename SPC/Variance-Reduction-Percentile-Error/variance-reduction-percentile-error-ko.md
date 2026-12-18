@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 82 | Created: 2026-12-17 | Updated: 2026-12-18 13:50 CST
+Version 83 | Created: 2026-12-17 | Updated: 2026-12-18 13:59 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -483,16 +483,17 @@ R_{\sigma,q}^{*} = \underset{0 \le R_\sigma \le 1}{\arg\min}\; D_{\mathrm{NU}}^{
 
 따라서 표준편차 예측오차를 무조건 감소시키는 것이 NU 예측 성능 개선을 보장하지는 않는다.
 
-Table B2. Worked Example ($M = 100$ 개 가상 웨이퍼, seed 1, $i = 1, \dots, M$ 독립 추출)
+Table B2. Worked Example (seed 1; $NU_{i,\mathrm{true}} \sim U[2, 4]$ %, $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$, $i = 1, \dots, M$ 독립 추출)
 
-| 입력                                  | 값                   | 결과                                                 | 값        |
-| :-----------------------------------: | :------------------: | :--------------------------------------------------: | :-------: |
-| $NU_{i,\mathrm{true}}$                | $\sim U[2, 4]$ %     | $D_{\mathrm{NU}}^{(b)}$                              | 0.792 %p  |
-| $e_{\mu,i}$                           | $\sim N(m_\mu, s_\mu^2)$, $m_\mu = -3$ %, $s_\mu = 3$ % | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %)          | 0.399 %p  |
-| $e_{\sigma,i}^{(b)}$                  | $\sim N(m_\sigma, s_\sigma^2)$, $m_\sigma = -10$ %, $s_\sigma = 10$ % | $\Delta D_{\mathrm{NU}}$                             | -0.393 %p |
-| $q$                                   | 0.95                 | $R_{\mathrm{NU}}$                                    | 49.6 %    |
-| $R_\sigma$                            | 50 %                 | $R_{\sigma,q}^{*}$ (식 (B11))                        | 91.6 %    |
-|                                       |                      | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = R_{\sigma,q}^{*}$) | 0.232 %p  |
+| 입력                                                            | 값     | 결과                                                    | 값        |
+| :-------------------------------------------------------------: | :----: | :-----------------------------------------------------: | :-------: |
+| Percentile, $q$                                                 | 0.95   | $D_{\mathrm{NU}}^{(b)}$                                 | 0.792 %p  |
+| Number of wafers, $M$                                           | 100    | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %)             | 0.399 %p  |
+| Mean of mean relative prediction error, $m_\mu$                 | -3 %   | $\Delta D_{\mathrm{NU}}$                                | -0.393 %p |
+| Std. dev. of mean relative prediction error, $s_\mu$            | 3 %    | $R_{\mathrm{NU}}$                                       | 49.6 %    |
+| Mean of baseline std. dev. relative prediction error, $m_\sigma$ | -10 %  | $R_{\sigma,q}^{*}$ (식 (B11))                           | 91.6 %    |
+| Std. dev. of baseline std. dev. relative prediction error, $s_\sigma$ | 10 % | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = R_{\sigma,q}^{*}$) | 0.232 %p  |
+| Std. dev. relative prediction error reduction rate, $R_\sigma$  | 50 %   |                                                         |           |
 
 - $X_i \sim \text{분포}$ 는 웨이퍼마다 다른 값을 같은 분포에서 뽑는다는 뜻의 표준 표기이다.
 
