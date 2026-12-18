@@ -6,10 +6,10 @@ M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, M
 e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD). Each wafer follows eq. (B4), E_p = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
 and the wafers are summarized by Q_q of eq. (B5) with the linear interpolation of Appendix A (numpy 'linear').
 D_b, the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (B11) is found on a grid
-and marked by an arrow pointing down at the x-axis, since it is an x position only.
+and marked by an arrow whose head touches the minimum of the Proposed line.
 """
 __author__ = 'yRocket'
-__version__ = "0.1.0+20261218"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.1.1+20261218"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -119,10 +119,10 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
                 fontsize=FONT_SIZES['text_box'] * scale * 0.9,
                 bbox={'boxstyle': 'round', 'facecolor': 'white', 'edgecolor': 'gray'},
                 arrowprops={'arrowstyle': '->', 'color': 'gray'})
-    # R_sigma,q* is an x position only: an arrow inside the axes points down at it on the x-axis
-    ax.annotate(rf"$R^*_{{\sigma,q}}$ = {r_opt * 100:.1f} %", xy=(r_opt * 100, 0), xytext=(r_opt * 100, d_b * 0.12),
+    # the arrow head touches the minimum of the Proposed line at R_sigma,q*
+    ax.annotate(rf"$R^*_{{\sigma,q}}$ = {r_opt * 100:.1f} %", xy=(r_opt * 100, d_opt), xytext=(r_opt * 100, d_opt + d_b * 0.15),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
-                arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5})
+                arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5, 'shrinkB': 0})
     ax.set_xlim(0, 100)
     ax.set_ylim(0, d_b * 1.15)
     ax.grid(alpha=0.3)
