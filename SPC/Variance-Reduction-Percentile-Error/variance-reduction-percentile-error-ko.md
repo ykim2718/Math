@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 85 | Created: 2026-12-17 | Updated: 2026-12-18 16:20 CST
+Version 86 | Created: 2026-12-17 | Updated: 2026-12-18 16:33 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -489,10 +489,10 @@ Table B2. Worked Example (seed 1; $NU_{i,\mathrm{true}} \sim U[2, 4]$ %, $e_{\mu
 | :--: | :--: | :--: | :--: |
 | 입력 | Percentile, $q$ | (B5) | 0.95 |
 | 입력 | Number of wafers, $M$ | (B5) | 100 |
-| 입력 | Mean of mean relative prediction error, $m_\mu$ | (B5), (B4) | -3 % |
-| 입력 | Std. dev. of mean relative prediction error, $s_\mu$ | (B5), (B4) | 3 % |
-| 입력 | Mean of baseline std. dev. relative prediction error, $m_\sigma$ | (B5), (B4) | -10 % |
-| 입력 | Std. dev. of baseline std. dev. relative prediction error, $s_\sigma$ | (B5), (B4) | 10 % |
+| 입력 | Mean of mean relative prediction error, $m_\mu$ | data | -3 % |
+| 입력 | Std. dev. of mean relative prediction error, $s_\mu$ | data | 3 % |
+| 입력 | Mean of baseline std. dev. relative prediction error, $m_\sigma$ | data | -10 % |
+| 입력 | Std. dev. of baseline std. dev. relative prediction error, $s_\sigma$ | data | 10 % |
 | 입력 | Std. dev. relative prediction error reduction rate, $R_\sigma$ | (B5), (B4) | 50 % |
 | 결과 | $D_{\mathrm{NU}}^{(b)}$ | (B5), $R_\sigma = 0$ | 0.792 %p |
 | 결과 | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %) | (B5) | 0.399 %p |
