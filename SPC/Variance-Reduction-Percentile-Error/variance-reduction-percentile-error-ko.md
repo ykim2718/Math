@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 84 | Created: 2026-12-17 | Updated: 2026-12-18 14:08 CST
+Version 85 | Created: 2026-12-17 | Updated: 2026-12-18 16:20 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -485,15 +485,21 @@ R_{\sigma,q}^{*} = \underset{0 \le R_\sigma \le 1}{\arg\min}\; D_{\mathrm{NU}}^{
 
 Table B2. Worked Example (seed 1; $NU_{i,\mathrm{true}} \sim U[2, 4]$ %, $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$, $i = 1, \dots, M$ 독립 추출)
 
-| 입력 | 식 | 값 | 결과 | 식 | 값 |
-| :--: | :--: | :--: | :--: | :--: | :--: |
-| Percentile, $q$ | (B5) | 0.95 | $D_{\mathrm{NU}}^{(b)}$ | (B5), $R_\sigma = 0$ | 0.792 %p |
-| Number of wafers, $M$ | (B5) | 100 | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %) | (B5) | 0.399 %p |
-| Mean of mean relative prediction error, $m_\mu$ | (B5), (B4) | -3 % | $\Delta D_{\mathrm{NU}}$ | (B6) | -0.393 %p |
-| Std. dev. of mean relative prediction error, $s_\mu$ | (B5), (B4) | 3 % | $R_{\mathrm{NU}}$ | (B6) | 49.6 % |
-| Mean of baseline std. dev. relative prediction error, $m_\sigma$ | (B5), (B4) | -10 % | $R_{\sigma,q}^{*}$ | (B11) | 91.6 % |
-| Std. dev. of baseline std. dev. relative prediction error, $s_\sigma$ | (B5), (B4) | 10 % | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = R_{\sigma,q}^{*}$) | (B5), (B11) | 0.232 %p |
-| Std. dev. relative prediction error reduction rate, $R_\sigma$ | (B5), (B4) | 50 % |  |  |  |
+| 구분 | 항목 | 식 | 값 |
+| :--: | :--: | :--: | :--: |
+| 입력 | Percentile, $q$ | (B5) | 0.95 |
+| 입력 | Number of wafers, $M$ | (B5) | 100 |
+| 입력 | Mean of mean relative prediction error, $m_\mu$ | (B5), (B4) | -3 % |
+| 입력 | Std. dev. of mean relative prediction error, $s_\mu$ | (B5), (B4) | 3 % |
+| 입력 | Mean of baseline std. dev. relative prediction error, $m_\sigma$ | (B5), (B4) | -10 % |
+| 입력 | Std. dev. of baseline std. dev. relative prediction error, $s_\sigma$ | (B5), (B4) | 10 % |
+| 입력 | Std. dev. relative prediction error reduction rate, $R_\sigma$ | (B5), (B4) | 50 % |
+| 결과 | $D_{\mathrm{NU}}^{(b)}$ | (B5), $R_\sigma = 0$ | 0.792 %p |
+| 결과 | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %) | (B5) | 0.399 %p |
+| 결과 | $\Delta D_{\mathrm{NU}}$ | (B6) | -0.393 %p |
+| 결과 | $R_{\mathrm{NU}}$ | (B6) | 49.6 % |
+| 결과 | $R_{\sigma,q}^{*}$ | (B11) | 91.6 % |
+| 결과 | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = R_{\sigma,q}^{*}$) | (B5), (B11) | 0.232 %p |
 
 - $X_i \sim \text{분포}$ 는 웨이퍼마다 다른 값을 같은 분포에서 뽑는다는 뜻의 표준 표기이다.
 
