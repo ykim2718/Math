@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 81 | Created: 2026-12-17 | Updated: 2026-12-18 13:44 CST
+Version 82 | Created: 2026-12-17 | Updated: 2026-12-18 13:50 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -391,6 +391,8 @@ Table B1. Notation
 | $k_i$                             | 웨이퍼 $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$    |
 | $D_{\mathrm{NU}}^{(b)}$, $D_{\mathrm{NU}}^{(p)}$ | Baseline, Proposed 대표 NU 예측오차 ($Q_q$) |
 | $R_{\sigma,q}^{*}$                | $D_{\mathrm{NU}}^{(p)}$ 를 최소화하는 $R_\sigma$            |
+| $m_\mu$, $s_\mu$                 | Table B2 에서 $e_{\mu,i}$ 분포의 평균, 표준편차              |
+| $m_\sigma$, $s_\sigma$           | Table B2 에서 $e_{\sigma,i}^{(b)}$ 분포의 평균, 표준편차      |
 
 - Within-Wafer 예측 성능만 개선되므로 평균 두께 상대예측오차는 Baseline Model 과 Proposed Model 에서 동일하다고 가정함.
 
@@ -486,8 +488,8 @@ Table B2. Worked Example ($M = 100$ 개 가상 웨이퍼, seed 1, $i = 1, \dots,
 | 입력                                  | 값                   | 결과                                                 | 값        |
 | :-----------------------------------: | :------------------: | :--------------------------------------------------: | :-------: |
 | $NU_{i,\mathrm{true}}$                | $\sim U[2, 4]$ %     | $D_{\mathrm{NU}}^{(b)}$                              | 0.792 %p  |
-| $e_{\mu,i}$                           | $\sim N(-3, 3^2)$ %  | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %)          | 0.399 %p  |
-| $e_{\sigma,i}^{(b)}$                  | $\sim N(-10, 10^2)$ % | $\Delta D_{\mathrm{NU}}$                             | -0.393 %p |
+| $e_{\mu,i}$                           | $\sim N(m_\mu, s_\mu^2)$, $m_\mu = -3$ %, $s_\mu = 3$ % | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %)          | 0.399 %p  |
+| $e_{\sigma,i}^{(b)}$                  | $\sim N(m_\sigma, s_\sigma^2)$, $m_\sigma = -10$ %, $s_\sigma = 10$ % | $\Delta D_{\mathrm{NU}}$                             | -0.393 %p |
 | $q$                                   | 0.95                 | $R_{\mathrm{NU}}$                                    | 49.6 %    |
 | $R_\sigma$                            | 50 %                 | $R_{\sigma,q}^{*}$ (식 (B11))                        | 91.6 %    |
 |                                       |                      | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = R_{\sigma,q}^{*}$) | 0.232 %p  |
@@ -496,7 +498,7 @@ Table B2. Worked Example ($M = 100$ 개 가상 웨이퍼, seed 1, $i = 1, \dots,
 
 <img src="variance-reduction-percentile-error-ko_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig B1">
 
-Fig B1. Table B2 의 웨이퍼에 대해 $D_{\mathrm{NU}}^{(p)}$ 를 $R_\sigma$ 에 대해 그린 그림. 점선은 $D_{\mathrm{NU}}^{(b)}$ 이고, X축을 위에서 아래로 가리키는 화살표는 식 (B11) 의 $R_{\sigma,q}^{*}$ 의 X 위치이다.
+Fig B1. Table B2 의 웨이퍼에 대해 $D_{\mathrm{NU}}^{(p)}$ 를 $R_\sigma$ 에 대해 그린 그림. 점선은 $D_{\mathrm{NU}}^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (B11) 의 $R_{\sigma,q}^{*}$ 에서의 Proposed 최소점이다.
 
 - $R_{\sigma,q}^{*}$ 는 $q$ 에 따라 변동한다. 웨이퍼마다 $k_i$ 가 달라 $q$ 가 바뀌면 $Q_q$ 를 결정하는 웨이퍼가 바뀌기 때문이다.
 - Fig B1 과 Table B2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{*}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.

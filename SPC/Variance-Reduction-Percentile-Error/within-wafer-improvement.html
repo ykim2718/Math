@@ -29,11 +29,11 @@
   <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md#appendix-b-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
   <p class="note">Only the within-wafer prediction is improved, so both models share each wafer's <code>e_mu,i</code> (eq. (B1)),
      and every wafer gets the same reduction rate <code>R_sigma</code> (eq. (B2)).
-     M wafers are sampled: <code>NU_i,true ~ U[2, 4] %</code>, <code>e_mu,i ~ N(mean, sd)</code>, <code>e_sigma,i^(b) ~ N(mean, sd)</code>.
+     M wafers are sampled: <code>NU_i,true ~ U[2, 4] %</code>, <code>e_mu,i ~ N(m_mu, s_mu^2)</code>, <code>e_sigma,i^(b) ~ N(m_sigma, s_sigma^2)</code>.
      Each wafer error follows eq. (B4), <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
      and the chart shows <code>D_NU = Q_q</code> of the M wafer errors (eq. (B5), linear interpolation of Appendix A).
      Substituting <code>R_sigma = 0</code> gives the baseline <code>D_b</code>.
-     The blue arrow points at the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D_p</code> (eq. (B11)),
+     The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D_p</code> (eq. (B11)),
      found on a grid because the wafers differ.
      This page uses its own random sample, so its numbers differ from Fig B1 and Table B2 for the same settings.</p>
 
@@ -43,13 +43,13 @@
   <input id="qSlider" type="range" min="0" max="1" step="0.01">
   <div class="row"><b>Number of wafers, M</b><b id="mText"></b></div>
   <input id="mSlider" type="range" min="10" max="1000" step="10">
-  <div class="row"><b>Mean of mean relative prediction error, e<sub>&mu;,i</sub></b><b id="muMText"></b></div>
+  <div class="row"><b>Mean of mean relative prediction error, m<sub>&mu;</sub></b><b id="muMText"></b></div>
   <input id="muMSlider" type="range" min="-10" max="10" step="0.5">
-  <div class="row"><b>Std. dev. of mean relative prediction error, e<sub>&mu;,i</sub></b><b id="muSText"></b></div>
+  <div class="row"><b>Std. dev. of mean relative prediction error, s<sub>&mu;</sub></b><b id="muSText"></b></div>
   <input id="muSSlider" type="range" min="0" max="10" step="0.5">
-  <div class="row"><b>Mean of baseline std. dev. relative prediction error, e<sub>&sigma;,i</sub><sup>(b)</sup></b><b id="sgMText"></b></div>
+  <div class="row"><b>Mean of baseline std. dev. relative prediction error, m<sub>&sigma;</sub></b><b id="sgMText"></b></div>
   <input id="sgMSlider" type="range" min="-30" max="30" step="0.5">
-  <div class="row"><b>Std. dev. of baseline std. dev. relative prediction error, e<sub>&sigma;,i</sub><sup>(b)</sup></b><b id="sgSText"></b></div>
+  <div class="row"><b>Std. dev. of baseline std. dev. relative prediction error, s<sub>&sigma;</sub></b><b id="sgSText"></b></div>
   <input id="sgSSlider" type="range" min="0" max="30" step="0.5">
   <div class="row"><b>Std. dev. relative prediction error reduction rate, R<sub>&sigma;</sub></b><b id="rText"></b></div>
   <input id="rSlider" type="range" min="0" max="100" step="1">
@@ -63,7 +63,7 @@
     <div>R_sigma,q* (B11)<span id="optText"></span></div>
     <div>Proposed at R_sigma,q*: D_p (B5)<span id="optDText"></span></div>
   </div>
-  <button id="reset">Reset to the Table B2 settings: q 0.95, M 100, e_mu N(-3 %, 3 %), e_sigma^(b) N(-10 %, 10 %), R_sigma 50 %</button>
+  <button id="reset">Reset to the Table B2 settings: q 0.95, M 100, m_mu -3 %, s_mu 3 %, m_sigma -10 %, s_sigma 10 %, R_sigma 50 %</button>
 </div>
 <script>
 // settings of Table B2 of variance-reduction-percentile-error-ko.md (percentages except q and M)
@@ -116,11 +116,11 @@ function draw() {
                   marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
                   hovertemplate: 'R_sigma = %{x:.0f} %<br>D_p = %{y:.4f} %p<extra></extra>' };
   const nearPoint = Math.abs(r - rOpt) * 100 < 3;  // selected point sits on the minimum
-  const optArrow = [{                          // arrow pointing down at the minimum of the Proposed line
+  const optArrow = [{                          // arrow head touching the minimum of the Proposed line
     x: rOpt * 100, xref: 'x', y: Dopt, yref: 'y',
     text: `R<sub>\u03c3,q</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
     showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: -60,
-    standoff: nearPoint ? 14 : 4 }];           // head stops outside the selected-point circle (size 16 + 3 border)
+    standoff: nearPoint ? 14 : 0 }];           // head stops outside the selected-point circle (size 16 + 3 border)
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 50 }, annotations: optArrow, legend: { orientation: 'h', x: 0, y: 1.08 },
                    xaxis: { title: 'Std. dev. error reduction rate R_sigma (%)', range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
