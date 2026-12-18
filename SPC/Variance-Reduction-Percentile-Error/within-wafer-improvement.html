@@ -27,90 +27,129 @@
 <div class="card">
   <h2>Within-Wafer Improvement Effect</h2>
   <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md#appendix-b-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
-  <p class="note">Only the within-wafer prediction is improved, so both models share <code>e_mu</code> (Appendix B).
-     The proposed error follows eq. (B4): <code>E_p = NU_true |(1 - R_sigma) e_sigma,b - e_mu| / (1 + e_mu)</code>.
-     Since <code>R_sigma</code> is the reduction rate relative to the baseline, <code>R_sigma = 0</code> gives
-     <code>e_sigma,p = e_sigma,b</code>; with the shared <code>e_mu</code> (eq. (B1)) the proposed model equals the baseline,
-     so substituting <code>R_sigma = 0</code> into eq. (B4) gives the baseline error <code>E_b</code> of eq. (B3) (Appendix B.2, B.3).
-     The blue arrow pointing down at the x-axis marks the x position of the minimizer of eq. (B9), <code>R_sigma* = 1 - e_mu / e_sigma,b</code>, clipped to [0, 100] %.</p>
+  <p class="note">Only the within-wafer prediction is improved, so both models share each wafer's <code>e_mu,i</code> (eq. (B1)),
+     and every wafer gets the same reduction rate <code>R_sigma</code> (eq. (B2)).
+     M wafers are sampled: <code>NU_i,true ~ U[2, 4] %</code>, <code>e_mu,i ~ N(mean, sd)</code>, <code>e_sigma,i^(b) ~ N(mean, sd)</code>.
+     Each wafer error follows eq. (B4), <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
+     and the chart shows <code>D_NU = Q_q</code> of the M wafer errors (eq. (B5), linear interpolation of Appendix A).
+     Substituting <code>R_sigma = 0</code> gives the baseline <code>D_b</code>.
+     The blue arrow pointing down at the x-axis marks the x position of <code>R_sigma,q*</code>, the minimizer of <code>D_p</code> (eq. (B11)),
+     found on a grid because the wafers differ.
+     This page uses its own random sample, so its numbers differ from Fig B1 and Table B2 for the same settings.</p>
 
   <div id="chart"></div>
 
-  <div class="row"><b>True NU, NU<sub>i,true</sub></b><b id="nuText"></b></div>
-  <input id="nuSlider" type="range" min="0.5" max="10" step="0.1">
-  <div class="row"><b>Mean relative prediction error, e<sub>&mu;,i</sub></b><b id="muText"></b></div>
-  <input id="muSlider" type="range" min="-10" max="10" step="0.5">
-  <div class="row"><b>Baseline std. dev. relative prediction error, e<sub>&sigma;,i</sub><sup>(b)</sup></b><b id="sgText"></b></div>
-  <input id="sgSlider" type="range" min="-30" max="30" step="0.5">
+  <div class="row"><b>Percentile, q</b><b id="qText"></b></div>
+  <input id="qSlider" type="range" min="0" max="1" step="0.01">
+  <div class="row"><b>Number of wafers, M</b><b id="mText"></b></div>
+  <input id="mSlider" type="range" min="10" max="1000" step="10">
+  <div class="row"><b>Mean of mean relative prediction error, e<sub>&mu;,i</sub></b><b id="muMText"></b></div>
+  <input id="muMSlider" type="range" min="-10" max="10" step="0.5">
+  <div class="row"><b>Std. dev. of mean relative prediction error, e<sub>&mu;,i</sub></b><b id="muSText"></b></div>
+  <input id="muSSlider" type="range" min="0" max="10" step="0.5">
+  <div class="row"><b>Mean of baseline std. dev. relative prediction error, e<sub>&sigma;,i</sub><sup>(b)</sup></b><b id="sgMText"></b></div>
+  <input id="sgMSlider" type="range" min="-30" max="30" step="0.5">
+  <div class="row"><b>Std. dev. of baseline std. dev. relative prediction error, e<sub>&sigma;,i</sub><sup>(b)</sup></b><b id="sgSText"></b></div>
+  <input id="sgSSlider" type="range" min="0" max="30" step="0.5">
   <div class="row"><b>Std. dev. relative prediction error reduction rate, R<sub>&sigma;</sub></b><b id="rText"></b></div>
   <input id="rSlider" type="range" min="0" max="100" step="1">
+  <button id="resample">New random sample</button>
 
   <div class="stats">
-    <div>Baseline: E_b (B3)<span id="baseText"></span></div>
-    <div>Proposed at R_sigma: E_p (B4)<span id="modelText"></span></div>
-    <div>Proposed &minus; Baseline: &Delta;E (B6)<span id="deltaText"></span></div>
-    <div>1 &minus; Proposed / Baseline: R_NU (B7)<span id="ratioText"></span></div>
-    <div>R_sigma* (B9)<span id="optText"></span></div>
+    <div>Baseline: D_b (B5)<span id="baseText"></span></div>
+    <div>Proposed at R_sigma: D_p (B5)<span id="modelText"></span></div>
+    <div>Proposed &minus; Baseline: &Delta;D (B6)<span id="deltaText"></span></div>
+    <div>1 &minus; Proposed / Baseline: R_NU (B6)<span id="ratioText"></span></div>
+    <div>R_sigma,q* (B11)<span id="optText"></span></div>
+    <div>Proposed at R_sigma,q*: D_p (B5)<span id="optDText"></span></div>
   </div>
-  <button id="reset">Reset to Table B2: NU 2.8 %, e_mu -6.5 %, e_sigma,b -16 %, R_sigma 59 %</button>
+  <button id="reset">Reset to the Table B2 settings: q 0.95, M 100, e_mu N(-3 %, 3 %), e_sigma^(b) N(-10 %, 10 %), R_sigma 50 %</button>
 </div>
 <script>
-// Table B2 of variance-reduction-percentile-error-ko.md (all in %)
-const DEFAULT = { nu: 2.8, mu: -6.5, sg: -16.0, r: 59 };
+// settings of Table B2 of variance-reduction-percentile-error-ko.md (percentages except q and M)
+const DEFAULT = { q: 0.95, m: 100, muM: -3, muS: 3, sgM: -10, sgS: 10, r: 50 };
+const GRID = 201;
 
 const $ = id => document.getElementById(id);
+let seed = 1;
 
-function nuError(nu, emu, esg, r) {            // eq. (B4); nu in %, relative errors as fractions, result in %p
-  return nu * Math.abs((1 - r) * esg - emu) / (1 + emu);
+function mulberry32(a) {                       // seeded PRNG: a sample stays fixed until resampled
+  return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
-function optimalReduction(emu, esg) {          // eq. (B9), clipped to [0, 1]
-  return esg === 0 ? NaN : Math.min(1, Math.max(0, 1 - emu / esg));
+function sampleWafers(m, muM, muS, sgM, sgS) { // NU_true ~ U[2, 4] %, relative errors normal
+  const rand = mulberry32(seed);
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  const w = { nu: [], emu: [], esg: [] };
+  for (let i = 0; i < m; i++) {
+    w.nu.push(2 + 2 * rand());
+    w.emu.push(Math.max(-0.99, muM + muS * gauss()));
+    w.esg.push(sgM + sgS * gauss());
+  }
+  return w;
+}
+function quantile(v, q) {                      // linear interpolation of Appendix A (Hyndman-Fan type 7)
+  const s = [...v].sort((a, b) => a - b), h = (s.length - 1) * q, k = Math.floor(h);
+  return k + 1 < s.length ? s[k] + (h - k) * (s[k + 1] - s[k]) : s[k];
+}
+function waferErrors(w, r) {                   // eq. (B4) for every wafer, in %p
+  return w.nu.map((nu, i) => nu * Math.abs((1 - r) * w.esg[i] - w.emu[i]) / (1 + w.emu[i]));
 }
 
 function draw() {
-  const nu = +$('nuSlider').value, emu = +$('muSlider').value / 100, esg = +$('sgSlider').value / 100;
-  const r = +$('rSlider').value / 100;
-  const grid = Array.from({ length: 201 }, (_, k) => k / 200);
-  const curve = grid.map(x => nuError(nu, emu, esg, x));
-  const Eb = nuError(nu, emu, esg, 0), Ep = nuError(nu, emu, esg, r), rOpt = optimalReduction(emu, esg);
-  const top = (Math.max(...curve, Eb) || 1) * 1.15;
+  const q = +$('qSlider').value, m = +$('mSlider').value, r = +$('rSlider').value / 100;
+  const w = sampleWafers(m, +$('muMSlider').value / 100, +$('muSSlider').value / 100,
+                         +$('sgMSlider').value / 100, +$('sgSSlider').value / 100);
+  const grid = Array.from({ length: GRID }, (_, k) => k / (GRID - 1));
+  const curve = grid.map(x => quantile(waferErrors(w, x), q));            // eq. (B5)
+  const Db = curve[0], Dp = quantile(waferErrors(w, r), q);
+  let kOpt = 0; curve.forEach((d, k) => { if (d < curve[kOpt]) kOpt = k; });
+  const rOpt = grid[kOpt], Dopt = curve[kOpt];
+  const top = (Math.max(...curve, Db) || 1) * 1.15;
 
-  const base = { type: 'scatter', mode: 'lines', x: [0, 100], y: [Eb, Eb], name: 'Baseline',
+  const base = { type: 'scatter', mode: 'lines', x: [0, 100], y: [Db, Db], name: 'Baseline',
                  line: { color: '#9e9e9e', dash: 'dash', width: 2 }, hoverinfo: 'skip' };
   const proposed = { type: 'scatter', mode: 'lines', x: grid.map(x => x * 100), y: curve, name: 'Proposed',
                      line: { color: '#1f8a6a', width: 4 },
-                     hovertemplate: 'R_sigma = %{x:.1f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
-  const point = { type: 'scatter', mode: 'markers', x: [r * 100], y: [Ep], name: 'Selected R_sigma', showlegend: false,
+                     hovertemplate: 'R_sigma = %{x:.1f} %<br>D_p = %{y:.4f} %p<extra></extra>' };
+  const point = { type: 'scatter', mode: 'markers', x: [r * 100], y: [Dp], name: 'Selected R_sigma', showlegend: false,
                   marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
-                  hovertemplate: 'R_sigma = %{x:.0f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
-  const optArrow = Number.isNaN(rOpt) ? [] : [{          // R_sigma* is an x position only: arrow pointing down at the x-axis
+                  hovertemplate: 'R_sigma = %{x:.0f} %<br>D_p = %{y:.4f} %p<extra></extra>' };
+  const optArrow = [{                          // R_sigma,q* is an x position only: arrow pointing down at the x-axis
     x: rOpt * 100, xref: 'x', y: 0, yref: 'y',
-    text: `R<sub>σ</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
-    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: -90,
-    standoff: 14 }];                                     // head stops outside the selected-point circle (size 16 + 3 border)
+    text: `R<sub>\u03c3,q</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
+    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: -60,
+    standoff: 14 }];                           // head stops outside the selected-point circle (size 16 + 3 border)
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 50 }, annotations: optArrow, legend: { orientation: 'h', x: 0, y: 1.08 },
                    xaxis: { title: 'Std. dev. error reduction rate R_sigma (%)', range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
-                   yaxis: { title: 'NU absolute prediction error (%p)', range: [0, top], gridcolor: '#444', zeroline: false } };
+                   yaxis: { title: 'D_NU = Q_q of NU absolute prediction error (%p)', range: [0, top], gridcolor: '#444', zeroline: false } };
   Plotly.react('chart', [base, proposed, point], layout, { responsive: true });
 
-  $('nuText').textContent = nu.toFixed(1) + ' %';
-  $('muText').textContent = (emu * 100).toFixed(1) + ' %';
-  $('sgText').textContent = (esg * 100).toFixed(1) + ' %';
+  $('qText').textContent = q.toFixed(2);
+  $('mText').textContent = m;
+  $('muMText').textContent = (+$('muMSlider').value).toFixed(1) + ' %';
+  $('muSText').textContent = (+$('muSSlider').value).toFixed(1) + ' %';
+  $('sgMText').textContent = (+$('sgMSlider').value).toFixed(1) + ' %';
+  $('sgSText').textContent = (+$('sgSSlider').value).toFixed(1) + ' %';
   $('rText').textContent = (r * 100).toFixed(0) + ' %';
-  $('baseText').textContent = Eb.toFixed(3) + ' %p';
-  $('modelText').textContent = Ep.toFixed(3) + ' %p';
-  $('deltaText').textContent = (Ep - Eb >= 0 ? '+' : '') + (Ep - Eb).toFixed(3) + ' %p';
-  $('deltaText').className = Ep < Eb ? 'good' : Ep > Eb ? 'bad' : '';
-  $('ratioText').textContent = Eb > 0 ? ((1 - Ep / Eb) * 100).toFixed(1) + ' %' : 'undefined (E_b = 0)';
-  $('optText').textContent = Number.isNaN(rOpt) ? 'undefined (e_sigma,b = 0)' : (rOpt * 100).toFixed(1) + ' %';
+  $('baseText').textContent = Db.toFixed(3) + ' %p';
+  $('modelText').textContent = Dp.toFixed(3) + ' %p';
+  $('deltaText').textContent = (Dp - Db >= 0 ? '+' : '') + (Dp - Db).toFixed(3) + ' %p';
+  $('deltaText').className = Dp < Db ? 'good' : Dp > Db ? 'bad' : '';
+  $('ratioText').textContent = Db > 0 ? ((1 - Dp / Db) * 100).toFixed(1) + ' %' : 'undefined (D_b = 0)';
+  $('optText').textContent = (rOpt * 100).toFixed(1) + ' %';
+  $('optDText').textContent = Dopt.toFixed(3) + ' %p';
 }
 function reset() {
-  $('nuSlider').value = DEFAULT.nu; $('muSlider').value = DEFAULT.mu;
-  $('sgSlider').value = DEFAULT.sg; $('rSlider').value = DEFAULT.r;
+  seed = 1;
+  $('qSlider').value = DEFAULT.q; $('mSlider').value = DEFAULT.m;
+  $('muMSlider').value = DEFAULT.muM; $('muSSlider').value = DEFAULT.muS;
+  $('sgMSlider').value = DEFAULT.sgM; $('sgSSlider').value = DEFAULT.sgS; $('rSlider').value = DEFAULT.r;
   draw();
 }
 document.querySelectorAll('input').forEach(el => el.addEventListener('input', draw));
+$('resample').addEventListener('click', () => { seed += 1; draw(); });
 $('reset').addEventListener('click', reset);
 reset();
 </script>

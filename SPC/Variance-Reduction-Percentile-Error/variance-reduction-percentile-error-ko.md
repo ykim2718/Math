@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 76 | Created: 2026-12-17 | Updated: 2026-12-18 13:12 CST
+Version 77 | Created: 2026-12-17 | Updated: 2026-12-18 13:23 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -31,9 +31,9 @@ Version 76 | Created: 2026-12-17 | Updated: 2026-12-18 13:12 CST
 - [Appendix B. Within-Wafer Improvement and NU Improvement](#appendix-b-within-wafer-improvement-and-nu-improvement)
     - [B.1 Notations and Assumptions](#b1-notations-and-assumptions)
     - [B.2 Standard Deviation Prediction Error Reduction](#b2-standard-deviation-prediction-error-reduction)
-    - [B.3 Relationship between Within-Wafer Improvement and NU Improvement](#b3-relationship-between-within-wafer-improvement-and-nu-improvement)
-    - [B.4 Improvement Effect Analysis](#b4-improvement-effect-analysis)
-    - [B.5 Model Improvement over All Wafers (Percentile)](#b5-model-improvement-over-all-wafers-percentile)
+    - [B.3 Wafer-Level NU Prediction Error](#b3-wafer-level-nu-prediction-error)
+    - [B.4 Representative NU Prediction Error](#b4-representative-nu-prediction-error)
+    - [B.5 Improvement Effect Analysis](#b5-improvement-effect-analysis)
 
 ## 1. Purpose
 
@@ -111,7 +111,7 @@ Hat 을 붙인 기호는 모두 model $m$ 의 예측값이다. 특수 기호를 
 
 - 실측 및 예측 평균 두께는 양수이며, 상대 표준편차 오차를 정의하기 위해 실측 표준편차도 양수라고 가정함.
 - 대표 NU 예측오차는 $Q_q$ ($q \in [0, 1]$) 로 정의하고, $q = 0.95$ (P95) 를 잠정 채택함.
-- 수식은 $q$ 와 무관하게 동일하며, 수치 결과는 $q$ 에 따라 달라짐. Proposed 오차의 정렬값이 Baseline 오차 정렬값의 일정 배수일 때 (예: 식 (B12)) 에만 $R_{\mathrm{NU}}$ 가 $q$ 와 무관함.
+- 수식은 $q$ 와 무관하게 동일하며, 수치 결과는 $q$ 에 따라 달라짐. Proposed 오차의 정렬값이 Baseline 오차 정렬값의 일정 배수일 때 (예: 식 (B8), (B10)) 에만 $R_{\mathrm{NU}}$ 가 $q$ 와 무관함.
 - 모델 개선율은 $D_{\mathrm{NU}}^{(b)} \gt 0$ 일 때 정의함.
 - 요인 조합별 개선 효과 분석은 수학적 가상 조합을 이용한 자체 제안이며, 실제 모델을 개별적으로 개선했을 때의 인과적 효과를 보장하지 않음.
 - Between-Wafer 및 Within-Wafer 예측 성능 유지 조건은 NU 예측오차 상쇄에 의한 성능 왜곡을 방지하기 위한 제약조건으로 제안함.
@@ -376,20 +376,21 @@ L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \
 
 ## Appendix B. Within-Wafer Improvement and NU Improvement
 
-Within-Wafer 예측 성능만 개선되는 경우, 표준편차 상대예측오차의 개선 정도와 NU 예측 성능 개선량 간의 수학적 관계를 정의한다.
+Within-Wafer 예측 성능만 개선되는 경우, 표준편차 상대예측오차의 감소율과 대표 NU 예측오차 $D_{\mathrm{NU}} = Q_q$ 의 개선량 간의 수학적 관계를 정의한다.
 
 ### B.1 Notations and Assumptions
 
 Table B1. Notation
 
-| 기호                      | 정의                                 |
-| :-----------------------: | :----------------------------------: |
-| $e_{\mu,i}$               | 평균 두께 상대예측오차 (두 모델 공통) |
-| $e_{\sigma,i}^{(b)}$      | Baseline 표준편차 상대예측오차       |
-| $e_{\sigma,i}^{(p)}$      | Proposed 표준편차 상대예측오차       |
-| $R_\sigma$                | 표준편차 상대예측오차 감소율         |
-| $R_{\mathrm{NU},i}$       | 웨이퍼별 NU 절대예측오차 감소율      |
-| $R_{\sigma,i}^{*}$        | NU 절대예측오차를 최소화하는 $R_\sigma$ |
+| 기호                              | 정의                                                        |
+| :-------------------------------: | :---------------------------------------------------------: |
+| $e_{\mu,i}$                       | 웨이퍼 $i$ 의 평균 두께 상대예측오차 (두 모델 공통)         |
+| $e_{\sigma,i}^{(b)}$              | 웨이퍼 $i$ 의 Baseline 표준편차 상대예측오차                |
+| $e_{\sigma,i}^{(p)}$              | 웨이퍼 $i$ 의 Proposed 표준편차 상대예측오차                |
+| $R_\sigma$                        | 표준편차 상대예측오차 감소율 (모든 웨이퍼 공통)             |
+| $k_i$                             | 웨이퍼 $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$    |
+| $D_{\mathrm{NU}}^{(b)}$, $D_{\mathrm{NU}}^{(p)}$ | Baseline, Proposed 대표 NU 예측오차 ($Q_q$) |
+| $R_{\sigma,q}^{*}$                | $D_{\mathrm{NU}}^{(p)}$ 를 최소화하는 $R_\sigma$            |
 
 - Within-Wafer 예측 성능만 개선되므로 평균 두께 상대예측오차는 Baseline Model 과 Proposed Model 에서 동일하다고 가정함.
 
@@ -397,9 +398,9 @@ Table B1. Notation
 e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (B1)
 ```
 
+- 모든 웨이퍼에 동일한 $R_\sigma$ 가 적용된다고 가정함. 웨이퍼별 감소율이 다르면 식 (B4) 에 웨이퍼별 감소율을 넣어 $Q_q$ 를 산출해야 함.
 - 표준편차 상대예측오차의 부호가 유지된다고 가정함 ($0 \le R_\sigma \le 1$).
-- $e_{\sigma,i}^{(b)} \ne 0$ 이라고 가정함.
-- B.5 의 특수해는 모든 웨이퍼에 동일한 $R_\sigma$ 가 적용된다고 가정함. 웨이퍼별 감소율이 다르면 웨이퍼별 예측오차를 계산한 후 $Q_q$ 를 산출해야 함.
+- $e_{\sigma,i}^{(b)} \ne 0$ 이고 $D_{\mathrm{NU}}^{(b)} \gt 0$ 이라고 가정함.
 - 표준편차 예측력 개선이 Within-Wafer 전체 공간 패턴의 예측력 개선을 보장하지는 않음.
 
 ### B.2 Standard Deviation Prediction Error Reduction
@@ -410,103 +411,99 @@ R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b
 
 $R_\sigma$ 는 Baseline 대비 감소율이므로, $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이다. 식 (B1) 에 의해 평균 두께 상대예측오차도 같으므로 Proposed Model 은 Baseline Model 과 같아진다.
 
-### B.3 Relationship between Within-Wafer Improvement and NU Improvement
+### B.3 Wafer-Level NU Prediction Error
 
-식 (16) 과 식 (B1), (B2) 로부터,
-
-Baseline Model:
+식 (16) 과 식 (B1), (B2) 로부터 웨이퍼 $i$ 의 NU 절대예측오차는 다음과 같다.
 
 ```math
 E_{\mathrm{NU},i}^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (B3)
 ```
 
-Proposed Model:
-
 ```math
 E_{\mathrm{NU},i}^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (B4)
 ```
 
-식 (B4) 에 $R_\sigma = 0$ 을 대입하면 식 (B3) 과 같아진다.
+식 (B4) 에 $R_\sigma = 0$ 을 대입하면 식 (B3) 과 같아진다. 식 (B3), (B4) 는 $Q_q$ 를 산출하기 위한 웨이퍼별 구성 요소이다.
 
-NU 예측오차 변화량은 식 (12) 이다.
+### B.4 Representative NU Prediction Error
 
-```math
-\Delta E_{\mathrm{NU},i} = E_{\mathrm{NU},i}^{(p)} - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (B5)
-```
-
-$1 + e_{\mu,i} \gt 0$ 이므로,
+식 (13) 의 $Q_q$ 평가 기준을 적용한다.
 
 ```math
-\Delta E_{\mathrm{NU},i} = \frac{NU_{i,\mathrm{true}}}{1 + e_{\mu,i}} \left( \left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right| - \left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right| \right) \hspace{19em} (B6)
-```
-
-웨이퍼별 NU 예측오차 감소율:
-
-```math
-R_{\mathrm{NU},i} := 1 - \frac{E_{\mathrm{NU},i}^{(p)}}{E_{\mathrm{NU},i}^{(b)}} = 1 - \frac{\left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right|}{\left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right|} \hspace{19em} (B7)
-```
-
-식 (B7) 이 Within-Wafer 표준편차 예측오차 감소율과 NU 예측오차 감소율 간의 핵심 관계식이다.
-
-### B.4 Improvement Effect Analysis
-
-Table B2. Worked Example
-
-| 입력                               | 값      | 결과                          | 값          |
-| :--------------------------------: | :-----: | :---------------------------: | :---------: |
-| $NU_{i,\mathrm{true}}$             | 2.8 %   | $E_{\mathrm{NU},i}^{(b)}$     | 0.284 %p    |
-| $e_{\mu,i}$                        | -6.5 %  | $E_{\mathrm{NU},i}^{(p)}$     | 0.002 %p    |
-| $e_{\sigma,i}^{(b)}$               | -16.0 % | $\Delta E_{\mathrm{NU},i}$    | -0.283 %p   |
-| $R_\sigma$                         | 59 %    | $R_{\mathrm{NU},i}$           | 99.4 %      |
-
-<img src="variance-reduction-percentile-error-ko_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig B1">
-
-Fig B1. Table B2 의 $E_{\mathrm{NU},i}^{(p)}$ 를 $R_\sigma$ 에 대해 그린 그림. 점선은 $E_{\mathrm{NU},i}^{(b)}$ 이고, X축을 위에서 아래로 가리키는 화살표는 식 (B9) 의 $R_{\sigma,i}^{*}$ 의 X 위치이다.
-
-- Fig B1 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 그린다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
-- 입력값을 slider 로 바꾸며 NU 예측오차를 보는 interactive chart 는 GitHub Pages 의 [https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html) 로 연다.
-
-#### B.4.1 평균 두께 예측오차가 0 인 경우
-
-$e_{\mu,i} = 0$ 이면,
-
-```math
-\begin{array}{l}
-E_{\mathrm{NU},i}^{(p)} = (1 - R_\sigma)\, E_{\mathrm{NU},i}^{(b)} \\
-\Delta E_{\mathrm{NU},i} = -R_\sigma\, E_{\mathrm{NU},i}^{(b)} \\
-R_{\mathrm{NU},i} = R_\sigma
-\end{array}
-\hspace{19em} (B8)
-```
-
-표준편차 상대예측오차 감소율과 NU 예측오차 감소율이 정확히 일치한다.
-
-#### B.4.2 평균 두께 예측오차가 0 이 아닌 경우
-
-일반적으로 $R_{\mathrm{NU},i} \ne R_\sigma$ 이다. NU 예측오차를 최소화하는 표준편차 상대예측오차 감소율의 후보는 다음과 같다.
-
-```math
-R_{\sigma,i}^{*} = 1 - \frac{e_{\mu,i}}{e_{\sigma,i}^{(b)}} \hspace{19em} (B9)
-```
-
-이 값이 허용 범위 $[0, 1]$ 을 벗어나면 해당 범위의 경계에서 최적값을 구한다. 따라서 표준편차 예측오차를 무조건 감소시키는 것이 NU 예측 성능 개선을 보장하지는 않는다.
-
-### B.5 Model Improvement over All Wafers (Percentile)
-
-식 (13) 의 $Q_q$ 평가 기준을 그대로 적용한다.
-
-```math
-D_{\mathrm{NU}}^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B10)
+D_{\mathrm{NU}}^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B5)
 ```
 
 따라서 식 (14), (15) 는 다음과 같다.
 
 ```math
-\Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = 1 - \frac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}} \hspace{19em} (B11)
+\Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = 1 - \frac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}} \hspace{19em} (B6)
 ```
 
-모든 웨이퍼에서 $e_{\mu,i} = 0$ 이고 동일한 $R_\sigma$ 가 적용되면, $Q_q$ 의 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 에 의해
+$D_{\mathrm{NU}}^{(p)}$ 는 식 (B4) 를 통해 $R_\sigma$ 에 따라 변한다.
+
+### B.5 Improvement Effect Analysis
+
+#### B.5.1 오차 비율이 모든 웨이퍼에서 같은 경우
+
+모든 웨이퍼에서 $k_i = e_{\mu,i} / e_{\sigma,i}^{(b)} = k$ ($k \ne 1$) 이면, 식 (B3), (B4) 로부터
 
 ```math
-\Delta D_{\mathrm{NU}} = -R_\sigma\, D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = R_\sigma \hspace{19em} (B12)
+E_{\mathrm{NU},i}^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_{\mathrm{NU},i}^{(b)} \hspace{19em} (B7)
 ```
+
+이다. 모든 웨이퍼의 오차가 같은 배수로 변하므로, $Q_q$ 의 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 에 의해
+
+```math
+D_{\mathrm{NU}}^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19em} (B8)
+```
+
+이고, $R_{\mathrm{NU}}$ 는 $q$ 와 무관하다. $D_{\mathrm{NU}}^{(p)}$ 를 최소화하는 감소율은
+
+```math
+R_{\sigma,q}^{*} = 1 - k \hspace{19em} (B9)
+```
+
+이며, 이 값이 허용 범위 $[0, 1]$ 을 벗어나면 해당 범위의 경계에서 최적값을 구한다. 특히 모든 웨이퍼에서 $e_{\mu,i} = 0$ ($k = 0$) 이면
+
+```math
+\Delta D_{\mathrm{NU}} = -R_\sigma\, D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = R_\sigma \hspace{19em} (B10)
+```
+
+이 되어 표준편차 상대예측오차 감소율과 NU 예측오차 감소율이 정확히 일치한다.
+
+#### B.5.2 오차 비율이 웨이퍼마다 다른 경우
+
+일반적으로 $k_i$ 는 웨이퍼마다 다르다. 이때 각 웨이퍼의 $E_{\mathrm{NU},i}^{(p)}$ 는 서로 다른 $R_\sigma = 1 - k_i$ 에서 최소가 되므로 $D_{\mathrm{NU}}^{(p)}$ 는 일반적으로 0 에 도달하지 않고, $R_{\mathrm{NU}} \ne R_\sigma$ 이며, $R_{\mathrm{NU}}$ 와 최소점은 $q$ 에 따라 달라진다. 최소점은 닫힌 해가 없으므로 수치 탐색으로 구한다.
+
+```math
+R_{\sigma,q}^{*} = \underset{0 \le R_\sigma \le 1}{\arg\min}\; D_{\mathrm{NU}}^{(p)} \hspace{19em} (B11)
+```
+
+따라서 표준편차 예측오차를 무조건 감소시키는 것이 NU 예측 성능 개선을 보장하지는 않는다.
+
+Table B2. Worked Example ($M = 100$ 개 가상 웨이퍼, seed 1)
+
+| 입력                                  | 값                   | 결과                                                 | 값        |
+| :-----------------------------------: | :------------------: | :--------------------------------------------------: | :-------: |
+| $NU_{i,\mathrm{true}}$                | $U[2, 4]$ %          | $D_{\mathrm{NU}}^{(b)}$                              | 0.792 %p  |
+| $e_{\mu,i}$                           | $N(-3, 3^2)$ %       | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %)          | 0.399 %p  |
+| $e_{\sigma,i}^{(b)}$                  | $N(-10, 10^2)$ %     | $\Delta D_{\mathrm{NU}}$                             | -0.393 %p |
+| $q$                                   | 0.95                 | $R_{\mathrm{NU}}$                                    | 49.6 %    |
+| $R_\sigma$                            | 50 %                 | $R_{\sigma,q}^{*}$ (식 (B11))                        | 91.6 %    |
+|                                       |                      | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = R_{\sigma,q}^{*}$) | 0.232 %p  |
+
+Table B3. Dependence on $q$ (Table B2 의 웨이퍼, $R_\sigma = 50$ %)
+
+| $q$  | $R_{\mathrm{NU}}$ | $R_{\sigma,q}^{*}$ |
+| :--: | :---------------: | :----------------: |
+| 0.50 | 58.2 %            | 81.7 %             |
+| 0.90 | 51.4 %            | 78.4 %             |
+| 0.95 | 49.6 %            | 91.6 %             |
+| 0.99 | 53.7 %            | 73.0 %             |
+
+<img src="variance-reduction-percentile-error-ko_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig B1">
+
+Fig B1. Table B2 의 웨이퍼에 대해 $D_{\mathrm{NU}}^{(p)}$ 를 $R_\sigma$ 에 대해 그린 그림. 점선은 $D_{\mathrm{NU}}^{(b)}$ 이고, X축을 위에서 아래로 가리키는 화살표는 식 (B11) 의 $R_{\sigma,q}^{*}$ 의 X 위치이다.
+
+- Fig B1 과 Table B2, B3 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{*}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
+- $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D_{\mathrm{NU}}$ 를 보는 interactive chart 는 GitHub Pages 의 [https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html) 로 연다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 수치가 Table B2 와 다르다.
