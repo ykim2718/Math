@@ -8,7 +8,7 @@ dashed line, the worked example of Table B2 is marked, and the minimizer R_sigma
 pointing down at the x-axis inside the axes, since it is an x position only.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.3+20261218"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.4+20261218"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -89,7 +89,8 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     # R_sigma* is an x position only: an arrow inside the axes points down at it on the x-axis
     ax.annotate(rf"$R^*_{{\sigma,i}}$ = {r_opt * 100:.1f} %", xy=(r_opt * 100, 0), xytext=(r_opt * 100, e_b * 0.32),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
-                arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5})
+                arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5,
+                             'shrinkB': 7})    # points; the head stops outside the example marker (markersize 8)
     ax.plot(r_ex * 100, e_ex, 'o', color='black', markersize=8)
     ax.annotate(f"$R_\\sigma$ = {r_ex * 100:g} %\nBaseline {e_b:.3f} %p\nProposed {e_ex:.3f} %p\n"
                 f"Change {e_ex - e_b:+.3f} %p ({(1 - e_ex / e_b) * 100:.1f} %)",

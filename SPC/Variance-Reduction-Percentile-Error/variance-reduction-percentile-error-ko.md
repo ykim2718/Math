@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 75 | Created: 2026-12-17 | Updated: 2026-12-18 13:07 CST
+Version 76 | Created: 2026-12-17 | Updated: 2026-12-18 13:12 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
