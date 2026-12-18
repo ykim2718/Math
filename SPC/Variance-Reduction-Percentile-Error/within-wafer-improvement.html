@@ -86,7 +86,8 @@ function draw() {
   const optArrow = Number.isNaN(rOpt) ? [] : [{          // R_sigma* is an x position only: arrow pointing down at the x-axis
     x: rOpt * 100, xref: 'x', y: 0, yref: 'y',
     text: `R<sub>σ</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
-    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: -90 }];
+    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: -90,
+    standoff: 14 }];                                     // head stops outside the selected-point circle (size 16 + 3 border)
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 50 }, annotations: optArrow, legend: { orientation: 'h', x: 0, y: 1.08 },
                    xaxis: { title: 'Std. dev. error reduction rate R_sigma (%)', range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
