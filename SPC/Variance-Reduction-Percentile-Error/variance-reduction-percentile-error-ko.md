@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 62 | Created: 2026-12-17 | Updated: 2026-12-18 01:14 CST
+Version 63 | Created: 2026-12-17 | Updated: 2026-12-18 01:22 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -684,7 +684,7 @@ Table 8. Dataset columns
 | sigma_pred_base | $\sigma_{\mathrm{pred,base}}$           | nm   | Baseline Model 이 예측한 두께의 표준편차 |
 | mu_pred_model   | Proposed Model 의 $\mu_{\mathrm{pred}}$ | nm   | Proposed Model 이 예측한 두께의 평균     |
 
-- 실측값 열 `mu_true` 와 `sigma_true` 는 두 model 이 함께 쓴다.
+- `mu_true` 와 `sigma_true` 는 Baseline Model 과 Proposed Model 에 공통이다.
 - 평균을 정확히 예측하는 model 의 평균 예측값 열은 `mu_true` 와 같으므로 두지 않는다.
 - Proposed Model 의 $\sigma_{\mathrm{pred}}$ 는 $r_\sigma$ 로 정해지는 값이어서 열로 두지 않는다.
 - 아래 예시의 `mu_true` 와 `sigma_true` 는 wafer 세 장의 실측값이다. 평균을 예측하는 model 은 모든 wafer 에 train wafer 들의 평균 두께 617.1 nm 를 예측하고, Baseline Model 은 모든 wafer 에 train wafer 들의 NU 평균 1.738% 에서 구한 $\sigma_{\mathrm{pred,base}} = 0.01738 \times 617.1 = 10.725$ nm 를 예측한다고 두었다.
