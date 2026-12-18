@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 74 | Created: 2026-12-17 | Updated: 2026-12-18 12:54 CST
+Version 75 | Created: 2026-12-17 | Updated: 2026-12-18 13:07 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -33,7 +33,7 @@ Version 74 | Created: 2026-12-17 | Updated: 2026-12-18 12:54 CST
     - [B.2 Standard Deviation Prediction Error Reduction](#b2-standard-deviation-prediction-error-reduction)
     - [B.3 Relationship between Within-Wafer Improvement and NU Improvement](#b3-relationship-between-within-wafer-improvement-and-nu-improvement)
     - [B.4 Improvement Effect Analysis](#b4-improvement-effect-analysis)
-    - [B.5 Model Improvement over All Wafers (P90)](#b5-model-improvement-over-all-wafers-p90)
+    - [B.5 Model Improvement over All Wafers (Percentile)](#b5-model-improvement-over-all-wafers-percentile)
 
 ## 1. Purpose
 
@@ -74,7 +74,7 @@ Table 1. Summary of Key Equations
 | :---------------------: | :--------------------------------------------------------------------------------------------------: |
 | 두께 성분 분리          | $y_{ij} = \mu_i + s_{ij}$                                                                            |
 | NU 절대예측오차         | $E_{\mathrm{NU},i}^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$          |
-| 대표 NU 예측오차        | $D_{\mathrm{NU}}^{(m)} = Q_{0.90}({\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M})$                          |
+| 대표 NU 예측오차        | $D_{\mathrm{NU}}^{(m)} = Q_q({\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M})$                          |
 | 모델 개선량             | $\Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}$                             |
 | 모델 개선율             | $R_{\mathrm{NU}} = 1 - \dfrac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}}$                         |
 | NU 예측오차 결정 관계   | $E_{\mathrm{NU}} = NU_{\mathrm{true}} \left\lvert \dfrac{e_\sigma - e_\mu}{1 + e_\mu} \right\rvert$  |
@@ -110,7 +110,8 @@ Hat 을 붙인 기호는 모두 model $m$ 의 예측값이다. 특수 기호를 
 ### 3.2 Assumptions
 
 - 실측 및 예측 평균 두께는 양수이며, 상대 표준편차 오차를 정의하기 위해 실측 표준편차도 양수라고 가정함.
-- 대표 NU 예측오차는 P90을 잠정 채택함.
+- 대표 NU 예측오차는 $Q_q$ ($q \in [0, 1]$) 로 정의하고, $q = 0.95$ (P95) 를 잠정 채택함.
+- 수식은 $q$ 와 무관하게 동일하며, 수치 결과는 $q$ 에 따라 달라짐. Proposed 오차의 정렬값이 Baseline 오차 정렬값의 일정 배수일 때 (예: 식 (B12)) 에만 $R_{\mathrm{NU}}$ 가 $q$ 와 무관함.
 - 모델 개선율은 $D_{\mathrm{NU}}^{(b)} \gt 0$ 일 때 정의함.
 - 요인 조합별 개선 효과 분석은 수학적 가상 조합을 이용한 자체 제안이며, 실제 모델을 개별적으로 개선했을 때의 인과적 효과를 보장하지 않음.
 - Between-Wafer 및 Within-Wafer 예측 성능 유지 조건은 NU 예측오차 상쇄에 의한 성능 왜곡을 방지하기 위한 제약조건으로 제안함.
@@ -185,10 +186,10 @@ E_{\mathrm{NU},i}^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{tru
 
 ### 5.4. Representative NU Prediction Error
 
-전체 웨이퍼의 NU 절대예측오차에 대한 P90:
+전체 웨이퍼의 NU 절대예측오차에 대한 $q$ 분위수:
 
 ```math
-D_{\mathrm{NU}}^{(m)} := Q_{0.90} \left( {\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
+D_{\mathrm{NU}}^{(m)} := Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
 ```
 
 ### 5.5. Model Improvement
@@ -254,7 +255,7 @@ Table 5. Improvement Factor Combinations
 각 조합의 대표 NU 예측오차:
 
 ```math
-D_{uv} := Q_{0.90} \left( {\lbrace E_{uv,i} \rbrace}_{i=1}^{M} \right) \hspace{19em} (18)
+D_{uv} := Q_q \left( {\lbrace E_{uv,i} \rbrace}_{i=1}^{M} \right) \hspace{19em} (18)
 ```
 
 단, $u, v \in \lbrace 0, 1 \rbrace$ 이다.
@@ -357,8 +358,9 @@ L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \
 - **Baseline Model**: 비교의 기준으로 고정한 예측 모델. $m = b$.
 - **Between-Wafer**: 웨이퍼 사이의 변동. 웨이퍼마다 구한 실측 평균 두께 $\mu_i$ 가 $i$ 에 따라 달라지는 성분.
 - **NU**: Non-Uniformity. 한 웨이퍼에서 두께 표준편차를 평균 두께로 나눈 값.
-- **P90**: 90 번째 percentile. $M$ 개 값을 오름차순으로 놓았을 때 값의 90 % 가 그 값 이하가 되는 값이며, 기호는 $Q_{0.90}$.
+- **P95**: $q = 0.95$ 인 $Q_q$.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 모델. $m = p$.
+- **$Q_q$**: $q$ 분위수 ($q \in [0, 1]$). $M$ 개 값을 오름차순 $x_{(1)} \le \cdots \le x_{(M)}$ 으로 놓고 $h = (M - 1)\, q + 1$ 일 때 $Q_q = x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \left( x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)} \right)$ 로 선형 보간한다 (Hyndman–Fan type 7, numpy 기본값). 단 $h = M$ 이면 $Q_q = x_{(M)}$ 이다. $q = 0$ 은 최솟값, $q = 1$ 은 최댓값이다.
 - **Within-Wafer**: 한 웨이퍼 안의 변동. 측정 위치 $j$ 에 따라 달라지는 공간적 변동 성분 $s_{ij}$.
 
 특수 기호를 읽는 법은 아래이다.
@@ -397,7 +399,7 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (B1)
 
 - 표준편차 상대예측오차의 부호가 유지된다고 가정함 ($0 \le R_\sigma \le 1$).
 - $e_{\sigma,i}^{(b)} \ne 0$ 이라고 가정함.
-- B.5 의 특수해는 모든 웨이퍼에 동일한 $R_\sigma$ 가 적용된다고 가정함. 웨이퍼별 감소율이 다르면 웨이퍼별 예측오차를 계산한 후 P90 을 산출해야 함.
+- B.5 의 특수해는 모든 웨이퍼에 동일한 $R_\sigma$ 가 적용된다고 가정함. 웨이퍼별 감소율이 다르면 웨이퍼별 예측오차를 계산한 후 $Q_q$ 를 산출해야 함.
 - 표준편차 예측력 개선이 Within-Wafer 전체 공간 패턴의 예측력 개선을 보장하지는 않음.
 
 ### B.2 Standard Deviation Prediction Error Reduction
@@ -489,12 +491,12 @@ R_{\sigma,i}^{*} = 1 - \frac{e_{\mu,i}}{e_{\sigma,i}^{(b)}} \hspace{19em} (B9)
 
 이 값이 허용 범위 $[0, 1]$ 을 벗어나면 해당 범위의 경계에서 최적값을 구한다. 따라서 표준편차 예측오차를 무조건 감소시키는 것이 NU 예측 성능 개선을 보장하지는 않는다.
 
-### B.5 Model Improvement over All Wafers (P90)
+### B.5 Model Improvement over All Wafers (Percentile)
 
-식 (13) 의 P90 평가 기준을 그대로 적용한다.
+식 (13) 의 $Q_q$ 평가 기준을 그대로 적용한다.
 
 ```math
-D_{\mathrm{NU}}^{(b)} = Q_{0.90} \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)} = Q_{0.90} \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B10)
+D_{\mathrm{NU}}^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B10)
 ```
 
 따라서 식 (14), (15) 는 다음과 같다.
@@ -503,7 +505,7 @@ D_{\mathrm{NU}}^{(b)} = Q_{0.90} \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace
 \Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = 1 - \frac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}} \hspace{19em} (B11)
 ```
 
-모든 웨이퍼에서 $e_{\mu,i} = 0$ 이고 동일한 $R_\sigma$ 가 적용되면, $Q_{0.90}$ 의 양의 배율 불변성에 의해
+모든 웨이퍼에서 $e_{\mu,i} = 0$ 이고 동일한 $R_\sigma$ 가 적용되면, $Q_q$ 의 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 에 의해
 
 ```math
 \Delta D_{\mathrm{NU}} = -R_\sigma\, D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = R_\sigma \hspace{19em} (B12)
