@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 61 | Created: 2026-12-17 | Updated: 2026-12-17 22:07 CST
+Version 62 | Created: 2026-12-17 | Updated: 2026-12-18 01:14 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -29,6 +29,10 @@ Version 61 | Created: 2026-12-17 | Updated: 2026-12-17 22:07 CST
     - [B.5. Equation (21)](#b5-equation-21)
     - [B.6. Equations (22), (23), (24)](#b6-equations-22-23-24)
     - [B.7. Equation (25)](#b7-equation-25)
+- [Appendix C. Dataset Template](#appendix-c-dataset-template)
+    - [C.1. Baseline Model Only ($\delta_{\mu,\mathrm{base}} = 0$, $\delta_{\mu,\mathrm{model}} \ne 0$)](#c1-baseline-model-only-delta_mumathrmbase--0-delta_mumathrmmodel-ne-0)
+    - [C.2. Proposed Model Only ($\delta_{\mu,\mathrm{base}} \ne 0$, $\delta_{\mu,\mathrm{model}} = 0$)](#c2-proposed-model-only-delta_mumathrmbase-ne-0-delta_mumathrmmodel--0)
+    - [C.3. Both Models ($\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$)](#c3-both-models-delta_mumathrmbase--delta_mumathrmmodel--0)
 
 ## 1. Purpose
 
@@ -290,7 +294,7 @@ $r = 50\%$ 이면 $P_q$ NU 예측의 절대오차는 29.29% 줄고, $P_q$ NU 예
 
 ### 5.5. Exact Mean Prediction
 
-어느 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_\mu = 0$ 이면, 그 model 에서 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}} \delta_\sigma$ 이고 1차 근사가 필요 없다. 평균을 정확히 예측하는 model 에 따라 아래 세 경우로 나뉜다.
+어느 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_\mu = 0$ 이면, 그 model 에서 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}} \delta_\sigma$ 이고 1차 근사가 필요 없다. 평균을 정확히 예측하는 model 에 따라 아래 세 경우로 나뉜다. 세 경우에 필요한 dataset 은 [Appendix C](#appendix-c-dataset-template) 에 있다.
 
 #### Baseline Model Only ($\delta_{\mu,\mathrm{base}} = 0$, $\delta_{\mu,\mathrm{model}} \ne 0$)
 
@@ -664,3 +668,66 @@ r_{P_q} \approx 1 - \sqrt{1 - r} \hspace{19em} (24)
 ```math
 r \approx 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
 ```
+
+## Appendix C. Dataset Template
+
+[5.5](#55-exact-mean-prediction) 의 세 경우에서 $E^q_{\mathrm{model}}$ 으로 $r_\sigma$ 를 구하는 데 필요한 dataset 은 wafer 한 장을 한 행으로 하는 표 하나와, 표 밖의 값 $E^q_{\mathrm{model}}$ 하나이다. 표의 열은 아래 Table 8 에서 경우마다 필요한 것을 고른다.
+
+Table 8. Dataset columns
+
+| Column          | Symbol                                  | Unit | Meaning                                  |
+| :-------------: | :-------------------------------------: | :--: | :--------------------------------------: |
+| wafer           | -                                       | -    | wafer ID                                 |
+| mu_true         | $\mu_{\mathrm{true}}$                   | nm   | 실측 두께의 평균                         |
+| sigma_true      | $\sigma_{\mathrm{true}}$                | nm   | 실측 두께의 표준편차                     |
+| mu_pred_base    | $\mu_{\mathrm{pred,base}}$              | nm   | Baseline Model 이 예측한 두께의 평균     |
+| sigma_pred_base | $\sigma_{\mathrm{pred,base}}$           | nm   | Baseline Model 이 예측한 두께의 표준편차 |
+| mu_pred_model   | Proposed Model 의 $\mu_{\mathrm{pred}}$ | nm   | Proposed Model 이 예측한 두께의 평균     |
+
+- 실측값 열 `mu_true` 와 `sigma_true` 는 두 model 이 함께 쓴다.
+- 평균을 정확히 예측하는 model 의 평균 예측값 열은 `mu_true` 와 같으므로 두지 않는다.
+- Proposed Model 의 $\sigma_{\mathrm{pred}}$ 는 $r_\sigma$ 로 정해지는 값이어서 열로 두지 않는다.
+- 아래 예시의 `mu_true` 와 `sigma_true` 는 wafer 세 장의 실측값이다. 평균을 예측하는 model 은 모든 wafer 에 train wafer 들의 평균 두께 617.1 nm 를 예측하고, Baseline Model 은 모든 wafer 에 train wafer 들의 NU 평균 1.738% 에서 구한 $\sigma_{\mathrm{pred,base}} = 0.01738 \times 617.1 = 10.725$ nm 를 예측한다고 두었다.
+
+### C.1. Baseline Model Only ($\delta_{\mu,\mathrm{base}} = 0$, $\delta_{\mu,\mathrm{model}} \ne 0$)
+
+Table 9. Dataset for the Baseline Model Only case
+
+| Wafer         | Mu_true | Sigma_true | Sigma_pred_base | Mu_pred_model |
+| :-----------: | :-----: | :--------: | :-------------: | :-----------: |
+| 20260123_0001 | 614.5   | 9.2        | 10.725          | 617.1         |
+| 20260123_0002 | 614.4   | 10.2       | 10.725          | 617.1         |
+| 20260123_0003 | 628.9   | 8.9        | 10.725          | 617.1         |
+
+1. 식 (8) 로 $NU_{\mathrm{true}}$ 를, 식 (12) 로 $\delta_{\sigma,\mathrm{base}}$ 를, 식 (11) 로 $\delta_{\mu,\mathrm{model}}$ 을 wafer 마다 구한다.
+2. $\delta_{\mu,\mathrm{base}} = 0$ 이므로 식 (14) 로 구한 $e_{\sigma,\mathrm{base}}$ 가 $e_{\mathrm{base}}$ 이다.
+3. 식 (15) 에 $\delta_\sigma = \sqrt{1 - r_\sigma} \delta_{\sigma,\mathrm{base}}$ 와 $\delta_\mu = \delta_{\mu,\mathrm{model}}$ 을 넣어 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
+4. $r_\sigma$ 를 0 에서 1 까지 0.001 간격으로 바꾸며 3 단계를 되풀이하고, $P_q(|e_{\mathrm{model}}|)$ 가 $E^q_{\mathrm{model}}$ 과 같아지는 $r_\sigma$ 를 모두 찾는다. $P_q(|e_{\mathrm{model}}|)$ 는 $r_\sigma$ 에 대해 단조가 아닐 수 있어, 같아지는 값이 없거나 둘 이상일 수 있다.
+
+### C.2. Proposed Model Only ($\delta_{\mu,\mathrm{base}} \ne 0$, $\delta_{\mu,\mathrm{model}} = 0$)
+
+Table 10. Dataset for the Proposed Model Only case
+
+| Wafer         | Mu_true | Sigma_true | Mu_pred_base | Sigma_pred_base |
+| :-----------: | :-----: | :--------: | :----------: | :-------------: |
+| 20260123_0001 | 614.5   | 9.2        | 617.1        | 10.725          |
+| 20260123_0002 | 614.4   | 10.2       | 617.1        | 10.725          |
+| 20260123_0003 | 628.9   | 8.9        | 617.1        | 10.725          |
+
+1. 식 (8) 로 $NU_{\mathrm{true}}$ 를, 식 (12) 로 $\delta_{\sigma,\mathrm{base}}$ 를 wafer 마다 구한다.
+2. 식 (14) 로 $e_{\sigma,\mathrm{base}}$ 를 구한다. `mu_pred_base` 는 이 계산에 쓰지 않고, 식 (9) 로 $e_{\mathrm{base}}$ 와 $E^q_{\mathrm{base}}$ 를 구할 때만 쓴다.
+3. $e_{\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\sigma,\mathrm{base}}$ 이므로 $r_\sigma = 1 - \left( E^q_{\mathrm{model}} / P_q(|e_{\sigma,\mathrm{base}}|) \right)^2$ 이다.
+
+### C.3. Both Models ($\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$)
+
+Table 11. Dataset for the Both Models case
+
+| Wafer         | Mu_true | Sigma_true | Sigma_pred_base |
+| :-----------: | :-----: | :--------: | :-------------: |
+| 20260123_0001 | 614.5   | 9.2        | 10.725          |
+| 20260123_0002 | 614.4   | 10.2       | 10.725          |
+| 20260123_0003 | 628.9   | 8.9        | 10.725          |
+
+1. 식 (8) 로 $NU_{\mathrm{true}}$ 를, 식 (12) 로 $\delta_{\sigma,\mathrm{base}}$ 를 wafer 마다 구한다.
+2. $\delta_{\mu,\mathrm{base}} = 0$ 이므로 식 (14) 로 구한 $e_{\sigma,\mathrm{base}}$ 가 $e_{\mathrm{base}}$ 이고, 그 절댓값에서 $P_q$ 를 구한 값이 $E^q_{\mathrm{base}}$ 이다.
+3. $e_{\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이므로 $r_\sigma = 1 - \left( E^q_{\mathrm{model}} / E^q_{\mathrm{base}} \right)^2$ 이다.
