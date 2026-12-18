@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 63 | Created: 2026-12-17 | Updated: 2026-12-18 01:22 CST
+Version 64 | Created: 2026-12-17 | Updated: 2026-12-18 01:39 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -30,9 +30,9 @@ Version 63 | Created: 2026-12-17 | Updated: 2026-12-18 01:22 CST
     - [B.6. Equations (22), (23), (24)](#b6-equations-22-23-24)
     - [B.7. Equation (25)](#b7-equation-25)
 - [Appendix C. Dataset Template](#appendix-c-dataset-template)
-    - [C.1. Baseline Model Only ($\delta_{\mu,\mathrm{base}} = 0$, $\delta_{\mu,\mathrm{model}} \ne 0$)](#c1-baseline-model-only-delta_mumathrmbase--0-delta_mumathrmmodel-ne-0)
-    - [C.2. Proposed Model Only ($\delta_{\mu,\mathrm{base}} \ne 0$, $\delta_{\mu,\mathrm{model}} = 0$)](#c2-proposed-model-only-delta_mumathrmbase-ne-0-delta_mumathrmmodel--0)
-    - [C.3. Both Models ($\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$)](#c3-both-models-delta_mumathrmbase--delta_mumathrmmodel--0)
+    - [C.1. Between-Wafer Only ($r_\mu \gt 0$, $r_\sigma = 0$)](#c1-between-wafer-only-r_mu-gt-0-r_sigma--0)
+    - [C.2. Within-Wafer Only ($r_\mu = 0$, $r_\sigma \gt 0$)](#c2-within-wafer-only-r_mu--0-r_sigma-gt-0)
+    - [C.3. Between-Wafer and Within-Wafer ($r_\mu = r_\sigma = r$)](#c3-between-wafer-and-within-wafer-r_mu--r_sigma--r)
 
 ## 1. Purpose
 
@@ -294,7 +294,7 @@ $r = 50\%$ 이면 $P_q$ NU 예측의 절대오차는 29.29% 줄고, $P_q$ NU 예
 
 ### 5.5. Exact Mean Prediction
 
-어느 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_\mu = 0$ 이면, 그 model 에서 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}} \delta_\sigma$ 이고 1차 근사가 필요 없다. 평균을 정확히 예측하는 model 에 따라 아래 세 경우로 나뉜다. 세 경우에 필요한 dataset 은 [Appendix C](#appendix-c-dataset-template) 에 있다.
+어느 model 이 모든 wafer 에서 평균을 정확히 예측하여 $\delta_\mu = 0$ 이면, 그 model 에서 식 (15) 의 분모가 1 이어서 $e = NU_{\mathrm{true}} \delta_\sigma$ 이고 1차 근사가 필요 없다. 평균을 정확히 예측하는 model 에 따라 아래 세 경우로 나뉜다.
 
 #### Baseline Model Only ($\delta_{\mu,\mathrm{base}} = 0$, $\delta_{\mu,\mathrm{model}} \ne 0$)
 
@@ -342,7 +342,7 @@ Table 3. Five-wafer example of the Baseline Model
 
 ### 6.2. Three Improvement Cases
 
-세 경우 모두 개선하는 성분의 VRR 이 75% 인 경우 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
+세 경우 모두 개선하는 성분의 VRR 이 75% 인 경우 $c_\mu$ 또는 $c_\sigma$ 가 $\sqrt{1 - 0.75} = 0.5$ 이다. 세 경우를 계산하는 dataset 은 [Appendix C](#appendix-c-dataset-template) 에 있다. 식 (15) 로 구한 $e_{\mathrm{model}}$ 은 아래 Table 4 이다.
 
 Table 4. Proposed Model NU prediction error $e_{\mathrm{model}}$ in the three cases (%p)
 
@@ -671,63 +671,63 @@ r \approx 1 - \left( 1 - r_{P_q} \right)^2 \hspace{19em} (25)
 
 ## Appendix C. Dataset Template
 
-[5.5](#55-exact-mean-prediction) 의 세 경우에서 $E^q_{\mathrm{model}}$ 으로 $r_\sigma$ 를 구하는 데 필요한 dataset 은 wafer 한 장을 한 행으로 하는 표 하나와, 표 밖의 값 $E^q_{\mathrm{model}}$ 하나이다. 표의 열은 아래 Table 8 에서 경우마다 필요한 것을 고른다.
+[6.2](#62-three-improvement-cases) 의 세 경우를 계산하는 dataset 은 wafer 한 장을 한 행으로 하는 표 하나이다. 표의 열은 아래 Table 8 에서 경우마다 필요한 것을 고른다.
 
 Table 8. Dataset columns
 
-| Column          | Symbol                                  | Unit | Meaning                                  |
-| :-------------: | :-------------------------------------: | :--: | :--------------------------------------: |
-| wafer           | -                                       | -    | wafer ID                                 |
-| mu_true         | $\mu_{\mathrm{true}}$                   | nm   | 실측 두께의 평균                         |
-| sigma_true      | $\sigma_{\mathrm{true}}$                | nm   | 실측 두께의 표준편차                     |
-| mu_pred_base    | $\mu_{\mathrm{pred,base}}$              | nm   | Baseline Model 이 예측한 두께의 평균     |
-| sigma_pred_base | $\sigma_{\mathrm{pred,base}}$           | nm   | Baseline Model 이 예측한 두께의 표준편차 |
-| mu_pred_model   | Proposed Model 의 $\mu_{\mathrm{pred}}$ | nm   | Proposed Model 이 예측한 두께의 평균     |
+| Column           | Symbol                                     | Unit | Meaning                                  |
+| :--------------: | :----------------------------------------: | :--: | :--------------------------------------: |
+| wafer            | -                                          | -    | wafer ID                                 |
+| mu_true          | $\mu_{\mathrm{true}}$                      | nm   | 실측 두께의 평균                         |
+| sigma_true       | $\sigma_{\mathrm{true}}$                   | nm   | 실측 두께의 표준편차                     |
+| mu_pred_base     | $\mu_{\mathrm{pred,base}}$                 | nm   | Baseline Model 이 예측한 두께의 평균     |
+| sigma_pred_base  | $\sigma_{\mathrm{pred,base}}$              | nm   | Baseline Model 이 예측한 두께의 표준편차 |
+| mu_pred_model    | Proposed Model 의 $\mu_{\mathrm{pred}}$    | nm   | Proposed Model 이 예측한 두께의 평균     |
+| sigma_pred_model | Proposed Model 의 $\sigma_{\mathrm{pred}}$ | nm   | Proposed Model 이 예측한 두께의 표준편차 |
 
 - `mu_true` 와 `sigma_true` 는 Baseline Model 과 Proposed Model 에 공통이다.
-- 평균을 정확히 예측하는 model 의 평균 예측값 열은 `mu_true` 와 같으므로 두지 않는다.
-- Proposed Model 의 $\sigma_{\mathrm{pred}}$ 는 $r_\sigma$ 로 정해지는 값이어서 열로 두지 않는다.
-- 아래 예시의 `mu_true` 와 `sigma_true` 는 wafer 세 장의 실측값이다. 평균을 예측하는 model 은 모든 wafer 에 train wafer 들의 평균 두께 617.1 nm 를 예측하고, Baseline Model 은 모든 wafer 에 train wafer 들의 NU 평균 1.738% 에서 구한 $\sigma_{\mathrm{pred,base}} = 0.01738 \times 617.1 = 10.725$ nm 를 예측한다고 두었다.
+- 개선하지 않는 성분에서는 Proposed Model 의 예측값이 Baseline Model 의 예측값과 같으므로, 그 성분의 Proposed Model 열을 두지 않는다.
+- 아래 예시의 `mu_true` 와 `sigma_true` 는 wafer 세 장의 실측값이다. Baseline Model 은 모든 wafer 에 train wafer 들의 평균 두께 617.1 nm 와, train wafer 들의 NU 평균 1.738% 에서 구한 $\sigma_{\mathrm{pred,base}} = 0.01738 \times 617.1 = 10.725$ nm 를 예측한다고 두었다. Proposed Model 의 예측값은 6.2 와 같이 개선하는 성분의 예측 상대오차에 0.5 를 곱해 만들었다.
 
-### C.1. Baseline Model Only ($\delta_{\mu,\mathrm{base}} = 0$, $\delta_{\mu,\mathrm{model}} \ne 0$)
+### C.1. Between-Wafer Only ($r_\mu \gt 0$, $r_\sigma = 0$)
 
-Table 9. Dataset for the Baseline Model Only case
+Table 9. Dataset for the between-wafer only case
 
-| Wafer         | Mu_true | Sigma_true | Sigma_pred_base | Mu_pred_model |
-| :-----------: | :-----: | :--------: | :-------------: | :-----------: |
-| 20260123_0001 | 614.5   | 9.2        | 10.725          | 617.1         |
-| 20260123_0002 | 614.4   | 10.2       | 10.725          | 617.1         |
-| 20260123_0003 | 628.9   | 8.9        | 10.725          | 617.1         |
+| Wafer         | Mu_true | Sigma_true | Mu_pred_base | Sigma_pred_base | Mu_pred_model |
+| :-----------: | :-----: | :--------: | :----------: | :-------------: | :-----------: |
+| 20260123_0001 | 614.5   | 9.2        | 617.1        | 10.725          | 615.8         |
+| 20260123_0002 | 614.4   | 10.2       | 617.1        | 10.725          | 615.8         |
+| 20260123_0003 | 628.9   | 8.9        | 617.1        | 10.725          | 623.0         |
 
-1. 식 (8) 로 $NU_{\mathrm{true}}$ 를, 식 (12) 로 $\delta_{\sigma,\mathrm{base}}$ 를, 식 (11) 로 $\delta_{\mu,\mathrm{model}}$ 을 wafer 마다 구한다.
-2. $\delta_{\mu,\mathrm{base}} = 0$ 이므로 식 (14) 로 구한 $e_{\sigma,\mathrm{base}}$ 가 $e_{\mathrm{base}}$ 이다.
-3. 식 (15) 에 $\delta_\sigma = \sqrt{1 - r_\sigma} \delta_{\sigma,\mathrm{base}}$ 와 $\delta_\mu = \delta_{\mu,\mathrm{model}}$ 을 넣어 wafer 마다 $e_{\mathrm{model}}$ 을 구한다.
-4. $r_\sigma$ 를 0 에서 1 까지 0.001 간격으로 바꾸며 3 단계를 되풀이하고, $P_q(|e_{\mathrm{model}}|)$ 가 $E^q_{\mathrm{model}}$ 과 같아지는 $r_\sigma$ 를 모두 찾는다. $P_q(|e_{\mathrm{model}}|)$ 는 $r_\sigma$ 에 대해 단조가 아닐 수 있어, 같아지는 값이 없거나 둘 이상일 수 있다.
+1. 식 (11) 로 wafer 마다 $\delta_{\mu,\mathrm{base}}$ 와 $\delta_{\mu,\mathrm{model}}$ 을 구하고, 식 (1) 로 $r_\mu$ 를 구한다.
+2. 식 (8) 로 $NU_{\mathrm{true}}$, $NU_{\mathrm{pred,base}}$, $NU_{\mathrm{pred,model}}$ 을 구한다. $NU_{\mathrm{pred,model}}$ 에는 `mu_pred_model` 과 `sigma_pred_base` 를 쓴다.
+3. 식 (9), (10) 으로 $e_{\mathrm{base}}$ 와 $e_{\mathrm{model}}$ 을 구하고, 그 절댓값의 $P_q$ 로 $E^q_{\mathrm{base}}$ 와 $E^q_{\mathrm{model}}$ 을 구한 뒤 식 (7) 로 $r_{P_q}$ 를 구한다.
 
-### C.2. Proposed Model Only ($\delta_{\mu,\mathrm{base}} \ne 0$, $\delta_{\mu,\mathrm{model}} = 0$)
+### C.2. Within-Wafer Only ($r_\mu = 0$, $r_\sigma \gt 0$)
 
-Table 10. Dataset for the Proposed Model Only case
+Table 10. Dataset for the within-wafer only case
 
-| Wafer         | Mu_true | Sigma_true | Mu_pred_base | Sigma_pred_base |
-| :-----------: | :-----: | :--------: | :----------: | :-------------: |
-| 20260123_0001 | 614.5   | 9.2        | 617.1        | 10.725          |
-| 20260123_0002 | 614.4   | 10.2       | 617.1        | 10.725          |
-| 20260123_0003 | 628.9   | 8.9        | 617.1        | 10.725          |
+| Wafer         | Mu_true | Sigma_true | Mu_pred_base | Sigma_pred_base | Sigma_pred_model |
+| :-----------: | :-----: | :--------: | :----------: | :-------------: | :--------------: |
+| 20260123_0001 | 614.5   | 9.2        | 617.1        | 10.725          | 9.963            |
+| 20260123_0002 | 614.4   | 10.2       | 617.1        | 10.725          | 10.463           |
+| 20260123_0003 | 628.9   | 8.9        | 617.1        | 10.725          | 9.812            |
 
-1. 식 (8) 로 $NU_{\mathrm{true}}$ 를, 식 (12) 로 $\delta_{\sigma,\mathrm{base}}$ 를 wafer 마다 구한다.
-2. 식 (14) 로 $e_{\sigma,\mathrm{base}}$ 를 구한다. `mu_pred_base` 는 이 계산에 쓰지 않고, 식 (9) 로 $e_{\mathrm{base}}$ 와 $E^q_{\mathrm{base}}$ 를 구할 때만 쓴다.
-3. $e_{\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\sigma,\mathrm{base}}$ 이므로 $r_\sigma = 1 - \left( E^q_{\mathrm{model}} / P_q(|e_{\sigma,\mathrm{base}}|) \right)^2$ 이다.
+1. 식 (12) 로 wafer 마다 $\delta_{\sigma,\mathrm{base}}$ 와 $\delta_{\sigma,\mathrm{model}}$ 을 구하고, 식 (2) 로 $r_\sigma$ 를 구한다.
+2. 식 (8) 로 $NU_{\mathrm{true}}$, $NU_{\mathrm{pred,base}}$, $NU_{\mathrm{pred,model}}$ 을 구한다. $NU_{\mathrm{pred,model}}$ 에는 `mu_pred_base` 와 `sigma_pred_model` 을 쓴다.
+3. 식 (9), (10) 으로 $e_{\mathrm{base}}$ 와 $e_{\mathrm{model}}$ 을 구하고, 그 절댓값의 $P_q$ 로 $E^q_{\mathrm{base}}$ 와 $E^q_{\mathrm{model}}$ 을 구한 뒤 식 (7) 로 $r_{P_q}$ 를 구한다.
 
-### C.3. Both Models ($\delta_{\mu,\mathrm{base}} = \delta_{\mu,\mathrm{model}} = 0$)
+### C.3. Between-Wafer and Within-Wafer ($r_\mu = r_\sigma = r$)
 
-Table 11. Dataset for the Both Models case
+Table 11. Dataset for the between-wafer and within-wafer case
 
-| Wafer         | Mu_true | Sigma_true | Sigma_pred_base |
-| :-----------: | :-----: | :--------: | :-------------: |
-| 20260123_0001 | 614.5   | 9.2        | 10.725          |
-| 20260123_0002 | 614.4   | 10.2       | 10.725          |
-| 20260123_0003 | 628.9   | 8.9        | 10.725          |
+| Wafer         | Mu_true | Sigma_true | Mu_pred_base | Sigma_pred_base | Mu_pred_model | Sigma_pred_model |
+| :-----------: | :-----: | :--------: | :----------: | :-------------: | :-----------: | :--------------: |
+| 20260123_0001 | 614.5   | 9.2        | 617.1        | 10.725          | 615.8         | 9.963            |
+| 20260123_0002 | 614.4   | 10.2       | 617.1        | 10.725          | 615.8         | 10.463           |
+| 20260123_0003 | 628.9   | 8.9        | 617.1        | 10.725          | 623.0         | 9.812            |
 
-1. 식 (8) 로 $NU_{\mathrm{true}}$ 를, 식 (12) 로 $\delta_{\sigma,\mathrm{base}}$ 를 wafer 마다 구한다.
-2. $\delta_{\mu,\mathrm{base}} = 0$ 이므로 식 (14) 로 구한 $e_{\sigma,\mathrm{base}}$ 가 $e_{\mathrm{base}}$ 이고, 그 절댓값에서 $P_q$ 를 구한 값이 $E^q_{\mathrm{base}}$ 이다.
-3. $e_{\mathrm{model}} = \sqrt{1 - r_\sigma} e_{\mathrm{base}}$ 이므로 $r_\sigma = 1 - \left( E^q_{\mathrm{model}} / E^q_{\mathrm{base}} \right)^2$ 이다.
+1. 식 (11), (12) 로 wafer 마다 네 예측 상대오차를 구하고, 식 (1), (2) 로 $r_\mu$ 와 $r_\sigma$ 를 구한다.
+2. 식 (8) 로 $NU_{\mathrm{true}}$, $NU_{\mathrm{pred,base}}$, $NU_{\mathrm{pred,model}}$ 을 구한다. $NU_{\mathrm{pred,model}}$ 에는 `mu_pred_model` 과 `sigma_pred_model` 을 쓴다.
+3. 식 (9), (10) 으로 $e_{\mathrm{base}}$ 와 $e_{\mathrm{model}}$ 을 구하고, 그 절댓값의 $P_q$ 로 $E^q_{\mathrm{base}}$ 와 $E^q_{\mathrm{model}}$ 을 구한 뒤 식 (7) 로 $r_{P_q}$ 를 구한다.
+4. $r_\mu$ 와 $r_\sigma$ 가 같으면 그 값을 $r$ 로 두고, 3 단계의 $r_{P_q}$ 를 식 (24) 의 $1 - \sqrt{1 - r}$ 과 견준다.
