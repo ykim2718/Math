@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 64 | Created: 2026-12-17 | Updated: 2026-12-18 01:39 CST
+Version 65 | Created: 2026-12-17 | Updated: 2026-12-18 02:42 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -39,8 +39,9 @@ Version 64 | Created: 2026-12-17 | Updated: 2026-12-18 01:39 CST
 **Problem Statement**:
 
 - 반도체 wafer 의 증착 박막 두께를 예측할 때, wafer 의 위치별 두께를 예측한다.
+- Between-wafer 특성인 wafer 별 평균 두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측한다.
 - 예측 결과는 wafer 별 NU (Non-Uniformity) 로 표현된다.
-- Proposed Model 이 Between-wafer 특성인 wafer 별 평균 두께와 within-wafer 특성인 위치별 두께 분산을 나누어 예측할 때, NU 예측의 절대오차 (absolute error) 에서 구한 $q$ 번째 percentile ($P_{q}$) 이 얼마나 줄어드는지를 구하는 관계식이 없다.
+- Proposed Model 이 Baseline Model 의 예측 대비 개선된 정도를, NU 예측의 절대오차 (absolute error) 로 표현하는 관계식이 없다.
 
 **Goal**:
 
