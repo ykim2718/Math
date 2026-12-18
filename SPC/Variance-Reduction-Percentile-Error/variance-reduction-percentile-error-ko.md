@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 71 | Created: 2026-12-17 | Updated: 2026-12-18 12:33 CST
+Version 72 | Created: 2026-12-17 | Updated: 2026-12-18 12:43 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -74,7 +74,7 @@ Table 1. Summary of Key Equations
 | :---------------------: | :--------------------------------------------------------------------------------------------------: |
 | 두께 성분 분리          | $y_{ij} = \mu_i + s_{ij}$                                                                            |
 | NU 절대예측오차         | $E_{\mathrm{NU},i}^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$          |
-| 대표 NU 예측오차        | $D_{\mathrm{NU}}^{(m)} = Q_{0.90}(\{ E_{\mathrm{NU},i}^{(m)} \}_{i=1}^{M})$                          |
+| 대표 NU 예측오차        | $D_{\mathrm{NU}}^{(m)} = Q_{0.90}(\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace_{i=1}^{M})$                          |
 | 모델 개선량             | $\Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}$                             |
 | 모델 개선율             | $R_{\mathrm{NU}} = 1 - \dfrac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}}$                         |
 | NU 예측오차 결정 관계   | $E_{\mathrm{NU}} = NU_{\mathrm{true}} \left\lvert \dfrac{e_\sigma - e_\mu}{1 + e_\mu} \right\rvert$  |
@@ -95,7 +95,7 @@ Table 2. Notation
 | $N$                    | 웨이퍼당 측정 위치 수        |
 | $i$                    | 웨이퍼 인덱스                |
 | $j$                    | 측정 위치 인덱스             |
-| $m \in \{b, p\}$       | Baseline 또는 Proposed Model |
+| $m \in \lbrace b, p \rbrace$       | Baseline 또는 Proposed Model |
 | $y_{ij}$               | 실측 증착두께                |
 | $\hat{y}_{ij}^{(m)}$   | 예측 증착두께                |
 | $\mu_i$                | 실측 평균 두께               |
@@ -188,7 +188,7 @@ E_{\mathrm{NU},i}^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{tru
 전체 웨이퍼의 NU 절대예측오차에 대한 P90:
 
 ```math
-D_{\mathrm{NU}}^{(m)} := Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(m)} \}_{i=1}^{M} \right) \hspace{19em} (13)
+D_{\mathrm{NU}}^{(m)} := Q_{0.90} \left( \lbrace E_{\mathrm{NU},i}^{(m)} \rbrace_{i=1}^{M} \right) \hspace{19em} (13)
 ```
 
 ### 5.5. Model Improvement
@@ -254,10 +254,10 @@ Table 5. Improvement Factor Combinations
 각 조합의 대표 NU 예측오차:
 
 ```math
-D_{uv} := Q_{0.90} \left( \{ E_{uv,i} \}_{i=1}^{M} \right) \hspace{19em} (18)
+D_{uv} := Q_{0.90} \left( \lbrace E_{uv,i} \rbrace_{i=1}^{M} \right) \hspace{19em} (18)
 ```
 
-단, $u, v \in \{0, 1\}$ 이다.
+단, $u, v \in \lbrace 0, 1 \rbrace$ 이다.
 
 ### 6.4. Individual and Combined Improvement Effects
 
@@ -494,7 +494,7 @@ R_{\sigma,i}^{*} = 1 - \frac{e_{\mu,i}}{e_{\sigma,i}^{(b)}} \hspace{19em} (B9)
 식 (13) 의 P90 평가 기준을 그대로 적용한다.
 
 ```math
-D_{\mathrm{NU}}^{(b)} = Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(b)} \}_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)} = Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(p)} \}_{i=1}^{M} \right) \hspace{19em} (B10)
+D_{\mathrm{NU}}^{(b)} = Q_{0.90} \left( \lbrace E_{\mathrm{NU},i}^{(b)} \rbrace_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)} = Q_{0.90} \left( \lbrace E_{\mathrm{NU},i}^{(p)} \rbrace_{i=1}^{M} \right) \hspace{19em} (B10)
 ```
 
 따라서 식 (14), (15) 는 다음과 같다.
