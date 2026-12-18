@@ -1,31 +1,32 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 66 | Created: 2026-12-17 | Updated: 2026-12-18 11:01 CST
+Version 67 | Created: 2026-12-17 | Updated: 2026-12-18 11:20 CST
 
 - [1. Purpose](#1-purpose)
-- [2. Notation](#2-notation)
-- [3. Between-Wafer and Within-Wafer Decomposition](#3-between-wafer-and-within-wafer-decomposition)
-    - [3.1. Thickness Decomposition](#31-thickness-decomposition)
-    - [3.2. Between-Wafer Component](#32-between-wafer-component)
-    - [3.3. Within-Wafer Component](#33-within-wafer-component)
-- [4. NU Prediction Performance Improvement](#4-nu-prediction-performance-improvement)
-    - [4.1. Non-Uniformity](#41-non-uniformity)
-    - [4.2. NU Absolute Prediction Error](#42-nu-absolute-prediction-error)
-    - [4.3. Wafer-Level NU Error Change](#43-wafer-level-nu-error-change)
-    - [4.4. Representative NU Prediction Error](#44-representative-nu-prediction-error)
-    - [4.5. Model Improvement](#45-model-improvement)
-- [5. Model Improvement Factor Analysis](#5-model-improvement-factor-analysis)
-    - [5.1. Improvement Factors](#51-improvement-factors)
-    - [5.2. Relationship between Improvement Factors and NU Error](#52-relationship-between-improvement-factors-and-nu-error)
-    - [5.3. Improvement Factor Combination](#53-improvement-factor-combination)
-    - [5.4. Individual and Combined Improvement Effects](#54-individual-and-combined-improvement-effects)
-    - [5.5. Interaction Effect and Error Cancellation](#55-interaction-effect-and-error-cancellation)
-    - [5.6. Sensitivity Analysis](#56-sensitivity-analysis)
-- [6. Model Improvement Optimization](#6-model-improvement-optimization)
-    - [6.1. Objective Function](#61-objective-function)
-    - [6.2. Constraints](#62-constraints)
-    - [6.3. Constrained Optimization](#63-constrained-optimization)
-- [7. Summary of Key Equations](#7-summary-of-key-equations)
-- [8. Assumptions and Design Decisions](#8-assumptions-and-design-decisions)
+- [2. Summary](#2-summary)
+- [3. Notations and Assumptions](#3-notations-and-assumptions)
+    - [3.1 Notations](#31-notations)
+    - [3.2 Assumptions](#32-assumptions)
+- [4. Between-Wafer and Within-Wafer Decomposition](#4-between-wafer-and-within-wafer-decomposition)
+    - [4.1. Thickness Decomposition](#41-thickness-decomposition)
+    - [4.2. Between-Wafer Component](#42-between-wafer-component)
+    - [4.3. Within-Wafer Component](#43-within-wafer-component)
+- [5. NU Prediction Performance Improvement](#5-nu-prediction-performance-improvement)
+    - [5.1. Non-Uniformity](#51-non-uniformity)
+    - [5.2. NU Absolute Prediction Error](#52-nu-absolute-prediction-error)
+    - [5.3. Wafer-Level NU Error Change](#53-wafer-level-nu-error-change)
+    - [5.4. Representative NU Prediction Error](#54-representative-nu-prediction-error)
+    - [5.5. Model Improvement](#55-model-improvement)
+- [6. Model Improvement Factor Analysis](#6-model-improvement-factor-analysis)
+    - [6.1. Improvement Factors](#61-improvement-factors)
+    - [6.2. Relationship between Improvement Factors and NU Error](#62-relationship-between-improvement-factors-and-nu-error)
+    - [6.3. Improvement Factor Combination](#63-improvement-factor-combination)
+    - [6.4. Individual and Combined Improvement Effects](#64-individual-and-combined-improvement-effects)
+    - [6.5. Interaction Effect and Error Cancellation](#65-interaction-effect-and-error-cancellation)
+    - [6.6. Sensitivity Analysis](#66-sensitivity-analysis)
+- [7. Model Improvement Optimization](#7-model-improvement-optimization)
+    - [7.1. Objective Function](#71-objective-function)
+    - [7.2. Constraints](#72-constraints)
+    - [7.3. Constrained Optimization](#73-constrained-optimization)
 - [Appendix A. Terminology](#appendix-a-terminology)
 
 ## 1. Purpose
@@ -59,9 +60,28 @@ Version 66 | Created: 2026-12-17 | Updated: 2026-12-18 11:01 CST
 - 특정 AI/ML 모델 또는 알고리즘의 선정 및 구현.
 - NU 예측 성능 개선과 직접적인 관련이 없는 위치별 증착두께 예측오차 분석.
 
-## 2. Notation
+## 2. Summary
 
-Table 1. Notation
+Table 1. Summary of Key Equations
+
+| 목적                    | 수학적 표현                                                                                          |
+| :---------------------: | :--------------------------------------------------------------------------------------------------: |
+| 두께 성분 분리          | $y_{ij} = \mu_i + s_{ij}$                                                                            |
+| NU 절대예측오차         | $E_{\mathrm{NU},i}^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$          |
+| 대표 NU 예측오차        | $D_{\mathrm{NU}}^{(m)} = Q_{0.90}(\{ E_{\mathrm{NU},i}^{(m)} \}_{i=1}^{M})$                          |
+| 모델 개선량             | $\Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}$                             |
+| 모델 개선율             | $R_{\mathrm{NU}} = 1 - \dfrac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}}$                         |
+| NU 예측오차 결정 관계   | $E_{\mathrm{NU}} = NU_{\mathrm{true}} \left\lvert \dfrac{e_\sigma - e_\mu}{1 + e_\mu} \right\rvert$  |
+| Between-Wafer 개선 효과 | $I_\mu = D_{00} - D_{10}$                                                                            |
+| Within-Wafer 개선 효과  | $I_\sigma = D_{00} - D_{01}$                                                                         |
+| 전체 개선 효과          | $I_{\mathrm{combined}} = I_\mu + I_\sigma + I_{\mathrm{interaction}}$                                |
+| 모델 최적화             | $\min D_{\mathrm{NU}}^{(p)}$ with Between/Within constraints                                         |
+
+## 3. Notations and Assumptions
+
+### 3.1 Notations
+
+Table 2. Notation
 
 | 기호                   | 정의                         |
 | :--------------------: | :--------------------------: |
@@ -81,9 +101,17 @@ Table 1. Notation
 
 Hat 을 붙인 기호는 모두 model $m$ 의 예측값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
-## 3. Between-Wafer and Within-Wafer Decomposition
+### 3.2 Assumptions
 
-### 3.1. Thickness Decomposition
+- 실측 및 예측 평균 두께는 양수이며, 상대 표준편차 오차를 정의하기 위해 실측 표준편차도 양수라고 가정함.
+- 대표 NU 예측오차는 P90을 잠정 채택함.
+- 모델 개선율은 $D_{\mathrm{NU}}^{(b)} \gt 0$ 일 때 정의함.
+- 요인 조합별 개선 효과 분석은 수학적 가상 조합을 이용한 자체 제안이며, 실제 모델을 개별적으로 개선했을 때의 인과적 효과를 보장하지 않음.
+- Between-Wafer 및 Within-Wafer 예측 성능 유지 조건은 NU 예측오차 상쇄에 의한 성능 왜곡을 방지하기 위한 제약조건으로 제안함.
+
+## 4. Between-Wafer and Within-Wafer Decomposition
+
+### 4.1. Thickness Decomposition
 
 실측 증착두께:
 
@@ -97,7 +125,7 @@ y_{ij} = \mu_i + s_{ij} \hspace{19em} (1)
 \hat{y}_{ij}^{(m)} = \hat{\mu}_i^{(m)} + \hat{s}_{ij}^{(m)} \hspace{19em} (2)
 ```
 
-### 3.2. Between-Wafer Component
+### 4.2. Between-Wafer Component
 
 ```math
 \mu_i := \frac{1}{N} \sum_{j=1}^{N} y_{ij} \hspace{19em} (3)
@@ -107,7 +135,7 @@ y_{ij} = \mu_i + s_{ij} \hspace{19em} (1)
 \hat{\mu}_i^{(m)} := \frac{1}{N} \sum_{j=1}^{N} \hat{y}_{ij}^{(m)} \hspace{19em} (4)
 ```
 
-### 3.3. Within-Wafer Component
+### 4.3. Within-Wafer Component
 
 ```math
 s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
@@ -125,9 +153,9 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 \hat{\sigma}_i^{(m)} := \sqrt{\frac{1}{N} \sum_{j=1}^{N} \left( \hat{s}_{ij}^{(m)} \right)^2} \hspace{19em} (8)
 ```
 
-## 4. NU Prediction Performance Improvement
+## 5. NU Prediction Performance Improvement
 
-### 4.1. Non-Uniformity
+### 5.1. Non-Uniformity
 
 ```math
 NU_{i,\mathrm{true}} := \frac{\sigma_i}{\mu_i} \hspace{19em} (9)
@@ -137,19 +165,19 @@ NU_{i,\mathrm{true}} := \frac{\sigma_i}{\mu_i} \hspace{19em} (9)
 NU_{i,\mathrm{pred}}^{(m)} := \frac{\hat{\sigma}_i^{(m)}}{\hat{\mu}_i^{(m)}} \hspace{19em} (10)
 ```
 
-### 4.2. NU Absolute Prediction Error
+### 5.2. NU Absolute Prediction Error
 
 ```math
 E_{\mathrm{NU},i}^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \right| \hspace{19em} (11)
 ```
 
-### 4.3. Wafer-Level NU Error Change
+### 5.3. Wafer-Level NU Error Change
 
 ```math
 \Delta E_{\mathrm{NU},i} := E_{\mathrm{NU},i}^{(p)} - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (12)
 ```
 
-### 4.4. Representative NU Prediction Error
+### 5.4. Representative NU Prediction Error
 
 전체 웨이퍼의 NU 절대예측오차에 대한 P90:
 
@@ -157,7 +185,7 @@ E_{\mathrm{NU},i}^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{tru
 D_{\mathrm{NU}}^{(m)} := Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(m)} \}_{i=1}^{M} \right) \hspace{19em} (13)
 ```
 
-### 4.5. Model Improvement
+### 5.5. Model Improvement
 
 #### NU Prediction Error Change
 
@@ -171,7 +199,7 @@ D_{\mathrm{NU}}^{(m)} := Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(m)} \}_{i=1}^{M}
 R_{\mathrm{NU}} := 1 - \frac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}} \hspace{19em} (15)
 ```
 
-Table 2. Model Performance
+Table 3. Model Performance
 
 | 모델 성능 | $\Delta D_{\mathrm{NU}}$ | $R_{\mathrm{NU}}$ |
 | :-------: | :----------------------: | :---------------: |
@@ -179,18 +207,18 @@ Table 2. Model Performance
 | 동일      | $= 0$                    | $= 0$             |
 | 악화      | $\gt 0$                  | $\lt 0$           |
 
-## 5. Model Improvement Factor Analysis
+## 6. Model Improvement Factor Analysis
 
-### 5.1. Improvement Factors
+### 6.1. Improvement Factors
 
-Table 3. Improvement Factors
+Table 4. Improvement Factors
 
 | 구분          | 개선 요인              | 수학적 정의                                                               |
 | :-----------: | :--------------------: | :-----------------------------------------------------------------------: |
 | Between-Wafer | 평균 두께 상대예측오차 | $e_{\mu,i}^{(m)} := \dfrac{\hat{\mu}_i^{(m)} - \mu_i}{\mu_i}$             |
 | Within-Wafer  | 표준편차 상대예측오차  | $e_{\sigma,i}^{(m)} := \dfrac{\hat{\sigma}_i^{(m)} - \sigma_i}{\sigma_i}$ |
 
-### 5.2. Relationship between Improvement Factors and NU Error
+### 6.2. Relationship between Improvement Factors and NU Error
 
 ```math
 E_{\mathrm{NU},i}^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (16)
@@ -198,7 +226,7 @@ E_{\mathrm{NU},i}^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} -
 
 따라서 NU 예측오차는 평균 두께 상대예측오차와 표준편차 상대예측오차의 결합 함수로 표현된다.
 
-### 5.3. Improvement Factor Combination
+### 6.3. Improvement Factor Combination
 
 다음 함수를 정의한다.
 
@@ -208,7 +236,7 @@ F_i(a, c) := NU_{i,\mathrm{true}} \left| \frac{c - a}{1 + a} \right| \hspace{19e
 
 여기서 $a = e_{\mu,i}$, $c = e_{\sigma,i}$ 이다.
 
-Table 4. Improvement Factor Combinations
+Table 5. Improvement Factor Combinations
 
 | Case | Between-Wafer 요인 | Within-Wafer 요인 | NU 예측오차                                           |
 | :--: | :----------------: | :---------------: | :---------------------------------------------------: |
@@ -225,9 +253,9 @@ D_{uv} := Q_{0.90} \left( \{ E_{uv,i} \}_{i=1}^{M} \right) \hspace{19em} (18)
 
 단, $u, v \in \{0, 1\}$ 이다.
 
-### 5.4. Individual and Combined Improvement Effects
+### 6.4. Individual and Combined Improvement Effects
 
-Table 5. Individual and Combined Improvement Effects
+Table 6. Individual and Combined Improvement Effects
 
 | 개선 요인     | 개선 효과                                                             |
 | :-----------: | :-------------------------------------------------------------------: |
@@ -248,9 +276,9 @@ I_{\mathrm{combined}} = I_\mu + I_\sigma + I_{\mathrm{interaction}} \hspace{19em
 I_{\mathrm{combined}} = -\Delta D_{\mathrm{NU}} \hspace{19em} (20)
 ```
 
-### 5.5. Interaction Effect and Error Cancellation
+### 6.5. Interaction Effect and Error Cancellation
 
-Table 6. Interaction Effect
+Table 7. Interaction Effect
 
 | 조건                             | 의미                                 |
 | :------------------------------: | :----------------------------------: |
@@ -266,7 +294,7 @@ e_{\sigma,i} = e_{\mu,i} \quad \Rightarrow \quad E_{\mathrm{NU},i} = 0 \hspace{1
 
 평균 및 표준편차 예측오차는 서로 상쇄될 수 있다.
 
-### 5.6. Sensitivity Analysis
+### 6.6. Sensitivity Analysis
 
 개선 요인별 민감도를 다음과 같이 정의한다.
 
@@ -280,9 +308,9 @@ S_{\sigma,i} := \frac{\partial E_{\mathrm{NU},i}}{\partial e_{\sigma,i}} \hspace
 
 식 (22) 와 식 (23) 을 이용하여 각 개선 요인의 변화에 따른 NU 예측오차의 변화 정도를 분석한다. 단, 절대값 함수의 미분 불가능 지점은 별도로 처리한다.
 
-## 6. Model Improvement Optimization
+## 7. Model Improvement Optimization
 
-### 6.1. Objective Function
+### 7.1. Objective Function
 
 Baseline Model 이 고정되어 있으므로,
 
@@ -290,7 +318,7 @@ Baseline Model 이 고정되어 있으므로,
 \min \Delta D_{\mathrm{NU}} \iff \min D_{\mathrm{NU}}^{(p)} \hspace{19em} (24)
 ```
 
-### 6.2. Constraints
+### 7.2. Constraints
 
 Between-Wafer Prediction Loss:
 
@@ -304,7 +332,7 @@ Within-Wafer Prediction Loss:
 L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \hat{s}_{ij}^{(m)} - s_{ij} \right)^2 \hspace{19em} (26)
 ```
 
-### 6.3. Constrained Optimization
+### 7.3. Constrained Optimization
 
 ```math
 \begin{array}{ll}
@@ -314,31 +342,6 @@ L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \
 \end{array}
 \hspace{19em} (27)
 ```
-
-## 7. Summary of Key Equations
-
-Table 7. Summary of Key Equations
-
-| 목적                    | 수학적 표현                                                                                          |
-| :---------------------: | :--------------------------------------------------------------------------------------------------: |
-| 두께 성분 분리          | $y_{ij} = \mu_i + s_{ij}$                                                                            |
-| NU 절대예측오차         | $E_{\mathrm{NU},i}^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$          |
-| 대표 NU 예측오차        | $D_{\mathrm{NU}}^{(m)} = Q_{0.90}(\{ E_{\mathrm{NU},i}^{(m)} \}_{i=1}^{M})$                          |
-| 모델 개선량             | $\Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}$                             |
-| 모델 개선율             | $R_{\mathrm{NU}} = 1 - \dfrac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}}$                         |
-| NU 예측오차 결정 관계   | $E_{\mathrm{NU}} = NU_{\mathrm{true}} \left\lvert \dfrac{e_\sigma - e_\mu}{1 + e_\mu} \right\rvert$  |
-| Between-Wafer 개선 효과 | $I_\mu = D_{00} - D_{10}$                                                                            |
-| Within-Wafer 개선 효과  | $I_\sigma = D_{00} - D_{01}$                                                                         |
-| 전체 개선 효과          | $I_{\mathrm{combined}} = I_\mu + I_\sigma + I_{\mathrm{interaction}}$                                |
-| 모델 최적화             | $\min D_{\mathrm{NU}}^{(p)}$ with Between/Within constraints                                         |
-
-## 8. Assumptions and Design Decisions
-
-- 실측 및 예측 평균 두께는 양수이며, 상대 표준편차 오차를 정의하기 위해 실측 표준편차도 양수라고 가정함.
-- 대표 NU 예측오차는 P90을 잠정 채택함.
-- 모델 개선율은 $D_{\mathrm{NU}}^{(b)} \gt 0$ 일 때 정의함.
-- 요인 조합별 개선 효과 분석은 수학적 가상 조합을 이용한 자체 제안이며, 실제 모델을 개별적으로 개선했을 때의 인과적 효과를 보장하지 않음.
-- Between-Wafer 및 Within-Wafer 예측 성능 유지 조건은 NU 예측오차 상쇄에 의한 성능 왜곡을 방지하기 위한 제약조건으로 제안함.
 
 ---
 
