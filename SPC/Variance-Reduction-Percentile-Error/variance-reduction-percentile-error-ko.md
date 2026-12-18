@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 69 | Created: 2026-12-17 | Updated: 2026-12-18 12:19 CST
+Version 70 | Created: 2026-12-17 | Updated: 2026-12-18 12:30 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -421,25 +421,25 @@ E_{\mathrm{NU},i}^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} -
 Proposed Model:
 
 ```math
-E_{\mathrm{NU},i}^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (B4)
+E_{\mathrm{NU},i}^{(p)}(R_\sigma) = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (B4)
 ```
 
 NU 예측오차 변화량은 식 (12) 이다.
 
 ```math
-\Delta E_{\mathrm{NU},i} = E_{\mathrm{NU},i}^{(p)} - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (B5)
+\Delta E_{\mathrm{NU},i}(R_\sigma) = E_{\mathrm{NU},i}^{(p)}(R_\sigma) - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (B5)
 ```
 
 $1 + e_{\mu,i} \gt 0$ 이므로,
 
 ```math
-\Delta E_{\mathrm{NU},i} = \frac{NU_{i,\mathrm{true}}}{1 + e_{\mu,i}} \left( \left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right| - \left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right| \right) \hspace{19em} (B6)
+\Delta E_{\mathrm{NU},i}(R_\sigma) = \frac{NU_{i,\mathrm{true}}}{1 + e_{\mu,i}} \left( \left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right| - \left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right| \right) \hspace{19em} (B6)
 ```
 
 웨이퍼별 NU 예측오차 감소율:
 
 ```math
-R_{\mathrm{NU},i} := 1 - \frac{E_{\mathrm{NU},i}^{(p)}}{E_{\mathrm{NU},i}^{(b)}} = 1 - \frac{\left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right|}{\left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right|} \hspace{19em} (B7)
+R_{\mathrm{NU},i}(R_\sigma) := 1 - \frac{E_{\mathrm{NU},i}^{(p)}(R_\sigma)}{E_{\mathrm{NU},i}^{(b)}} = 1 - \frac{\left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right|}{\left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right|} \hspace{19em} (B7)
 ```
 
 식 (B7) 이 Within-Wafer 표준편차 예측오차 감소율과 NU 예측오차 감소율 간의 핵심 관계식이다.
@@ -468,9 +468,9 @@ $e_{\mu,i} = 0$ 이면,
 
 ```math
 \begin{array}{l}
-E_{\mathrm{NU},i}^{(p)} = (1 - R_\sigma)\, E_{\mathrm{NU},i}^{(b)} \\
-\Delta E_{\mathrm{NU},i} = -R_\sigma\, E_{\mathrm{NU},i}^{(b)} \\
-R_{\mathrm{NU},i} = R_\sigma
+E_{\mathrm{NU},i}^{(p)}(R_\sigma) = (1 - R_\sigma)\, E_{\mathrm{NU},i}^{(b)} \\
+\Delta E_{\mathrm{NU},i}(R_\sigma) = -R_\sigma\, E_{\mathrm{NU},i}^{(b)} \\
+R_{\mathrm{NU},i}(R_\sigma) = R_\sigma
 \end{array}
 \hspace{19em} (B8)
 ```

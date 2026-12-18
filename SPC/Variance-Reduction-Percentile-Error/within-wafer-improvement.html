@@ -28,10 +28,10 @@
   <h2>Within-Wafer Improvement Effect</h2>
   <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md#appendix-b-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
   <p class="note">Only the within-wafer prediction is improved, so both models share <code>e_mu</code> (Appendix B).
-     The proposed error follows eq. (B4): <code>E_p = NU_true |(1 - R_sigma) e_sigma,b - e_mu| / (1 + e_mu)</code>,
+     The proposed error follows eq. (B4): <code>E_p(R_sigma) = NU_true |(1 - R_sigma) e_sigma,b - e_mu| / (1 + e_mu)</code>,
      Since <code>R_sigma</code> is the reduction rate relative to the baseline, <code>R_sigma = 0</code> gives
      <code>e_sigma,p = e_sigma,b</code>; with the shared <code>e_mu</code> (eq. (B1)) the proposed model equals the baseline,
-     so the baseline error is <code>E_p</code> at <code>R_sigma = 0</code> (Appendix B.2).
+     so the baseline error is <code>E_b = E_p(0)</code> (Appendix B.2).
      The dotted blue line is the minimizer of eq. (B9), <code>R_sigma* = 1 - e_mu / e_sigma,b</code>, clipped to [0, 100] %.</p>
 
   <div id="chart"></div>
@@ -47,7 +47,7 @@
 
   <div class="stats">
     <div>Baseline NU error E_b (B3)<span id="baseText"></span></div>
-    <div>Proposed NU error E_p (B4)<span id="modelText"></span></div>
+    <div>Proposed NU error E_p(R_sigma) (B4)<span id="modelText"></span></div>
     <div>NU error change &Delta;E (B6)<span id="deltaText"></span></div>
     <div>NU error reduction rate R_NU (B7)<span id="ratioText"></span></div>
     <div>Optimal reduction rate R_sigma* (B9)<span id="optText"></span></div>
@@ -79,10 +79,10 @@ function draw() {
                  line: { color: '#9e9e9e', dash: 'dash', width: 2 }, hoverinfo: 'skip' };
   const proposed = { type: 'scatter', mode: 'lines', x: grid.map(x => x * 100), y: curve, name: 'Proposed',
                      line: { color: '#1f8a6a', width: 4 },
-                     hovertemplate: 'R_sigma = %{x:.1f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
+                     hovertemplate: 'R_sigma = %{x:.1f} %<br>E_p(R_sigma) = %{y:.4f} %p<extra></extra>' };
   const point = { type: 'scatter', mode: 'markers', x: [r * 100], y: [Ep], name: 'Selected R_sigma', showlegend: false,
                   marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
-                  hovertemplate: 'R_sigma = %{x:.0f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
+                  hovertemplate: 'R_sigma = %{x:.0f} %<br>E_p(R_sigma) = %{y:.4f} %p<extra></extra>' };
   const opt = { type: 'scatter', mode: 'lines', x: [rOpt * 100, rOpt * 100], y: [0, top], name: 'R_sigma*',
                 line: { color: '#2a85dd', dash: 'dot', width: 2 }, hoverinfo: 'skip', visible: !Number.isNaN(rOpt) };
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
