@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 79 | Created: 2026-12-17 | Updated: 2026-12-18 13:39 CST
+Version 80 | Created: 2026-12-17 | Updated: 2026-12-18 13:43 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -481,16 +481,18 @@ R_{\sigma,q}^{*} = \underset{0 \le R_\sigma \le 1}{\arg\min}\; D_{\mathrm{NU}}^{
 
 따라서 표준편차 예측오차를 무조건 감소시키는 것이 NU 예측 성능 개선을 보장하지는 않는다.
 
-Table B2. Worked Example ($M = 100$ 개 가상 웨이퍼, seed 1)
+Table B2. Worked Example ($M = 100$ 개 가상 웨이퍼, seed 1, $i = 1, \dots, M$ 독립 추출)
 
 | 입력                                  | 값                   | 결과                                                 | 값        |
 | :-----------------------------------: | :------------------: | :--------------------------------------------------: | :-------: |
-| $NU_{i,\mathrm{true}}$                | $U[2, 4]$ %          | $D_{\mathrm{NU}}^{(b)}$                              | 0.792 %p  |
-| $e_{\mu,i}$                           | $N(-3, 3^2)$ %       | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %)          | 0.399 %p  |
-| $e_{\sigma,i}^{(b)}$                  | $N(-10, 10^2)$ %     | $\Delta D_{\mathrm{NU}}$                             | -0.393 %p |
+| $NU_{i,\mathrm{true}}$                | $\sim U[2, 4]$ %     | $D_{\mathrm{NU}}^{(b)}$                              | 0.792 %p  |
+| $e_{\mu,i}$                           | $\sim N(-3, 3^2)$ %  | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = 50$ %)          | 0.399 %p  |
+| $e_{\sigma,i}^{(b)}$                  | $\sim N(-10, 10^2)$ % | $\Delta D_{\mathrm{NU}}$                             | -0.393 %p |
 | $q$                                   | 0.95                 | $R_{\mathrm{NU}}$                                    | 49.6 %    |
 | $R_\sigma$                            | 50 %                 | $R_{\sigma,q}^{*}$ (식 (B11))                        | 91.6 %    |
 |                                       |                      | $D_{\mathrm{NU}}^{(p)}$ ($R_\sigma = R_{\sigma,q}^{*}$) | 0.232 %p  |
+
+- $X_i \sim \text{분포}$ 는 웨이퍼마다 다른 값을 같은 분포에서 뽑는다는 뜻의 표준 표기이다.
 
 Table B3. Dependence on $q$ (Table B2 의 웨이퍼, $R_\sigma = 50$ %)
 
