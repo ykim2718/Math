@@ -32,6 +32,8 @@
      and the baseline error is <code>E_p</code> at <code>R_sigma = 0</code>.
      The dotted blue line is the minimizer of eq. (B9), <code>R_sigma* = 1 - e_mu / e_sigma,b</code>, clipped to [0, 100] %.</p>
 
+  <div id="chart"></div>
+
   <div class="row"><b>True NU</b><b id="nuText"></b></div>
   <input id="nuSlider" type="range" min="0.5" max="10" step="0.1">
   <div class="row"><b>Mean relative prediction error e_mu</b><b id="muText"></b></div>
@@ -40,8 +42,6 @@
   <input id="sgSlider" type="range" min="-30" max="30" step="0.5">
   <div class="row"><b>Std. dev. relative prediction error reduction rate R_sigma</b><b id="rText"></b></div>
   <input id="rSlider" type="range" min="0" max="100" step="1">
-
-  <div id="chart"></div>
 
   <div class="stats">
     <div>Baseline NU error E_b (B3)<span id="baseText"></span></div>
