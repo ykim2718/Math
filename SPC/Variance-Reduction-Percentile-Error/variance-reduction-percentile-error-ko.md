@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 70 | Created: 2026-12-17 | Updated: 2026-12-18 12:30 CST
+Version 71 | Created: 2026-12-17 | Updated: 2026-12-18 12:33 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -406,7 +406,7 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (B1)
 R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b)} \right|}, \qquad e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \hspace{19em} (B2)
 ```
 
-$R_\sigma$ 는 Baseline 대비 감소율이므로, $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이다. 식 (B1) 에 의해 평균 두께 상대예측오차도 같으므로 Proposed Model 은 Baseline Model 과 같아지며, $E_{\mathrm{NU},i}^{(p)}(0) = E_{\mathrm{NU},i}^{(b)}$ 이다.
+$R_\sigma$ 는 Baseline 대비 감소율이므로, $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이다. 식 (B1) 에 의해 평균 두께 상대예측오차도 같으므로 Proposed Model 은 Baseline Model 과 같아진다.
 
 ### B.3 Relationship between Within-Wafer Improvement and NU Improvement
 
@@ -421,25 +421,27 @@ E_{\mathrm{NU},i}^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} -
 Proposed Model:
 
 ```math
-E_{\mathrm{NU},i}^{(p)}(R_\sigma) = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (B4)
+E_{\mathrm{NU},i}^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (B4)
 ```
+
+식 (B4) 에 $R_\sigma = 0$ 을 대입하면 식 (B3) 과 같아진다.
 
 NU 예측오차 변화량은 식 (12) 이다.
 
 ```math
-\Delta E_{\mathrm{NU},i}(R_\sigma) = E_{\mathrm{NU},i}^{(p)}(R_\sigma) - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (B5)
+\Delta E_{\mathrm{NU},i} = E_{\mathrm{NU},i}^{(p)} - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (B5)
 ```
 
 $1 + e_{\mu,i} \gt 0$ 이므로,
 
 ```math
-\Delta E_{\mathrm{NU},i}(R_\sigma) = \frac{NU_{i,\mathrm{true}}}{1 + e_{\mu,i}} \left( \left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right| - \left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right| \right) \hspace{19em} (B6)
+\Delta E_{\mathrm{NU},i} = \frac{NU_{i,\mathrm{true}}}{1 + e_{\mu,i}} \left( \left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right| - \left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right| \right) \hspace{19em} (B6)
 ```
 
 웨이퍼별 NU 예측오차 감소율:
 
 ```math
-R_{\mathrm{NU},i}(R_\sigma) := 1 - \frac{E_{\mathrm{NU},i}^{(p)}(R_\sigma)}{E_{\mathrm{NU},i}^{(b)}} = 1 - \frac{\left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right|}{\left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right|} \hspace{19em} (B7)
+R_{\mathrm{NU},i} := 1 - \frac{E_{\mathrm{NU},i}^{(p)}}{E_{\mathrm{NU},i}^{(b)}} = 1 - \frac{\left| (1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i} \right|}{\left| e_{\sigma,i}^{(b)} - e_{\mu,i} \right|} \hspace{19em} (B7)
 ```
 
 식 (B7) 이 Within-Wafer 표준편차 예측오차 감소율과 NU 예측오차 감소율 간의 핵심 관계식이다.
@@ -468,9 +470,9 @@ $e_{\mu,i} = 0$ 이면,
 
 ```math
 \begin{array}{l}
-E_{\mathrm{NU},i}^{(p)}(R_\sigma) = (1 - R_\sigma)\, E_{\mathrm{NU},i}^{(b)} \\
-\Delta E_{\mathrm{NU},i}(R_\sigma) = -R_\sigma\, E_{\mathrm{NU},i}^{(b)} \\
-R_{\mathrm{NU},i}(R_\sigma) = R_\sigma
+E_{\mathrm{NU},i}^{(p)} = (1 - R_\sigma)\, E_{\mathrm{NU},i}^{(b)} \\
+\Delta E_{\mathrm{NU},i} = -R_\sigma\, E_{\mathrm{NU},i}^{(b)} \\
+R_{\mathrm{NU},i} = R_\sigma
 \end{array}
 \hspace{19em} (B8)
 ```
@@ -492,13 +494,13 @@ R_{\sigma,i}^{*} = 1 - \frac{e_{\mu,i}}{e_{\sigma,i}^{(b)}} \hspace{19em} (B9)
 식 (13) 의 P90 평가 기준을 그대로 적용한다.
 
 ```math
-D_{\mathrm{NU}}^{(b)} = Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(b)} \}_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)}(R_\sigma) = Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(p)}(R_\sigma) \}_{i=1}^{M} \right) \hspace{19em} (B10)
+D_{\mathrm{NU}}^{(b)} = Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(b)} \}_{i=1}^{M} \right), \qquad D_{\mathrm{NU}}^{(p)} = Q_{0.90} \left( \{ E_{\mathrm{NU},i}^{(p)} \}_{i=1}^{M} \right) \hspace{19em} (B10)
 ```
 
 따라서 식 (14), (15) 는 다음과 같다.
 
 ```math
-\Delta D_{\mathrm{NU}}(R_\sigma) = D_{\mathrm{NU}}^{(p)}(R_\sigma) - D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}}(R_\sigma) = 1 - \frac{D_{\mathrm{NU}}^{(p)}(R_\sigma)}{D_{\mathrm{NU}}^{(b)}} \hspace{19em} (B11)
+\Delta D_{\mathrm{NU}} = D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)}, \qquad R_{\mathrm{NU}} = 1 - \frac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}} \hspace{19em} (B11)
 ```
 
 모든 웨이퍼에서 $e_{\mu,i} = 0$ 이고 동일한 $R_\sigma$ 가 적용되면, $Q_{0.90}$ 의 양의 배율 불변성에 의해

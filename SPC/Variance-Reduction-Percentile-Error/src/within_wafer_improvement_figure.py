@@ -3,11 +3,11 @@
 relative prediction error reduction rate R_sigma, when only the within-wafer prediction is improved.
 
 The mean relative prediction error e_mu is shared by both models, so eq. (B4) gives
-E_p(R_sigma) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu). The baseline error E_b = E_p(0) is drawn as a
+E_p = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu). The baseline error E_b, eq. (B4) at R_sigma = 0, is drawn as a
 dashed line, and the worked example of Table B2 and the minimizer R_sigma* of eq. (B9) are marked.
 """
 __author__ = 'yRocket'
-__version__ = "0.0.1+20261218"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.2+20261218"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -32,7 +32,7 @@ FILE_STEM: str = 'within-wafer-improvement'
 
 def nu_error(nu_true: float = None, e_mu: float = None, e_sigma_b: float = None,
              r_sigma: np.ndarray = None) -> np.ndarray:
-    """Return E_p(R_sigma) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu), eq. (B4)."""
+    """Return E_p = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu), eq. (B4)."""
     if any(value is None for value in (nu_true, e_mu, e_sigma_b, r_sigma)):
         raise ValueError('nu_true, e_mu, e_sigma_b and r_sigma are all required.')
     if e_mu <= -1:
@@ -84,7 +84,7 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     r_opt = optimal_reduction(e_mu=e_mu, e_sigma_b=e_sigma_b)
 
     ax.axhline(e_b, color='gray', linestyle='--', linewidth=1.5, label=r'Baseline $E^{(b)}_{\mathrm{NU},i}$')
-    ax.plot(r_grid * 100, e_p, color=COLORS[2], linewidth=2.5, label=r'Proposed $E^{(p)}_{\mathrm{NU},i}(R_\sigma)$')
+    ax.plot(r_grid * 100, e_p, color=COLORS[2], linewidth=2.5, label=r'Proposed $E^{(p)}_{\mathrm{NU},i}$')
     ax.axvline(r_opt * 100, color='steelblue', linestyle=':', linewidth=1.0)
     ax.annotate(rf"$R^*_{{\sigma,i}}$ = {r_opt * 100:.1f} %", xy=(r_opt * 100, e_b * 0.75), xytext=(-8, 0), ha='right',
                 textcoords='offset points', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9)
