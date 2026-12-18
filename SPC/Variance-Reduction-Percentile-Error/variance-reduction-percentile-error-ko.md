@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 80 | Created: 2026-12-17 | Updated: 2026-12-18 13:43 CST
+Version 81 | Created: 2026-12-17 | Updated: 2026-12-18 13:44 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -494,18 +494,10 @@ Table B2. Worked Example ($M = 100$ 개 가상 웨이퍼, seed 1, $i = 1, \dots,
 
 - $X_i \sim \text{분포}$ 는 웨이퍼마다 다른 값을 같은 분포에서 뽑는다는 뜻의 표준 표기이다.
 
-Table B3. Dependence on $q$ (Table B2 의 웨이퍼, $R_\sigma = 50$ %)
-
-| $q$  | $R_{\mathrm{NU}}$ | $R_{\sigma,q}^{*}$ |
-| :--: | :---------------: | :----------------: |
-| 0.50 | 58.2 %            | 81.7 %             |
-| 0.90 | 51.4 %            | 78.4 %             |
-| 0.95 | 49.6 %            | 91.6 %             |
-| 0.99 | 53.7 %            | 73.0 %             |
-
 <img src="variance-reduction-percentile-error-ko_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig B1">
 
 Fig B1. Table B2 의 웨이퍼에 대해 $D_{\mathrm{NU}}^{(p)}$ 를 $R_\sigma$ 에 대해 그린 그림. 점선은 $D_{\mathrm{NU}}^{(b)}$ 이고, X축을 위에서 아래로 가리키는 화살표는 식 (B11) 의 $R_{\sigma,q}^{*}$ 의 X 위치이다.
 
-- Fig B1 과 Table B2, B3 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{*}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
+- $R_{\sigma,q}^{*}$ 는 $q$ 에 따라 변동한다. 웨이퍼마다 $k_i$ 가 달라 $q$ 가 바뀌면 $Q_q$ 를 결정하는 웨이퍼가 바뀌기 때문이다.
+- Fig B1 과 Table B2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{*}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D_{\mathrm{NU}}$ 를 보는 interactive chart 는 GitHub Pages 의 [https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html) 로 연다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 수치가 Table B2 와 다르다.
