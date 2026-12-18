@@ -84,9 +84,9 @@ function draw() {
                   marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
                   hovertemplate: 'R_sigma = %{x:.0f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
   const optArrow = Number.isNaN(rOpt) ? [] : [{          // R_sigma* is an x position only: arrow under the x-axis
-    x: rOpt * 100, xref: 'x', y: 0, yref: 'paper', yanchor: 'top',
-    text: `R<sub>&sigma;</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
-    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: 58 }];
+    x: rOpt * 100, xref: 'x', y: 0, yref: 'paper', yanchor: 'top', yshift: -26,  // head just under the tick labels
+    text: `R<sub>σ</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
+    showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: 40 }];
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 120 }, annotations: optArrow, legend: { orientation: 'h', x: 0, y: 1.08 },
                    xaxis: { title: { text: 'Std. dev. error reduction rate R_sigma (%)', standoff: 70 }, range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
