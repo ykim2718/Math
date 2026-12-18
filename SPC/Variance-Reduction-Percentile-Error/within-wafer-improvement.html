@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Within-Wafer Improvement Effect</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #1e1e1e; color: #eee; }
+  .card { max-width: 820px; margin: 0 auto; background: #262626; border-radius: 12px; padding: 16px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; gap: 12px; }
+  input[type=range] { width: 100%; }
+  .stats { display: grid; grid-template-columns: repeat(2, max-content); justify-content: space-between; gap: 12px 24px; margin-top: 16px;
+           border-top: 1px solid #444; padding-top: 12px; }
+  .stats div span { display: block; font-size: 24px; font-weight: 600; }
+  .good { color: #22a84a; }
+  .bad { color: #e05555; }
+  button { margin-top: 12px; padding: 6px 16px; border-radius: 16px; background: none; color: #eee;
+           border: 1px solid #888; cursor: pointer; }
+  #chart { width: 100%; height: 480px; }
+  code { color: #9cdcfe; }
+  p.note { font-size: 13px; color: #bbb; }
+  a.doc { display: inline-block; padding: 6px 16px; border-radius: 16px; border: 1px solid #2a85dd; color: #9cdcfe; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Within-Wafer Improvement Effect</h2>
+  <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md#appendix-b-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
+  <p class="note">Only the within-wafer prediction is improved, so both models share <code>e_mu</code> (Appendix B).
+     The proposed error follows eq. (B4): <code>E_p = NU_true |(1 - R_sigma) e_sigma,b - e_mu| / (1 + e_mu)</code>,
+     and the baseline error is <code>E_p</code> at <code>R_sigma = 0</code>.
+     The dotted blue line is the minimizer of eq. (B9), <code>R_sigma* = 1 - e_mu / e_sigma,b</code>, clipped to [0, 100] %.</p>
+
+  <div class="row"><b>True NU</b><b id="nuText"></b></div>
+  <input id="nuSlider" type="range" min="0.5" max="10" step="0.1">
+  <div class="row"><b>Mean relative prediction error e_mu</b><b id="muText"></b></div>
+  <input id="muSlider" type="range" min="-10" max="10" step="0.5">
+  <div class="row"><b>Baseline std. dev. relative prediction error e_sigma,b</b><b id="sgText"></b></div>
+  <input id="sgSlider" type="range" min="-30" max="30" step="0.5">
+  <div class="row"><b>Std. dev. relative prediction error reduction rate R_sigma</b><b id="rText"></b></div>
+  <input id="rSlider" type="range" min="0" max="100" step="1">
+
+  <div id="chart"></div>
+
+  <div class="stats">
+    <div>Baseline NU error E_b (B3)<span id="baseText"></span></div>
+    <div>Proposed NU error E_p (B4)<span id="modelText"></span></div>
+    <div>NU error change &Delta;E (B6)<span id="deltaText"></span></div>
+    <div>NU error reduction rate R_NU (B7)<span id="ratioText"></span></div>
+    <div>Optimal reduction rate R_sigma* (B9)<span id="optText"></span></div>
+  </div>
+  <button id="reset">Reset to Table B2: NU 2.8 %, e_mu -6.5 %, e_sigma,b -16 %, R_sigma 59 %</button>
+</div>
+<script>
+// Table B2 of variance-reduction-percentile-error-ko.md (all in %)
+const DEFAULT = { nu: 2.8, mu: -6.5, sg: -16.0, r: 59 };
+
+const $ = id => document.getElementById(id);
+
+function nuError(nu, emu, esg, r) {            // eq. (B4); nu in %, relative errors as fractions, result in %p
+  return nu * Math.abs((1 - r) * esg - emu) / (1 + emu);
+}
+function optimalReduction(emu, esg) {          // eq. (B9), clipped to [0, 1]
+  return esg === 0 ? NaN : Math.min(1, Math.max(0, 1 - emu / esg));
+}
+
+function draw() {
+  const nu = +$('nuSlider').value, emu = +$('muSlider').value / 100, esg = +$('sgSlider').value / 100;
+  const r = +$('rSlider').value / 100;
+  const grid = Array.from({ length: 201 }, (_, k) => k / 200);
+  const curve = grid.map(x => nuError(nu, emu, esg, x));
+  const Eb = nuError(nu, emu, esg, 0), Ep = nuError(nu, emu, esg, r), rOpt = optimalReduction(emu, esg);
+  const top = (Math.max(...curve, Eb) || 1) * 1.15;
+
+  const base = { type: 'scatter', mode: 'lines', x: [0, 100], y: [Eb, Eb], name: 'Baseline',
+                 line: { color: '#9e9e9e', dash: 'dash', width: 2 }, hoverinfo: 'skip' };
+  const proposed = { type: 'scatter', mode: 'lines', x: grid.map(x => x * 100), y: curve, name: 'Proposed',
+                     line: { color: '#1f8a6a', width: 4 },
+                     hovertemplate: 'R_sigma = %{x:.1f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
+  const point = { type: 'scatter', mode: 'markers', x: [r * 100], y: [Ep], name: 'Selected R_sigma', showlegend: false,
+                  marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
+                  hovertemplate: 'R_sigma = %{x:.0f} %<br>E_p = %{y:.4f} %p<extra></extra>' };
+  const opt = { type: 'scatter', mode: 'lines', x: [rOpt * 100, rOpt * 100], y: [0, top], name: 'R_sigma*',
+                line: { color: '#2a85dd', dash: 'dot', width: 2 }, hoverinfo: 'skip', visible: !Number.isNaN(rOpt) };
+  const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
+                   margin: { l: 60, r: 10, t: 10, b: 50 }, legend: { orientation: 'h', x: 0, y: 1.08 },
+                   xaxis: { title: 'Std. dev. error reduction rate R_sigma (%)', range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
+                   yaxis: { title: 'NU absolute prediction error (%p)', range: [0, top], gridcolor: '#444', zeroline: false } };
+  Plotly.react('chart', [base, opt, proposed, point], layout, { responsive: true });
+
+  $('nuText').textContent = nu.toFixed(1) + ' %';
+  $('muText').textContent = (emu * 100).toFixed(1) + ' %';
+  $('sgText').textContent = (esg * 100).toFixed(1) + ' %';
+  $('rText').textContent = (r * 100).toFixed(0) + ' %';
+  $('baseText').textContent = Eb.toFixed(3) + ' %p';
+  $('modelText').textContent = Ep.toFixed(3) + ' %p';
+  $('deltaText').textContent = (Ep - Eb >= 0 ? '+' : '') + (Ep - Eb).toFixed(3) + ' %p';
+  $('deltaText').className = Ep < Eb ? 'good' : Ep > Eb ? 'bad' : '';
+  $('ratioText').textContent = Eb > 0 ? ((1 - Ep / Eb) * 100).toFixed(1) + ' %' : 'undefined (E_b = 0)';
+  $('optText').textContent = Number.isNaN(rOpt) ? 'undefined (e_sigma,b = 0)' : (rOpt * 100).toFixed(1) + ' %';
+}
+function reset() {
+  $('nuSlider').value = DEFAULT.nu; $('muSlider').value = DEFAULT.mu;
+  $('sgSlider').value = DEFAULT.sg; $('rSlider').value = DEFAULT.r;
+  draw();
+}
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', draw));
+$('reset').addEventListener('click', reset);
+reset();
+</script>
+</body>
+</html>
