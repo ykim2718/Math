@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 73 | Created: 2026-12-17 | Updated: 2026-12-18 12:44 CST
+Version 74 | Created: 2026-12-17 | Updated: 2026-12-18 12:54 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -459,7 +459,7 @@ Table B2. Worked Example
 
 <img src="variance-reduction-percentile-error-ko_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig B1">
 
-Fig B1. Table B2 의 $E_{\mathrm{NU},i}^{(p)}$ 를 $R_\sigma$ 에 대해 그린 그림. 점선은 $E_{\mathrm{NU},i}^{(b)}$, 세로 점선은 식 (B9) 의 $R_{\sigma,i}^{*}$ 이다.
+Fig B1. Table B2 의 $E_{\mathrm{NU},i}^{(p)}$ 를 $R_\sigma$ 에 대해 그린 그림. 점선은 $E_{\mathrm{NU},i}^{(b)}$ 이고, X축을 위에서 아래로 가리키는 화살표는 식 (B9) 의 $R_{\sigma,i}^{*}$ 의 X 위치이다.
 
 - Fig B1 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 그린다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 - 입력값을 slider 로 바꾸며 NU 예측오차를 보는 interactive chart 는 GitHub Pages 의 [https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html) 로 연다.
