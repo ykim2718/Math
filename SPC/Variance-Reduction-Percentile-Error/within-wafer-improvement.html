@@ -33,7 +33,7 @@
      Each wafer error follows eq. (B4), <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
      and the chart shows <code>D_NU = Q_q</code> of the M wafer errors (eq. (B5), linear interpolation of Appendix A).
      Substituting <code>R_sigma = 0</code> gives the baseline <code>D_b</code>.
-     The blue arrow pointing down at the x-axis marks the x position of <code>R_sigma,q*</code>, the minimizer of <code>D_p</code> (eq. (B11)),
+     The blue arrow points at the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D_p</code> (eq. (B11)),
      found on a grid because the wafers differ.
      This page uses its own random sample, so its numbers differ from Fig B1 and Table B2 for the same settings.</p>
 
@@ -115,11 +115,12 @@ function draw() {
   const point = { type: 'scatter', mode: 'markers', x: [r * 100], y: [Dp], name: 'Selected R_sigma', showlegend: false,
                   marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
                   hovertemplate: 'R_sigma = %{x:.0f} %<br>D_p = %{y:.4f} %p<extra></extra>' };
-  const optArrow = [{                          // R_sigma,q* is an x position only: arrow pointing down at the x-axis
-    x: rOpt * 100, xref: 'x', y: 0, yref: 'y',
+  const nearPoint = Math.abs(r - rOpt) * 100 < 3;  // selected point sits on the minimum
+  const optArrow = [{                          // arrow pointing down at the minimum of the Proposed line
+    x: rOpt * 100, xref: 'x', y: Dopt, yref: 'y',
     text: `R<sub>\u03c3,q</sub>* = ${(rOpt * 100).toFixed(1)} %`, font: { color: '#2a85dd', size: 13 },
     showarrow: true, arrowhead: 2, arrowsize: 1.2, arrowwidth: 2, arrowcolor: '#2a85dd', ax: 0, ay: -60,
-    standoff: 14 }];                           // head stops outside the selected-point circle (size 16 + 3 border)
+    standoff: nearPoint ? 14 : 4 }];           // head stops outside the selected-point circle (size 16 + 3 border)
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 50 }, annotations: optArrow, legend: { orientation: 'h', x: 0, y: 1.08 },
                    xaxis: { title: 'Std. dev. error reduction rate R_sigma (%)', range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
