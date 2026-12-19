@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 92 | Created: 2026-12-17 | Updated: 2026-12-18 21:03 CST
+Version 93 | Created: 2026-12-17 | Updated: 2026-12-18 21:06 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -37,6 +37,7 @@ Version 92 | Created: 2026-12-17 | Updated: 2026-12-18 21:03 CST
 - [Appendix C. Representative NU of Multiple Wafers](#appendix-c-representative-nu-of-multiple-wafers)
     - [C.1 Definition](#c1-definition)
     - [C.2 Relationship with NU Arithmetic Mean](#c2-relationship-with-nu-arithmetic-mean)
+    - [C.3 Application to Model Improvement Evaluation](#c3-application-to-model-improvement-evaluation)
 
 ## 1. Purpose
 
@@ -542,3 +543,23 @@ NU_{\mathrm{rep}} = \sum_{i=1}^{M} w_i\, NU_i, \qquad w_i = \frac{\mu_i}{\sum_{k
 ```
 
 모든 웨이퍼의 평균 두께가 동일하면 두 지표는 일치한다.
+
+### C.3 Application to Model Improvement Evaluation
+
+Baseline Model 과 Proposed Model 에 동일하게 적용하면 아래이다.
+
+```math
+NU_{\mathrm{rep,true}} = \frac{\bar{\sigma}}{\bar{\mu}} \hspace{19em} (C5)
+```
+
+```math
+NU_{\mathrm{rep,pred}}^{(m)} = \frac{\overline{\hat{\sigma}}^{(m)}}{\overline{\hat{\mu}}^{(m)}} \hspace{19em} (C6)
+```
+
+```math
+E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{rep,true}} \right| \hspace{19em} (C7)
+```
+
+이 방법은 전체 웨이퍼를 대표하는 평균과 표준편차만으로 NU 예측오차의 수학적 관계를 간소화할 수 있다는 장점이 있다.
+
+단, 주의할 점은 웨이퍼별 NU 과대예측과 과소예측이 서로 상쇄될 수 있다는 것이다. 따라서 기존 P90 NU 절대예측오차와는 다른 평가 지표이다. 또한 웨이퍼별 NU 값만으로는 계산할 수 없으며, 평균 두께 정보도 필요하다.
