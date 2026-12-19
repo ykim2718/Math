@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 88 | Created: 2026-12-17 | Updated: 2026-12-18 18:49 CST
+Version 89 | Created: 2026-12-17 | Updated: 2026-12-18 18:56 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -391,8 +391,8 @@ Table B1. Notation
 | $k_i$                             | 웨이퍼 $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$    |
 | $D_{\mathrm{NU}}^{(b)}$, $D_{\mathrm{NU}}^{(p)}$ | Baseline, Proposed 대표 NU 예측오차 ($Q_q$) |
 | $R_{\sigma,q}^{*}$                | $D_{\mathrm{NU}}^{(p)}$ 를 최소화하는 $R_\sigma$            |
-| $m_\mu$, $s_\mu$                 | Fig B1 에서 $e_{\mu,i}$ 분포의 평균, 표준편차              |
-| $m_\sigma$, $s_\sigma$           | Fig B1 에서 $e_{\sigma,i}^{(b)}$ 분포의 평균, 표준편차      |
+| $m_\mu$, $s_\mu$                 | Baseline model 의 $e_{\mu,i}$ 분포의 평균, 표준편차 |
+| $m_\sigma$, $s_\sigma$           | Baseline model 의 $e_{\sigma,i}^{(b)}$ 분포의 평균, 표준편차 |
 
 - Within-Wafer 예측 성능만 개선되므로 평균 두께 상대예측오차는 Baseline Model 과 Proposed Model 에서 동일하다고 가정함.
 
