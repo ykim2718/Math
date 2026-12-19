@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 91 | Created: 2026-12-17 | Updated: 2026-12-18 19:09 CST
+Version 92 | Created: 2026-12-17 | Updated: 2026-12-18 21:03 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -34,6 +34,9 @@ Version 91 | Created: 2026-12-17 | Updated: 2026-12-18 19:09 CST
     - [B.3 Wafer-Level NU Prediction Error](#b3-wafer-level-nu-prediction-error)
     - [B.4 Representative NU Prediction Error](#b4-representative-nu-prediction-error)
     - [B.5 Improvement Effect Analysis](#b5-improvement-effect-analysis)
+- [Appendix C. Representative NU of Multiple Wafers](#appendix-c-representative-nu-of-multiple-wafers)
+    - [C.1 Definition](#c1-definition)
+    - [C.2 Relationship with NU Arithmetic Mean](#c2-relationship-with-nu-arithmetic-mean)
 
 ## 1. Purpose
 
@@ -496,3 +499,46 @@ Fig B2. Fig B1 의 웨이퍼에 대해 $D_{\mathrm{NU}}^{(p)}$ 를 $R_\sigma$ �
 - $R_{\sigma,q}^{*}$ 는 $q$ 에 따라 변동한다. 웨이퍼마다 $k_i$ 가 달라 $q$ 가 바뀌면 $Q_q$ 를 결정하는 웨이퍼가 바뀌기 때문이다.
 - Fig B1 의 수치와 Fig B2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error-ko_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{*}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D_{\mathrm{NU}}$ 를 보는 interactive chart 는 GitHub Pages 의 [https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html](https://ykim2718.github.io/Math/SPC/Variance-Reduction-Percentile-Error/within-wafer-improvement.html) 로 연다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 수치가 Fig B1, Fig B2 와 다르다.
+
+## Appendix C. Representative NU of Multiple Wafers
+
+NU 값이 다수 있을 때, 평균 두께의 평균과 두께 표준편차의 평균을 먼저 구한 뒤 NU 를 구하는 방법을 정의한다.
+
+### C.1 Definition
+
+$M$ 개의 웨이퍼에 대하여,
+
+- $\mu_i$: 웨이퍼 $i$ 의 평균 두께
+- $\sigma_i$: 웨이퍼 $i$ 의 두께 표준편차
+- $NU_i = \sigma_i / \mu_i$: 웨이퍼 $i$ 의 NU
+
+평균 두께의 평균과 표준편차의 평균은 아래이다.
+
+```math
+\bar{\mu} = \frac{1}{M} \sum_{i=1}^{M} \mu_i \hspace{19em} (C1)
+```
+
+```math
+\bar{\sigma} = \frac{1}{M} \sum_{i=1}^{M} \sigma_i \hspace{19em} (C2)
+```
+
+따라서 대표 NU 를 다음과 같이 정의한다.
+
+```math
+NU_{\mathrm{rep}} = \frac{\bar{\sigma}}{\bar{\mu}} = \frac{\sum_{i=1}^{M} \sigma_i}{\sum_{i=1}^{M} \mu_i} \hspace{19em} (C3)
+```
+
+### C.2 Relationship with NU Arithmetic Mean
+
+| 구분 | 수학적 정의 |
+| :-- | :-- |
+| NU 산술평균 | $NU_{\mathrm{avg}} = \dfrac{1}{M} \sum_{i=1}^{M} \dfrac{\sigma_i}{\mu_i}$ |
+| 대표 NU | $NU_{\mathrm{rep}} = \dfrac{\bar{\sigma}}{\bar{\mu}}$ |
+
+대표 NU 는 다음과 같이 평균 두께를 가중치로 하는 NU 가중평균과 정확히 동일하다.
+
+```math
+NU_{\mathrm{rep}} = \sum_{i=1}^{M} w_i\, NU_i, \qquad w_i = \frac{\mu_i}{\sum_{k=1}^{M} \mu_k} \hspace{19em} (C4)
+```
+
+모든 웨이퍼의 평균 두께가 동일하면 두 지표는 일치한다.
