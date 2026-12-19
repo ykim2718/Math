@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 0 | Created: 2026-12-19 | Updated: 2026-12-19 11:37 CST
+Version 1 | Created: 2026-12-19 | Updated: 2026-12-19 16:31 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -72,22 +72,22 @@ Version 0 | Created: 2026-12-19 | Updated: 2026-12-19 11:37 CST
 
 Table 1. Symbols
 
-| Symbol                       | Meaning                                 | Symbol                       | Meaning                                                         |
-| :--------------------------: | :-------------------------------------: | :--------------------------: | :-------------------------------------------------------------: |
-| $M$                          | number of sample wafers                 | $NU_{i,\mathrm{pred}}^{(m)}$ | predicted NU                                                    |
-| $N$                          | number of measurement sites per wafer   | $E_{\mathrm{NU},i}^{(m)}$    | NU absolute prediction error                                    |
-| $i$                          | wafer index, $1 \le i \le M$            | $q$                          | probability of the quantile, $0 \le q \le 1$                    |
-| $j$                          | measurement site index, $1 \le j \le N$ | $Q_q$                        | $q$th quantile                                                  |
-| $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model              | $D_{\mathrm{NU}}^{(m)}$      | representative NU prediction error                              |
-| $y_{ij}$                     | measured deposition thickness           | $\Delta D_{\mathrm{NU}}$     | change of the representative NU prediction error                |
-| $\hat{y}_{ij}^{(m)}$         | predicted deposition thickness          | $R_{\mathrm{NU}}$            | reduction rate of the representative NU prediction error        |
-| $\mu_i$                      | measured mean thickness                 | $e_{\mu,i}^{(m)}$            | mean thickness relative prediction error                        |
-| $\hat{\mu}_i^{(m)}$          | predicted mean thickness                | $e_{\sigma,i}^{(m)}$         | standard deviation relative prediction error                    |
-| $s_{ij}$                     | measured spatial variation component    | $I_\mu$                      | Between-Wafer improvement effect                                |
-| $\hat{s}_{ij}^{(m)}$         | predicted spatial variation component   | $I_\sigma$                   | Within-Wafer improvement effect                                 |
-| $\sigma_i$                   | measured thickness standard deviation   | $S_{\mu,i}$                  | sensitivity to the mean thickness relative prediction error     |
-| $\hat{\sigma}_i^{(m)}$       | predicted thickness standard deviation  | $S_{\sigma,i}$               | sensitivity to the standard deviation relative prediction error |
-| $NU_{i,\mathrm{true}}$       | true NU                                 |                              |                                                                 |
+| Symbol                       | Meaning                                 | Unit   | Symbol                       | Meaning                                                         | Unit |
+| :--------------------------: | :-------------------------------------: | :----: | :--------------------------: | :-------------------------------------------------------------: | :--: |
+| $M$                          | number of sample wafers                 | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | predicted NU                                                    | %    |
+| $N$                          | number of measurement sites per wafer   | -      | $E_{\mathrm{NU},i}^{(m)}$    | NU absolute prediction error                                    | %p   |
+| $i$                          | wafer index, $1 \le i \le M$            | -      | $q$                          | probability of the quantile, $0 \le q \le 1$                    | -    |
+| $j$                          | measurement site index, $1 \le j \le N$ | -      | $Q_q$                        | $q$th quantile                                                  | -    |
+| $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model              | -      | $D_{\mathrm{NU}}^{(m)}$      | representative NU prediction error                              | %p   |
+| $y_{ij}$                     | measured deposition thickness           | length | $\Delta D_{\mathrm{NU}}$     | change of the representative NU prediction error                | %p   |
+| $\hat{y}_{ij}^{(m)}$         | predicted deposition thickness          | length | $R_{\mathrm{NU}}$            | reduction rate of the representative NU prediction error        | -    |
+| $\mu_i$                      | measured mean thickness                 | length | $e_{\mu,i}^{(m)}$            | mean thickness relative prediction error                        | -    |
+| $\hat{\mu}_i^{(m)}$          | predicted mean thickness                | length | $e_{\sigma,i}^{(m)}$         | standard deviation relative prediction error                    | -    |
+| $s_{ij}$                     | measured spatial variation component    | length | $I_\mu$                      | Between-Wafer improvement effect                                | %p   |
+| $\hat{s}_{ij}^{(m)}$         | predicted spatial variation component   | length | $I_\sigma$                   | Within-Wafer improvement effect                                 | %p   |
+| $\sigma_i$                   | measured thickness standard deviation   | length | $S_{\mu,i}$                  | sensitivity to the mean thickness relative prediction error     | %p   |
+| $\hat{\sigma}_i^{(m)}$       | predicted thickness standard deviation  | length | $S_{\sigma,i}$               | sensitivity to the standard deviation relative prediction error | %p   |
+| $NU_{i,\mathrm{true}}$       | true NU                                 | %      |                              |                                                                 |      |
 
 Every symbol is a scalar. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A](#appendix-a-terminology).
 

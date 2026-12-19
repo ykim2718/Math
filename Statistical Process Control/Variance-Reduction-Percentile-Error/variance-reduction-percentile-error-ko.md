@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 102 | Created: 2026-12-17 | Updated: 2026-12-19 11:37 CST
+Version 103 | Created: 2026-12-17 | Updated: 2026-12-19 16:31 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -72,22 +72,22 @@ Version 102 | Created: 2026-12-17 | Updated: 2026-12-19 11:37 CST
 
 Table 1. Symbols
 
-| Symbol                       | Meaning                          | Symbol                       | Meaning                              |
-| :--------------------------: | :------------------------------: | :--------------------------: | :----------------------------------: |
-| $M$                          | sample wafer 수                  | $NU_{i,\mathrm{pred}}^{(m)}$ | 예측 NU                              |
-| $N$                          | wafer 당 측정 위치 수            | $E_{\mathrm{NU},i}^{(m)}$    | NU 절대예측오차                      |
-| $i$                          | wafer index, $1 \le i \le M$     | $q$                          | 분위수의 확률, $0 \le q \le 1$       |
-| $j$                          | 측정 위치 index, $1 \le j \le N$ | $Q_q$                        | $q$ 분위수                           |
-| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model     | $D_{\mathrm{NU}}^{(m)}$      | 대표 NU 예측오차                     |
-| $y_{ij}$                     | 실측 증착두께                    | $\Delta D_{\mathrm{NU}}$     | 대표 NU 예측오차 변화량              |
-| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                    | $R_{\mathrm{NU}}$            | 대표 NU 예측오차 감소율              |
-| $\mu_i$                      | 실측 평균 두께                   | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차               |
-| $\hat{\mu}_i^{(m)}$          | 예측 평균 두께                   | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차                |
-| $s_{ij}$                     | 실측 공간 변동 성분              | $I_\mu$                      | Between-Wafer 개선 효과              |
-| $\hat{s}_{ij}^{(m)}$         | 예측 공간 변동 성분              | $I_\sigma$                   | Within-Wafer 개선 효과               |
-| $\sigma_i$                   | 실측 두께 표준편차               | $S_{\mu,i}$                  | 평균 두께 상대예측오차에 대한 민감도 |
-| $\hat{\sigma}_i^{(m)}$       | 예측 두께 표준편차               | $S_{\sigma,i}$               | 표준편차 상대예측오차에 대한 민감도  |
-| $NU_{i,\mathrm{true}}$       | 실측 NU                          |                              |                                      |
+| Symbol                       | Meaning                          | Unit   | Symbol                       | Meaning                              | Unit |
+| :--------------------------: | :------------------------------: | :----: | :--------------------------: | :----------------------------------: | :--: |
+| $M$                          | sample wafer 수                  | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | 예측 NU                              | %    |
+| $N$                          | wafer 당 측정 위치 수            | -      | $E_{\mathrm{NU},i}^{(m)}$    | NU 절대예측오차                      | %p   |
+| $i$                          | wafer index, $1 \le i \le M$     | -      | $q$                          | 분위수의 확률, $0 \le q \le 1$       | -    |
+| $j$                          | 측정 위치 index, $1 \le j \le N$ | -      | $Q_q$                        | $q$ 분위수                           | -    |
+| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model     | -      | $D_{\mathrm{NU}}^{(m)}$      | 대표 NU 예측오차                     | %p   |
+| $y_{ij}$                     | 실측 증착두께                    | length | $\Delta D_{\mathrm{NU}}$     | 대표 NU 예측오차 변화량              | %p   |
+| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                    | length | $R_{\mathrm{NU}}$            | 대표 NU 예측오차 감소율              | -    |
+| $\mu_i$                      | 실측 평균 두께                   | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차               | -    |
+| $\hat{\mu}_i^{(m)}$          | 예측 평균 두께                   | length | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차                | -    |
+| $s_{ij}$                     | 실측 공간 변동 성분              | length | $I_\mu$                      | Between-Wafer 개선 효과              | %p   |
+| $\hat{s}_{ij}^{(m)}$         | 예측 공간 변동 성분              | length | $I_\sigma$                   | Within-Wafer 개선 효과               | %p   |
+| $\sigma_i$                   | 실측 두께 표준편차               | length | $S_{\mu,i}$                  | 평균 두께 상대예측오차에 대한 민감도 | %p   |
+| $\hat{\sigma}_i^{(m)}$       | 예측 두께 표준편차               | length | $S_{\sigma,i}$               | 표준편차 상대예측오차에 대한 민감도  | %p   |
+| $NU_{i,\mathrm{true}}$       | 실측 NU                          | %      |                              |                                      |      |
 
 모든 기호는 scalar 이다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
 
