@@ -1,0 +1,200 @@
+# NU Model Improvement
+
+Version 1 | Created: 2026-12-19 | Updated: 2026-12-19 17:53 CST
+
+## 1. Purpose
+
+| 항목 | 내용 |
+| :-- | :-- |
+| Problem Statement | NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다. |
+| Goal | 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.<br>2. 파악된 요인의 개선방향을 제시한다.<br>3. Baseline model 대비 개선요인을 비교한다. |
+| Non-Goal | 모델을 특정하고 개발 방법의 실체를 제시하지 않는다. |
+
+## 2. 최종 결론
+
+| # | 결론 |
+| :-- | :-- |
+| 1 | Proposed 는 test 44 웨이퍼 전 $q$ 에서 Baseline 보다 $D_{\mathrm{NU}}$ 가 낮다. P95: 2.615 → 1.754 %p ($R_{\mathrm{NU}}$ 32.9 %), P90: 2.249 → 1.065 %p (52.6 %). |
+| 2 | 개선 요인은 $\sigma$ 예측이다. Shapley 분해로 $\Delta D$ 의 약 97 % (평균 기준) 가 $\sigma$ 기여, $\mu$ 기여는 ≈ 0 (P95 에서는 +0.129 %p 악화). |
+| 3 | $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.44 → 1.62 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.716 %p. |
+| 4 | 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 6.2). |
+| 5 | $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R_{\mathrm{NU}}$ 70.3 %) 가능 (방법: 7.1). |
+| 6 | 식 (B2) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig B2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5). |
+| 7 | $D_{\mathrm{NU}}$ 와 연계 해석에는 절대오차 기준 개선율이 적합하다 (P95 stdev 41.7 % ≈ $R_{\mathrm{NU}}$ 32.9 %). 상대오차 기준은 과대예측 비대칭으로 꼬리가 왜곡된다. |
+
+## 3. 데이터셋
+
+| 구분 | 내용 |
+| :-- | :-- |
+| Train | 97 웨이퍼, split 10–50, NU 만 사용 (모델 학습용) |
+| Test | 44 웨이퍼, split 70 (15), 80 (22), 90 (7). 실측 $\mu$, $\sigma$, NU |
+| Baseline (BMP) | 전 웨이퍼 상수 $\hat\mu$ = 617.13, $\hat\sigma$ = 10.77, BNU = 1.745 % |
+| Proposed (PMP) | 웨이퍼별 $\hat\mu$, $\hat\sigma$, PNU = $\hat\sigma/\hat\mu$ |
+| 오차 | EBNU = $\lvert BNU - NU\rvert$, EPNU = $\lvert PNU - NU\rvert$ (%p) |
+
+## 4. 정의
+
+| 기호 | 식 |
+| :-- | :-- |
+| 상대오차 | $e_\mu = \hat\mu/\mu - 1$, $e_\sigma = \hat\sigma/\sigma - 1$ |
+| NU 오차 | $E_{\mathrm{NU},i} = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ |
+| $D_{\mathrm{NU}}$ | $Q_q\{E_{\mathrm{NU},i}\}$ (웨이퍼 대응 후 percentile) |
+| $\Delta D$, $R_{\mathrm{NU}}$ | $\Delta D = D^{(p)} - D^{(b)}$, $R_{\mathrm{NU}} = 1 - D^{(p)}/D^{(b)}$ |
+| 개선율 (일반) | $R = 1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) |
+| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta$ |
+
+## 5. 결과
+
+### 5.1 $D_{\mathrm{NU}}$ vs $q$ 및 Shapley 분해 (%p)
+
+| $q$ | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R_{\mathrm{NU}}$ | $\phi_\mu$ | $\phi_\sigma$ |
+| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
+| 0.50 | 0.579 | 0.359 | −0.220 | 38.0 % | −0.008 | −0.213 |
+| 0.75 | 1.041 | 0.541 | −0.500 | 48.0 % | | |
+| 0.90 | 2.249 | 1.065 | −1.184 | 52.6 % | −0.104 | −1.079 |
+| 0.95 | 2.615 | 1.754 | −0.860 | 32.9 % | +0.129 | −0.989 |
+| 0.99 | 3.775 | 2.658 | −1.117 | 29.6 % | +0.088 | −1.205 |
+| 평균 | 0.856 | 0.505 | −0.351 | 41.0 % | −0.009 | −0.342 |
+
+### 5.2 $\mu$, $\sigma$ 상대오차 (%)
+
+| 항목 | Baseline | Proposed |
+| :-- | :--: | :--: |
+| $e_\mu$ 평균 / sd | −2.62 / 3.62 | +0.37 / 0.78 |
+| $\lvert e_\mu\rvert$ P95 | 8.44 | 1.62 |
+| $e_\sigma$ 평균 / sd | −22.85 / 25.56 | +9.65 / 22.57 |
+| $\lvert e_\sigma\rvert$ 평균 | 29.3 | 19.2 |
+
+### 5.3 P90 / P95 stdev·variance 개선율
+
+| 기준 | 오차 (단위) | $q$ | Baseline | Proposed | 개선율 |
+| :-- | :-- | :--: | :--: | :--: | :--: |
+| stdev 상대 | $\lvert\hat\sigma/\sigma-1\rvert$ (%) | P90 | 54.67 | 37.92 | 30.6 % |
+| | | P95 | 61.93 | 51.65 | 16.6 % |
+| stdev 절대 | $\lvert\hat\sigma-\sigma\rvert$ (두께) | P90 | 12.99 | 6.80 | 47.7 % |
+| | | P95 | 17.52 | 10.21 | 41.7 % |
+| variance 상대 | $\lvert\hat\sigma^2/\sigma^2-1\rvert$ (%) | P90 | 83.25 | 74.67 | 10.3 % |
+| | | P95 | 85.71 | 103.83 | −21.1 % |
+| variance 절대 | $\lvert\hat\sigma^2-\sigma^2\rvert$ (두께²) | P90 | 448.81 | 244.61 | 45.5 % |
+| | | P95 | 684.45 | 537.74 | 21.4 % |
+
+### 5.4 Fig B2 (P95, 실측 Baseline 오차 + 식 (B1), (B2))
+
+| 항목 | 값 |
+| :-- | :-- |
+| $D^{(b)}$ | 2.615 %p |
+| $D^{(p)}(R_\sigma = 100\,\%)$ | 0.296 %p |
+| $R^*_\sigma$ (B11) | 89.7 %, $D^{(p)}$ = 0.143 %p |
+| 실측 Proposed 의 등가 $R_\sigma$ | 32.9 % ($D^{(p)}$ = 1.754) |
+| 실측 $\sigma$ 개선율 (P95, 상대) | 16.6 % |
+
+### 5.5 식 (B2) 비례 가정이 성립하지 않을 때의 영향
+
+식 (B2) $e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
+
+| 실측 | 값 |
+| :-- | :-- |
+| corr($e^{(b)}_\sigma$, $e^{(p)}_\sigma$) | −0.38 (가정: +1) |
+| $e_\sigma$ 평균 (편향) | Baseline −22.85 %, Proposed +9.65 % (부호 반전) |
+| 식 (B1) $e^{(p)}_\mu = e^{(b)}_\mu$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
+
+| 영향 | 내용 |
+| :-- | :-- |
+| $R_\sigma$ 의 비유일성 | 웨이퍼별 비 $e^{(p)}_{\sigma,i}/e^{(b)}_{\sigma,i}$ 가 일정하지 않고 부호도 바뀌어, 단일 $R_\sigma$ 로 Proposed 를 표현할 수 없다. |
+| Fig B2 곡선의 의미 축소 | $D^{(p)}(R_\sigma)$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
+| 등가 $R_\sigma$ ≠ 실측 개선율 | 곡선에서 $D^{(p)}$ = 1.754 를 주는 $R_\sigma$ = 32.9 % 이나, 실측 $\sigma$ 개선율은 P95 16.6 % (상대), 41.7 % (절대) 로 서로 다르다. |
+| $R^*_\sigma$ (B11) 해석 불가 | 89.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
+| variance 환산 무효 | $1-(1-R_\sigma)^2$ 환산은 비례 가정에 의존하므로 사용 불가. 실측 variance 오차로 직접 계산해야 한다 (5.3). |
+| 편향 성분 누락 | 부호 반전된 편향 (+9.65 %) 이 꼬리 악화의 주원인인데, 식 (B2) 는 편향을 표현하지 못한다. |
+| 대안 | 실측 $e_\sigma$ 의 percentile 비로 직접 평가 (5.3), Shapley 분해 (5.1), 또는 일반화 모형 $e^{(p)}_\sigma = \beta_0 + \beta_1 e^{(b)}_\sigma + \varepsilon$ 로 편향·축소·잔차를 분리. |
+
+## 6. 꼬리 개선이 작은 원인
+
+### 6.1 요약
+
+| 원인 | 근거 |
+| :-- | :-- |
+| 오차 증폭 | $E_{\mathrm{NU}} \propto NU_{\mathrm{true}}$ → 고 NU 웨이퍼가 꼬리 점유 |
+| 고 $\sigma$ 과대예측 (over-dispersion) | 6.2 ①–③ |
+| 외삽 | 6.2 ④ |
+| 이상치 | 20260127_0008: $e^{(p)}_\sigma$ = −53.0 % |
+
+EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %), 20260127_0016 (80, 2.203, +34.7 %), 20260127_0022 (90, 1.834, +55.8 %), 20260127_0017 (90, 1.302, +29.3 %), 20260127_0008 (80, 1.173, −53.0 %).
+
+### 6.2 $\sigma$ 과대예측 (over-dispersion, 외삽) 의 증거
+
+① 산포 비: 예측 $\sigma$ 의 퍼짐이 실측보다 크다.
+
+| 항목 | $\hat\sigma^{(p)}$ | $\sigma$ (실측) | 비 |
+| :-- | :--: | :--: | :--: |
+| 평균 | 17.95 | 15.87 | 1.13 |
+| 표준편차 | 9.81 | 6.54 | 1.50 |
+
+② 회귀 기울기: $\sigma = 4.60 + 0.627\,\hat\sigma^{(p)}$ ($R^2$ = 0.886). 기울기 < 1 → $\hat\sigma$ 가 클수록 과대예측 폭 증가.
+
+③ $\hat\sigma^{(p)}$ 구간별 편향: 작은 $\sigma$ 는 과소, 큰 $\sigma$ 는 과대예측.
+
+| $\hat\sigma^{(p)}$ 구간 | n | $e^{(p)}_\sigma$ 평균 | $\hat\sigma - \sigma$ 평균 |
+| :-- | :--: | :--: | :--: |
+| < 12 | 13 | −10.2 % | −1.22 |
+| 12–20 | 18 | +12.9 % | +1.67 |
+| ≥ 20 | 13 | +24.9 % | +5.96 |
+
+④ split 별 (외삽 거리): train split 10–50 에서 멀어질수록 편향·산포 비 증가, 기울기 감소.
+
+| split | n | 과대예측 웨이퍼 | $e^{(p)}_\sigma$ 평균 | sd 비 ($\hat\sigma/\sigma$) | 기울기 ($\sigma$ on $\hat\sigma$) | EPNU P95 (%p) |
+| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
+| 70 | 15 | 9/15 | +2.2 % | 1.24 | 0.77 | 0.605 |
+| 80 | 22 | 15/22 | +6.9 % | 1.43 | 0.67 | 1.155 |
+| 90 | 7 | 7/7 | +34.3 % | 1.78 | 0.52 | 2.651 |
+| 전체 | 44 | 31/44 | +9.65 % | 1.50 | 0.63 | 1.754 |
+
+## 7. 개선 방법
+
+| 방법 | P95 $D^{(p)}$ (%p) | 비고 |
+| :-- | :--: | :-- |
+| 현재 Proposed | 1.754 | |
+| $\sigma$ 선형 재보정 | 0.777 | LOOCV, P99 1.124 |
+| split 별 선형 재보정 | 0.876 | LOOCV, P99 0.936 |
+| 비율 보정 $k\hat\sigma$ | 1.374 | LOOCV |
+| 꼬리 가중 / quantile loss 학습 | — | 학습 목적과 P95 평가 지표 정합 |
+| $\log\sigma$ 또는 $\log NU$ 타깃 | — | NU 비례 오차 증폭 억제 |
+| split 70–90 영역 train 데이터 추가 | — | 외삽 제거 |
+
+### 7.1 $\sigma$ 선형 재보정 방법
+
+모델 출력 $\hat\sigma$ 를 실측 $\sigma$ 에 맞추는 사후 보정 (post-hoc calibration). 모델 자체는 변경하지 않는다.
+
+| 단계 | 내용 |
+| :-- | :-- |
+| 1. 보정 데이터 | 실측 $\sigma_i$ 와 Proposed 예측 $\hat\sigma_i$ 가 있는 validation set (test 와 분리) |
+| 2. 계수 추정 | OLS: $\sigma_i = a + b\,\hat\sigma_i + \varepsilon_i$ |
+| 3. 보정 적용 | $\tilde\sigma_i = a + b\,\hat\sigma_i$, $\widetilde{NU}_i = \tilde\sigma_i/\hat\mu_i$ |
+| 4. 평가 | test set 에서 $D_{\mathrm{NU}} = Q_q\{\lvert\widetilde{NU}_i - NU_i\rvert\}$ |
+
+| 계수 | 의미 | 이 데이터 값 |
+| :-- | :-- | :-- |
+| $b$ (< 1) | over-dispersion 축소 | 0.627 (LOOCV 범위 0.601–0.668) |
+| $a$ | 편향 보정 | 4.60 (LOOCV 범위 4.04–5.01) |
+
+| 평가 | P95 $D^{(p)}$ (%p) |
+| :-- | :--: |
+| 보정 전 | 1.754 |
+| LOOCV (1 웨이퍼 제외 43 장으로 $a, b$ 추정 후 제외 웨이퍼 예측, 44 회 반복) | 0.777 |
+| in-sample (44 장 전체로 추정·평가, 낙관치) | 0.735 |
+
+| 주의 | 내용 |
+| :-- | :-- |
+| 데이터 누설 | 위 수치는 test 44 장으로 계수를 추정했다. 실제 적용 시 별도 validation set 필요. |
+| 외삽 | 보정 데이터의 $\hat\sigma$ 범위 밖에서는 선형 보정의 신뢰성 저하. |
+| 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
+
+## 8. 상대오차 vs 절대오차 개선율
+
+| 구분 | 상대오차 개선율 | 절대오차 개선율 |
+| :-- | :-- | :-- |
+| 웨이퍼 가중 | 동일 (저 $\sigma$ 웨이퍼 증폭) | $\sigma$ 에 비례 (고 $\sigma$ 웨이퍼 지배) |
+| 대칭성 | 비대칭 (과소 −100 % 한계, 과대 무한), variance 는 더 심함 | 대칭 |
+| NU 오차와의 관계 | $NU_{\mathrm{true}}$ 를 곱해야 연결 | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ |
+| P95 결과 | stdev 16.6 %, variance −21.1 % | stdev 41.7 %, variance 21.4 % |
+| 용도 | 스케일이 다른 제품·공정 간 비교 | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
