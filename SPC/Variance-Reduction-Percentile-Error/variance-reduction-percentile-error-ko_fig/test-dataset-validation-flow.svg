@@ -71,5 +71,5 @@ text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans
 <rect class="c-purple" x="200" y="548" width="14" height="14" rx="3" stroke-width="0.5"/>
 <text class="ts" x="220" y="555" dominant-baseline="central">Proposed model</text>
 <rect class="c-gray" x="340" y="548" width="14" height="14" rx="3" stroke-width="0.5"/>
-<text class="ts" x="360" y="555" dominant-baseline="central">Test dataset, 비교 결과</text>
+<text class="ts" x="360" y="555" dominant-baseline="central">Test dataset 비교 결과</text>
 </svg>
