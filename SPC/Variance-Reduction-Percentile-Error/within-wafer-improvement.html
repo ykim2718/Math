@@ -20,6 +20,7 @@
   #chart { width: 100%; height: 480px; }
   code { color: #9cdcfe; }
   p.note { font-size: 13px; color: #bbb; }
+  .grp { margin-top: 18px; padding-top: 8px; border-top: 1px solid #444; font-size: 13px; color: #9cdcfe; }
   a.doc { display: inline-block; padding: 6px 16px; border-radius: 16px; border: 1px solid #2a85dd; color: #9cdcfe; text-decoration: none; }
 </style>
 </head>
@@ -27,22 +28,24 @@
 <div class="card">
   <h2>Within-Wafer Prediction Model Improvement Effect</h2>
   <a class="doc" href="https://github.com/ykim2718/Math/blob/main/SPC/Variance-Reduction-Percentile-Error/variance-reduction-percentile-error-ko.md#appendix-b-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
-  <p class="note">Only the within-wafer prediction is improved, so both models share each wafer's <code>e_mu,i</code> (eq. (B1)),
-     and every wafer gets the same reduction rate <code>R_sigma</code> (eq. (B2)).
-     M wafers are sampled: <code>NU_i,true ~ U[2, 4] %</code>, <code>e_mu,i ~ N(m_mu, s_mu^2)</code>, <code>e_sigma,i^(b) ~ N(m_sigma, s_sigma^2)</code>.
-     Each wafer error follows eq. (B4), <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
+  <p class="note">Test dataset: M wafers with true values <code>NU_i,true ~ U[2, 4] %</code>.
+     Baseline model: its prediction errors on the test dataset are <code>e_mu,i ~ N(m_mu, s_mu^2)</code> and <code>e_sigma,i^(b) ~ N(m_sigma, s_sigma^2)</code>.
+     Proposed model: only the within-wafer prediction is improved, so it keeps each wafer's <code>e_mu,i</code> (eq. (B1))
+     and reduces the std. dev. error by the same rate <code>R_sigma</code> on every wafer, <code>e_sigma,i^(p) = (1 - R_sigma) e_sigma,i^(b)</code> (eq. (B2)).
+     Both models are validated on the same test dataset: each wafer error follows eq. (B3) for the Baseline and eq. (B4) for the Proposed,
+     <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
      and the chart shows <code>D_NU = Q_q</code> of the M wafer errors (eq. (B5), linear interpolation of Appendix A).
      Substituting <code>R_sigma = 0</code> gives the baseline <code>D_b</code>.
      The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D_p</code> (eq. (B11)),
      found on a grid because the wafers differ.
-     This page uses its own random sample, so its numbers differ from Fig B1 and Fig B2 for the same settings.</p>
+     This page uses its own random test dataset and baseline errors, so its numbers differ from Fig B1 and Fig B2 for the same settings.</p>
 
   <div id="chart"></div>
 
-  <div class="row"><b>Percentile, q</b><b id="qText"></b></div>
-  <input id="qSlider" type="range" min="0" max="1" step="0.01">
+  <div class="grp">Test dataset</div>
   <div class="row"><b>Number of wafers, M</b><b id="mText"></b></div>
   <input id="mSlider" type="range" min="10" max="1000" step="10">
+  <div class="grp">Baseline model prediction error on the test dataset</div>
   <div class="row"><b>Mean of mean relative prediction error, m<sub>&mu;</sub></b><b id="muMText"></b></div>
   <input id="muMSlider" type="range" min="-10" max="10" step="0.5">
   <div class="row"><b>Std. dev. of mean relative prediction error, s<sub>&mu;</sub></b><b id="muSText"></b></div>
@@ -51,13 +54,17 @@
   <input id="sgMSlider" type="range" min="-30" max="30" step="0.5">
   <div class="row"><b>Std. dev. of baseline std. dev. relative prediction error, s<sub>&sigma;</sub></b><b id="sgSText"></b></div>
   <input id="sgSSlider" type="range" min="0" max="30" step="0.5">
+  <div class="grp">Proposed model</div>
   <div class="row"><b>Std. dev. relative prediction error reduction rate, R<sub>&sigma;</sub></b><b id="rText"></b></div>
   <input id="rSlider" type="range" min="0" max="100" step="1">
-  <button id="resample">New random sample</button>
+  <div class="grp">Validation on the test dataset</div>
+  <div class="row"><b>Percentile, q</b><b id="qText"></b></div>
+  <input id="qSlider" type="range" min="0" max="1" step="0.01">
+  <button id="resample">New test dataset and baseline errors</button>
 
   <div class="stats">
-    <div>Baseline: D_b (B5)<span id="baseText"></span></div>
-    <div>Proposed at R_sigma: D_p (B5)<span id="modelText"></span></div>
+    <div>Baseline on test dataset: D_b (B5)<span id="baseText"></span></div>
+    <div>Proposed on test dataset at R_sigma: D_p (B5)<span id="modelText"></span></div>
     <div>Proposed &minus; Baseline: &Delta;D (B6)<span id="deltaText"></span></div>
     <div>1 &minus; Proposed / Baseline: R_NU (B6)<span id="ratioText"></span></div>
     <div>R_sigma,q* (B11)<span id="optText"></span></div>
@@ -77,7 +84,7 @@ function mulberry32(a) {                       // seeded PRNG: a sample stays fi
   return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
     t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
-function sampleWafers(m, muM, muS, sgM, sgS) { // NU_true ~ U[2, 4] %, relative errors normal
+function sampleWafers(m, muM, muS, sgM, sgS) { // test dataset NU_true ~ U[2, 4] %, baseline relative errors normal
   const rand = mulberry32(seed);
   const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
   const w = { nu: [], emu: [], esg: [] };
