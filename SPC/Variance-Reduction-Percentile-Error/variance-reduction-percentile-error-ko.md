@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 87 | Created: 2026-12-17 | Updated: 2026-12-18 18:47 CST
+Version 88 | Created: 2026-12-17 | Updated: 2026-12-18 18:49 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -485,7 +485,7 @@ R_{\sigma,q}^{*} = \underset{0 \le R_\sigma \le 1}{\arg\min}\; D_{\mathrm{NU}}^{
 
 <img src="variance-reduction-percentile-error-ko_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig B1">
 
-Fig B1. Worked Example (seed 1; $NU_{i,\mathrm{true}} \sim U[2, 4]$ %, $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$, $i = 1, \dots, M$ 독립 추출)
+Fig B1. Test dataset 에 대한 Baseline model 과 Proposed model 의 검증 예제. Test dataset: 웨이퍼 $i = 1, \dots, M$ 의 참값 $NU_{i,\mathrm{true}} \sim U[2, 4]$ % (seed 1). Baseline model 예측오차: $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. Proposed model 예측오차: 식 (B1), (B2).
 
 - $X_i \sim \text{분포}$ 는 웨이퍼마다 다른 값을 같은 분포에서 뽑는다는 뜻의 표준 표기이다.
 
