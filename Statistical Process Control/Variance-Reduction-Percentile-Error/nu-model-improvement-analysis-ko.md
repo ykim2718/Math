@@ -1,6 +1,6 @@
 # NU Model Improvement
 
-Version 1 | Created: 2026-12-19 | Updated: 2026-12-19 17:53 CST
+Version 2 | Created: 2026-12-19 | Updated: 2026-12-19 17:54 CST
 
 ## 1. Purpose
 
@@ -90,13 +90,13 @@ Version 1 | Created: 2026-12-19 | Updated: 2026-12-19 17:53 CST
 
 ### 5.5 식 (B2) 비례 가정이 성립하지 않을 때의 영향
 
-식 (B2) $e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
+식 (B2) $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
 
 | 실측 | 값 |
 | :-- | :-- |
-| corr($e^{(b)}_\sigma$, $e^{(p)}_\sigma$) | −0.38 (가정: +1) |
+| corr($`e^{(b)}_\sigma`$, $`e^{(p)}_\sigma`$) | −0.38 (가정: +1) |
 | $e_\sigma$ 평균 (편향) | Baseline −22.85 %, Proposed +9.65 % (부호 반전) |
-| 식 (B1) $e^{(p)}_\mu = e^{(b)}_\mu$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
+| 식 (B1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
 
 | 영향 | 내용 |
 | :-- | :-- |
