@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 96 | Created: 2026-12-17 | Updated: 2026-12-18 21:22 CST
+Version 97 | Created: 2026-12-17 | Updated: 2026-12-18 21:23 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -564,7 +564,7 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 
 단, 주의할 점은 웨이퍼별 NU 과대예측과 과소예측이 서로 상쇄될 수 있다는 것이다. 따라서 기존 P95 NU 절대예측오차와는 다른 평가 지표이다. 또한 웨이퍼별 NU 값만으로는 계산할 수 없으며, 평균 두께 정보도 필요하다.
 
-| 구분 | $NU_{\mathrm{rep}} = \bar\sigma / \bar\mu$ (C3) | $Q_q\lbrace NU_i\rbrace $ | $D_{\mathrm{NU}} = Q_q\lbrace E_{\mathrm{NU},i}\rbrace $ (본문) |
+| 구분 | $NU_{\mathrm{rep}} = \bar\sigma / \bar\mu$ (C3) | $`Q_q\lbrace NU_i\rbrace`$ | $`D_{\mathrm{NU}} = Q_q\lbrace E_{\mathrm{NU},i}\rbrace`$ (본문) |
 | :-- | :-- | :-- | :-- |
 | 의미 | 평균 두께로 가중한 NU 평균 (C4) | 웨이퍼 NU 분포의 $q$ 분위수 | 웨이퍼별 NU 예측오차의 $q$ 분위수 |
 | 필요 데이터 | $\mu_i$, $\sigma_i$ | $NU_i$ | $NU_{i,\mathrm{true}}$, 모델별 $\widehat{NU}_i$ |
