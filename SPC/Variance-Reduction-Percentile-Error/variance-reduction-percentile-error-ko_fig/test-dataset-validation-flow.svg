@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="600" viewBox="0 0 680 600" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<style>
+text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans-serif;fill:#222}
+.th{font-size:14px;font-weight:600}.ts{font-size:12.5px}
+.arr{stroke:#555;stroke-width:1.3;fill:none}
+.c-gray rect,rect.c-gray{fill:#eeeeee;stroke:#777}
+.c-coral rect,rect.c-coral{fill:#fde3dc;stroke:#d9734f}
+.c-purple rect,rect.c-purple{fill:#e9e3f7;stroke:#7b61c4}
+</style></defs>
+<rect width="680" height="600" fill="#ffffff"/><title>Test dataset으로 Baseline과 Proposed 모델을 검증하는 흐름</title><desc>Test dataset의 참값에 대해 Baseline 모델 예측오차와 식 B1, B2로 정한 Proposed 모델 예측오차를 구하고, 식 B3, B4, B5, B6, B11로 검증 결과를 얻는 흐름</desc>
+<g class="c-gray">
+<rect x="60" y="40" width="560" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="58" text-anchor="middle" dominant-baseline="central">Test dataset: 웨이퍼 i = 1 … M (M = 100)</text>
+<text class="ts" x="340" y="78" text-anchor="middle" dominant-baseline="central">참값 NU_i,true (예제: U[2, 4] %, seed 1)</text>
+</g>
+<line x1="195" y1="96" x2="195" y2="132" class="arr" marker-end="url(#arrow)"/>
+<line x1="485" y1="96" x2="485" y2="132" class="arr" marker-end="url(#arrow)"/>
+<g class="c-coral">
+<rect x="60" y="136" width="270" height="96" rx="8" stroke-width="0.5"/>
+<text class="th" x="195" y="156" text-anchor="middle" dominant-baseline="central">Baseline model 예측오차</text>
+<text class="ts" x="195" y="182" text-anchor="middle" dominant-baseline="central">e_μ,i ~ N(m_μ, s_μ²)</text>
+<text class="ts" x="195" y="202" text-anchor="middle" dominant-baseline="central">e_σ,i^(b) ~ N(m_σ, s_σ²)</text>
+</g>
+<g class="c-purple">
+<rect x="350" y="136" width="270" height="96" rx="8" stroke-width="0.5"/>
+<text class="th" x="485" y="156" text-anchor="middle" dominant-baseline="central">Proposed model 예측오차</text>
+<text class="ts" x="485" y="182" text-anchor="middle" dominant-baseline="central">e_μ,i 동일  (B1)</text>
+<text class="ts" x="485" y="202" text-anchor="middle" dominant-baseline="central">e_σ,i^(p) = (1 − R_σ) e_σ,i^(b)  (B2)</text>
+</g>
+<line x1="330" y1="184" x2="346" y2="184" class="arr" marker-end="url(#arrow)"/>
+<line x1="195" y1="232" x2="195" y2="268" class="arr" marker-end="url(#arrow)"/>
+<line x1="485" y1="232" x2="485" y2="268" class="arr" marker-end="url(#arrow)"/>
+<g class="c-coral">
+<rect x="60" y="272" width="270" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="195" y="290" text-anchor="middle" dominant-baseline="central">E_NU,i^(b)  식 (B3)</text>
+<text class="ts" x="195" y="310" text-anchor="middle" dominant-baseline="central">웨이퍼별 M개</text>
+</g>
+<g class="c-purple">
+<rect x="350" y="272" width="270" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="485" y="290" text-anchor="middle" dominant-baseline="central">E_NU,i^(p)  식 (B4)</text>
+<text class="ts" x="485" y="310" text-anchor="middle" dominant-baseline="central">웨이퍼별 M개, R_σ = 50 %</text>
+</g>
+<line x1="195" y1="328" x2="195" y2="364" class="arr" marker-end="url(#arrow)"/>
+<line x1="485" y1="328" x2="485" y2="364" class="arr" marker-end="url(#arrow)"/>
+<g class="c-coral">
+<rect x="60" y="368" width="270" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="195" y="386" text-anchor="middle" dominant-baseline="central">D_NU^(b) = 0.792 %p  (B5)</text>
+<text class="ts" x="195" y="406" text-anchor="middle" dominant-baseline="central">M개의 Q_0.95</text>
+</g>
+<g class="c-purple">
+<rect x="350" y="368" width="270" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="485" y="386" text-anchor="middle" dominant-baseline="central">D_NU^(p) = 0.399 %p  (B5)</text>
+<text class="ts" x="485" y="406" text-anchor="middle" dominant-baseline="central">M개의 Q_0.95</text>
+</g>
+<line x1="195" y1="424" x2="195" y2="460" class="arr" marker-end="url(#arrow)"/>
+<line x1="440" y1="424" x2="290" y2="460" class="arr" marker-end="url(#arrow)"/>
+<line x1="530" y1="424" x2="530" y2="460" class="arr" marker-end="url(#arrow)"/>
+<g class="c-gray">
+<rect x="60" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="195" y="482" text-anchor="middle" dominant-baseline="central">ΔD_NU, R_NU  식 (B6)</text>
+<text class="ts" x="195" y="502" text-anchor="middle" dominant-baseline="central">−0.393 %p, 49.6 %</text>
+</g>
+<g class="c-gray">
+<rect x="350" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="485" y="482" text-anchor="middle" dominant-baseline="central">R_σ,q* = 91.6 %  식 (B11)</text>
+<text class="ts" x="485" y="502" text-anchor="middle" dominant-baseline="central">R_σ 0~100 % 탐색, D_p = 0.232 %p</text>
+</g>
+<rect class="c-coral" x="60" y="548" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts" x="80" y="555" dominant-baseline="central">Baseline model</text>
+<rect class="c-purple" x="200" y="548" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts" x="220" y="555" dominant-baseline="central">Proposed model</text>
+<rect class="c-gray" x="340" y="548" width="14" height="14" rx="3" stroke-width="0.5"/>
+<text class="ts" x="360" y="555" dominant-baseline="central">Test dataset, 비교 결과</text>
+</svg>
