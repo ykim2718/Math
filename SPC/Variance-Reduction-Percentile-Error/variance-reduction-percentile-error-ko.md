@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 98 | Created: 2026-12-17 | Updated: 2026-12-18 21:33 CST
+Version 99 | Created: 2026-12-17 | Updated: 2026-12-18 21:35 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -447,7 +447,7 @@ D_{\mathrm{NU}}^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=
 
 $D_{\mathrm{NU}}^{(p)}$ 는 식 (B4) 를 통해 $R_\sigma$ 에 따라 변한다.
 
-식 (B5) 는 웨이퍼 기준으로 NU 오차를 계산한 후 percentile 로 $D_{\mathrm{NU}}$ 를 구한다. 반면 예측 NU 와 실측 NU 를 각각 percentile 로 구한 후 그 차이로 $D_{\mathrm{NU}}$ 를 구하면, 웨이퍼끼리 대응시키지 않아 과대예측과 과소예측이 상쇄될 가능성이 있다.
+식 (B5) 는 웨이퍼 기준으로 NU 오차를 계산한 후 percentile 로 $D_{\mathrm{NU}}$ 를 구한다. ⛔ 반면 예측 NU 와 실측 NU 를 각각 percentile 로 구한 후 그 차이로 $D_{\mathrm{NU}}$ 를 구하면, 웨이퍼끼리 대응시키지 않아 과대예측과 과소예측이 상쇄될 가능성이 있다.
 
 ### B.5 Improvement Effect Analysis
 
