@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 95 | Created: 2026-12-17 | Updated: 2026-12-18 21:22 CST
+Version 96 | Created: 2026-12-17 | Updated: 2026-12-18 21:22 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -568,6 +568,6 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 | :-- | :-- | :-- | :-- |
 | 의미 | 평균 두께로 가중한 NU 평균 (C4) | 웨이퍼 NU 분포의 $q$ 분위수 | 웨이퍼별 NU 예측오차의 $q$ 분위수 |
 | 필요 데이터 | $\mu_i$, $\sigma_i$ | $NU_i$ | $NU_{i,\mathrm{true}}$, 모델별 $\widehat{NU}_i$ |
-| 오차 정의 | $\lvert NU_{\mathrm{rep,pred}} - NU_{\mathrm{rep,true}} \rvert$ | $\lvert Q_q\lbrace \widehat{NU}_i\rbrace  - Q_q\lbrace NU_{i,\mathrm{true}}\rbrace  \rvert$ | $Q_q\lbrace \lvert \widehat{NU}_i - NU_{i,\mathrm{true}} \rvert\rbrace $ |
+| 오차 정의 | $\lvert NU_{\mathrm{rep,pred}} - NU_{\mathrm{rep,true}} \rvert$ | $`\lvert Q_q\lbrace \widehat{NU}_i\rbrace - Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \rvert`$ | $`Q_q\lbrace \lvert \widehat{NU}_i - NU_{i,\mathrm{true}} \rvert\rbrace`$ |
 | 웨이퍼 대응 | 없음, 합산 후 비교 | 없음, 두 분위수가 서로 다른 웨이퍼에서 나올 수 있음 | 같은 웨이퍼끼리 비교 |
 | 과대·과소 예측 상쇄 | 발생 | 발생 | 없음 |
