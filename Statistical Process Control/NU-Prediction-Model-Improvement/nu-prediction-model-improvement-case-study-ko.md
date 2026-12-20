@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 58 | Created: 2026-12-19 | Updated: 2026-12-20 21:40 CST
+Version 59 | Created: 2026-12-19 | Updated: 2026-12-20 22:00 CST
 
 ## 1. Purpose
 
@@ -390,7 +390,7 @@ Table B1. Why the $\sigma$ contribution equals the variance contribution
 
 ## Appendix C. Baseline-Independent NU Target of the Proposed Model
 
-이 부록의 결과는 [Fig 2](#fig-2) 의 $`R^{\ast}_\sigma`$ (89.7 %) 보다 작은 $`R_\sigma`$, 즉 $\sigma$ 오차를 줄일수록 $D^{(p)}$ 가 줄어드는 영역의 결과이다 (목표 $T$ = 1.0–0.3 %p 에 필요한 $`r_\sigma`$ 43.6–84.1 %, Table C2). $`R^{\ast}_\sigma`$ 와의 차이는 [C.4](#c4-comparison-with-the-optimal-reduction-rate) 에 있다.
+이 부록의 결과는 [Fig 2](#fig-2) 의 $`R^{\ast}_\sigma`$ (89.7 %) 보다 작은 $`R_\sigma`$, 즉 $\sigma$ 오차를 줄일수록 $D^{(p)}$ 가 줄어드는 영역의 결과이다 (목표 $T$ = 1.0–0.3 %p 에 필요한 $`r_\sigma`$ 43.6–84.1 %, Table C1). $`R^{\ast}_\sigma`$ 와의 차이는 [C.4](#c4-comparison-with-the-optimal-reduction-rate) 에 있다.
 
 [[1]](#references) 의 $`R_\sigma`$ 는 Baseline 의 $`e_\sigma^{(b)}`$ 를 기준으로 한 감소율이다 (식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)). Baseline 없이 Proposed 의 NU 목표 $T$ (%p) 를 정하려면 기준을 Proposed 자신의 오차 (C.1) 나 절대 오차 상한 (C.2) 으로 둔다. 수치는 $q$ = 0.95 이다.
 
@@ -404,17 +404,19 @@ D^{(p)}(r_\sigma) = Q_q\left\lbrace NU_{i,\mathrm{true}} \frac{\lvert (1-r_\sigm
 
 목표 $T$ 에 필요한 $`r_\sigma`$ 는 $`D^{(p)}(r_\sigma) \le T`$ 인 가장 작은 $`r_\sigma`$ 이다.
 
-Table C1. P95 $D^{(p)}$ by the self-referenced reduction rate $`r_\sigma`$
+Table C1. P95 $D^{(p)}$ by the self-referenced reduction rate $`r_\sigma`$ and the $`r_\sigma`$ required for the target $T$
 
-| $`r_\sigma`$ | 0 % | 25 % | 50 % | 75 % | 90 % | 100 % |
-| :-- | :--: | :--: | :--: | :--: | :--: | :--: |
-| $D^{(p)}$ (%p) | 1.754 | 1.322 | 0.890 | 0.458 | 0.199 | 0.043 |
-
-Table C2. $`r_\sigma`$ required for the target $T$
-
-| $T$ (%p) | 1.0 | 0.5 | 0.3 |
-| :-- | :--: | :--: | :--: |
-| 필요한 $`r_\sigma`$ | 43.6 % | 72.6 % | 84.1 % |
+| $`r_\sigma`$ | $D^{(p)}$ | 비고 |
+| :--: | :--: | :-- |
+| 0 % | 1.754 %p | 현재 |
+| 25 % | 1.322 %p | |
+| 43.6 % | 1.0 %p | $T$ = 1.0 %p 에 필요한 $`r_\sigma`$ |
+| 50 % | 0.890 %p | |
+| 72.6 % | 0.5 %p | $T$ = 0.5 %p 에 필요한 $`r_\sigma`$ |
+| 75 % | 0.458 %p | |
+| 84.1 % | 0.3 %p | $T$ = 0.3 %p 에 필요한 $`r_\sigma`$ |
+| 90 % | 0.199 %p | |
+| 100 % | 0.043 %p | $\mu$ 예측오차만 남음 |
 
 - $`D^{(p)}(r_\sigma)`$ 는 $`r_\sigma`$ 에 거의 선형이다. $`r_\sigma`$ = 100 % 의 0.043 %p 는 $\mu$ 예측오차만 남은 값이다 (Table 21 의 $\sigma$ 참값).
 - 기준이 현재 Proposed 이므로, 같은 $T$ 라도 모델이 바뀌면 필요한 $`r_\sigma`$ 도 바뀐다.
@@ -435,7 +437,7 @@ D^{(p)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1-\varepsilon_\mu}\, Q_q
 
 이다. $`\lvert e_{\sigma^2}\rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lvert e_\sigma\rvert \le 1 - \sqrt{1-\varepsilon_{\sigma^2}} = \varepsilon_\sigma`$ 이다.
 
-Table C3. Error bounds on every wafer that guarantee P95 $D^{(p)} \le T$ ($`\varepsilon_\mu`$ = 현재 $`\lvert e_\mu^{(p)}\rvert`$ 최대 2.07 %, $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 %)
+Table C2. Error bounds on every wafer that guarantee P95 $D^{(p)} \le T$ ($`\varepsilon_\mu`$ = 현재 $`\lvert e_\mu^{(p)}\rvert`$ 최대 2.07 %, $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 %)
 
 | $T$ (%p) | $`\varepsilon_\sigma`$ | $`\varepsilon_{\sigma^2}`$ |
 | :--: | :--: | :--: |
@@ -449,19 +451,19 @@ Table C3. Error bounds on every wafer that guarantee P95 $D^{(p)} \le T$ ($`\var
 
 ### C.3 Current and Target Levels
 
-Table C4. Current and target levels of the Proposed model (P95)
+Table C3. Current and target levels of the Proposed model (P95)
 
 | 항목 | 현재 | $T$ = 1.0 %p | $T$ = 0.5 %p | $T$ = 0.3 %p |
 | :-- | :--: | :--: | :--: | :--: |
 | $D^{(p)}$ | 1.754 %p | 1.0 %p | 0.5 %p | 0.3 %p |
-| $`r_\sigma`$ (C.1, Table C2) | 0 % | 43.6 % | 72.6 % | 84.1 % |
-| $`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$ (C.2, Table C3) | 최대 70.2 % (P95 51.7 %) | 20.4 % | 9.2 % | 4.7 % |
-| $`\lvert e_{\sigma^2}^{(p)}\rvert`$ 상한 $`\varepsilon_{\sigma^2}`$ (C.2, Table C3) | 최대 189.7 % | 36.6 % | 17.5 % | 9.1 % |
+| $`r_\sigma`$ (C.1, Table C1) | 0 % | 43.6 % | 72.6 % | 84.1 % |
+| $`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$ (C.2, Table C2) | 최대 70.2 % (P95 51.7 %) | 20.4 % | 9.2 % | 4.7 % |
+| $`\lvert e_{\sigma^2}^{(p)}\rvert`$ 상한 $`\varepsilon_{\sigma^2}`$ (C.2, Table C2) | 최대 189.7 % | 36.6 % | 17.5 % | 9.1 % |
 | $`\lvert e_\mu^{(p)}\rvert`$ 상한 $`\varepsilon_\mu`$ | 최대 2.07 % | 2.07 % | 2.07 % | 2.07 % |
 
 ### C.4 Comparison with the Optimal Reduction Rate
 
-Table C5. $`R^{\ast}_\sigma`$ of [[1]](#references) and $`r_\sigma`$ of C.1
+Table C4. $`R^{\ast}_\sigma`$ of [[1]](#references) and $`r_\sigma`$ of C.1
 
 | 항목 | $`R^{\ast}_\sigma`$ ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11), 6.4절) | $`r_\sigma`$ (C.1) |
 | :-- | :-- | :-- |
