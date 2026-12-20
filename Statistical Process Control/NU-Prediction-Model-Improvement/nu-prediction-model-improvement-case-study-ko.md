@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 8 | Created: 2026-12-19 | Updated: 2026-12-19 19:20 CST
+Version 9 | Created: 2026-12-19 | Updated: 2026-12-19 19:30 CST
 
 ## 1. Purpose
 
@@ -251,3 +251,7 @@ Table 18 의 두 "웨이퍼 가중" 행은 각 웨이퍼가 percentile 에 얼�
 - 기준을 절대편차 $\hat\sigma - \sigma$ 로 두는 경우 (Table 18 둘째 가중 행): 절대오차의 가중이 1, 상대오차의 가중이 $1/\sigma$ 가 되어 저 $\sigma$ 웨이퍼가 증폭된다.
 - 두 읽기는 기준만 다를 뿐 같은 사실을 말한다. 상대오차는 저 $\sigma$ 웨이퍼를, 절대오차는 고 $\sigma$ 웨이퍼를 percentile 꼬리로 끌어올린다.
 - $D_{\mathrm{NU}}$ 와의 연계: $\hat\mu \approx \mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma - \sigma\rvert/\mu$ 이므로, $\mu$ 의 웨이퍼 간 변동이 $\sigma$ 의 변동보다 작으면 NU 오차는 절대오차와 같은 가중 ($\sigma$ 에 비례) 을 갖는다. 그래서 $D_{\mathrm{NU}}$ 개선율과 맞는 것은 절대오차 기준이다 (P95 stdev 41.7 % vs $R_{\mathrm{NU}}$ 32.9 %, Summary 7).
+
+## References
+
+1. Shapley Decomposition: [https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md)
