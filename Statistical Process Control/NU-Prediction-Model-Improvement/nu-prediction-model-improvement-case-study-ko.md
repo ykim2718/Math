@@ -1,7 +1,7 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 72 | Created: 2026-12-19 | Updated: 2026-12-21 05:10 CST<br>
-총 431 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
+Version 73 | Created: 2026-12-19 | Updated: 2026-12-21 05:40 CST<br>
+총 437 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
 
@@ -280,6 +280,12 @@ Table 15. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 ## 9. NU Accuracy Target from the Measured Data
 
 [[1]](#references) 5.6 절의 방법 ([5.6](nu-prediction-model-improvement-ko.md#56-accuracy-specification-for-the-nu-prediction-error-target)) 을 이 데이터에 적용한다. 식과 해석은 [[1]](#references) 에 있고, 여기서는 이 데이터의 값만 구한다. 입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 하나이다.
+
+모든 웨이퍼의 $\mu$ 상대오차를 $`\varepsilon_\mu`$ 이내로 맞출 때, P95 NU 오차 $D \le T$ 를 보장하는 $\sigma$ 상대오차 상한은 [[1]](#references) 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 이다.
+
+```math
+\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{6em} \text{[1] (30)}
+```
 
 Table 16. $\sigma$ relative error bound $`\varepsilon_\sigma`$ on every wafer that guarantees P95 $D \le T$, by $T$ and the $\mu$ relative error bound $`\varepsilon_\mu`$ ([[1]](#references) Eq. [(30)](nu-prediction-model-improvement-ko.md#eq-30))
 
