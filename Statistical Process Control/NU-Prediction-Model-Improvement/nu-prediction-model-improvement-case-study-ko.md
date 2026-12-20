@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 42 | Created: 2026-12-19 | Updated: 2026-12-20 14:40 CST
+Version 43 | Created: 2026-12-19 | Updated: 2026-12-20 14:50 CST
 
 ## 1. Purpose
 
@@ -25,7 +25,7 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 7.2).
 5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R$ 70.3 %) 가능 (방법: 8.1).
 6. 식 (E3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig E2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 6.5).
-7. $R$ 의 대부분은 $\sigma$ 개선의 기여이다 (P95: $\sigma$ 기여 30.5 %, $\mu$ 기여 2.4 %, $R$ 32.9 %). $\sigma$ 를 참값으로 두면 P95 $R$ 는 98.4 % 이다 (근거: 9).
+7. Baseline 대비 대표 NU 오차 감소율 $R = 1 - D^{(p)}/D^{(b)}$ 의 대부분은 $\sigma$ 개선의 기여이다 (P95: $\sigma$ 기여 30.5 %, $\mu$ 기여 2.4 %, $R$ 32.9 %). $\sigma$ 를 참값으로 두면 P95 $R$ 는 98.4 % 이다 (근거: 9).
 
 ## 3. Notations
 
