@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 9 | Created: 2026-12-19 | Updated: 2026-12-19 19:30 CST
+Version 10 | Created: 2026-12-19 | Updated: 2026-12-19 19:40 CST
 
 ## 1. Purpose
 
@@ -54,7 +54,7 @@ Table 2. Definitions
 
 ## 5. Results
 
-### 5.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition (%p)
+### 5.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition [[1]](#references) (%p)
 
 Table 3. $D_{\mathrm{NU}}$ and Shapley decomposition by $q$ (%p)
 
