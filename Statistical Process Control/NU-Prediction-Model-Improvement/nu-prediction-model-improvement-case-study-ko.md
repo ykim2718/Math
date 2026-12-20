@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 47 | Created: 2026-12-19 | Updated: 2026-12-20 16:40 CST
+Version 48 | Created: 2026-12-19 | Updated: 2026-12-20 17:30 CST
 
 ## 1. Purpose
 
@@ -34,6 +34,7 @@ Table 1. Symbols
 | Symbol | Meaning | Unit |
 | :--: | :-- | :--: |
 | $i$ | test 웨이퍼 index, $1 \le i \le 44$ | - |
+| $m$ | model 첨자, $m \in \lbrace b, p\rbrace$. 위첨자 $(m)$ 으로 쓴다 (예: $D^{(m)}$) | - |
 | $(b)$, $(p)$ | 위첨자. Baseline, Proposed model 의 값 | - |
 | $\mu$, $\mu_i$ | 실측 평균 두께 | 두께 |
 | $\hat\mu$, $\hat\mu_i$ | 예측 평균 두께 | 두께 |
@@ -47,7 +48,7 @@ Table 1. Symbols
 | $E_i$ | 웨이퍼 $i$ 의 NU 오차 | %p |
 | $q$ | percentile 의 확률, $0 \le q \le 1$ | - |
 | $Q_q$ | $q$ percentile | - |
-| $D^{(m)}$, $D^{(b)}$, $D^{(p)}$ | model $m$ 의 NU 오차의 $q$ percentile (대표 NU 오차), $m \in \lbrace b, p\rbrace$ | %p |
+| $D^{(m)}$, $D^{(b)}$, $D^{(p)}$ | model $m$ 의 NU 오차의 $q$ percentile (대표 NU 오차) | %p |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ | %p |
 | $R$ | 대표 NU 오차 감소율 (Table 2) | % |
 | $D_\mu^{(m)}$, $D_\sigma^{(m)}$ | [[1]](#references) 식 (C1), (C2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU 오차 | %p |
@@ -66,14 +67,14 @@ Table 2. Definitions
 
 | 기호 | 식 | 참조 |
 | :-- | :-- | :-- |
-| 절대오차 | $\hat\mu - \mu$, $\hat\sigma - \sigma$ (기준값: 실측 $\mu$, $\sigma$, 대상: 예측 $\hat\mu$, $\hat\sigma$, 단위: 두께) | [[1]](#references) 식 (16), (17) 의 분자 |
-| 상대오차 | 절대오차 / 기준값: $e_\mu = (\hat\mu - \mu)/\mu = \hat\mu/\mu - 1$, $e_\sigma = (\hat\sigma - \sigma)/\sigma = \hat\sigma/\sigma - 1$ (무차원) | [[1]](#references) 식 (16), (17) |
-| NU 오차 | $E_i = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ | [[1]](#references) 식 (11), (18) |
-| $D^{(m)}$ | $Q_q\{E_i^{(m)}\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
-| $\Delta D$ | $D^{(p)} - D^{(b)}$ (대표 NU 오차 변화량, 음수이면 개선) | [[1]](#references) 식 (14) |
-| $R$ | $1 - D^{(p)}/D^{(b)}$. Baseline 대비 Proposed 의 대표 NU 오차 감소율. $R \gt 0$ 이면 개선, $R = 100$ % 이면 $D^{(p)} = 0$, $D^{(b)} \gt 0$ 일 때만 정의 | [[1]](#references) 식 (15) |
-| 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
-| Shapley (2 요인) | $\phi_\sigma^{(m)} = \tfrac12[D_\sigma^{(m)} + (D^{(m)} - D_\mu^{(m)})]$, $\phi_\mu^{(m)} = \tfrac12[D_\mu^{(m)} + (D^{(m)} - D_\sigma^{(m)})]$, $\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)}$ | [[1]](#references) 식 (C1)–(C5) |
+| 절대오차 | $\hat\mu - \mu$, $\hat\sigma - \sigma$ (기준값: 실측 $\mu$, $\sigma$, 대상: 예측 $\hat\mu$, $\hat\sigma$, 단위: 두께) | [[1]](#references) 식 [(16)](nu-prediction-model-improvement-ko.md#eq-16), [(17)](nu-prediction-model-improvement-ko.md#eq-17) 의 분자 |
+| 상대오차 | 절대오차 / 기준값: $e_\mu = (\hat\mu - \mu)/\mu = \hat\mu/\mu - 1$, $e_\sigma = (\hat\sigma - \sigma)/\sigma = \hat\sigma/\sigma - 1$ (무차원) | [[1]](#references) 식 [(16)](nu-prediction-model-improvement-ko.md#eq-16), [(17)](nu-prediction-model-improvement-ko.md#eq-17) |
+| NU 오차 | $E_i = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ | [[1]](#references) 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(18)](nu-prediction-model-improvement-ko.md#eq-18) |
+| $D^{(m)}$ | $Q_q\{E_i^{(m)}\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 [(13)](nu-prediction-model-improvement-ko.md#eq-13) |
+| $\Delta D$ | $D^{(p)} - D^{(b)}$ (대표 NU 오차 변화량, 음수이면 개선) | [[1]](#references) 식 [(14)](nu-prediction-model-improvement-ko.md#eq-14) |
+| $R$ | $1 - D^{(p)}/D^{(b)}$. Baseline 대비 Proposed 의 대표 NU 오차 감소율. $R \gt 0$ 이면 개선, $R = 100$ % 이면 $D^{(p)} = 0$, $D^{(b)} \gt 0$ 일 때만 정의 | [[1]](#references) 식 [(15)](nu-prediction-model-improvement-ko.md#eq-15) |
+| 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 [(15)](nu-prediction-model-improvement-ko.md#eq-15) 의 형태 |
+| Shapley (2 요인) | $\phi_\sigma^{(m)} = \tfrac12[D_\sigma^{(m)} + (D^{(m)} - D_\mu^{(m)})]$, $\phi_\mu^{(m)} = \tfrac12[D_\mu^{(m)} + (D^{(m)} - D_\sigma^{(m)})]$, $\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)}$ | [[1]](#references) 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5) |
 
 ## 5. Dataset
 
