@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 22 | Created: 2026-12-19 | Updated: 2026-12-20 10:54 CST
+Version 23 | Created: 2026-12-19 | Updated: 2026-12-20 11:22 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -42,7 +42,7 @@ Version 22 | Created: 2026-12-19 | Updated: 2026-12-20 10:54 CST
 
 **Problem Statement**:
 
-- A quantitative method is needed for comparing and improving models that predict wafer site-level deposition thickness from the Non-Uniformity (NU) perspective.
+- A systematic quantitative method is needed for comparing and improving models that predict wafer site-level deposition thickness from the Non-Uniformity (NU) perspective.
 
 **Goal**:
 
