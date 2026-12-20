@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 6 | Created: 2026-12-19 | Updated: 2026-12-19 18:50 CST
+Version 7 | Created: 2026-12-19 | Updated: 2026-12-19 19:10 CST
 
 ## 1. Purpose
 
@@ -239,3 +239,14 @@ Table 18. Relative vs absolute error improvement rates
 | NU 오차와의 관계 | $NU_{\mathrm{true}}$ 를 곱해야 연결 | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ |
 | P95 결과 | stdev 16.6 %, variance −21.1 % | stdev 41.7 %, variance 21.4 % |
 | 용도 | 스케일이 다른 제품·공정 간 비교 | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
+
+Table 18 의 "웨이퍼 가중" 은 **같은 상대오차 $e_\sigma$ 를 기준으로** 각 웨이퍼가 percentile 에 얼마나 크게 들어가는지를 적은 것이다. 두 오차는 아래 식으로 서로 바뀐다.
+
+```math
+\lvert\hat\sigma - \sigma\rvert = \sigma\,\lvert e_\sigma\rvert, \qquad \lvert e_\sigma\rvert = \frac{\lvert\hat\sigma - \sigma\rvert}{\sigma}
+```
+
+- 기준을 상대오차 $e_\sigma$ 로 두는 경우 (Table 18): 상대오차 개선율은 모든 웨이퍼의 $e_\sigma$ 를 그대로 percentile 에 넣으므로 가중이 1 이다. 절대오차는 같은 $e_\sigma$ 에 $\sigma$ 를 곱하므로 가중이 $\sigma$ 이고, 같은 비율로 빗나가도 고 $\sigma$ 웨이퍼가 꼬리를 차지한다.
+- 기준을 절대편차 $\hat\sigma - \sigma$ 로 두는 경우: 절대오차의 가중이 1, 상대오차의 가중이 $1/\sigma$ 가 되어 저 $\sigma$ 웨이퍼가 증폭된다. Table 18 의 괄호 "(저 $\sigma$ 웨이퍼 증폭)" 이 이 읽기이다.
+- 두 읽기는 기준만 다를 뿐 같은 사실을 말한다. 상대오차는 저 $\sigma$ 웨이퍼를, 절대오차는 고 $\sigma$ 웨이퍼를 percentile 꼬리로 끌어올린다.
+- $D_{\mathrm{NU}}$ 와의 연계: $\hat\mu \approx \mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma - \sigma\rvert/\mu$ 이므로, $\mu$ 의 웨이퍼 간 변동이 $\sigma$ 의 변동보다 작으면 NU 오차는 절대오차와 같은 가중 ($\sigma$ 에 비례) 을 갖는다. 그래서 $D_{\mathrm{NU}}$ 개선율과 맞는 것은 절대오차 기준이다 (P95 stdev 41.7 % vs $R_{\mathrm{NU}}$ 32.9 %, Summary 7).
