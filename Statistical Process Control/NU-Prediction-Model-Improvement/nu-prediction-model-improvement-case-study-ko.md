@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 41 | Created: 2026-12-19 | Updated: 2026-12-20 14:30 CST
+Version 42 | Created: 2026-12-19 | Updated: 2026-12-20 14:40 CST
 
 ## 1. Purpose
 
@@ -264,6 +264,8 @@ Table 18. Cautions for the recalibration
 | 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
 
 ## 9. Effect of $\sigma$ Improvement on $R$
+
+$R = 1 - D^{(p)}/D^{(b)}$ 는 Baseline 대비 Proposed 의 대표 NU 오차 감소율이다 ([[1]](#references) 식 (15)). $R \gt 0$ 이면 Proposed 가 개선이며, 100 % 는 Proposed 의 대표 NU 오차가 0 임을 뜻한다.
 
 [[1]](#references) 식 (C1)–(C5) 로 각 모델의 대표 NU 오차 $D^{(m)}$ 를 참값 기준의 $\sigma$ 기여 $\phi_\sigma^{(m)}$ 와 $\mu$ 기여 $\phi_\mu^{(m)}$ 로 나누면, $R$ 는 [[1]](#references) 식 (C6) 으로 두 모델의 기여 차이로 나뉜다.
 
