@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 34 | Created: 2026-12-19 | Updated: 2026-12-20 12:30 CST
+Version 35 | Created: 2026-12-19 | Updated: 2026-12-20 12:50 CST
 
 ## 1. Purpose
 
@@ -89,7 +89,7 @@ Table 3. Dataset
 | Baseline (BMP) | 전 웨이퍼 상수 $\hat\mu$ = 617.13, $\hat\sigma$ = 10.77, BNU = 1.745 % |
 | Proposed (PMP) | 웨이퍼별 $\hat\mu$, $\hat\sigma$, PNU = $\hat\sigma/\hat\mu$ |
 | 오차 | EBNU = $\lvert BNU - NU\rvert$, EPNU = $\lvert PNU - NU\rvert$ (%p) |
-| 파일 | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv): test 44 웨이퍼의 13 점 실측 두께 `y_p1`–`y_p13` 과 Proposed 예측 두께 `pred_p1_U0`–`pred_p13_U0`. $\mu$, $\sigma$ 는 13 점의 평균, 표본 표준편차 (ddof = 1) |
+| 파일 | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv): test 44 웨이퍼의 13 점 실측 두께 `y_p1`–`y_p13` 과 Proposed 예측 두께 `pred_p1`–`pred_p13`. $\mu$, $\sigma$ 는 13 점의 평균, 표본 표준편차 (ddof = 1). `y_ave`, `pred_ave_M8` 은 분석에 쓰지 않는다. 분석 script 는 [src/nu_case_study_analysis.py](src/nu_case_study_analysis.py) |
 
 ## 6. Results
 
@@ -317,15 +317,15 @@ Table 21. Split of each model's error $D^{(m)}$ into $\mu$ and $\sigma$ contribu
 
 | $q$ | 모델 | $D^{(m)}$ | $D(\mu^*, \sigma^m)$ | $D(\mu^m, \sigma^*)$ | $\phi^{(m)}_\mu$ | $\phi^{(m)}_\sigma$ | $\sigma$ 비중 |
 | :--: | :-- | :--: | :--: | :--: | :--: | :--: | :--: |
-| 0.50 | Baseline | 0.579 | 0.573 | 0.069 | 0.037 | 0.542 | 93.6 % |
-| 0.50 | Proposed | 0.359 | 0.376 | 0.014 | −0.002 | 0.361 | 100.4 % |
+| 0.50 | Baseline | 0.579 | 0.573 | 0.068 | 0.037 | 0.542 | 93.6 % |
+| 0.50 | Proposed | 0.359 | 0.376 | 0.014 | −0.001 | 0.361 | 100.4 % |
 | 0.90 | Baseline | 2.249 | 2.186 | 0.245 | 0.154 | 2.095 | 93.2 % |
-| 0.90 | Proposed | 1.065 | 1.070 | 0.031 | 0.013 | 1.052 | 98.8 % |
+| 0.90 | Proposed | 1.066 | 1.070 | 0.031 | 0.013 | 1.052 | 98.8 % |
 | 0.95 | Baseline | 2.615 | 2.700 | 0.296 | 0.105 | 2.509 | 96.0 % |
 | 0.95 | Proposed | 1.754 | 1.715 | 0.043 | 0.041 | 1.713 | 97.7 % |
 | 0.99 | Baseline | 3.775 | 3.857 | 0.360 | 0.139 | 3.636 | 96.3 % |
 | 0.99 | Proposed | 2.658 | 2.631 | 0.075 | 0.051 | 2.607 | 98.1 % |
-| 평균 | Baseline | 0.856 | 0.889 | 0.104 | 0.036 | 0.820 | 95.8 % |
+| 평균 | Baseline | 0.856 | 0.888 | 0.104 | 0.036 | 0.820 | 95.8 % |
 | 평균 | Proposed | 0.505 | 0.509 | 0.017 | 0.007 | 0.498 | 98.7 % |
 
 Table 22. $\sigma$ improvement effect: against the true values vs between the models (%p)
