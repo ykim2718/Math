@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 46 | Created: 2026-12-19 | Updated: 2026-12-20 15:30 CST
+Version 47 | Created: 2026-12-19 | Updated: 2026-12-20 16:40 CST
 
 ## 1. Purpose
 
@@ -19,7 +19,7 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 
 ## 2. Summary
 
-1. Proposed 는 test 44 웨이퍼 전 $q$ 에서 Baseline 보다 $D_{\mathrm{NU}}$ 가 낮다. P95: 2.615 → 1.754 %p ($R$ 32.9 %), P90: 2.249 → 1.066 %p (52.6 %).
+1. test 44 웨이퍼 전 $q$ 에서 Proposed 의 $D^{(p)}$ 가 Baseline 의 $D^{(b)}$ 보다 낮다. P95: 2.615 → 1.754 %p ($R$ 32.9 %), P90: 2.249 → 1.066 %p (52.6 %).
 2. 개선 요인은 $\sigma$ 예측이다. 각 모델의 대표 NU 오차를 참값 기준 Shapley 분해로 나누면, 평균 기준 $R$ 41.0 % 중 $\sigma$ 기여가 37.6 %, $\mu$ 기여가 3.4 % 이다 (근거: 9).
 3. $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.43 → 1.63 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.715 %p.
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 7.2).
@@ -47,7 +47,7 @@ Table 1. Symbols
 | $E_i$ | 웨이퍼 $i$ 의 NU 오차 | %p |
 | $q$ | percentile 의 확률, $0 \le q \le 1$ | - |
 | $Q_q$ | $q$ percentile | - |
-| $D_{\mathrm{NU}}$, $D^{(b)}$, $D^{(p)}$ | NU 오차의 $q$ percentile (대표 NU 오차) | %p |
+| $D^{(m)}$, $D^{(b)}$, $D^{(p)}$ | model $m$ 의 NU 오차의 $q$ percentile (대표 NU 오차), $m \in \lbrace b, p\rbrace$ | %p |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ | %p |
 | $R$ | 대표 NU 오차 감소율 (Table 2) | % |
 | $D_\mu^{(m)}$, $D_\sigma^{(m)}$ | [[1]](#references) 식 (C1), (C2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU 오차 | %p |
@@ -69,7 +69,7 @@ Table 2. Definitions
 | 절대오차 | $\hat\mu - \mu$, $\hat\sigma - \sigma$ (기준값: 실측 $\mu$, $\sigma$, 대상: 예측 $\hat\mu$, $\hat\sigma$, 단위: 두께) | [[1]](#references) 식 (16), (17) 의 분자 |
 | 상대오차 | 절대오차 / 기준값: $e_\mu = (\hat\mu - \mu)/\mu = \hat\mu/\mu - 1$, $e_\sigma = (\hat\sigma - \sigma)/\sigma = \hat\sigma/\sigma - 1$ (무차원) | [[1]](#references) 식 (16), (17) |
 | NU 오차 | $E_i = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ | [[1]](#references) 식 (11), (18) |
-| $D_{\mathrm{NU}}$ | $Q_q\{E_i\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
+| $D^{(m)}$ | $Q_q\{E_i^{(m)}\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ (대표 NU 오차 변화량, 음수이면 개선) | [[1]](#references) 식 (14) |
 | $R$ | $1 - D^{(p)}/D^{(b)}$. Baseline 대비 Proposed 의 대표 NU 오차 감소율. $R \gt 0$ 이면 개선, $R = 100$ % 이면 $D^{(p)} = 0$, $D^{(b)} \gt 0$ 일 때만 정의 | [[1]](#references) 식 (15) |
 | 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
@@ -90,9 +90,9 @@ Table 3. Dataset
 
 ## 6. Results
 
-### 6.1 $D_{\mathrm{NU}}$ vs $q$ (%p)
+### 6.1 $D^{(m)}$ vs $q$ (%p)
 
-Table 4. $D_{\mathrm{NU}}$ by $q$ (%p)
+Table 4. $D^{(m)}$ by $q$ (%p)
 
 | $q$ | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R$ |
 | :--: | :--: | :--: | :--: | :--: |
@@ -251,7 +251,7 @@ Table 15. Steps of the linear recalibration
 | 1. 보정 데이터 | 실측 $\sigma_i$ 와 Proposed 예측 $\hat\sigma_i$ 가 있는 validation set (test 와 분리) |
 | 2. 계수 추정 | OLS: $\sigma_i = a + b\,\hat\sigma_i + \varepsilon_i$ |
 | 3. 보정 적용 | $\tilde\sigma_i = a + b\,\hat\sigma_i$, $\widetilde{NU}_i = \tilde\sigma_i/\hat\mu_i$ |
-| 4. 평가 | test set 에서 $D_{\mathrm{NU}} = Q_q\{\lvert\widetilde{NU}_i - NU_i\rvert\}$ |
+| 4. 평가 | test set 에서 $D^{(p)} = Q_q\{\lvert\widetilde{NU}_i - NU_i\rvert\}$ |
 
 Table 16. Recalibration coefficients
 
