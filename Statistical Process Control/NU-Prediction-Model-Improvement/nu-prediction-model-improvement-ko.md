@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 116 | Created: 2026-12-17 | Updated: 2026-12-20 14:00 CST
+Version 117 | Created: 2026-12-17 | Updated: 2026-12-20 14:30 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -568,7 +568,7 @@ Shapley 분해 [[2](#ref-2)] 로 참값에서 model $m$ 까지의 변화 $D^{(m)
 R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (C6)
 ```
 
-- 각 항은 그 요인 탓 대표 NU 예측오차의 감소량을 Baseline Model 의 대표 NU 예측오차로 나눈 값이다.
+- 각 항은 그 요인의 Shapley 기여의 감소량 $\phi^{(b)} - \phi^{(p)}$ 를 Baseline Model 의 대표 NU 예측오차 $D^{(b)}$ 로 나눈 값이다.
 - Table 4 의 조합으로 $\Delta D$ 를 직접 나누면 두 model 을 섞은 Case 10, 01 을 거치므로, 그 기여는 식 (C6) 의 두 항과 다르다.
 
 ## Appendix D. Model Improvement Optimization

@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 14 | Created: 2026-12-19 | Updated: 2026-12-20 14:00 CST
+Version 15 | Created: 2026-12-19 | Updated: 2026-12-20 14:30 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -568,7 +568,7 @@ Since $R = (D^{(b)} - D^{(p)}) / D^{(b)}$ from Eq. (15) and Eq. (C5), $R$ splits
 R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (C6)
 ```
 
-- Each term is the decrease of the representative NU prediction error due to that factor, divided by the representative NU prediction error of the Baseline Model.
+- Each term is the decrease $\phi^{(b)} - \phi^{(p)}$ of the Shapley contribution of that factor, divided by the representative NU prediction error $D^{(b)}$ of the Baseline Model.
 - Splitting $\Delta D$ directly with the combinations of Table 4 passes through Case 10 and Case 01, which mix the two models, so those contributions differ from the two terms of Eq. (C6).
 
 ## Appendix D. Model Improvement Optimization

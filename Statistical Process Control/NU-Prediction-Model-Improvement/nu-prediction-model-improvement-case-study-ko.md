@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 40 | Created: 2026-12-19 | Updated: 2026-12-20 14:00 CST
+Version 41 | Created: 2026-12-19 | Updated: 2026-12-20 14:30 CST
 
 ## 1. Purpose
 
@@ -271,7 +271,7 @@ Table 18. Cautions for the recalibration
 R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{10em} \text{[1] (C6)}
 ```
 
-- $\sigma$ 기여는 $\sigma$ 탓 대표 NU 오차의 감소량을 $D^{(b)}$ 로 나눈 값이며, $\mu$ 기여도 같다. 두 기여의 합이 $R$ 이다.
+- $\sigma$ 기여는 $\phi_\sigma^{(b)} - \phi_\sigma^{(p)}$ 를 $D^{(b)}$ 로 나눈 값이며, $\mu$ 기여는 $\phi_\mu^{(b)} - \phi_\mu^{(p)}$ 를 $D^{(b)}$ 로 나눈 값이다. 두 기여의 합이 $R$ 이다.
 
 Table 19. Split of each model's error and of $R$ into $\sigma$ and $\mu$ contributions
 
@@ -283,9 +283,9 @@ Table 19. Split of each model's error and of $R$ into $\sigma$ and $\mu$ contrib
 | 0.99 | 3.775 | 3.636 | 0.139 | 2.658 | 2.607 | 0.051 | 27.2 % | 2.3 % | 29.6 % |
 | 평균 | 0.856 | 0.820 | 0.036 | 0.505 | 0.498 | 0.007 | 37.6 % | 3.4 % | 41.0 % |
 
-- 두 모델 모두 대표 NU 오차의 대부분이 $\sigma$ 탓이다 (P95: Baseline 96.0 %, Proposed 97.7 %).
+- 두 모델 모두 대표 NU 오차의 대부분이 $\phi_\sigma^{(m)}$ 이다 (P95 $\phi_\sigma^{(m)} / D^{(m)}$: Baseline 96.0 %, Proposed 97.7 %).
 - $R$ 의 대부분은 $\sigma$ 기여이다. $\sigma$ 기여는 P90 에서 가장 크고 (46.4 %) 꼬리로 갈수록 줄어든다 (P95 30.5 %, P99 27.2 %). 꼬리를 차지하는 고 NU 웨이퍼에서 $\sigma$ 를 과대예측하기 때문이다 (7.2).
-- $\mu$ 기여는 모든 $q$ 에서 양수이지만 작다 (2.3–6.7 %). $\lvert e_\mu\rvert$ P95 는 8.43 → 1.63 % 로 크게 줄었으나 (Table 5), 두 모델 모두 $\mu$ 탓 오차가 작기 때문이다.
+- $\mu$ 기여는 모든 $q$ 에서 양수이지만 작다 (2.3–6.7 %). $\lvert e_\mu\rvert$ P95 는 8.43 → 1.63 % 로 크게 줄었으나 (Table 5), 두 모델 모두 $\phi_\mu^{(m)}$ 가 작기 때문이다.
 
 Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
@@ -296,7 +296,7 @@ Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 | $\sigma$ 를 참값으로 | 0.043 | 98.4 % |
 | $\sigma$ 선형 재보정 (LOOCV, 8.1) | 0.777 | 70.3 % |
 
-- Proposed 에 남은 $\sigma$ 탓 오차 (P95 $\phi_\sigma^{(p)}$ = 1.713 %p) 가 남은 개선 여지이다. P95 에서 $\mu$ 를 참값으로 바꾸어도 $R$ 는 1.5 %p 오르지만, $\sigma$ 를 참값으로 바꾸면 98.4 % 가 된다. $\sigma$ 선형 재보정만으로 P95 $R$ 를 70.3 % 까지 올릴 수 있다.
+- Proposed 의 $\phi_\sigma^{(p)}$ (P95 1.713 %p) 가 남은 개선 여지이다. P95 에서 $\mu$ 를 참값으로 바꾸어도 $R$ 는 1.5 %p 오르지만, $\sigma$ 를 참값으로 바꾸면 98.4 % 가 된다. $\sigma$ 선형 재보정만으로 P95 $R$ 를 70.3 % 까지 올릴 수 있다.
 
 ## References
 
