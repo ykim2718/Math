@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 113 | Created: 2026-12-17 | Updated: 2026-12-20 10:50 CST
+Version 114 | Created: 2026-12-17 | Updated: 2026-12-20 11:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -476,6 +476,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - **P95**: $q = 0.95$ 인 $Q_q$.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model. $m = p$.
 - **sgn**: sign function. 양수에 1, 0 에 0, 음수에 -1 을 주는 함수.
+- **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서는 $\Delta D$ 를 평균 두께 예측 기여 $\phi_\mu$ 와 표준편차 예측 기여 $\phi_\sigma$ 로 나눈다 ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **subgradient**: 볼록 함수 $f$ 의 점 $x_0$ 에서 모든 $x$ 에 대해 $f(x) \ge f(x_0) + g\,(x - x_0)$ 를 만족하는 기울기 $g$. 미분 가능한 점에서는 미분값 하나이다.
 - **Within-Wafer**: 한 wafer 안의 변동. 측정 위치 $j$ 에 따라 달라지는 공간 변동 성분 $s_{ij}$.
 
