@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 19 | Created: 2026-12-19 | Updated: 2026-12-19 21:30 CST
+Version 20 | Created: 2026-12-19 | Updated: 2026-12-19 21:50 CST
 
 ## 1. Purpose
 
@@ -25,7 +25,7 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 6.2).
 5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R_{\mathrm{NU}}$ 70.3 %) 가능 (방법: 7.1).
 6. 식 (D3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig D2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5).
-7. $D_{\mathrm{NU}}$ 와 연계 해석에는 절대오차 기준 개선율이 적합하다 (P95 stdev 41.7 % ≈ $R_{\mathrm{NU}}$ 32.9 %). 상대오차 기준은 과대예측 비대칭으로 꼬리가 왜곡된다.
+7. $\sigma$ 개선율 가운데 $R_{\mathrm{NU}}$ 에 가장 가까운 것은 stdev 절대오차 개선율 $R_{\mathrm{abs}}$ 이다 (P90 47.7 vs 52.6 %, P95 41.7 vs 32.9 %). 식 (F4) [[1]](#references) 와 맞으며, 남은 차이의 부호는 $\mu$ 기여 $\phi_\mu$ 의 부호와 같다 (근거: 8).
 
 ## 3. Dataset
 
@@ -229,32 +229,27 @@ Table 17. Cautions for the recalibration
 | 외삽 | 보정 데이터의 $\hat\sigma$ 범위 밖에서는 선형 보정의 신뢰성 저하. |
 | 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
 
-## 8. Relative vs Absolute Error Improvement Rates
+## 8. $\sigma$ Improvement Rates vs $R_{\mathrm{NU}}$
 
-상대오차 개선율 $R_{\mathrm{rel}}$ 과 절대오차 개선율 $R_{\mathrm{abs}}$ 는 test 웨이퍼 $i = 1, \dots, M$ ($M = 44$) 의 오차 percentile $Q_q$ 로 아래와 같이 정의한다. 위첨자 $(b)$, $(p)$ 는 Baseline, Proposed 이고, variance 는 $\sigma$ 를 $\sigma^2$ 으로 바꾼다.
+상대오차 개선율 $R_{\mathrm{rel}}$ 과 절대오차 개선율 $R_{\mathrm{abs}}$ 는 식 (F1), (F2) [[1]](#references) 이다. Table 5 의 값을 $R_{\mathrm{NU}}$ (Table 3) 와 나란히 두면 Table 18 이다.
 
-```math
-R_{\mathrm{rel}} = 1 - \frac{Q_q\left( \left\{ \lvert \hat\sigma_i^{(p)} - \sigma_i \rvert / \sigma_i \right\}_{i=1}^{M} \right)}{Q_q\left( \left\{ \lvert \hat\sigma_i^{(b)} - \sigma_i \rvert / \sigma_i \right\}_{i=1}^{M} \right)}
-```
+Table 18. $\sigma$ improvement rates against $R_{\mathrm{NU}}$
 
-```math
-R_{\mathrm{abs}} = 1 - \frac{Q_q\left( \left\{ \lvert \hat\sigma_i^{(p)} - \sigma_i \rvert \right\}_{i=1}^{M} \right)}{Q_q\left( \left\{ \lvert \hat\sigma_i^{(b)} - \sigma_i \rvert \right\}_{i=1}^{M} \right)}
-```
+| $q$ | $R_{\mathrm{NU}}$ | stdev $R_{\mathrm{abs}}$ | stdev $R_{\mathrm{rel}}$ | variance $R_{\mathrm{abs}}$ | variance $R_{\mathrm{rel}}$ | $\phi_\mu$ (%p) |
+| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
+| P90 | 52.6 % | 47.7 % | 30.6 % | 45.5 % | 10.3 % | −0.104 |
+| P95 | 32.9 % | 41.7 % | 16.6 % | 21.4 % | −21.1 % | +0.129 |
 
-Table 18. Relative vs absolute error improvement rates
+Table 19. Gap from $R_{\mathrm{NU}}$ (%p)
 
-| 구분 | 상대오차 개선율 | 절대오차 개선율 |
-| :-- | :-- | :-- |
-| 웨이퍼 가중 | $1/\sigma$: $\lvert e_\sigma\rvert = \lvert\hat\sigma-\sigma\rvert/\sigma$ (저 $\sigma$ 웨이퍼 증폭) | 없음 (1, 동일): $\lvert\hat\sigma-\sigma\rvert$ |
-| 대칭성 (과소·과대예측, 예: $\sigma = 10$) | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −50 %, +50 % (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −50 %, +100 % (비대칭)<br>오차 하한 −100 % | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −5, +5 (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −5, +10 (비대칭)<br>오차 하한 $-\sigma$ |
-| NU 오차와의 관계 | $E_{\mathrm{NU}} = NU_{\mathrm{true}}\,\lvert e_\sigma - e_\mu\rvert/(1+e_\mu)$, $e_\mu \approx 0$ 이면 $E_{\mathrm{NU}} \approx NU_{\mathrm{true}}\,\lvert e_\sigma\rvert$ | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ |
-| P95 결과 | stdev 16.6 %, variance −21.1 % | stdev 41.7 %, variance 21.4 % |
-| 용도 | 스케일이 다른 제품·공정 간 비교 | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
+| $q$ | stdev $R_{\mathrm{abs}}$ | stdev $R_{\mathrm{rel}}$ | variance $R_{\mathrm{abs}}$ | variance $R_{\mathrm{rel}}$ |
+| :--: | :--: | :--: | :--: | :--: |
+| P90 | 4.9 | 22.0 | 7.1 | 42.3 |
+| P95 | 8.8 | 16.3 | 11.5 | 54.0 |
 
-Table 18 의 "웨이퍼 가중" 은 각 오차가 웨이퍼의 차이 $\hat\sigma-\sigma$ 에 곱하는 값이며, 두 오차의 기준값 (실측 $\sigma$) 과 대상 (예측 $\hat\sigma$) 은 같다.
-
-- 절대오차에서 고 $\sigma$ 웨이퍼가 percentile 꼬리를 차지하는 것은 가중 때문이 아니라 그 웨이퍼의 차이 자체가 크기 때문이다.
-- NU 오차의 가중은 $1/\mu$ 이다. $\mu$ 의 웨이퍼 간 변동이 $\sigma$ 의 변동보다 작으면 이 가중은 거의 일정해 절대오차와 같아지므로, $D_{\mathrm{NU}}$ 개선율과 맞는 것은 절대오차 개선율이다 (P95 stdev 41.7 % vs $R_{\mathrm{NU}}$ 32.9 %, Summary 7).
+- 두 $q$ 모두 $R_{\mathrm{NU}}$ 와의 차는 stdev $R_{\mathrm{abs}}$ < variance $R_{\mathrm{abs}}$ < stdev $R_{\mathrm{rel}}$ < variance $R_{\mathrm{rel}}$ 순이다. $e_\mu = 0$ 이면 NU 절대예측오차는 $\sigma$ 절대예측오차에 $1/\mu_i$ 를 곱한 값이므로 (식 (F4) [[1]](#references)), $\sigma$ 에 1 차이고 $1/\sigma_i$ 가중이 없는 stdev $R_{\mathrm{abs}}$ 가 가장 가깝다.
+- 남은 차이는 식 (F4) 의 전제 $e_\mu = 0$ 이 Baseline 에서 맞지 않기 때문이다 ($e_\mu$ 평균 −2.62 %, sd 3.62 %, Table 4). 그 차이의 부호는 Shapley 분해의 $\mu$ 기여와 같다. P90 에서는 $\phi_\mu < 0$ ($\mu$ 개선이 NU 오차를 줄임) 이어서 $R_{\mathrm{NU}} > R_{\mathrm{abs}}$ 이고, P95 에서는 $\phi_\mu > 0$ ($\mu$ 가 NU 오차를 늘림) 이어서 $R_{\mathrm{NU}} < R_{\mathrm{abs}}$ 이다.
+- 따라서 이 데이터에서 $\sigma$ 예측의 개선을 NU 개선으로 옮겨 읽을 때는 stdev $R_{\mathrm{abs}}$ 를 쓰고, $\mu$ 기여 $\phi_\mu$ 만큼을 보정해 읽는다. 상대오차 기준인 stdev $R_{\mathrm{rel}}$ 은 두 $q$ 에서 $R_{\mathrm{NU}}$ 를 과소평가하므로 (22.0, 16.3 %p), 상대예측오차로 정의된 [1] 의 $R_\sigma$ (식 (D2)) 를 이 데이터에 적용할 때도 같은 점을 유의한다.
 
 ## References
 
