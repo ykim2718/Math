@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 28 | Created: 2026-12-19 | Updated: 2026-12-20 10:10 CST
+Version 29 | Created: 2026-12-19 | Updated: 2026-12-20 10:30 CST
 
 ## 1. Purpose
 
@@ -72,7 +72,7 @@ Table 2. Definitions
 | $D_{\mathrm{NU}}$ | $Q_q\{E_i\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
 | $\Delta D$, $R$ | $\Delta D = D^{(p)} - D^{(b)}$, $R = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
 | 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
-| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (19), (20) 과 Table 4, [[2]](#references) 식 (1) |
+| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (F1)–(F3), [[2]](#references) 식 (1) |
 
 ## 5. Dataset
 
@@ -264,23 +264,7 @@ Table 18. Cautions for the recalibration
 
 ## 9. Effect of $\sigma$ Improvement on $R$
 
-Table 2 의 Shapley 기여를 [[1]](#references) 식 (20) 의 $D_{uv}$ 로 쓰고, [[1]](#references) Table 5 의 $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$, $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ 을 대입하면 아래이다.
-
-```math
-\begin{aligned}
-\phi_\mu &= \tfrac12\left[(D_{10} - D_{00}) + (D_{11} - D_{01})\right] = -\left(I_\mu + \tfrac12 I_{\mathrm{interaction}}\right) \\
-\phi_\sigma &= \tfrac12\left[(D_{01} - D_{00}) + (D_{11} - D_{10})\right] = -\left(I_\sigma + \tfrac12 I_{\mathrm{interaction}}\right)
-\end{aligned}
-```
-
-- Shapley 분해는 교호 효과 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나눈다 ([[2]](#references) 7 절).
-- 두 식을 더하면 $\phi_\mu + \phi_\sigma = D_{11} - D_{00} = \Delta D$ 이며, 이는 [[1]](#references) 식 (21), (22) 의 $-I_{\mathrm{combined}}$ 와 같다.
-
-$R = -\Delta D / D^{(b)}$ ([[1]](#references) 식 (14), (15)) 이므로, $R$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
-
-```math
-R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}}
-```
+Table 2 의 Shapley 기여 $\phi_\mu$, $\phi_\sigma$ 는 [[1]](#references) 식 (F1), (F2) 이며, 그 합은 [[1]](#references) 식 (F3) 으로 $\Delta D$ 이다. 그러므로 $R$ 는 [[1]](#references) 식 (F4) 로 $\sigma$ 개선의 기여 $-\phi_\sigma / D^{(b)}$ 와 $\mu$ 개선의 기여 $-\phi_\mu / D^{(b)}$ 로 나뉜다.
 
 Table 19. Split of $R$ into $\sigma$ and $\mu$ contributions
 
