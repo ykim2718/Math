@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproduce the tables of the NU case study (nu-prediction-model-improvement-case-study-ko.md) from the test dataset.
 
-The test dataset holds the 13-site measured thickness y_p1..y_p13 and the Proposed predicted thickness
+The test dataset holds the 13-site measured thickness p1..p13 and the Proposed predicted thickness
 pred_p1..pred_p13 of 44 wafers. The wafer mean mu and standard deviation sigma are the mean and the sample
 standard deviation (ddof = 1) of the 13 sites, and NU = 100 sigma / mu (%). The Baseline predicts the constants
 BASELINE_MU and BASELINE_SIGMA for every wafer. The NU error of wafer i is E_i = |sigma_c / mu_a - NU_i| when mu is
@@ -43,7 +43,7 @@ def load_dataset(path: pathlib.Path = None) -> dict:
         raise ValueError('path is required.')
     with open(path, encoding='utf-8-sig', newline='') as file:
         rows = list(csv.DictReader(file))
-    y = np.array([[float(row[f'y_p{k}']) for k in range(1, SITES + 1)] for row in rows])
+    y = np.array([[float(row[f'p{k}']) for k in range(1, SITES + 1)] for row in rows])
     p = np.array([[float(row[f'pred_p{k}']) for k in range(1, SITES + 1)] for row in rows])
     mu, sigma = y.mean(axis=1), y.std(axis=1, ddof=1)
     return {'t': (mu, sigma),
