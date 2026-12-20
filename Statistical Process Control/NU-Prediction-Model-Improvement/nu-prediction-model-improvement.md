@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 20 | Created: 2026-12-19 | Updated: 2026-12-20 21:00 CST
+Version 21 | Created: 2026-12-19 | Updated: 2026-12-20 10:53 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -42,13 +42,13 @@ Version 20 | Created: 2026-12-19 | Updated: 2026-12-20 21:00 CST
 
 **Problem Statement**:
 
-- There is no guide for comparing and improving models that predict wafer site-level deposition thickness from the Non-Uniformity (NU) perspective.
+- A quantitative method is needed for comparing and improving models that predict wafer site-level deposition thickness from the Non-Uniformity (NU) perspective.
 
 **Goal**:
 
 1. Judge the NU prediction improvement of the Proposed Model over the Baseline Model by a single representative NU prediction error that pairs each wafer with itself.
-2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, to decide which factor to improve.
-3. Set the improvement conditions under which neither the Between-Wafer nor the Within-Wafer prediction loss exceeds that of the Baseline Model.
+2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, and compare the observed improvement effect of each factor.
+3. Set the improvement conditions under which neither the Between-Wafer nor the Within-Wafer prediction loss exceeds that of the Baseline Model and the representative NU prediction error decreases.
 
 **Non-Goal**:
 
@@ -61,11 +61,11 @@ Version 20 | Created: 2026-12-19 | Updated: 2026-12-20 21:00 CST
 
 1. The NU prediction improvement of a model is judged by the change and the reduction rate of the representative NU prediction error, which is the $q$th quantile of the NU absolute prediction errors computed wafer by wafer.
     - The two metrics that summarize the wafers without pairing them let over-prediction on one wafer cancel under-prediction on another, so they are not used to judge an improvement.
-2. The NU prediction error is proportional to the difference between the relative prediction errors of the mean thickness and of the standard deviation, so the improvement splits exactly into a Between-Wafer effect, a Within-Wafer effect and an interaction effect.
+2. The NU prediction error is a joint function of the relative prediction errors of the mean thickness and of the standard deviation, and because the interaction effect is defined as the residual term, the improvement splits exactly into a Between-Wafer effect, a Within-Wafer effect and an interaction effect.
     - On a wafer where the two relative prediction errors are equal, the NU prediction error is 0 and the two errors cancel each other.
     - The magnitude of the sensitivity to the standard deviation relative prediction error divided by that of the sensitivity to the mean thickness relative prediction error equals the true NU divided by the predicted NU.
     - When only the Within-Wafer factor is improved, reducing the standard deviation relative prediction error further does not always reduce the representative NU prediction error.
-3. The Proposed Model is the candidate with the smallest representative NU prediction error among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model.
+3. The Proposed Model is the candidate with the smallest representative NU prediction error among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose representative NU prediction error is smaller than that of the Baseline Model.
 
 ## 3. Notation
 
@@ -78,7 +78,7 @@ Table 1. Symbols
 | $M$                          | number of sample wafers                 | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | predicted NU                                                    | %    |
 | $N$                          | number of measurement sites per wafer   | -      | $E_i^{(m)}$    | NU absolute prediction error                                    | %p   |
 | $i$                          | wafer index, $1 \le i \le M$            | -      | $q$                          | probability of the quantile, $0 \le q \le 1$                    | -    |
-| $j$                          | measurement site index, $1 \le j \le N$ | -      | $Q_q$                        | $q$th quantile                                                  | -    |
+| $j$                          | measurement site index, $1 \le j \le N$ | -      | $Q_q$                        | $q$th quantile operator                                         | -    |
 | $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model              | -      | $D^{(m)}$      | representative NU prediction error                              | %p   |
 | $y_{ij}$                     | measured deposition thickness           | length | $\Delta D$     | change of the representative NU prediction error                | %p   |
 | $\hat{y}_{ij}^{(m)}$         | predicted deposition thickness          | length | $R$            | reduction rate of the representative NU prediction error        | -    |
@@ -88,9 +88,10 @@ Table 1. Symbols
 | $\hat{s}_{ij}^{(m)}$         | predicted spatial variation component   | length | $I_\sigma$                   | Within-Wafer improvement effect                                 | %p   |
 | $\sigma_i$                   | measured thickness standard deviation   | length | $S_{\mu,i}$                  | sensitivity to the mean thickness relative prediction error     | %p   |
 | $\hat{\sigma}_i^{(m)}$       | predicted thickness standard deviation  | length | $S_{\sigma,i}$               | sensitivity to the standard deviation relative prediction error | %p   |
-| $NU_{i,\mathrm{true}}$       | true NU                                 | %      |                              |                                                                 |      |
+| $NU_{i,\mathrm{true}}$       | true NU                                 | %      | $I_{\mathrm{combined}}$      | combined improvement effect                                     | %p   |
+|                              |                                         |        | $I_{\mathrm{interaction}}$   | interaction effect                                              | %p   |
 
-Every symbol is a scalar. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A](#appendix-a-terminology).
+$Q_q$ is the quantile operator that maps $M$ values to one value, and every other symbol is a scalar. NU and its errors are computed as ratios in the equations and written in % and %p, multiplied by 100, in the tables and numbers. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A](#appendix-a-terminology).
 
 ### 3.2 Assumptions
 
@@ -103,7 +104,7 @@ Every symbol is a scalar. A symbol with a hat or with the superscript $(m)$ is c
 
 ## 4. Taxonomy and its Hierarchy
 
-The NU prediction error divides along two axes, the error component and the way the wafers are summarized, and this document uses the representative NU prediction error that keeps both components and summarizes paired wafers. The first axis has two categories. Deposition thickness splits exactly into the wafer mean and the spatial variation component around it, and NU is set by only two quantities, the mean thickness and the standard deviation of the spatial variation component, so the cause of an NU prediction error splits without overlap into the error of the mean thickness (Between-Wafer) and the error of the standard deviation (Within-Wafer). The second axis also has two categories. Before the two models are compared, the wafers are either paired with themselves or not, so every way of summarizing falls into one of the two.
+The NU prediction error divides along two axes, the error component and the way the wafers are summarized, and this document uses the representative NU prediction error that keeps both components and summarizes paired wafers. The first axis has two categories. Deposition thickness is the sum of the wafer mean and the spatial variation component around it, and NU is set by two quantities, the mean thickness and the standard deviation of the spatial variation component, so the two variables that determine the NU prediction error are distinguished as the error of the mean thickness (Between-Wafer) and the error of the standard deviation (Within-Wafer). The second axis also has two categories. The summarizing methods compared in this document split in two by whether the wafers are paired with themselves before the two models are compared.
 
 The two axes are in Fig 1 below.
 
@@ -126,16 +127,16 @@ The hierarchy from the NU prediction error to the improvement judgment is in Fig
 
 ```text
 Wafer-level NU absolute prediction error   E_i                          one value per wafer
-  └─ Representative NU prediction error    D^(m) = Q_q                  drops which wafer gave the value
+  └─ Representative NU prediction error    D^(m) = Q_q({E_i})           drops which wafer gave the value
        └─ Model improvement                Delta D, R                   drops the scale of D^(m) in R
-            └─ Factor decomposition        I_mu, I_sigma, I_interaction drops the causal effect of each factor
+            └─ Factor decomposition        I_mu, I_sigma, I_interaction computed from e_mu,i and e_sigma,i, not from D^(m) or R
 ```
 
 <a id="fig-2"></a>
 Fig 2. Hierarchy from the wafer-level error to the factor decomposition
 
-- Each step down reduces the number of values and loses the information in the right column.
-- The effects of the last step come from virtual combinations, so they are not the effects of changing a model one factor at a time ([3.2](#32-assumptions)).
+- The first three steps are summary steps: each step down reduces the number of values and loses the information in the right column.
+- The factor decomposition cannot be obtained from $D^{(m)}$ and $R$; it comes from $D_{uv}$ of the virtual combinations (Table 4) built from the wafer-level relative prediction errors. Its effects are mathematical effects of virtual combinations, not causal effects ([3.2](#32-assumptions)).
 
 ### 4.1 Comparison
 
@@ -186,7 +187,7 @@ The Between-Wafer component is the wafer mean thickness.
 \hat{\mu}_i^{(m)} := \frac{1}{N} \sum_{j=1}^{N} \hat{y}_{ij}^{(m)} \hspace{19em} (4)
 ```
 
-The Within-Wafer component is the deviation from the wafer mean and its standard deviation.
+The Within-Wafer component is the spatial variation component and the standard deviation that measures its spread.
 
 <a id="eq-5"></a>
 
@@ -212,7 +213,7 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 \hat{\sigma}_i^{(m)} := \sqrt{\frac{1}{N} \sum_{j=1}^{N} \left( \hat{s}_{ij}^{(m)} \right)^2} \hspace{19em} (8)
 ```
 
-The standard deviation is the population standard deviation divided by $N$. Measurement and prediction use the same equation, so dividing by $N - 1$ instead leaves the ratio of the two values and the NU comparison unchanged.
+The standard deviation is the population standard deviation divided by $N$. Dividing by $N - 1$ instead scales both the true and the predicted standard deviation by $\sqrt{N / (N - 1)}$, so $e_{\sigma,i}^{(m)}$ and $R$ stay the same, while NU, $E_i^{(m)}$, $D^{(m)}$ and $\Delta D$ grow by the same factor.
 
 ### 5.2 Wafer-Level NU Prediction Error
 
@@ -277,9 +278,7 @@ The change and the reduction rate are below.
 R := 1 - \frac{D^{(p)}}{D^{(b)}} \hspace{19em} (15)
 ```
 
-1. Compute $E_i^{(m)}$ of Eq. (11) on every wafer for both models.
-2. Compute $D^{(b)}$ and $D^{(p)}$ with Eq. (13). In Python, the default `method="linear"` of `numpy.quantile(errors, q)` is type 7.
-3. Compute $\Delta D$ and $R$ with Eqs. (14) and (15).
+Compute Eq. (11) → (13) → (14), (15) in order. $Q_q$ is `numpy.quantile(errors, q)` (default `method="linear"`, type 7).
 
 #### Interpretation
 
@@ -291,7 +290,7 @@ Table 3. Model performance
 | unchanged         | $= 0$                    | $= 0$             |
 | degraded          | $\gt 0$                  | $\lt 0$           |
 
-- $R$ depends on $q$. It is independent of $q$ when the Proposed Model's error on every wafer is the Baseline Model's error times one common number ([Appendix F.4](#e4-common-error-ratio)).
+- $R$ depends on $q$. It is independent of $q$ when the Proposed Model's error on every wafer is the Baseline Model's error times one common number ([Appendix E.4](#e4-common-error-ratio)).
 - When $D^{(b)} = 0$, $R$ cannot be computed and only $\Delta D$ is used.
 
 ### 5.4 Improvement Factor Decomposition
@@ -368,7 +367,7 @@ Because $I_{\mathrm{interaction}}$ is defined as in Table 5, the combined improv
 I_{\mathrm{combined}} = I_\mu + I_\sigma + I_{\mathrm{interaction}} \hspace{19em} (21)
 ```
 
-Case 00 and Case 11 are the Baseline Model and the Proposed Model themselves, so the combined improvement effect is the change of the representative NU prediction error with its sign reversed. The proof is in [Appendix B.2](#b2-combined-effect-and-model-improvement).
+Case 00 and Case 11 reproduce the NU prediction errors of the Baseline Model and the Proposed Model, so the combined improvement effect is the change of the representative NU prediction error with its sign reversed. The proof is in [Appendix B.2](#b2-combined-effect-and-model-improvement).
 
 <a id="eq-22"></a>
 
@@ -388,7 +387,7 @@ Table 6. Interaction effect
 | $I_{\mathrm{interaction}} = 0$   | combined effect equal to the sum of the two     |
 | $I_{\mathrm{interaction}} \lt 0$ | combined effect smaller than the sum of the two |
 
-- Compare $I_\mu$ and $I_\sigma$, and improve the factor with the larger value first.
+- $I_\mu$ and $I_\sigma$ are the improvement effects of each factor observed on this data; they do not reflect the remaining improvable amount or its difficulty, so by themselves they are not an improvement priority.
 - The numerator of Eq. (18) is the difference of the two relative prediction errors, so on a wafer where the two are equal the NU absolute prediction error is 0.
 
 <a id="eq-23"></a>
@@ -403,7 +402,7 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 
 #### What
 
-How strongly the NU absolute prediction error of wafer $i$ responds to changes in the two relative prediction errors is checked.
+How strongly the NU absolute prediction error of wafer $i$ responds to changes in the two relative prediction errors is checked. The values of this section are computed for a given model $m$, and the superscript $(m)$ is omitted.
 
 <a id="eq-24"></a>
 
@@ -433,7 +432,7 @@ S_{\mu,i} = -NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})\, \fr
 S_{\sigma,i} = NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})\, \frac{1}{1 + e_{\mu,i}} \hspace{19em} (27)
 ```
 
-At $e_{\sigma,i} = e_{\mu,i}$ the absolute value is not differentiable. There $E_i = 0$ is the minimum, so the sensitivity is written as a subgradient. The interval obtained by putting every value of $[-1, 1]$ in place of $\mathrm{sgn}$ in Eqs. (26) and (27) is the subgradient of each sensitivity.
+At $e_{\sigma,i} = e_{\mu,i}$ the absolute value function is not differentiable, and $E_i$ is at its minimum 0.
 
 #### Interpretation
 
@@ -447,10 +446,11 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 
 - On a wafer whose NU is over-predicted ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$), the error is more sensitive to the mean thickness relative prediction error.
 - On a wafer whose NU is under-predicted, the error is more sensitive to the standard deviation relative prediction error.
+- The sensitivity is the local slope at the current error point and does not reflect how much error can actually be removed.
 
 ## 6. Worked Example
 
-Five wafers ($M = 5$) and $q = 0.95$ follow the calculation of Section 5. The relative prediction errors are values chosen to show the calculation.
+Five wafers ($M = 5$) and $q = 0.95$ follow the calculation of Section 5. The relative prediction errors are values chosen to show the calculation, and the P95 of five wafers illustrates the procedure; it is not a statistically stable model evaluation.
 
 Table 7. Example wafers
 
@@ -490,7 +490,6 @@ Table 9. Model improvement of the example (%p except $R$)
 | $R$ (%)    | 72.0    | $I_{\mathrm{interaction}}$ | -0.0058 |
 
 - $\Delta D \lt 0$, so by Table 3 the Proposed Model is improved.
-- $I_{\mathrm{combined}} = -\Delta D$, so Eq. (22) holds.
 - $I_\sigma$ is about 20 times $I_\mu$, so most of the improvement on these data is the effect of the Within-Wafer factor.
 - Wafer 4's error drops from 0.8750 to 0.8317 %p in Case 10, where only the Between-Wafer factor changes, while those of wafers 1, 2, 3 and 5 rise. Wafer 1 has $e_{\sigma,1} - e_{\mu,1} = 0.18$ in the Baseline, and in Case 10, where $e_{\mu,1}$ drops from 0.02 to 0.01, that difference grows to 0.19.
 
@@ -507,9 +506,9 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 ## 7. Application
 
 - Use this method when the predictions of both models are available at the same measurement sites of the same sample wafers ([3.2](#32-assumptions)).
-- With several Proposed Model candidates, pick the one with the smallest $D^{(p)}$ among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model. The definitions of the two losses and the optimization are in [Appendix D](#appendix-d-model-improvement-optimization).
-- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation relative prediction error that minimizes $D^{(p)}$, and it depends on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement).
-- The effects of the factor combinations come from virtual combinations, so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
+- With several Proposed Model candidates, pick the one with the smallest $D^{(p)}$ among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose $D^{(p)} \lt D^{(b)}$. The definitions of the two losses and the optimization are in [Appendix D](#appendix-d-model-improvement-optimization).
+- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation relative prediction error that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement).
+- The effects of the factor combinations are effects of virtual combinations ([3.2](#32-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
@@ -533,8 +532,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - **P95**: $Q_q$ with $q = 0.95$.
 - **Proposed Model**: the prediction model compared with the Baseline Model. $m = p$.
 - **sgn**: sign function. The function that gives 1 for a positive number, 0 for 0 and -1 for a negative number.
-- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits the representative NU prediction error $D^{(m)}$ of each model into the contribution $\phi_\mu^{(m)}$ of the mean thickness prediction and the contribution $\phi_\sigma^{(m)}$ of the standard deviation prediction ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
-- **subgradient**: a slope $g$ of a convex function $f$ at a point $x_0$ that satisfies $f(x) \ge f(x_0) + g\,(x - x_0)$ for every $x$. At a differentiable point it is the single derivative.
+- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits the representative NU prediction error $D^{(m)}$ of each model into the contribution $\phi_\mu^{(m)}$ of the mean thickness prediction error and the contribution $\phi_\sigma^{(m)}$ of the standard deviation prediction error ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
 
 The special symbols are read as follows.
@@ -579,7 +577,11 @@ Subtracting $NU_{i,\mathrm{true}}$ from Eq. (B3) leaves $(1 + e_{\sigma,i}^{(m)}
 
 ### B.2 Combined Effect and Model Improvement
 
-In Case 00 of Table 4, $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$, which by Eq. (18) is $E_i^{(b)}$. Eqs. (13) and (20) then give $D_{00} = D^{(b)}$, and for the same reason $D_{11} = D^{(p)}$. In Table 5, $I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)}$, which is $-\Delta D$ by Eq. (14), so Eq. (22) holds.
+By Table 4 and Eq. (18), $E_{00,i} = E_i^{(b)}$ and $E_{11,i} = E_i^{(p)}$, so Eqs. (13), (14) and (20) give the following.
+
+```math
+I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)} = -\Delta D
+```
 
 ### B.3 Sensitivity
 
@@ -601,7 +603,7 @@ Multiplying Eqs. (B4) and (B5) by $NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
-Case 10 and Case 01 of Table 4 are virtual combinations that mix the relative prediction errors of the two models. Here the models are not mixed: the representative NU prediction error of each model is split into the contributions of the mean thickness prediction and the standard deviation prediction, and then the two models are compared. The reference is the true values where both relative prediction errors are 0, and $F_i(0, 0) = 0$ in Eq. (19).
+Case 10 and Case 01 of Table 4 are virtual combinations that mix the relative prediction errors of the two models. Here the models are not mixed: the representative NU prediction error of each model is split into the contributions of the mean thickness prediction error and the standard deviation prediction error, and then the two models are compared. The reference is the true values where both relative prediction errors are 0, and $F_i(0, 0) = 0$ in Eq. (19).
 
 The representative NU prediction errors of model $m$ when only the mean thickness prediction or only the standard deviation prediction is wrong are below.
 
@@ -649,6 +651,17 @@ R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ 
 
 - Each term is the decrease $\phi^{(b)} - \phi^{(p)}$ of the Shapley contribution of that factor, divided by the representative NU prediction error $D^{(b)}$ of the Baseline Model.
 - Splitting $\Delta D$ directly with the combinations of Table 4 passes through Case 10 and Case 01, which mix the two models, so those contributions differ from the two terms of Eq. (C6).
+- Because of error cancellation, $\phi_\mu^{(m)} \ge 0$ and $\phi_\sigma^{(m)} \ge 0$ are not guaranteed, so each term of Eq. (C6) can be negative or exceed 100 %.
+
+The three quantities below for the standard deviation factor generally differ. A large $\sigma$ contribution in Eq. (C6) alone does not establish that the better standard deviation prediction caused the performance gain.
+
+Table C1. Three quantities for the standard deviation factor
+
+| Quantity                              | Expression                              | Meaning                                                                                            |
+| :-----------------------------------: | :-------------------------------------: | :------------------------------------------------------------------------------------------------: |
+| Error contribution of each model      | $\phi_\sigma^{(m)}$                     | Shapley contribution of the standard deviation prediction error to $D^{(m)}$                       |
+| Error reduction contribution between models | $\phi_\sigma^{(b)} - \phi_\sigma^{(p)}$ | numerator of the $\sigma$ term of Eq. (C6)                                                   |
+| Effect of removing the standard deviation error | $D^{(m)} - D_\mu^{(m)}$       | virtual effect of setting only the standard deviation error to 0; not an achievable or maximum improvement |
 
 ## Appendix D. Model Improvement Optimization
 
@@ -678,30 +691,50 @@ L_{\mathrm{between}}^{(m)} := \frac{1}{M} \sum_{i=1}^{M} \left( \hat{\mu}_i^{(m)
 L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \hat{s}_{ij}^{(m)} - s_{ij} \right)^2 \hspace{19em} (D3)
 ```
 
-### D.3 Constrained Optimization
+Since $\hat{y}_{ij}^{(m)} - y_{ij} = (\hat{\mu}_i^{(m)} - \mu_i) + (\hat{s}_{ij}^{(m)} - s_{ij})$ and Eqs. (5) and (6) give $\sum_j s_{ij} = \sum_j \hat{s}_{ij}^{(m)} = 0$, the cross term vanishes and the total site-level prediction loss is the sum of the two losses.
 
 <a id="eq-d4"></a>
 
 ```math
+L_{\mathrm{all}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \hat{y}_{ij}^{(m)} - y_{ij} \right)^2 = L_{\mathrm{between}}^{(m)} + L_{\mathrm{within}}^{(m)} \hspace{19em} (D4)
+```
+
+$\sigma_i$ and $\hat{\sigma}_i^{(m)}$ of Eqs. (7) and (8) are the RMS of the spatial variation components, so the reverse triangle inequality gives $(\hat{\sigma}_i^{(m)} - \sigma_i)^2 \le \frac{1}{N} \sum_j (\hat{s}_{ij}^{(m)} - s_{ij})^2$. By Eq. (17), $\hat{\sigma}_i^{(m)} - \sigma_i = \sigma_i\, e_{\sigma,i}^{(m)}$, and averaging over the wafers gives the following.
+
+<a id="eq-d5"></a>
+
+```math
+\frac{1}{M} \sum_{i=1}^{M} \sigma_i^2 \left( e_{\sigma,i}^{(m)} \right)^2 \le L_{\mathrm{within}}^{(m)} \hspace{19em} (D5)
+```
+
+- $L_{\mathrm{within}}^{(m)}$ is an upper bound of the mean squared standard deviation prediction error. A smaller bound does not guarantee a smaller standard deviation prediction error.
+- The two constraints prevent worsening only at the level of the mean loss over $M$ wafers; the loss of an individual wafer can grow.
+
+### D.3 Constrained Optimization
+
+<a id="eq-d6"></a>
+
+```math
 \begin{array}{ll}
 \min & D^{(p)} \\
-\mathrm{subject\ to} & L_{\mathrm{between}}^{(p)} \le L_{\mathrm{between}}^{(b)} \\
+\mathrm{subject\ to} & D^{(p)} \lt D^{(b)} \\
+& L_{\mathrm{between}}^{(p)} \le L_{\mathrm{between}}^{(b)} \\
 & L_{\mathrm{within}}^{(p)} \le L_{\mathrm{within}}^{(b)}
 \end{array}
-\hspace{19em} (D4)
+\hspace{19em} (D6)
 ```
 
 The minimization runs over the set of Proposed Model candidates. For each candidate, do the following in order.
 
 1. Compute $L_{\mathrm{between}}^{(p)}$ and $L_{\mathrm{within}}^{(p)}$ with Eqs. (D2) and (D3).
 2. Drop the candidate if either value exceeds that of the Baseline Model.
-3. Compute $D^{(p)}$ of every remaining candidate with Eq. (13) and pick the smallest.
+3. Compute $D^{(p)}$ of every remaining candidate with Eq. (13), drop the candidates with $D^{(p)} \ge D^{(b)}$ and pick the smallest.
 
-If no candidate remains, no candidate reduced $D^{(p)}$ without worsening either component, so the Baseline Model is kept.
+If no candidate remains, no candidate reduced $D^{(p)}$ below $D^{(b)}$ without worsening either component, so the Baseline Model is kept.
 
 ## Appendix E. Within-Wafer Improvement and NU Improvement
 
-When only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation relative prediction error and the improvement of the representative NU prediction error $D^{(p)} = Q_q$.
+In a virtual scenario where only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation relative prediction error and the improvement of the representative NU prediction error $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$.
 
 ### E.1 Notation and Assumptions
 
@@ -714,13 +747,14 @@ Table E1. Symbols of Appendix E
 | $e_{\sigma,i}^{(p)}$  | Proposed standard deviation relative prediction error of wafer $i$                        |
 | $R_\sigma$            | reduction rate of the standard deviation relative prediction error (common to all wafers) |
 | $k_i$                 | error ratio $e_{\mu,i} / e_{\sigma,i}^{(b)}$ of wafer $i$                                 |
-| $R_{\sigma,q}^{\ast}$ | $R_\sigma$ that minimizes $D^{(p)}$                                         |
+| $R_\sigma^{\ast}$     | $R_\sigma$ that minimizes $D^{(p)}$ under a common $k$                                    |
+| $R_{\sigma,q}^{\ast}$ | $R_\sigma$ that minimizes $D^{(p)}$ under wafer-dependent $k_i$                           |
 | $m_\mu$               | mean of the distribution of $e_{\mu,i}$ of the Baseline model                             |
 | $s_\mu$               | standard deviation of the distribution of $e_{\mu,i}$ of the Baseline model               |
 | $m_\sigma$            | mean of the distribution of $e_{\sigma,i}^{(b)}$ of the Baseline model                    |
 | $s_\sigma$            | standard deviation of the distribution of $e_{\sigma,i}^{(b)}$ of the Baseline model      |
 
-- Only the Within-Wafer prediction is improved, so the mean thickness relative prediction error is the same in both models.
+- An improvement scenario with a fixed mean thickness relative prediction error is assumed.
 
 <a id="eq-e1"></a>
 
@@ -728,12 +762,14 @@ Table E1. Symbols of Appendix E
 e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (E1)
 ```
 
-- The same $R_\sigma$ applies to every wafer. If the reduction rate differs by wafer, put the wafer-level rates into Eq. (E5) and compute $Q_q$.
-- The sign of the standard deviation relative prediction error does not change ($0 \le R_\sigma \le 1$).
-- $e_{\sigma,i}^{(b)} \ne 0$ and $D^{(b)} \gt 0$.
-- A better prediction of the standard deviation does not guarantee a better prediction of the whole Within-Wafer spatial variation component.
+- The same $R_\sigma$ applies to every wafer; this is a virtual scenario, not guaranteed to hold for an actual model. If the reduction rate differs by wafer, put the wafer-level rates into Eq. (E4) and compute $Q_q$.
+- The standard deviation relative prediction error does not switch to the opposite sign ($0 \le R_\sigma \le 1$).
+- $D^{(b)} \gt 0$. E.4 and E.5, which use $k_i$, also need $e_{\sigma,i}^{(b)} \ne 0$.
+- A better prediction of the standard deviation does not guarantee a better prediction of the whole Within-Wafer spatial variation component. The relation in the other direction is Eq. (D5).
 
 ### E.2 Standard Deviation Prediction Error Reduction
+
+$R_\sigma$ is the reduction rate below. It is undefined on a wafer with $e_{\sigma,i}^{(b)} = 0$, so the improvement scenario is defined by Eq. (E3), and Eq. (E2) is its reading on wafers with $e_{\sigma,i}^{(b)} \ne 0$.
 
 <a id="eq-e2"></a>
 
@@ -741,51 +777,49 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (E1)
 R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b)} \right|} \hspace{19em} (E2)
 ```
 
-The sign does not change, so solving Eq. (E2) for the Proposed relative prediction error gives the following.
+The improvement scenario is below; when $e_{\sigma,i}^{(b)} \ne 0$ it equals Eq. (E2).
 
 <a id="eq-e3"></a>
 
 ```math
-e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \hspace{19em} (E3)
+e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)}, \quad R_\sigma \in [0, 1] \hspace{19em} (E3)
 ```
 
-At $R_\sigma = 0$, $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$, and by Eq. (E1) the mean thickness relative prediction error is also the same, so the Proposed Model equals the Baseline Model.
+At $R_\sigma = 0$, $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$, and by Eq. (E1) the mean thickness relative prediction error is also the same, so the Proposed Model and the Baseline Model have the same wafer-level predictions of mean thickness, standard deviation and NU. The site-level thickness profiles $\hat{y}_{ij}^{(m)}$ need not be the same.
 
 ### E.3 Wafer-Level and Representative NU Prediction Error
 
-Substituting Eqs. (E1) and (E3) into Eq. (18) gives the NU absolute prediction error of wafer $i$.
+Substituting Eqs. (E1) and (E3) into Eq. (18) makes the NU absolute prediction error of wafer $i$ and the representative NU prediction error functions of $R_\sigma$.
 
 <a id="eq-e4"></a>
 
 ```math
-E_i^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (E4)
+E_i(R_\sigma) = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (E4)
 ```
 
 <a id="eq-e5"></a>
 
 ```math
-E_i^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (E5)
+D(R_\sigma) := Q_q \left( {\lbrace E_i(R_\sigma) \rbrace}_{i=1}^{M} \right) \hspace{19em} (E5)
 ```
-
-Eq. (E5) with $R_\sigma = 0$ equals Eq. (E4). Summarizing with Eq. (13) gives the following.
 
 <a id="eq-e6"></a>
 
 ```math
-D^{(b)} = Q_q \left( {\lbrace E_i^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (E6)
+D^{(b)} = D(0), \qquad D^{(p)} = D(R_\sigma) \hspace{19em} (E6)
 ```
 
 <a id="eq-e7"></a>
 
 ```math
-D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (E7)
+R = 1 - \frac{D(R_\sigma)}{D(0)} \hspace{19em} (E7)
 ```
 
-$\Delta D$ and $R$ are Eqs. (14) and (15), and $D^{(p)}$ changes with $R_\sigma$ through Eq. (E5).
+$E_i^{(b)} = E_i(0)$ and $E_i^{(p)} = E_i(R_\sigma)$, and wafers with $e_{\sigma,i}^{(b)} = 0$ are included.
 
 ### E.4 Common Error Ratio
 
-If $k_i = k$ ($k \ne 1$) on every wafer, then $e_{\mu,i} = k\, e_{\sigma,i}^{(b)}$. Substituting this into Eqs. (E4) and (E5) and dividing the two cancels the common factor $NU_{i,\mathrm{true}}\, \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})$.
+If $k_i = k$ ($k \ne 1$) on every wafer, then $e_{\mu,i} = k\, e_{\sigma,i}^{(b)}$. Substituting this into Eq. (E4) and dividing $E_i(R_\sigma)$ by $E_i(0)$ cancels the common factor $NU_{i,\mathrm{true}}\, \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})$.
 
 <a id="eq-e8"></a>
 
@@ -807,17 +841,26 @@ D^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, D^{(b)}
 R = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19em} (E10)
 ```
 
-Eq. (E10) has no $q$, so $R$ is independent of $q$. The numerator of Eq. (E9) is 0 at $R_\sigma = 1 - k$, so the reduction rate that minimizes $D^{(p)}$ is below.
+Eq. (E10) has no $q$, so $R$ is independent of $q$. $D^{(p)}$ of Eq. (E9) is the absolute value of a linear function of $R_\sigma$, so the reduction rate that minimizes it on $[0, 1]$ is below.
 
 <a id="eq-e11"></a>
 
 ```math
-R_{\sigma,q}^{\ast} = 1 - k \hspace{19em} (E11)
+R_\sigma^{\ast} = \min\left( 1, \max(0, 1 - k) \right) \hspace{19em} (E11)
 ```
 
-That $D^{(p)}$ grows again for $R_\sigma \gt R^{\ast}_{\sigma,q}$ comes from Eq. (E1), which fixes $e_{\mu,i}$ of the Proposed Model at the value of the Baseline Model. At $R^{\ast}_{\sigma,q}$, $(1-R_\sigma)\,e_{\sigma,i}^{(b)}$ cancels $e_{\mu,i}$ so that $\lvert e_{\sigma,i}^{(p)} - e_{\mu,i}\rvert$ is smallest; reducing the standard deviation error further weakens this cancellation and exposes $e_{\mu,i}$. When $\lvert e_{\mu,i}\rvert$ of the actual Proposed Model is small ($k \to 0$), $D^{(p)}$ keeps falling as the standard deviation prediction improves (Eq. (E12)). A comparison on measured data is in [case study Appendix C.4](nu-prediction-model-improvement-case-study-ko.md#c4-comparison-with-the-optimal-reduction-rate) (Korean).
+Table E2. $D^{(p)}$ over $R_\sigma \in [0, 1]$ by $k$
 
-If the value of Eq. (E11) lies outside $[0, 1]$, $D^{(p)}$ is the absolute value of a linear function of $R_\sigma$, so the nearer bound, 0 or 1, is the minimizer. In particular, if $e_{\mu,i} = 0$ ($k = 0$) on every wafer, the following holds.
+| Condition       | $D^{(p)}$                                       | $R_\sigma^{\ast}$ |
+| :-------------: | :---------------------------------------------: | :---------------: |
+| $k \le 0$       | monotonically decreasing                        | 1                 |
+| $0 \lt k \lt 1$ | decreasing up to $R_\sigma = 1 - k$, then increasing | $1 - k$      |
+| $k \gt 1$       | monotonically increasing                        | 0                 |
+| $k = 1$         | $D^{(b)} = 0$, so $R$ is undefined              | -                 |
+
+That $D^{(p)}$ grows again for $R_\sigma \gt R_\sigma^{\ast}$ is because Eq. (E1) fixes $e_{\mu,i}$, so the cancellation of Eq. (23) is largest at $R_\sigma^{\ast}$ and weakens beyond it. A comparison on measured data is in [case study Appendix C.4](nu-prediction-model-improvement-case-study-ko.md#c4-comparison-with-the-optimal-reduction-rate) (Korean).
+
+In particular, if $e_{\mu,i} = 0$ ($k = 0$) on every wafer, the following holds.
 
 <a id="eq-e12"></a>
 
@@ -835,7 +878,7 @@ The reduction rate of the standard deviation relative prediction error then equa
 
 ### E.5 Wafer-Dependent Error Ratio
 
-If $k_i$ differs by wafer, the error of wafer $i$ in Eq. (E5) reaches 0 at $R_\sigma = 1 - k_i$, so each wafer has a different minimizer. Then $D^{(p)}$ does not reach 0, $R \ne R_\sigma$, and $R$ and the minimizer depend on $q$. The minimizer has no closed form, so it is the grid value of $R_\sigma$ with the smallest $D^{(p)}$.
+If $k_i$ differs by wafer, the error of wafer $i$ in Eq. (E4) reaches 0 at $R_\sigma = 1 - k_i$, so the wafers may have different minimizers. Then $D^{(p)}$ may not reach 0, $R$ generally differs from $R_\sigma$, and $R$ and the minimizer may depend on $q$. A general single closed form is hard to write, so the minimizer is defined below and approximated by a grid search over $R_\sigma$.
 
 <a id="eq-e14"></a>
 
@@ -843,15 +886,16 @@ If $k_i$ differs by wafer, the error of wafer $i$ in Eq. (E5) reaches 0 at $R_\s
 R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (E14)
 ```
 
-Reducing the standard deviation relative prediction error further therefore does not always reduce the representative NU prediction error. An example that compares the two models on a test dataset is in Fig E1 below.
+Reducing the standard deviation relative prediction error further therefore does not always reduce the representative NU prediction error. A numerical example on a test dataset generated from assumed distributions is in Fig E1 below.
 
 <img src="nu-prediction-model-improvement_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig E1">
 
-Fig E1. Validation example of the Baseline and Proposed models on a test dataset
+Fig E1. Numerical illustration of the Baseline and Proposed models on a simulated test dataset
 
 - The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from $NU_{i,\mathrm{true}} \sim U[2, 4]$ % (seed 1).
 - The Baseline model's relative prediction errors are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. $X_i \sim$ distribution means that each wafer draws its own value from the same distribution.
-- The Proposed model's relative prediction errors follow Eqs. (E1) and (E3).
+- The normal distributions are assumptions for illustration, with no measured basis.
+- The Proposed model's relative prediction errors follow Eqs. (E1) and (E3), so Fig E1 and Fig E2 are numerical results of the assumed improvement scenario, not a validation of an actual model.
 
 Plotting $D^{(p)}$ over $R_\sigma$ for the wafers of Fig E1 gives Fig E2 below.
 
@@ -859,9 +903,9 @@ Plotting $D^{(p)}$ over $R_\sigma$ for the wafers of Fig E1 gives Fig E2 below.
 
 Fig E2. Representative NU prediction error of the Proposed model over the reduction rate $R_\sigma$
 
-- The dashed line is $D^{(b)}$, and the arrow head touches the Proposed minimum at $R_{\sigma,q}^{\ast}$ of Eq. (E14).
-- $R_{\sigma,q}^{\ast}$ changes with $q$. The $k_i$ differ by wafer, so when $q$ changes, the wafer that sets $Q_q$ changes.
-- The values of Fig E1 and Fig E2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is searched over $R_\sigma$ in steps of 0.1 %.
+- The dashed line is $D^{(b)}$, and the arrow head touches the Proposed minimum at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (E14).
+- $R_{\sigma,q}^{\ast}$ may change with $q$. The $k_i$ differ by wafer, so when $q$ changes, the wafer that sets $Q_q$ changes.
+- The values of Fig E1 and Fig E2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
 - The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement.html](within-wafer-improvement.html) in the same folder. It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
 
 ## Appendix F. Representative NU of Multiple Wafers
@@ -902,7 +946,7 @@ The arithmetic mean of the wafer NU values $NU_i = \sigma_i / \mu_i$ is below.
 NU_{\mathrm{avg}} = \frac{1}{M} \sum_{i=1}^{M} \frac{\sigma_i}{\mu_i} \hspace{19em} (F4)
 ```
 
-Substituting $\sigma_i = \mu_i\, NU_i$ into Eq. (F3) shows that the representative NU is the NU average weighted by mean thickness.
+Substituting $\sigma_i = \mu_i\, NU_i$ into Eq. (F3) shows that the representative NU is the NU average weighted by mean thickness, so $NU_{\mathrm{rep}}$ is read as a thickness-weighted mean NU.
 
 <a id="eq-f5"></a>
 
@@ -916,17 +960,19 @@ NU_{\mathrm{rep}} = \sum_{i=1}^{M} w_i\, NU_i \hspace{19em} (F5)
 w_i = \frac{\mu_i}{\sum_{k=1}^{M} \mu_k} \hspace{19em} (F6)
 ```
 
-If every wafer has the same mean thickness, $w_i = 1/M$ and so $NU_{\mathrm{rep}} = NU_{\mathrm{avg}}$.
-
-### F.3 Application to Model Evaluation
-
-Applying the same equations to the Baseline Model and the Proposed Model gives the following, where $\overline{\hat{\sigma}}^{(m)}$ and $\overline{\hat{\mu}}^{(m)}$ are Eqs. (F2) and (F1) computed from the predictions.
+With the covariance defined with denominator $M$, Eqs. (F4) and (F5) give the following.
 
 <a id="eq-f7"></a>
 
 ```math
-NU_{\mathrm{rep,true}} = \frac{\bar{\sigma}}{\bar{\mu}} \hspace{19em} (F7)
+NU_{\mathrm{rep}} = NU_{\mathrm{avg}} + \frac{\operatorname{Cov}(\mu, NU)}{\bar{\mu}} \hspace{19em} (F7)
 ```
+
+So $NU_{\mathrm{rep}} = NU_{\mathrm{avg}} \iff \operatorname{Cov}(\mu, NU) = 0$, and equal mean thickness on every wafer is one such case.
+
+### F.3 Application to Model Evaluation
+
+Applying the same equations to the Baseline Model and the Proposed Model gives the following. The true representative NU $NU_{\mathrm{rep,true}}$ is Eq. (F3), and $\overline{\hat{\sigma}}^{(m)}$ and $\overline{\hat{\mu}}^{(m)}$ are Eqs. (F2) and (F1) computed from the predictions.
 
 <a id="eq-f8"></a>
 
@@ -940,5 +986,5 @@ NU_{\mathrm{rep,pred}}^{(m)} = \frac{\overline{\hat{\sigma}}^{(m)}}{\overline{\h
 E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{rep,true}} \right| \hspace{19em} (F9)
 ```
 
-- The representative NU writes the NU prediction error with only two values, the mean thickness and the standard deviation over all wafers.
-- It compares after summing, so over-prediction and under-prediction cancel between wafers, and it is a different metric from $D^{(m)}$ of Eq. (13) (Table 2).
+- The representative NU writes the NU prediction error with only two values, the mean of the wafer mean thicknesses and the mean of the wafer standard deviations.
+- It compares after summing, so it is a different metric from $D^{(m)}$ of Eq. (13) ([4.1](#41-comparison)).
