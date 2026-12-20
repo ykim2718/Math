@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 30 | Created: 2026-12-19 | Updated: 2026-12-20 12:12 CST<br>
+Version 31 | Created: 2026-12-19 | Updated: 2026-12-20 12:12 CST<br>
 999 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -320,7 +320,7 @@ In the two relative prediction errors, the NU absolute prediction error is writt
 E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
 ```
 
-The fraction on the right-hand side, once rearranged, is the NU relative prediction error whose denominator is the true NU, so multiplying it by the true NU gives the left-hand side of Eq. (18), the NU absolute prediction error $E_i^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors).
+The fraction on the right-hand side, once rearranged, is the NU relative prediction error whose denominator is the true NU, so multiplying it by the true NU gives the left-hand side of Eq. (18), the NU absolute prediction error $E_i^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors). 📌
 
 #### How
 
