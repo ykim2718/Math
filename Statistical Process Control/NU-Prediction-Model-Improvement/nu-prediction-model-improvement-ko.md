@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 134 | Created: 2026-12-17 | Updated: 2026-12-20 12:18 CST<br>
+Version 135 | Created: 2026-12-17 | Updated: 2026-12-20 12:21 CST<br>
 총 999 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -317,7 +317,7 @@ NU 절대예측오차는 두 상대예측오차로 아래처럼 적힌다.
 <a id="eq-18"></a>
 
 ```math
-E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
+E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)\ \text{📌}
 ```
 
 우변의 분수는 정리하면 분모가 실측 NU 인 NU 상대예측오차이므로, 여기에 실측 NU 를 곱한 값이 식 (18) 의 좌변인 NU 절대예측오차 $E_i^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$ 이다. 유도는 [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors) 에 있다. 📌
@@ -449,7 +449,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 
 - NU 를 과대예측한 wafer ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$) 에서는 평균 두께 상대예측오차에 더 민감하다.
 - NU 를 과소예측한 wafer 에서는 표준편차 상대예측오차에 더 민감하다.
-- 민감도는 현재 오차 점에서의 국소 기울기이며, 실제로 줄일 수 있는 오차의 크기는 반영하지 않는다.
+- 민감도는 현재 오차 점에서의 국소 기울기이며, 실제로 줄일 수 있는 오차의 크기는 아니다.
 
 ## 6. Worked Example
 

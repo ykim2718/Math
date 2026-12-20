@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 32 | Created: 2026-12-19 | Updated: 2026-12-20 12:18 CST<br>
+Version 33 | Created: 2026-12-19 | Updated: 2026-12-20 12:21 CST<br>
 999 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -317,7 +317,7 @@ In the two relative prediction errors, the NU absolute prediction error is writt
 <a id="eq-18"></a>
 
 ```math
-E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
+E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)\ \text{📌}
 ```
 
 The fraction on the right-hand side, once rearranged, is the NU relative prediction error whose denominator is the true NU, so multiplying it by the true NU gives the left-hand side of Eq. (18), the NU absolute prediction error $E_i^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors). 📌
@@ -449,7 +449,7 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 
 - On a wafer whose NU is over-predicted ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$), the error is more sensitive to the mean thickness relative prediction error.
 - On a wafer whose NU is under-predicted, the error is more sensitive to the standard deviation relative prediction error.
-- The sensitivity is the local slope at the current error point and does not reflect how much error can actually be removed.
+- The sensitivity is the local slope at the current error point and is not the size of the error that can actually be removed.
 
 ## 6. Worked Example
 
