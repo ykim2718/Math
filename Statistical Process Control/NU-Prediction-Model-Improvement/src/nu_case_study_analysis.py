@@ -9,19 +9,19 @@ taken from a and sigma from c (a, c in {true, Baseline, Proposed}), and D = Q_q 
 of numpy ('linear', Hyndman-Fan type 7).
 
 Printed tables:
-    Table 4   D^(b), D^(p), Delta D and R by q
+    Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 5   relative errors e_mu, e_sigma of both models
-    Table 17  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 8.1)
-    Table 18  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
-    Table 20  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
-              and R split into the sigma and mu contributions of Eq. (C6) of [1]
-    Table 21  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
+    Table 14  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
+              and R split into the sigma and mu contributions (%p) of Eq. (C6) of [1]
+    Table 15  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
+    Table 19  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 9.1)
+    Table 20  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
     Table C1  P95 D^(p) when e_sigma^(p) is scaled by (1 - r_sigma), and the r_sigma that reaches a target T
-    Table C2  bounds eps_sigma, eps_sigma^2 on every wafer that guarantee P95 D^(p) <= T
-    Table C3  current and target levels of the Proposed model for each T
+    Table C2  current and target levels of the Proposed model for each T, with the bounds eps_sigma, eps_sigma^2
+              of Eq. (T3) and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= eps_sigma
 """
 __author__ = 'yRocket'
-__version__ = "0.5.1+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.6.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -130,6 +130,18 @@ def error_bound(data: dict = None, q: float = None, target: float = None) -> dic
     return {'eps_mu': eps_mu, 'nu_q': nu_q, 'eps_sigma': eps_sigma, 'eps_variance': 2.0 * eps_sigma - eps_sigma ** 2}
 
 
+def bootstrap_rate(data: dict = None, q=None, resamples: int = 10000, seed: int = 20261220) -> tuple:
+    """Return the 2.5 and 97.5 percentiles of R from a paired bootstrap that resamples wafers with replacement."""
+    errors = {m: np.abs(100.0 * data[m][1] / data[m][0] - data['nu']) for m in 'bp'}
+    index = np.random.default_rng(seed).integers(0, data['nu'].size, (resamples, data['nu'].size))
+    if q == 'mean':
+        d_b, d_p = errors['b'][index].mean(axis=1), errors['p'][index].mean(axis=1)
+    else:
+        d_b, d_p = (np.percentile(errors[m][index], 100.0 * q, axis=1) for m in 'bp')
+    rate = 100.0 * (1.0 - d_p / d_b)
+    return tuple(np.percentile(rate, [2.5, 97.5]))
+
+
 def label(q=None) -> str:
     return '평균' if q == 'mean' else f'{q:.2f}'
 
@@ -140,10 +152,12 @@ def report(data: dict = None) -> str:
     d_b = {q: representative_error(data, 'b', 'b', q) for q in QUANTILES}
     d_p = {q: representative_error(data, 'p', 'p', q) for q in QUANTILES}
 
-    lines += ['Table 4. D^(m) by q (%p)', '', '| q | D^(b) | D^(p) | Delta D | R |', '|---|---|---|---|---|']
+    lines += ['Table 4. D^(m) by q (%p); R 95 % CI from a paired bootstrap of the wafers', '',
+              '| q | D^(b) | D^(p) | Delta D | R | R 95 % CI |', '|---|---|---|---|---|---|']
     for q in QUANTILES:
+        low, high = bootstrap_rate(data, q)
         lines.append(f'| {label(q)} | {d_b[q]:.3f} | {d_p[q]:.3f} | {d_p[q] - d_b[q]:+.3f} | '
-                     f'{100 * (1 - d_p[q] / d_b[q]):.1f} % |')
+                     f'{100 * (1 - d_p[q] / d_b[q]):.1f} % | {low:.1f} – {high:.1f} % |')
 
     lines += ['', 'Table 5. Relative errors of mu and sigma (%)', '', '| item | Baseline | Proposed |', '|---|---|---|']
     e = {m: (100 * (data[m][0] / data['t'][0] - 1), 100 * (data[m][1] / data['t'][1] - 1)) for m in 'bp'}
@@ -156,12 +170,12 @@ def report(data: dict = None) -> str:
 
     recalibrated, a, b = loocv_recalibration(data)
     d_recal = {q: representative_error(data, 'p', 'p', q, sigma=recalibrated) for q in (0.95, 0.99)}
-    lines += ['', 'Table 17. LOOCV linear recalibration of sigma', '',
+    lines += ['', 'Table 19. LOOCV linear recalibration of sigma', '',
               f'a range {a.min():.2f}-{a.max():.2f}, b range {b.min():.3f}-{b.max():.3f}, '
               f'P95 D^(p) {d_recal[0.95]:.3f} %p, P99 D^(p) {d_recal[0.99]:.3f} %p']
 
     check = linearity_check(data)
-    lines += ['', 'Table 18. Linearity check of the recalibration', '',
+    lines += ['', 'Table 20. Linearity check of the recalibration', '',
               f"sigma^ range {check['range'][0]:.1f}-{check['range'][1]:.1f}",
               f"quadratic term t {check['t_quadratic']:.2f}, R^2 {check['r2_linear']:.3f} -> {check['r2_quadratic']:.3f}",
               f"LOOCV P95 / P99 D^(p): degree 1 {check['loocv'][1][0.95]:.3f} / {check['loocv'][1][0.99]:.3f}, "
@@ -169,7 +183,7 @@ def report(data: dict = None) -> str:
               'mean residual by sigma^ quartile: ' + ', '.join(f'{lo:.1f}-{hi:.1f}: {m:+.2f}' for lo, hi, m in check['bins']),
               f"corr(abs residual, sigma^) {check['corr_abs_residual']:.2f}"]
 
-    lines += ['', 'Table 20. Split of each model error and of R into sigma and mu contributions', '',
+    lines += ['', 'Table 14. Split of each model error and of R into sigma and mu contributions', '',
               '| q | D^(b) | phi_sigma^(b) | phi_mu^(b) | D^(p) | phi_sigma^(p) | phi_mu^(p) '
               '| sigma contribution | mu contribution | R |', '|---|---|---|---|---|---|---|---|---|---|']
     for q in SHAPLEY_QUANTILES:
@@ -178,12 +192,12 @@ def report(data: dict = None) -> str:
         mu_part = 100 * (sb['phi_mu'] - sp['phi_mu']) / sb['D']
         lines.append(f"| {label(q)} | {sb['D']:.3f} | {sb['phi_sigma']:.3f} | {sb['phi_mu']:.3f} | "
                      f"{sp['D']:.3f} | {sp['phi_sigma']:.3f} | {sp['phi_mu']:.3f} | "
-                     f"{sigma_part:.1f} % | {mu_part:.1f} % | {100 * (1 - sp['D'] / sb['D']):.1f} % |")
+                     f"{sigma_part:.1f} %p | {mu_part:.1f} %p | {100 * (1 - sp['D'] / sb['D']):.1f} % |")
 
     q = 0.95
     cases = {'current': d_p[q], 'mu true': representative_error(data, 't', 'p', q),
              'sigma true': representative_error(data, 'p', 't', q), 'sigma recalibration (LOOCV)': d_recal[q]}
-    lines += ['', 'Table 21. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
+    lines += ['', 'Table 15. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
     grid = np.linspace(0.0, 1.0, 100001)
@@ -194,17 +208,11 @@ def report(data: dict = None) -> str:
               '| r_sigma | P95 D^(p) | note |', '|---|---|---|']
     for r, value, note in sorted(rows):
         lines.append(f'| {100 * r:.1f} % | {value:.3f} | {note} |')
-    lines += ['', 'Table C2. Error bounds on every wafer that guarantee P95 D^(p) <= T', '',
-              '| T | eps_mu | Q_q(NU) | eps_sigma | eps_sigma^2 |', '|---|---|---|---|---|']
-    for target in TARGETS:
-        bound = error_bound(data, q, target)
-        lines.append(f"| {target:.1f} | {100 * bound['eps_mu']:.2f} % | {bound['nu_q']:.2f} | "
-                     f"{100 * bound['eps_sigma']:.1f} % | {100 * bound['eps_variance']:.1f} % |")
     e_sigma = data['p'][1] / data['t'][1] - 1.0
     abs_e_sigma, abs_e_variance = np.abs(e_sigma), np.abs((1.0 + e_sigma) ** 2 - 1.0)
     abs_e_mu = np.abs(data['p'][0] / data['t'][0] - 1.0)
     lines.append(f'current abs(e_sigma^(p)) P95 {100 * np.percentile(abs_e_sigma, 95):.1f} %, max {100 * abs_e_sigma.max():.1f} %')
-    lines += ['', 'Table C3. Current and target levels of the Proposed model (P95)', '',
+    lines += ['', 'Table C2. Current and target levels of the Proposed model (P95)', '',
               '| item | current | ' + ' | '.join(f'T = {t:.1f}' for t in TARGETS) + ' |', '|---|---|---|---|---|',
               f'| D^(p) | {d_p[q]:.3f} | ' + ' | '.join(f'{t:.1f}' for t in TARGETS) + ' |',
               '| r_sigma | 0 % | ' + ' | '.join(f'{100 * grid[np.argmax(curve <= t)]:.1f} %' for t in TARGETS) + ' |',
@@ -212,6 +220,9 @@ def report(data: dict = None) -> str:
               + ' | '.join(f"{100 * error_bound(data, q, t)['eps_sigma']:.1f} %" for t in TARGETS) + ' |',
               f'| eps_sigma^2 | max {100 * abs_e_variance.max():.1f} % | '
               + ' | '.join(f"{100 * error_bound(data, q, t)['eps_variance']:.1f} %" for t in TARGETS) + ' |',
+              '| e_sigma^2 equivalent range | - | ' + ' | '.join(
+                  f"{-100 * (2 * e - e * e):.1f} to +{100 * (2 * e + e * e):.1f} %"
+                  for e in (error_bound(data, q, t)['eps_sigma'] for t in TARGETS)) + ' |',
               f'| eps_mu | max {100 * abs_e_mu.max():.2f} % | ' + ' | '.join(f'{100 * abs_e_mu.max():.2f} %' for _ in TARGETS) + ' |']
     return '\n'.join(lines)
 
