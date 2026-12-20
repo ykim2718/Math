@@ -345,5 +345,6 @@ Table 21. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 - **사후 보정 (post-hoc calibration)**: model 을 바꾸지 않고 출력값만 실측에 맞게 변환하는 보정.
 - **선형 재보정**: 실측 $\sigma$ 를 예측 $\hat\sigma$ 에 OLS 로 회귀한 직선으로 $\hat\sigma$ 를 바꾸는 사후 보정.
 - **외삽 (extrapolation)**: 학습 데이터의 범위 (split 10–50) 밖 조건 (split 70–90) 에서 예측하는 것.
+- **이분산 (heteroscedasticity)**: 회귀 잔차의 분산이 설명변수의 값에 따라 달라지는 성질.
 - **이상치 (outlier)**: 다른 웨이퍼와 동떨어진 오차를 보이는 웨이퍼.
 - **편향 (bias)**: 오차의 평균이 0 에서 벗어난 정도. 여기서는 $e_\sigma$ 의 평균.
