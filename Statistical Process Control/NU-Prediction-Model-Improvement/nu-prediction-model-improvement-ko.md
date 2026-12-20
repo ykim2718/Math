@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 115 | Created: 2026-12-17 | Updated: 2026-12-20 00:57 CST
+Version 116 | Created: 2026-12-17 | Updated: 2026-12-20 14:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -332,7 +332,7 @@ Case 00 과 Case 11 은 각각 Baseline Model 과 Proposed Model 그 자체이�
 I_{\mathrm{combined}} = -\Delta D \hspace{19em} (22)
 ```
 
-Shapley 분해로 $\Delta D$ 를 두 요인의 기여로 나누는 식은 [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors) 에 있다.
+대표 NU 예측오차를 model 마다 두 요인의 기여로 나누고 이로 $R$ 를 나누는 식은 [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors) 에 있다.
 
 #### Interpretation
 
@@ -476,7 +476,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - **P95**: $q = 0.95$ 인 $Q_q$.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model. $m = p$.
 - **sgn**: sign function. 양수에 1, 0 에 0, 음수에 -1 을 주는 함수.
-- **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서는 $\Delta D$ 를 평균 두께 예측 기여 $\phi_\mu$ 와 표준편차 예측 기여 $\phi_\sigma$ 로 나눈다 ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
+- **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서는 model 마다 대표 NU 예측오차 $D^{(m)}$ 를 평균 두께 예측 기여 $\phi_\mu^{(m)}$ 와 표준편차 예측 기여 $\phi_\sigma^{(m)}$ 로 나눈다 ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **subgradient**: 볼록 함수 $f$ 의 점 $x_0$ 에서 모든 $x$ 에 대해 $f(x) \ge f(x_0) + g\,(x - x_0)$ 를 만족하는 기울기 $g$. 미분 가능한 점에서는 미분값 하나이다.
 - **Within-Wafer**: 한 wafer 안의 변동. 측정 위치 $j$ 에 따라 달라지는 공간 변동 성분 $s_{ij}$.
 
@@ -534,29 +534,42 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
-꼭지 5.4 의 개선 효과를 Shapley 분해 [[2](#ref-2)] 로 $\Delta D$ 의 평균 두께 예측 기여 $\phi_\mu$ 와 표준편차 예측 기여 $\phi_\sigma$ 로 나눈다. 두 기여를 식 (20) 의 $D_{uv}$ 로 쓰고, Table 5 의 $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$, $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ 을 대입하면 아래이다.
+Table 4 의 Case 10 과 Case 01 은 두 model 의 상대예측오차를 섞은 가상 조합이다. 여기서는 섞지 않고, model 마다 대표 NU 예측오차를 평균 두께 예측과 표준편차 예측의 기여로 나눈 뒤 두 model 을 견준다. 기준은 두 상대예측오차가 0 인 참값이며, 식 (19) 에서 $F_i(0, 0) = 0$ 이다.
+
+Model $m$ 의 평균 두께 예측만 틀린 경우와 표준편차 예측만 틀린 경우의 대표 NU 예측오차는 아래이다.
 
 ```math
-\phi_\mu := \frac{1}{2}\left[ (D_{10} - D_{00}) + (D_{11} - D_{01}) \right] = -\left( I_\mu + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (C1)
+D_\mu^{(m)} := Q_q \left( {\lbrace F_i(e_{\mu,i}^{(m)}, 0) \rbrace}_{i=1}^{M} \right) \hspace{19em} (C1)
 ```
 
 ```math
-\phi_\sigma := \frac{1}{2}\left[ (D_{01} - D_{00}) + (D_{11} - D_{10}) \right] = -\left( I_\sigma + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (C2)
+D_\sigma^{(m)} := Q_q \left( {\lbrace F_i(0, e_{\sigma,i}^{(m)}) \rbrace}_{i=1}^{M} \right) \hspace{19em} (C2)
 ```
 
-- Shapley 분해는 교호 효과 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나눈다 [[2](#ref-2)].
-
-식 (C1) 과 식 (C2) 를 더하고 식 (21), (22) 를 쓰면 아래이다.
+Shapley 분해 [[2](#ref-2)] 로 참값에서 model $m$ 까지의 변화 $D^{(m)}$ 를 두 요인에 나눈다. 각 기여는 두 투입 순서에서의 한계 기여의 평균이다.
 
 ```math
-\phi_\mu + \phi_\sigma = D_{11} - D_{00} = -I_{\mathrm{combined}} = \Delta D \hspace{19em} (C3)
+\phi_\mu^{(m)} := \frac{1}{2}\left[ D_\mu^{(m)} + \left( D^{(m)} - D_\sigma^{(m)} \right) \right] \hspace{19em} (C3)
 ```
-
-식 (14), (15) 에서 $R = -\Delta D / D^{(b)}$ 이므로, $D^{(b)} \gt 0$ 일 때 $R$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
 
 ```math
-R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (C4)
+\phi_\sigma^{(m)} := \frac{1}{2}\left[ D_\sigma^{(m)} + \left( D^{(m)} - D_\mu^{(m)} \right) \right] \hspace{19em} (C4)
 ```
+
+- 두 기여의 합은 $D^{(m)}$ 이며, 두 요인의 교호 효과 $D^{(m)} - D_\mu^{(m)} - D_\sigma^{(m)}$ 은 반씩 나뉜다 [[2](#ref-2)].
+
+```math
+\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)} \hspace{19em} (C5)
+```
+
+식 (15) 와 식 (C5) 에서 $R = (D^{(b)} - D^{(p)}) / D^{(b)}$ 이므로, $D^{(b)} \gt 0$ 일 때 $R$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
+
+```math
+R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (C6)
+```
+
+- 각 항은 그 요인 탓 대표 NU 예측오차의 감소량을 Baseline Model 의 대표 NU 예측오차로 나눈 값이다.
+- Table 4 의 조합으로 $\Delta D$ 를 직접 나누면 두 model 을 섞은 Case 10, 01 을 거치므로, 그 기여는 식 (C6) 의 두 항과 다르다.
 
 ## Appendix D. Model Improvement Optimization
 

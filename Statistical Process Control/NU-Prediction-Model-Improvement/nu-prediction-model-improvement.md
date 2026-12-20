@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 13 | Created: 2026-12-19 | Updated: 2026-12-20 00:57 CST
+Version 14 | Created: 2026-12-19 | Updated: 2026-12-20 14:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -332,7 +332,7 @@ Case 00 and Case 11 are the Baseline Model and the Proposed Model themselves, so
 I_{\mathrm{combined}} = -\Delta D \hspace{19em} (22)
 ```
 
-The split of $\Delta D$ into the contributions of the two factors by the Shapley decomposition is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
+The split of the representative NU prediction error of each model and of $R$ into the contributions of the two factors is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
 
 #### Interpretation
 
@@ -476,7 +476,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - **P95**: $Q_q$ with $q = 0.95$.
 - **Proposed Model**: the prediction model compared with the Baseline Model. $m = p$.
 - **sgn**: sign function. The function that gives 1 for a positive number, 0 for 0 and -1 for a negative number.
-- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits $\Delta D$ into the contribution $\phi_\mu$ of the mean thickness prediction and the contribution $\phi_\sigma$ of the standard deviation prediction ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
+- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits the representative NU prediction error $D^{(m)}$ of each model into the contribution $\phi_\mu^{(m)}$ of the mean thickness prediction and the contribution $\phi_\sigma^{(m)}$ of the standard deviation prediction ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **subgradient**: a slope $g$ of a convex function $f$ at a point $x_0$ that satisfies $f(x) \ge f(x_0) + g\,(x - x_0)$ for every $x$. At a differentiable point it is the single derivative.
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
 
@@ -534,29 +534,42 @@ Multiplying Eqs. (B4) and (B5) by $NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
-The Shapley decomposition [[2](#ref-2)] splits the improvement effects of 5.4 into the contribution $\phi_\mu$ of the mean thickness prediction and the contribution $\phi_\sigma$ of the standard deviation prediction to $\Delta D$. Writing the two contributions with $D_{uv}$ of Eq. (20) and substituting $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$ and $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ of Table 5 gives the following.
+Case 10 and Case 01 of Table 4 are virtual combinations that mix the relative prediction errors of the two models. Here the models are not mixed: the representative NU prediction error of each model is split into the contributions of the mean thickness prediction and the standard deviation prediction, and then the two models are compared. The reference is the true values where both relative prediction errors are 0, and $F_i(0, 0) = 0$ in Eq. (19).
+
+The representative NU prediction errors of model $m$ when only the mean thickness prediction or only the standard deviation prediction is wrong are below.
 
 ```math
-\phi_\mu := \frac{1}{2}\left[ (D_{10} - D_{00}) + (D_{11} - D_{01}) \right] = -\left( I_\mu + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (C1)
+D_\mu^{(m)} := Q_q \left( {\lbrace F_i(e_{\mu,i}^{(m)}, 0) \rbrace}_{i=1}^{M} \right) \hspace{19em} (C1)
 ```
 
 ```math
-\phi_\sigma := \frac{1}{2}\left[ (D_{01} - D_{00}) + (D_{11} - D_{10}) \right] = -\left( I_\sigma + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (C2)
+D_\sigma^{(m)} := Q_q \left( {\lbrace F_i(0, e_{\sigma,i}^{(m)}) \rbrace}_{i=1}^{M} \right) \hspace{19em} (C2)
 ```
 
-- The Shapley decomposition splits the interaction effect $I_{\mathrm{interaction}}$ in half between the two factors [[2](#ref-2)].
-
-Adding Eq. (C1) and Eq. (C2) and using Eqs. (21) and (22) gives the following.
+The Shapley decomposition [[2](#ref-2)] splits the change $D^{(m)}$ from the true values to model $m$ between the two factors. Each contribution is the average of the marginal contributions over the two orders of adding the factors.
 
 ```math
-\phi_\mu + \phi_\sigma = D_{11} - D_{00} = -I_{\mathrm{combined}} = \Delta D \hspace{19em} (C3)
+\phi_\mu^{(m)} := \frac{1}{2}\left[ D_\mu^{(m)} + \left( D^{(m)} - D_\sigma^{(m)} \right) \right] \hspace{19em} (C3)
 ```
-
-Since $R = -\Delta D / D^{(b)}$ from Eqs. (14) and (15), $R$ splits into the contribution of the $\sigma$ improvement and that of the $\mu$ improvement when $D^{(b)} \gt 0$.
 
 ```math
-R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (C4)
+\phi_\sigma^{(m)} := \frac{1}{2}\left[ D_\sigma^{(m)} + \left( D^{(m)} - D_\mu^{(m)} \right) \right] \hspace{19em} (C4)
 ```
+
+- The two contributions add up to $D^{(m)}$, and the interaction effect $D^{(m)} - D_\mu^{(m)} - D_\sigma^{(m)}$ of the two factors is split in half [[2](#ref-2)].
+
+```math
+\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)} \hspace{19em} (C5)
+```
+
+Since $R = (D^{(b)} - D^{(p)}) / D^{(b)}$ from Eq. (15) and Eq. (C5), $R$ splits into the contribution of the $\sigma$ improvement and that of the $\mu$ improvement when $D^{(b)} \gt 0$.
+
+```math
+R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (C6)
+```
+
+- Each term is the decrease of the representative NU prediction error due to that factor, divided by the representative NU prediction error of the Baseline Model.
+- Splitting $\Delta D$ directly with the combinations of Table 4 passes through Case 10 and Case 01, which mix the two models, so those contributions differ from the two terms of Eq. (C6).
 
 ## Appendix D. Model Improvement Optimization
 
