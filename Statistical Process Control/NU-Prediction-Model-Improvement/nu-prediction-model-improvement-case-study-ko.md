@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 32 | Created: 2026-12-19 | Updated: 2026-12-20 11:40 CST
+Version 33 | Created: 2026-12-19 | Updated: 2026-12-20 12:10 CST
 
 ## 1. Purpose
 
@@ -53,6 +53,9 @@ Table 1. Symbols
 | $R$ | 대표 NU 오차 감소율, $1 - D^{(p)}/D^{(b)}$ | % |
 | $I_\mu$, $I_\sigma$, $I_{\mathrm{interaction}}$, $I_{\mathrm{combined}}$ | [[1]](#references) Table 5 의 Between-Wafer, Within-Wafer, 교호, 전체 개선 효과 | %p |
 | $\phi_\mu$, $\phi_\sigma$ | [[1]](#references) 식 (C1), (C2) 의 $\Delta D$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
+| $\mu^*$, $\sigma^*$ | 평균 두께, 두께 표준편차의 참값 (실측) | 두께 |
+| $D(\mu^a, \sigma^c)$ | $\mu$ 를 $a$, $\sigma$ 를 $c$ ($a, c \in \lbrace *, b, p\rbrace$) 에서 취한 대표 NU 오차 | %p |
+| $\phi^{(m)}_\mu$, $\phi^{(m)}_\sigma$ | 모델 $m$ 의 $D^{(m)}$ 를 참값 기준으로 나눈 $\mu$, $\sigma$ Shapley 기여 | %p |
 | $R_\sigma$ | [[1]](#references) 식 (E2) 의 표준편차 상대오차 감소율 | % |
 | $R^*_\sigma$ | [[1]](#references) 식 (E11) 의 $D^{(p)}$ 최소화 $R_\sigma$ | % |
 | $\beta_0$, $\beta_1$, $\varepsilon$ | $e^{(p)}_\sigma$ 를 $e^{(b)}_\sigma$ 로 회귀한 절편, 기울기, 잔차 | - |
@@ -298,6 +301,46 @@ Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 - $R$ 의 대부분은 $\sigma$ 기여이다. P95, P99 에서는 $\mu$ 기여가 음수여서 $R$ 가 $\sigma$ 기여보다 작다.
 - $\sigma$ 기여는 P90 에서 가장 크고 (48.0 %) 꼬리로 갈수록 줄어든다 (P95 37.8 %, P99 31.9 %). 꼬리를 차지하는 고 NU 웨이퍼에서 $\sigma$ 를 과대예측하기 때문이다 (7.2).
 - P95 에서 $\mu$ 를 참값으로 바꾸어도 $R$ 는 1.5 %p 오르지만, $\sigma$ 를 참값으로 바꾸면 98.4 % 가 된다. 남은 NU 오차는 거의 모두 $\sigma$ 예측오차이며, $\sigma$ 선형 재보정만으로 P95 $R$ 를 70.3 % 까지 올릴 수 있다.
+
+Table 19 는 Baseline 에서 Proposed 로의 변화 $\Delta D$ 의 분해이다. 각 모델에 남은 오차 $D^{(m)}$ 를 나누려면 [[1]](#references) 식 (C1), (C2) 의 기준점을 참값 ($\mu^*$, $\sigma^*$, $D = 0$) 으로 바꾼다. $D(\mu^a, \sigma^c)$ 는 $\mu$ 를 $a$ 에서, $\sigma$ 를 $c$ 에서 취한 대표 NU 오차이다.
+
+```math
+\begin{aligned}
+\phi^{(m)}_\sigma &= \tfrac12\left[ D(\mu^*, \sigma^m) + D^{(m)} - D(\mu^m, \sigma^*) \right] \\
+\phi^{(m)}_\mu &= \tfrac12\left[ D(\mu^m, \sigma^*) + D^{(m)} - D(\mu^*, \sigma^m) \right] \\
+\phi^{(m)}_\mu + \phi^{(m)}_\sigma &= D^{(m)}
+\end{aligned}
+```
+
+Table 21. Split of each model's error $D^{(m)}$ into $\mu$ and $\sigma$ contributions against the true values (%p)
+
+| $q$ | 모델 | $D^{(m)}$ | $D(\mu^*, \sigma^m)$ | $D(\mu^m, \sigma^*)$ | $\phi^{(m)}_\mu$ | $\phi^{(m)}_\sigma$ | $\sigma$ 비중 |
+| :--: | :-- | :--: | :--: | :--: | :--: | :--: | :--: |
+| 0.50 | Baseline | 0.579 | 0.573 | 0.069 | 0.037 | 0.542 | 93.6 % |
+| 0.50 | Proposed | 0.359 | 0.376 | 0.014 | −0.002 | 0.361 | 100.4 % |
+| 0.90 | Baseline | 2.249 | 2.186 | 0.245 | 0.154 | 2.095 | 93.2 % |
+| 0.90 | Proposed | 1.065 | 1.070 | 0.031 | 0.013 | 1.052 | 98.8 % |
+| 0.95 | Baseline | 2.615 | 2.700 | 0.296 | 0.105 | 2.509 | 96.0 % |
+| 0.95 | Proposed | 1.754 | 1.715 | 0.043 | 0.041 | 1.713 | 97.7 % |
+| 0.99 | Baseline | 3.775 | 3.857 | 0.360 | 0.139 | 3.636 | 96.3 % |
+| 0.99 | Proposed | 2.658 | 2.631 | 0.075 | 0.051 | 2.607 | 98.1 % |
+| 평균 | Baseline | 0.856 | 0.889 | 0.104 | 0.036 | 0.820 | 95.8 % |
+| 평균 | Proposed | 0.505 | 0.509 | 0.017 | 0.007 | 0.498 | 98.7 % |
+
+Table 22. $\sigma$ improvement effect: against the true values vs between the models (%p)
+
+| $q$ | $\phi^{(b)}_\sigma$ | $\phi^{(p)}_\sigma$ | $\phi^{(b)}_\sigma - \phi^{(p)}_\sigma$ | $\div D^{(b)}$ | $-\phi_\sigma$ (Table 19) | $\div D^{(b)}$ |
+| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
+| 0.50 | 0.542 | 0.361 | 0.181 | 31.3 % | 0.213 | 36.8 % |
+| 0.90 | 2.095 | 1.052 | 1.043 | 46.4 % | 1.079 | 48.0 % |
+| 0.95 | 2.509 | 1.713 | 0.796 | 30.5 % | 0.989 | 37.8 % |
+| 0.99 | 3.636 | 2.607 | 1.029 | 27.2 % | 1.205 | 31.9 % |
+| 평균 | 0.820 | 0.498 | 0.322 | 37.6 % | 0.342 | 40.0 % |
+
+- 두 모델 모두 남은 오차의 93–100 % 가 $\sigma$ 예측오차이다. Proposed 의 $\sigma$ 비중이 더 큰 것은 $\mu$ 오차가 줄었기 때문이다 ($\lvert e_\mu\rvert$ P95: 8.44 → 1.62 %, Table 5).
+- $\sigma$ 탓 오차 $\phi^{(m)}_\sigma$ 는 모든 $q$ 에서 줄었다 (P95: 2.509 → 1.713 %p). 이 감소가 참값 기준의 $\sigma$ 개선 효과이며, $D^{(b)}$ 대비 P90 에서 가장 크고 (46.4 %) P99 에서 가장 작다 (27.2 %). Table 19 의 $\sigma$ 기여와 같은 경향이다.
+- 참값 기준 효과 $\phi^{(b)}_\sigma - \phi^{(p)}_\sigma$ 는 Table 19 의 $-\phi_\sigma$ 보다 작다 (P95: 0.796 vs 0.989 %p). Table 19 는 Baseline → Proposed 경로에서, Table 21 은 참값 → 각 모델 경로에서 교호 효과를 반씩 나누므로 두 값은 같지 않다.
+- Proposed 의 $\phi^{(p)}_\sigma$ (P95 1.713 %p, $D^{(p)}$ 의 97.7 %) 가 남은 개선 여지이며, Table 20 에서 $\sigma$ 를 참값으로 두면 $D^{(p)}$ 가 0.043 %p 로 줄어드는 것과 맞는다.
 
 ## References
 
