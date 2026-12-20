@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 54 | Created: 2026-12-19 | Updated: 2026-12-20 20:10 CST
+Version 55 | Created: 2026-12-19 | Updated: 2026-12-20 21:00 CST
 
 ## 1. Purpose
 
@@ -390,6 +390,8 @@ Table B1. Why the $\sigma$ contribution equals the variance contribution
 
 ## Appendix C. Baseline-Independent NU Target of the Proposed Model
 
+이 부록의 결과는 [Fig 2](#fig-2) 의 $R^*_\sigma$ (89.7 %) 보다 작은 $R_\sigma$, 즉 $\sigma$ 오차를 줄일수록 $D^{(p)}$ 가 줄어드는 영역의 결과이다 (목표 $T$ = 1.0–0.3 %p 에 필요한 $r_\sigma$ 43.6–84.1 %, Table C2). $R^*_\sigma$ 와의 차이는 [C.4](#c4-comparison-with-the-optimal-reduction-rate) 에 있다.
+
 [[1]](#references) 의 $R_\sigma$ 는 Baseline 의 $e_\sigma^{(b)}$ 를 기준으로 한 감소율이다 (식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)). Baseline 없이 Proposed 의 NU 목표 $T$ (%p) 를 정하려면 기준을 Proposed 자신의 오차 (C.1) 나 절대 오차 상한 (C.2) 으로 둔다. 수치는 $q$ = 0.95 이다.
 
 ### C.1 Self-Referenced Reduction Rate
@@ -444,3 +446,28 @@ Table C3. Error bounds on every wafer that guarantee P95 $D^{(p)} \le T$ ($\vare
 - 현재 Proposed 의 $\lvert e_\sigma^{(p)}\rvert$ 는 P95 51.7 %, 최대 70.2 % 이다.
 - (T2) 는 모든 웨이퍼에 대한 충분조건이므로 보수적이다. 실제 $D^{(p)}$ 는 상한보다 작다.
 - C.1 은 현재 모델에서 줄일 비율을, C.2 는 NU 사양 $T$ 에서 $\mu$, $\sigma$ 예측 정확도 사양을 정할 때 쓴다.
+
+### C.3 Current and Target Levels
+
+Table C4. Current and target levels of the Proposed model (P95)
+
+| 항목 | 현재 | $T$ = 1.0 %p | $T$ = 0.5 %p | $T$ = 0.3 %p |
+| :-- | :--: | :--: | :--: | :--: |
+| $D^{(p)}$ (%p) | 1.754 | 1.0 | 0.5 | 0.3 |
+| $r_\sigma$ (C.1, Table C2) | 0 % | 43.6 % | 72.6 % | 84.1 % |
+| $\lvert e_\sigma^{(p)}\rvert$ 상한 $\varepsilon_\sigma$ (C.2, Table C3) | 최대 70.2 % (P95 51.7 %) | 20.4 % | 9.2 % | 4.7 % |
+| $\lvert e_{\sigma^2}^{(p)}\rvert$ 상한 $\varepsilon_{\sigma^2}$ (C.2, Table C3) | 최대 189.7 % | 36.6 % | 17.5 % | 9.1 % |
+| $\lvert e_\mu^{(p)}\rvert$ 상한 $\varepsilon_\mu$ | 최대 2.07 % | 2.07 % | 2.07 % | 2.07 % |
+
+### C.4 Comparison with the Optimal Reduction Rate
+
+Table C5. $R^*_\sigma$ of [[1]](#references) and $r_\sigma$ of C.1
+
+| 항목 | $R^*_\sigma$ ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11), 6.4절) | $r_\sigma$ (C.1) |
+| :-- | :-- | :-- |
+| 기준 | Baseline 오차: $e_\sigma \to (1-R_\sigma)e_\sigma^{(b)}$, $e_\mu = e_\mu^{(b)}$ | Proposed 자신의 오차: $e_\sigma \to (1-r_\sigma)e_\sigma^{(p)}$, $e_\mu = e_\mu^{(p)}$ |
+| 목적 | $D^{(p)}$ 를 최소로 하는 감소율을 찾음 | 목표 $T$ 에 도달하는 최소 감소율을 찾음 |
+| 곡선 모양 | 89.7 % 에서 최소이고, 그 뒤 다시 커짐 (0.142 → 0.296 %p) | 거의 단조 감소. 최소는 $r_\sigma$ ≈ 99.7 % (0.042 %p) 로 100 % (0.043 %p) 와 같은 수준 |
+| 내부에 최소가 생기는 이유 | Baseline 의 $e_\mu^{(b)}$ 가 커서, $e_\sigma$ 가 $e_\mu$ 를 일부 상쇄할 때 $\lvert e_\sigma - e_\mu\rvert$ 가 가장 작아짐 | $\lvert e_\mu^{(p)}\rvert$ 가 작아 (최대 2.07 %) 상쇄 효과가 거의 없음 |
+
+- $R^*_\sigma$ 를 넘어서 오차를 더 줄이면 $D^{(p)}$ 가 오히려 커지는 현상은 Baseline 의 $\mu$ 오차와 상쇄되는 데서 생긴다. 실제로 $\sigma$ 예측이 좋아지면 대표 NU 오차는 Proposed 기준 곡선 (Table C1) 처럼 계속 줄어든다 ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 아래).
