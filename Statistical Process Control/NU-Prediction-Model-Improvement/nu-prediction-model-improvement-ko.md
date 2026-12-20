@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 124 | Created: 2026-12-17 | Updated: 2026-12-20 10:54 CST
+Version 125 | Created: 2026-12-17 | Updated: 2026-12-20 11:22 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -42,7 +42,7 @@ Version 124 | Created: 2026-12-17 | Updated: 2026-12-20 10:54 CST
 
 **Problem Statement**:
 
-- Wafer 위치별 증착두께를 예측하는 model 을 Non-Uniformity (NU) 관점에서 정량적으로 비교하고 개선하는 방법이 필요하다.
+- Wafer 위치별 증착두께를 예측하는 model 을 Non-Uniformity (NU) 관점에서 정량적으로 비교하고 개선하는 체계적 방법이 필요하다.
 
 **Goal**:
 
