@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 67 | Created: 2026-12-19 | Updated: 2026-12-21 02:30 CST<br>
+Version 68 | Created: 2026-12-19 | Updated: 2026-12-21 02:45 CST<br>
 총 496 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
@@ -483,7 +483,7 @@ Table C2. Conditions on the Proposed model for each P95 NU error target $T$: red
 | $`e_{\sigma^2}^{(p)}`$ 의 동치 범위 | — | −53.2 – +73.3 % | −36.6 – +44.9 % | −17.5 – +19.2 % | −9.1 – +9.6 % |
 | $`\lvert e_\mu^{(p)}\rvert`$ 상한 $`\varepsilon_\mu`$ | 최대 2.07 % | 2.07 % | 2.07 % | 2.07 % | 2.07 % |
 
-- 동치 범위: 모든 웨이퍼의 $\sigma$ 상대오차 $`e_\sigma = \hat\sigma/\sigma - 1`$ 을 $`\pm\varepsilon_\sigma`$ 이내로 맞추는 조건과 정확히 같은 조건을, 분산 상대오차 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 의 범위 $`-(2\varepsilon_\sigma - \varepsilon_\sigma^2) \le e_{\sigma^2} \le 2\varepsilon_\sigma + \varepsilon_\sigma^2`$ 로 쓴 것이다. 예: $T$ = 1.0 %p 에서 $`\lvert e_\sigma\rvert \le`$ 20.4 % 는 $`e_{\sigma^2}`$ −36.6 – +44.9 % 와 같다. 분산은 $\sigma$ 의 제곱이므로 위쪽 폭이 더 넓다. 바로 위 행의 $`\varepsilon_{\sigma^2}`$ 는 이 범위의 좁은 쪽 (−36.6 %) 에 맞춰 위아래를 같게 자른 값이다.
+- 동치 범위: 위 표의 "$`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$" 행의 조건, 즉 모든 웨이퍼의 $\sigma$ 상대오차 $`e_\sigma = \hat\sigma/\sigma - 1`$ 을 $`\pm\varepsilon_\sigma`$ 이내로 맞추는 조건과 정확히 같은 조건을, 분산 상대오차 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 의 범위 $`-(2\varepsilon_\sigma - \varepsilon_\sigma^2) \le e_{\sigma^2} \le 2\varepsilon_\sigma + \varepsilon_\sigma^2`$ 로 쓴 것이다. 예: $T$ = 1.0 %p 에서 $`\lvert e_\sigma\rvert \le`$ 20.4 % 는 $`e_{\sigma^2}`$ −36.6 – +44.9 % 와 같다. 분산은 $\sigma$ 의 제곱이므로 위쪽 폭이 더 넓다. 바로 위 행의 $`\varepsilon_{\sigma^2}`$ 는 이 범위의 좁은 쪽 (−36.6 %) 에 맞춰 위아래를 같게 자른 값이다.
 
 ### C.4 Comparison with the Optimal Reduction Rate
 
