@@ -21,7 +21,7 @@ Printed tables:
               of Eq. (T3) and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= eps_sigma
 """
 __author__ = 'yRocket'
-__version__ = "0.7.0+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.7.1+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -116,7 +116,7 @@ def linearity_check(data: dict = None) -> dict:
 
 
 def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, eps_mu: float = None) -> dict:
-    """Return the eps_sigma, eps_sigma^2 on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (T1), (T2))."""
+    """Return the eps_sigma, eps_sigma^2 on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (29), (30) and (32) of [1])."""
     eps_sigma = target * (1.0 - eps_mu) / summarize(nu, q) - eps_mu
     return {'eps_sigma': eps_sigma, 'eps_variance': 2.0 * eps_sigma - eps_sigma ** 2}
 

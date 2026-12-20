@@ -1,7 +1,7 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 71 | Created: 2026-12-19 | Updated: 2026-12-21 04:20 CST<br>
-총 462 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
+Version 72 | Created: 2026-12-19 | Updated: 2026-12-21 05:10 CST<br>
+총 431 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
 
@@ -13,7 +13,7 @@ NU 예측 모델의 비교와 개선에 대한 정리 [[1]](#references) 를 실
 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
 2. 파악된 요인의 개선방향을 제시한다.
 3. Baseline model 대비 Proposed model의 개선요인을 비교한다.
-4. 실측 데이터만으로 NU 예측 모델의 정확도 목표치를 정하는 방법을 제시한다.
+4. [[1]](#references) 의 방법으로 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
 
 **Non-Goal**:
 
@@ -27,7 +27,7 @@ NU 예측 모델의 비교와 개선에 대한 정리 [[1]](#references) 를 실
 4. 꼬리 (P95) 개선이 작은 데에는 고 NU 웨이퍼 (특히 split 90) 의 $\sigma$ 과대예측이 관여한다 ([7.1](#71-summary), [7.2](#72-evidence-of-sigma-over-prediction-bias-and-over-dispersion)). Proposed 의 $\hat\sigma$ 는 양의 편향 ($`e_\sigma`$ 평균 +9.64 %) 과 과대 산포 (sd 비 1.50) 를 보이고, 둘 다 split 번호가 클수록 커져 외삽 가능성이 있다 ([7.2](#72-evidence-of-sigma-over-prediction-bias-and-over-dispersion)).
 5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, $R$ 70.3 %) 가능하다 ([10.1](#101-linear-recalibration-of-sigma)). 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([10.1](#101-linear-recalibration-of-sigma)).
 6. 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1]](#references) 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않는다 ($`e_\sigma`$ 상관 −0.38) ([6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)). Fig E2 의 등가 $`R_\sigma`$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 ([6.4](#64-fig-e2-1-p95-measured-baseline-errors-with-eq-e1-and-e3), [6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)).
-7. 실측 NU 분포만으로 P95 NU 오차 목표 $T$ 를 보장하는 $\sigma$ 예측 정확도 사양을 정할 수 있다: 모든 웨이퍼의 $\sigma$ 상대오차 상한 $`\varepsilon_\sigma = T(1-\varepsilon_\mu)/Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace - \varepsilon_\mu`$ ([9.1](#91-error-bound), [식 (T2)](#eq-t2)). 이 데이터에서 $T$ = 1.0 %p, $`\varepsilon_\mu`$ = 1 % 이면 $`\varepsilon_\sigma`$ = 21.7 % 이다 ([9.2](#92-accuracy-targets)).
+7. 이 데이터의 실측 NU 의 P95 (4.36 %) 를 [[1]](#references) 식 (30) 에 넣으면, P95 NU 오차 목표 $T$ = 1.0 %p 와 $\mu$ 상대오차 상한 1 % 에서 모든 웨이퍼의 $\sigma$ 상대오차 상한은 21.7 % 이다 ([9](#9-nu-accuracy-target-from-the-measured-data), [[1]](#references) [식 (30)](nu-prediction-model-improvement-ko.md#eq-30)).
 
 ## 3. Notations
 
@@ -279,37 +279,9 @@ Table 15. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
 ## 9. NU Accuracy Target from the Measured Data
 
-실측 NU 분포만으로, 대표 NU 오차 목표 $T$ (%p) 를 만족하는 $\mu$, $\sigma$ 예측 정확도 사양을 정한다. 수치는 $q$ = 0.95 이다.
+[[1]](#references) 5.6 절의 방법 ([5.6](nu-prediction-model-improvement-ko.md#56-accuracy-specification-for-the-nu-prediction-error-target)) 을 이 데이터에 적용한다. 식과 해석은 [[1]](#references) 에 있고, 여기서는 이 데이터의 값만 구한다. 입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 하나이다.
 
-### 9.1 Error Bound
-
-모든 웨이퍼에서 $`\lvert e_{\sigma,i}\rvert \le \varepsilon_\sigma`$, $`\lvert e_{\mu,i}\rvert \le \varepsilon_\mu`$ 이면 $`E_i \le NU_{i,\mathrm{true}}(\varepsilon_\sigma + \varepsilon_\mu)/(1-\varepsilon_\mu)`$ 이고, $`Q_q`$ 는 단조이므로
-
-<a id="eq-t1"></a>
-
-```math
-D \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1-\varepsilon_\mu}\, Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \hspace{6em} \text{(T1)}
-```
-
-이다. 단, $`0 \le \varepsilon_\mu \lt 1`$, $`\varepsilon_\sigma \ge 0`$ 이다. 따라서 $D \le T$ 를 보장하는 $\sigma$ 예측 정확도 사양과, 같은 사양을 분산 상대오차 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 로 쓴 값은
-
-<a id="eq-t2"></a>
-
-```math
-\varepsilon_\sigma = \frac{T\,(1-\varepsilon_\mu)}{Q_q\lbrace NU_{i,\mathrm{true}}\rbrace} - \varepsilon_\mu, \qquad \varepsilon_{\sigma^2} = 2\varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{6em} \text{(T2)}
-```
-
-이다. 필요한 데이터는 실측 NU 의 $`Q_q\lbrace NU_{i,\mathrm{true}}\rbrace`$ 하나이다.
-
-- (T2) 의 $`\varepsilon_\sigma`$ 가 음수이면, 그 $`\varepsilon_\mu`$ 로는 목표 $T$ 를 이 조건으로 보장할 수 없다.
-- (T1) 은 모든 웨이퍼에 대한 충분조건이므로, 실제 $D$ 는 상한보다 작다.
-- $`\varepsilon_{\sigma^2}`$ 는 대칭 상한이다. $`\lvert e_{\sigma^2}\rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lvert e_\sigma\rvert \le \varepsilon_\sigma`$ 이다. $`\lvert e_\sigma\rvert \le \varepsilon_\sigma`$ 와 정확히 같은 조건은 $`-(2\varepsilon_\sigma - \varepsilon_\sigma^2) \le e_{\sigma^2} \le 2\varepsilon_\sigma + \varepsilon_\sigma^2`$ 이다 (동치 범위).
-
-### 9.2 Accuracy Targets
-
-이 데이터의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 를 식 [(T2)](#eq-t2) 에 넣은 결과이다.
-
-Table 16. $\sigma$ relative error bound $`\varepsilon_\sigma`$ on every wafer that guarantees P95 $D \le T$, by $T$ and the $\mu$ relative error bound $`\varepsilon_\mu`$
+Table 16. $\sigma$ relative error bound $`\varepsilon_\sigma`$ on every wafer that guarantees P95 $D \le T$, by $T$ and the $\mu$ relative error bound $`\varepsilon_\mu`$ ([[1]](#references) Eq. [(30)](nu-prediction-model-improvement-ko.md#eq-30))
 
 | $T$ (%p) | $`\varepsilon_\mu`$ = 0 % | 1 % | 2 % | 3 % |
 | :--: | :--: | :--: | :--: | :--: |
@@ -318,17 +290,14 @@ Table 16. $\sigma$ relative error bound $`\varepsilon_\sigma`$ on every wafer th
 | 0.5 | 11.5 % | 10.4 % | 9.2 % | 8.1 % |
 | 0.3 | 6.9 % | 5.8 % | 4.7 % | 3.7 % |
 
-Table 17. Variance relative error bounds for $`\varepsilon_\mu`$ = 0 %
+Table 17. Variance relative error bounds for $`\varepsilon_\mu`$ = 0 % ([[1]](#references) Eq. [(32)](nu-prediction-model-improvement-ko.md#eq-32) and [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-error-bound))
 
-| $T$ (%p) | $`\varepsilon_\sigma`$ | $`\varepsilon_{\sigma^2}`$ (대칭 상한) | $`e_{\sigma^2}`$ 동치 범위 |
+| $T$ (%p) | $`\varepsilon_\sigma`$ | $`\varepsilon_{\sigma^2}`$ | $`e_{\sigma^2}`$ 동치 범위 |
 | :--: | :--: | :--: | :--: |
 | 1.5 | 34.4 % | 57.0 % | −57.0 – +80.6 % |
 | 1.0 | 22.9 % | 40.6 % | −40.6 – +51.1 % |
 | 0.5 | 11.5 % | 21.6 % | −21.6 – +24.3 % |
 | 0.3 | 6.9 % | 13.3 % | −13.3 – +14.2 % |
-
-- $`\varepsilon_\mu`$ 가 1 % 커질 때마다 $`\varepsilon_\sigma`$ 는 약 1.2–1.3 %p 줄어든다.
-- 동치 범위: Table 17 의 "$`\varepsilon_\sigma`$" 열의 조건, 즉 모든 웨이퍼의 $\sigma$ 상대오차 $`e_\sigma = \hat\sigma/\sigma - 1`$ 을 $`\pm\varepsilon_\sigma`$ 이내로 맞추는 조건을 분산 상대오차의 범위로 쓴 것이다. 분산은 $\sigma$ 의 제곱이므로 위쪽 폭이 더 넓다. "$`\varepsilon_{\sigma^2}`$ (대칭 상한)" 열은 이 범위의 좁은 쪽에 맞춰 위아래를 같게 자른 값이다.
 
 ## 10. Improvement Methods
 
