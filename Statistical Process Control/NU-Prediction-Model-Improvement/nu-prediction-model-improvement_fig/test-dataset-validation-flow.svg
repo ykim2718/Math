@@ -33,24 +33,24 @@ text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans
 <line x1="485" y1="232" x2="485" y2="268" class="arr" marker-end="url(#arrow)"/>
 <g class="c-coral">
 <rect x="60" y="272" width="270" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="195" y="290" text-anchor="middle" dominant-baseline="central">E_NU,i^(b)  Eq. (D4)</text>
+<text class="th" x="195" y="290" text-anchor="middle" dominant-baseline="central">E_i^(b)  Eq. (D4)</text>
 <text class="ts" x="195" y="310" text-anchor="middle" dominant-baseline="central">M values, one per wafer</text>
 </g>
 <g class="c-purple">
 <rect x="350" y="272" width="270" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="485" y="290" text-anchor="middle" dominant-baseline="central">E_NU,i^(p)  Eq. (D5)</text>
+<text class="th" x="485" y="290" text-anchor="middle" dominant-baseline="central">E_i^(p)  Eq. (D5)</text>
 <text class="ts" x="485" y="310" text-anchor="middle" dominant-baseline="central">M values, one per wafer, R_σ = 50 %</text>
 </g>
 <line x1="195" y1="328" x2="195" y2="364" class="arr" marker-end="url(#arrow)"/>
 <line x1="485" y1="328" x2="485" y2="364" class="arr" marker-end="url(#arrow)"/>
 <g class="c-coral">
 <rect x="60" y="368" width="270" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="195" y="386" text-anchor="middle" dominant-baseline="central">D_NU^(b) = 0.792 %p  (D6)</text>
+<text class="th" x="195" y="386" text-anchor="middle" dominant-baseline="central">D^(b) = 0.792 %p  (D6)</text>
 <text class="ts" x="195" y="406" text-anchor="middle" dominant-baseline="central">Q_0.95 of M values</text>
 </g>
 <g class="c-purple">
 <rect x="350" y="368" width="270" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="485" y="386" text-anchor="middle" dominant-baseline="central">D_NU^(p) = 0.399 %p  (D7)</text>
+<text class="th" x="485" y="386" text-anchor="middle" dominant-baseline="central">D^(p) = 0.399 %p  (D7)</text>
 <text class="ts" x="485" y="406" text-anchor="middle" dominant-baseline="central">Q_0.95 of M values</text>
 </g>
 <line x1="195" y1="424" x2="195" y2="460" class="arr" marker-end="url(#arrow)"/>
@@ -58,13 +58,13 @@ text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans
 <line x1="530" y1="424" x2="530" y2="460" class="arr" marker-end="url(#arrow)"/>
 <g class="c-gray">
 <rect x="60" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="195" y="482" text-anchor="middle" dominant-baseline="central">ΔD_NU, R_NU  Eq. (14), (15)</text>
+<text class="th" x="195" y="482" text-anchor="middle" dominant-baseline="central">ΔD, R  Eq. (14), (15)</text>
 <text class="ts" x="195" y="502" text-anchor="middle" dominant-baseline="central">−0.393 %p, 49.6 %</text>
 </g>
 <g class="c-gray">
 <rect x="350" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="485" y="482" text-anchor="middle" dominant-baseline="central">R_σ,q* = 91.6 %  Eq. (D14)</text>
-<text class="ts" x="485" y="502" text-anchor="middle" dominant-baseline="central">R_σ grid 0 to 100 %, D_p = 0.232 %p</text>
+<text class="ts" x="485" y="502" text-anchor="middle" dominant-baseline="central">R_σ grid 0 to 100 %, D^(p) = 0.232 %p</text>
 </g>
 <rect class="c-coral" x="60" y="548" width="14" height="14" rx="3" stroke-width="0.5"/>
 <text class="ts" x="80" y="555" dominant-baseline="central">Baseline model</text>

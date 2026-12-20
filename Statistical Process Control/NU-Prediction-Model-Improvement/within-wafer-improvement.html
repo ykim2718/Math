@@ -35,8 +35,8 @@
      Both models are validated on the same test dataset: each wafer error follows eq. (D4) for the Baseline and eq. (D5) for the Proposed,
      <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
      and the chart shows <code>D_NU = Q_q</code> of the M wafer errors (eqs. (D6) and (D7), linear interpolation of Appendix A).
-     Substituting <code>R_sigma = 0</code> gives the baseline <code>D_b</code>.
-     The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D_p</code> (eq. (D14)),
+     Substituting <code>R_sigma = 0</code> gives the baseline <code>D^(b)</code>.
+     The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D^(p)</code> (eq. (D14)),
      found on a grid because the wafers differ.
      This page uses its own random test dataset and baseline errors, so its numbers differ from Fig D1 and Fig D2 for the same settings.</p>
 
@@ -63,12 +63,12 @@
   <button id="resample">New test dataset and baseline errors</button>
 
   <div class="stats">
-    <div>Baseline on test dataset: D_b (D6)<span id="baseText"></span></div>
-    <div>Proposed on test dataset at R_sigma: D_p (D7)<span id="modelText"></span></div>
+    <div>Baseline on test dataset: D^(b) (D6)<span id="baseText"></span></div>
+    <div>Proposed on test dataset at R_sigma: D^(p) (D7)<span id="modelText"></span></div>
     <div>Proposed &minus; Baseline: &Delta;D (14)<span id="deltaText"></span></div>
-    <div>1 &minus; Proposed / Baseline: R_NU (15)<span id="ratioText"></span></div>
+    <div>1 &minus; Proposed / Baseline: R (15)<span id="ratioText"></span></div>
     <div>R_sigma,q* (D14)<span id="optText"></span></div>
-    <div>Proposed at R_sigma,q*: D_p (D7)<span id="optDText"></span></div>
+    <div>Proposed at R_sigma,q*: D^(p) (D7)<span id="optDText"></span></div>
   </div>
   <button id="reset">Reset to the Fig D1 settings: q 0.95, M 100, m_mu -3 %, s_mu 3 %, m_sigma -10 %, s_sigma 10 %, R_sigma 50 %</button>
 </div>
@@ -118,10 +118,10 @@ function draw() {
                  line: { color: '#9e9e9e', dash: 'dash', width: 2 }, hoverinfo: 'skip' };
   const proposed = { type: 'scatter', mode: 'lines', x: grid.map(x => x * 100), y: curve, name: 'Proposed',
                      line: { color: '#1f8a6a', width: 4 },
-                     hovertemplate: 'R_sigma = %{x:.1f} %<br>D_p = %{y:.4f} %p<extra></extra>' };
+                     hovertemplate: 'R_sigma = %{x:.1f} %<br>D^(p) = %{y:.4f} %p<extra></extra>' };
   const point = { type: 'scatter', mode: 'markers', x: [r * 100], y: [Dp], name: 'Selected R_sigma', showlegend: false,
                   marker: { size: 16, color: '#1f8a6a', line: { color: '#fff', width: 3 } },
-                  hovertemplate: 'R_sigma = %{x:.0f} %<br>D_p = %{y:.4f} %p<extra></extra>' };
+                  hovertemplate: 'R_sigma = %{x:.0f} %<br>D^(p) = %{y:.4f} %p<extra></extra>' };
   const nearPoint = Math.abs(r - rOpt) * 100 < 3;  // selected point sits on the minimum
   const optArrow = [{                          // arrow head touching the minimum of the Proposed line
     x: rOpt * 100, xref: 'x', y: Dopt, yref: 'y',
@@ -145,7 +145,7 @@ function draw() {
   $('modelText').textContent = Dp.toFixed(3) + ' %p';
   $('deltaText').textContent = (Dp - Db >= 0 ? '+' : '') + (Dp - Db).toFixed(3) + ' %p';
   $('deltaText').className = Dp < Db ? 'good' : Dp > Db ? 'bad' : '';
-  $('ratioText').textContent = Db > 0 ? ((1 - Dp / Db) * 100).toFixed(1) + ' %' : 'undefined (D_b = 0)';
+  $('ratioText').textContent = Db > 0 ? ((1 - Dp / Db) * 100).toFixed(1) + ' %' : 'undefined (D^(b) = 0)';
   $('optText').textContent = (rOpt * 100).toFixed(1) + ' %';
   $('optDText').textContent = Dopt.toFixed(3) + ' %p';
 }

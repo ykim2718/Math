@@ -3,9 +3,9 @@
 relative prediction error reduction rate R_sigma, when only the within-wafer prediction is improved (Appendix D).
 
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (D1)),
-e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD). Each wafer follows eq. (D5), E_p = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
+e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD). Each wafer follows eq. (D5), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
 and the wafers are summarized by Q_q of eq. (D7) with the linear interpolation of Appendix A (numpy 'linear').
-D_b, the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (D14) is found on a grid
+D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (D14) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 """
 __author__ = 'yRocket'
@@ -54,14 +54,14 @@ def sample_wafers(m: int = None, seed: int = None) -> tuple:
 
 def nu_error(nu_true: np.ndarray = None, e_mu: np.ndarray = None, e_sigma_b: np.ndarray = None,
              r_sigma: float = None) -> np.ndarray:
-    """Return E_p of every wafer at r_sigma, eq. (D5)."""
+    """Return E_i^(p) of every wafer at r_sigma, eq. (D5)."""
     if any(value is None for value in (nu_true, e_mu, e_sigma_b, r_sigma)):
         raise ValueError('nu_true, e_mu, e_sigma_b and r_sigma are all required.')
     return nu_true * np.abs((1.0 - r_sigma) * e_sigma_b - e_mu) / (1.0 + e_mu)
 
 
 def quantile_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> np.ndarray:
-    """Return D_p = Q_q of E_p over the wafers at every R_sigma of r_grid, eq. (D7)."""
+    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (D7)."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
     if not 0.0 <= q <= 1.0:
@@ -70,7 +70,7 @@ def quantile_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = N
 
 
 def summary(wafers: tuple = None, q: float = None, r_sigma: float = None) -> dict:
-    """Return D_b, D_p, Delta D, R_NU at r_sigma and R_sigma,q* with its D_p, all in fractions."""
+    """Return D^(b), D^(p), Delta D, R at r_sigma and R_sigma,q* with its D^(p), all in fractions."""
     r_grid = np.linspace(0.0, 1.0, GRID)
     d_p = quantile_curve(wafers=wafers, q=q, r_grid=r_grid)
     d_b = d_p[0]
@@ -98,7 +98,7 @@ def content_bbox(fig: plt.Figure = None, margin: float = None) -> Bbox:
 
 
 def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw D_p over R_sigma, save the smaller of SVG and PNG, and return its path."""
+    """Draw D^(p) over R_sigma, save the smaller of SVG and PNG, and return its path."""
     if output_folder is None:
         raise ValueError('output_folder is required.')
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -110,8 +110,8 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     d_curve, d_b, d_ex = s['d_curve'] * 100, s['d_b'] * 100, s['d_p'] * 100      # %p
     r_opt, d_opt = s['r_opt'], s['d_opt'] * 100
 
-    ax.axhline(d_b, color='gray', linestyle='--', linewidth=1.5, label=r'Baseline $D^{(b)}_{\mathrm{NU}}$')
-    ax.plot(s['r_grid'] * 100, d_curve, color=COLORS[2], linewidth=2.5, label=r'Proposed $D^{(p)}_{\mathrm{NU}}$')
+    ax.axhline(d_b, color='gray', linestyle='--', linewidth=1.5, label=r'Baseline $D^{(b)}$')
+    ax.plot(s['r_grid'] * 100, d_curve, color=COLORS[2], linewidth=2.5, label=r'Proposed $D^{(p)}$')
     ax.plot(R_EXAMPLE * 100, d_ex, 'o', color='black', markersize=8)
     ax.annotate(f"$R_\\sigma$ = {R_EXAMPLE * 100:g} %\nBaseline {d_b:.3f} %p\nProposed {d_ex:.3f} %p\n"
                 f"Change {d_ex - d_b:+.3f} %p ({s['r_nu'] * 100:.1f} %)",
