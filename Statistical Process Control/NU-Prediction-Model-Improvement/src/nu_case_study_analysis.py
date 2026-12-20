@@ -14,14 +14,14 @@ Printed tables:
     Table 14  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
               and R split into the sigma and mu contributions (%p) of Eq. (C6) of [1]
     Table 15  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
-    Table 23  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 10.1)
-    Table 24  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
-    Table 16  P95 D^(p) when e_sigma^(p) is scaled by (1 - r_sigma), and the r_sigma that reaches a target T
-    Table 18  current and target levels of the Proposed model for each T, with the bounds eps_sigma, eps_sigma^2
+    Table 21  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 10.1)
+    Table 22  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
+    Table 16  sigma error bound eps_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
+    Table 17  variance error bounds eps_sigma^2 and equivalent ranges for eps_mu = 0
               of Eq. (T3) and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= eps_sigma
 """
 __author__ = 'yRocket'
-__version__ = "0.6.3+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.7.0+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -37,7 +37,7 @@ BASELINE_MU: float = 617.13
 BASELINE_SIGMA: float = 10.77
 QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
-R_SIGMA_STEPS: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)
+EPS_MU_STEPS: tuple = (0.0, 0.01, 0.02, 0.03)
 TARGETS: tuple = (1.5, 1.0, 0.5, 0.3)   # NU target T (%p)
 
 
@@ -79,7 +79,7 @@ def shapley_against_truth(data: dict = None, m: str = None, q=None) -> dict:
 
 
 def loocv_recalibration(data: dict = None) -> tuple:
-    """Return the LOOCV recalibrated sigma~ of the Proposed and the ranges of a and b (section 8.1)."""
+    """Return the LOOCV recalibrated sigma~ of the Proposed and the ranges of a and b (section 10.1)."""
     sigma_true, sigma_hat = data['t'][1], data['p'][1]
     recalibrated, coefficients = np.empty_like(sigma_hat), []
     for i in range(sigma_hat.size):
@@ -92,7 +92,7 @@ def loocv_recalibration(data: dict = None) -> tuple:
 
 
 def linearity_check(data: dict = None) -> dict:
-    """Return the checks of E[sigma | sigma^] = a + b sigma^ used by the linear recalibration (section 8.1)."""
+    """Return the checks of E[sigma | sigma^] = a + b sigma^ used by the linear recalibration (section 10.1)."""
     sigma_true, sigma_hat = data['t'][1], data['p'][1]
     b, a = np.polyfit(sigma_hat, sigma_true, 1)
     residual = sigma_true - (a + b * sigma_hat)
@@ -115,19 +115,10 @@ def linearity_check(data: dict = None) -> dict:
             'range': (sigma_hat.min(), sigma_hat.max())}
 
 
-def self_referenced_curve(data: dict = None, q: float = None, r_sigma: np.ndarray = None) -> np.ndarray:
-    """Return Q_q of the Proposed NU error when e_sigma^(p) is scaled by (1 - r_sigma) and mu^(p) is kept."""
-    (mu, sigma), (mu_hat, sigma_hat) = data['t'], data['p']
-    e_mu, e_sigma = mu_hat / mu - 1.0, sigma_hat / sigma - 1.0
-    return np.array([summarize(data['nu'] * np.abs((1.0 - r) * e_sigma - e_mu) / (1.0 + e_mu), q) for r in r_sigma])
-
-
-def error_bound(data: dict = None, q: float = None, target: float = None) -> dict:
-    """Return eps_mu (max of abs e_mu^(p) over the wafers), Q_q of NU and the eps_sigma, eps_sigma^2 that guarantee D <= target."""
-    eps_mu = float(np.abs(data['p'][0] / data['t'][0] - 1.0).max())
-    nu_q = summarize(data['nu'], q)
-    eps_sigma = target * (1.0 - eps_mu) / nu_q - eps_mu
-    return {'eps_mu': eps_mu, 'nu_q': nu_q, 'eps_sigma': eps_sigma, 'eps_variance': 2.0 * eps_sigma - eps_sigma ** 2}
+def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, eps_mu: float = None) -> dict:
+    """Return the eps_sigma, eps_sigma^2 on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (T1), (T2))."""
+    eps_sigma = target * (1.0 - eps_mu) / summarize(nu, q) - eps_mu
+    return {'eps_sigma': eps_sigma, 'eps_variance': 2.0 * eps_sigma - eps_sigma ** 2}
 
 
 def bootstrap_rate(data: dict = None, q=None, resamples: int = 10000, seed: int = 20261220) -> tuple:
@@ -170,12 +161,12 @@ def report(data: dict = None) -> str:
 
     recalibrated, a, b = loocv_recalibration(data)
     d_recal = {q: representative_error(data, 'p', 'p', q, sigma=recalibrated) for q in (0.95, 0.99)}
-    lines += ['', 'Table 23. LOOCV linear recalibration of sigma', '',
+    lines += ['', 'Table 21. LOOCV linear recalibration of sigma', '',
               f'a range {a.min():.2f}-{a.max():.2f}, b range {b.min():.3f}-{b.max():.3f}, '
               f'P95 D^(p) {d_recal[0.95]:.3f} %p, P99 D^(p) {d_recal[0.99]:.3f} %p']
 
     check = linearity_check(data)
-    lines += ['', 'Table 24. Linearity check of the recalibration', '',
+    lines += ['', 'Table 22. Linearity check of the recalibration', '',
               f"sigma^ range {check['range'][0]:.1f}-{check['range'][1]:.1f}",
               f"quadratic term t {check['t_quadratic']:.2f}, R^2 {check['r2_linear']:.3f} -> {check['r2_quadratic']:.3f}",
               f"LOOCV P95 / P99 D^(p): degree 1 {check['loocv'][1][0.95]:.3f} / {check['loocv'][1][0.99]:.3f}, "
@@ -200,30 +191,17 @@ def report(data: dict = None) -> str:
     lines += ['', 'Table 15. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
-    grid = np.linspace(0.0, 1.0, 100001)
-    curve = self_referenced_curve(data, q, grid)
-    rows = [(r, value, '') for r, value in zip(R_SIGMA_STEPS, self_referenced_curve(data, q, np.array(R_SIGMA_STEPS)))]
-    rows += [(grid[np.argmax(curve <= target)], target, f'r_sigma for T = {target:.1f} %p') for target in TARGETS]
-    lines += ['', 'Table 16. P95 D^(p) by the self-referenced r_sigma and the r_sigma required for T', '',
-              '| r_sigma | P95 D^(p) | note |', '|---|---|---|']
-    for r, value, note in sorted(rows):
-        lines.append(f'| {100 * r:.1f} % | {value:.3f} | {note} |')
-    e_sigma = data['p'][1] / data['t'][1] - 1.0
-    abs_e_sigma, abs_e_variance = np.abs(e_sigma), np.abs((1.0 + e_sigma) ** 2 - 1.0)
-    abs_e_mu = np.abs(data['p'][0] / data['t'][0] - 1.0)
-    lines.append(f'current abs(e_sigma^(p)) P95 {100 * np.percentile(abs_e_sigma, 95):.1f} %, max {100 * abs_e_sigma.max():.1f} %')
-    lines += ['', 'Table 18. Current and target levels of the Proposed model (P95)', '',
-              '| item | current | ' + ' | '.join(f'T = {t:.1f}' for t in TARGETS) + ' |', '|---|---|' + '---|' * len(TARGETS),
-              f'| D^(p) | {d_p[q]:.3f} | ' + ' | '.join(f'{t:.1f}' for t in TARGETS) + ' |',
-              '| r_sigma | 0 % | ' + ' | '.join(f'{100 * grid[np.argmax(curve <= t)]:.1f} %' for t in TARGETS) + ' |',
-              f'| eps_sigma | max {100 * abs_e_sigma.max():.1f} % | '
-              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_sigma']:.1f} %" for t in TARGETS) + ' |',
-              f'| eps_sigma^2 | max {100 * abs_e_variance.max():.1f} % | '
-              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_variance']:.1f} %" for t in TARGETS) + ' |',
-              '| e_sigma^2 equivalent range | - | ' + ' | '.join(
-                  f"{-100 * (2 * e - e * e):.1f} to +{100 * (2 * e + e * e):.1f} %"
-                  for e in (error_bound(data, q, t)['eps_sigma'] for t in TARGETS)) + ' |',
-              f'| eps_mu | max {100 * abs_e_mu.max():.2f} % | ' + ' | '.join(f'{100 * abs_e_mu.max():.2f} %' for _ in TARGETS) + ' |']
+    nu = data['nu']
+    lines += ['', f'Table 16. eps_sigma that guarantees P95 D <= T (Q95 NU {summarize(nu, q):.2f} %)', '',
+              '| T | ' + ' | '.join(f'eps_mu = {100 * m:.0f} %' for m in EPS_MU_STEPS) + ' |', '|---|' + '---|' * len(EPS_MU_STEPS)]
+    for t in TARGETS:
+        lines.append(f'| {t:.1f} | ' + ' | '.join(f"{100 * error_bound(nu, q, t, m)['eps_sigma']:.1f} %" for m in EPS_MU_STEPS) + ' |')
+    lines += ['', 'Table 17. Variance error bounds for eps_mu = 0', '',
+              '| T | eps_sigma | eps_sigma^2 | e_sigma^2 equivalent range |', '|---|---|---|---|']
+    for t in TARGETS:
+        e = error_bound(nu, q, t, 0.0)
+        lines.append(f"| {t:.1f} | {100 * e['eps_sigma']:.1f} % | {100 * e['eps_variance']:.1f} % | "
+                     f"{-100 * e['eps_variance']:.1f} to +{100 * (2 * e['eps_sigma'] + e['eps_sigma'] ** 2):.1f} % |")
     return '\n'.join(lines)
 
 
