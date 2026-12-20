@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 114 | Created: 2026-12-17 | Updated: 2026-12-20 11:00 CST
+Version 115 | Created: 2026-12-17 | Updated: 2026-12-20 00:57 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -485,6 +485,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - $\hat{y}$: 영어로 "y hat", 한국어로 "와이 햇" 이라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
 - $\partial$: 영어로 "partial", 한국어로 "편미분" 이라 읽는다.
+- $\phi$: 영어로 "phi", 한국어로 "파이" 라 읽는다.
 - $\lvert x \rvert$: 영어로 "absolute value of x", 한국어로 "x 의 절대값" 이라 읽는다.
 - $\in$: 영어로 "element of", 한국어로 "속한다" 라 읽는다.
 - $\Rightarrow$: 영어로 "implies", 한국어로 "이면" 이라 읽는다.

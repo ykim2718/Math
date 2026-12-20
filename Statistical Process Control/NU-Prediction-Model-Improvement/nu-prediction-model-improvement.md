@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 12 | Created: 2026-12-19 | Updated: 2026-12-20 11:00 CST
+Version 13 | Created: 2026-12-19 | Updated: 2026-12-20 00:57 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -485,6 +485,7 @@ The special symbols are read as follows.
 - $\hat{y}$: read "y hat" in English and "와이 햇" in Korean.
 - $\sum$: read "sum" in English and "시그마" in Korean.
 - $\partial$: read "partial" in English and "편미분" in Korean.
+- $\phi$: read "phi" in English and "파이" in Korean.
 - $\lvert x \rvert$: read "absolute value of x" in English and "x 의 절대값" in Korean.
 - $\in$: read "element of" in English and "속한다" in Korean.
 - $\Rightarrow$: read "implies" in English and "이면" in Korean.
