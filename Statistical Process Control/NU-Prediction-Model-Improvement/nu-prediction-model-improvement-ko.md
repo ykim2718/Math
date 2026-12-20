@@ -1,9 +1,9 @@
 # NU Prediction Model Improvement
-Version 125 | Created: 2026-12-17 | Updated: 2026-12-20 11:22 CST
+Version 126 | Created: 2026-12-17 | Updated: 2026-12-20 11:24 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
-- [3. Notation](#3-notation)
+- [3. Notations and Assumptions](#3-notations-and-assumptions)
     - [3.1 Symbols](#31-symbols)
     - [3.2 Assumptions](#32-assumptions)
 - [4. Taxonomy and its Hierarchy](#4-taxonomy-and-its-hierarchy)
@@ -67,7 +67,7 @@ Version 125 | Created: 2026-12-17 | Updated: 2026-12-20 11:22 CST
     - Within-Wafer 요인만 개선할 때, 표준편차 상대예측오차를 더 줄여도 대표 NU 예측오차가 늘 줄지는 않는다.
 3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 대표 NU 예측오차가 Baseline Model 보다 작은 후보 가운데 대표 NU 예측오차가 가장 작은 것으로 고른다.
 
-## 3. Notation
+## 3. Notations and Assumptions
 
 ### 3.1 Symbols
 
