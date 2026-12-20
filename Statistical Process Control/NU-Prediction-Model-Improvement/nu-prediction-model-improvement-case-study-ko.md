@@ -1,16 +1,23 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
+Version 4 | Created: 2026-12-19 | Updated: 2026-12-19 18:30 CST
 
 ## 1. Purpose
 
-| 항목 | 내용 |
-| :-- | :-- |
-| Problem Statement | NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다. |
-| Goal | 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.<br>2. 파악된 요인의 개선방향을 제시한다.<br>3. Baseline model 대비 개선요인을 비교한다. |
-| Non-Goal | 모델을 특정하고 개발 방법의 실체를 제시하지 않는다. |
+**Problem Statement**:<br>
+NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 
-## 2. 최종 결론
+**Goal**:
+
+1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
+2. 파악된 요인의 개선방향을 제시한다.
+3. Baseline model 대비 개선요인을 비교한다.
+
+**Non-Goal**:
+
+- 모델을 특정하고 개발 방법의 실체를 제시하지 않는다.
+
+## 2. Summary
 
 | # | 결론 |
 | :-- | :-- |
@@ -45,7 +52,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 
 ## 5. 결과
 
-### 5.1 $D_{\mathrm{NU}}$ vs $q$ 및 Shapley 분해 (%p)
+### 5.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition (%p)
 
 | $q$ | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R_{\mathrm{NU}}$ | $\phi_\mu$ | $\phi_\sigma$ |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -56,7 +63,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 | 0.99 | 3.775 | 2.658 | −1.117 | 29.6 % | +0.088 | −1.205 |
 | 평균 | 0.856 | 0.505 | −0.351 | 41.0 % | −0.009 | −0.342 |
 
-### 5.2 $\mu$, $\sigma$ 상대오차 (%)
+### 5.2 Relative Errors of $\mu$ and $\sigma$ (%)
 
 | 항목 | Baseline | Proposed |
 | :-- | :--: | :--: |
@@ -65,7 +72,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 | $e_\sigma$ 평균 / sd | −22.85 / 25.56 | +9.65 / 22.57 |
 | $\lvert e_\sigma\rvert$ 평균 | 29.3 | 19.2 |
 
-### 5.3 P90 / P95 stdev·variance 개선율
+### 5.3 P90 / P95 Stdev and Variance Improvement Rates
 
 | 기준 | 오차 (단위) | $q$ | Baseline | Proposed | 개선율 |
 | :-- | :-- | :--: | :--: | :--: | :--: |
@@ -78,7 +85,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 | variance 절대 | $\lvert\hat\sigma^2-\sigma^2\rvert$ (두께²) | P90 | 448.81 | 244.61 | 45.5 % |
 | | | P95 | 684.45 | 537.74 | 21.4 % |
 
-### 5.4 Fig B2 (P95, 실측 Baseline 오차 + 식 (B1), (B2))
+### 5.4 Fig B2 (P95, Measured Baseline Errors with Eq. (B1) and (B2))
 
 | 항목 | 값 |
 | :-- | :-- |
@@ -88,7 +95,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 | 실측 Proposed 의 등가 $R_\sigma$ | 32.9 % ($D^{(p)}$ = 1.754) |
 | 실측 $\sigma$ 개선율 (P95, 상대) | 16.6 % |
 
-### 5.5 식 (B2) 비례 가정이 성립하지 않을 때의 영향
+### 5.5 Impact When the Proportional Assumption of Eq. (B2) Fails
 
 식 (B2) $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
 
@@ -110,7 +117,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 
 ## 6. 꼬리 개선이 작은 원인
 
-### 6.1 요약
+### 6.1 Summary
 
 | 원인 | 근거 |
 | :-- | :-- |
@@ -121,7 +128,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 
 EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %), 20260127_0016 (80, 2.203, +34.7 %), 20260127_0022 (90, 1.834, +55.8 %), 20260127_0017 (90, 1.302, +29.3 %), 20260127_0008 (80, 1.173, −53.0 %).
 
-### 6.2 $\sigma$ 과대예측 (over-dispersion, 외삽) 의 증거
+### 6.2 Evidence of $\sigma$ Over-Prediction (Over-Dispersion, Extrapolation)
 
 ① 산포 비: 예측 $\sigma$ 의 퍼짐이 실측보다 크다.
 
@@ -161,7 +168,7 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 | $\log\sigma$ 또는 $\log NU$ 타깃 | — | NU 비례 오차 증폭 억제 |
 | split 70–90 영역 train 데이터 추가 | — | 외삽 제거 |
 
-### 7.1 $\sigma$ 선형 재보정 방법
+### 7.1 Linear Recalibration of $\sigma$
 
 모델 출력 $\hat\sigma$ 를 실측 $\sigma$ 에 맞추는 사후 보정 (post-hoc calibration). 모델 자체는 변경하지 않는다.
 
