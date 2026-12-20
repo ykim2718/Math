@@ -1,11 +1,11 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 60 | Created: 2026-12-19 | Updated: 2026-12-20 23:30 CST
+Version 61 | Created: 2026-12-19 | Updated: 2026-12-20 11:27 CST
 
 ## 1. Purpose
 
 **Problem Statement**:<br>
-NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](#references), 이를 적용한 예가 없다.
+NU 예측 모델의 비교와 개선에 대한 정리 [[1]](#references) 를 실제 data 에 적용한 예가 필요하다.
 
 **Goal**:
 
