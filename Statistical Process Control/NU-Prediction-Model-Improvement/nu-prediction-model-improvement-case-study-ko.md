@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 69 | Created: 2026-12-19 | Updated: 2026-12-21 03:10 CST<br>
+Version 70 | Created: 2026-12-19 | Updated: 2026-12-21 03:40 CST<br>
 총 507 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
@@ -293,7 +293,7 @@ D^{(p)}(r_\sigma) = Q_q\left\lbrace NU_{i,\mathrm{true}} \frac{\lvert (1-r_\sigm
 
 목표 $T$ 에 필요한 $`r_\sigma`$ 는 $`D^{(p)}(r_\sigma) \le T`$ 인 가장 작은 $`r_\sigma`$ 이다.
 
-Table 16. P95 $D^{(p)}$ by the self-referenced reduction rate $`r_\sigma`$ and the $`r_\sigma`$ required for the target $T$
+Table 16. P95 $D^{(p)}$ by the reduction rate $`r_\sigma`$ of the Proposed model's own $\sigma$ error $`e_{\sigma,i}^{(p)}`$ (not the Baseline error), and the $`r_\sigma`$ required for the target $T$
 
 | $`r_\sigma`$ | $D^{(p)}$ | 비고 |
 | :--: | :--: | :-- |
