@@ -120,7 +120,7 @@ def report(data: dict = None) -> str:
     d_b = {q: representative_error(data, 'b', 'b', q) for q in QUANTILES}
     d_p = {q: representative_error(data, 'p', 'p', q) for q in QUANTILES}
 
-    lines += ['Table 4. D_NU by q (%p)', '', '| q | D^(b) | D^(p) | Delta D | R |', '|---|---|---|---|---|']
+    lines += ['Table 4. D^(m) by q (%p)', '', '| q | D^(b) | D^(p) | Delta D | R |', '|---|---|---|---|---|']
     for q in QUANTILES:
         lines.append(f'| {label(q)} | {d_b[q]:.3f} | {d_p[q]:.3f} | {d_p[q] - d_b[q]:+.3f} | '
                      f'{100 * (1 - d_p[q] / d_b[q]):.1f} % |')
