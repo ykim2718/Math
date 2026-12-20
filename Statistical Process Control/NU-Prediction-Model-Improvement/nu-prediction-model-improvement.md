@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 19 | Created: 2026-12-19 | Updated: 2026-12-20 17:30 CST
+Version 20 | Created: 2026-12-19 | Updated: 2026-12-20 21:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -814,6 +814,8 @@ Eq. (E10) has no $q$, so $R$ is independent of $q$. The numerator of Eq. (E9) is
 ```math
 R_{\sigma,q}^{\ast} = 1 - k \hspace{19em} (E11)
 ```
+
+That $D^{(p)}$ grows again for $R_\sigma \gt R^{\ast}_{\sigma,q}$ comes from Eq. (E1), which fixes $e_{\mu,i}$ of the Proposed Model at the value of the Baseline Model. At $R^{\ast}_{\sigma,q}$, $(1-R_\sigma)\,e_{\sigma,i}^{(b)}$ cancels $e_{\mu,i}$ so that $\lvert e_{\sigma,i}^{(p)} - e_{\mu,i}\rvert$ is smallest; reducing the standard deviation error further weakens this cancellation and exposes $e_{\mu,i}$. When $\lvert e_{\mu,i}\rvert$ of the actual Proposed Model is small ($k \to 0$), $D^{(p)}$ keeps falling as the standard deviation prediction improves (Eq. (E12)). A comparison on measured data is in [case study Appendix C.4](nu-prediction-model-improvement-case-study-ko.md#c4-comparison-with-the-optimal-reduction-rate) (Korean).
 
 If the value of Eq. (E11) lies outside $[0, 1]$, $D^{(p)}$ is the absolute value of a linear function of $R_\sigma$, so the nearer bound, 0 or 1, is the minimizer. In particular, if $e_{\mu,i} = 0$ ($k = 0$) on every wafer, the following holds.
 

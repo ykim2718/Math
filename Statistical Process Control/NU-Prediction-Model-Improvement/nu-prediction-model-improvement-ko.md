@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 121 | Created: 2026-12-17 | Updated: 2026-12-20 17:30 CST
+Version 122 | Created: 2026-12-17 | Updated: 2026-12-20 21:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -814,6 +814,8 @@ R = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19e
 ```math
 R_{\sigma,q}^{\ast} = 1 - k \hspace{19em} (E11)
 ```
+
+$R_\sigma \gt R^{\ast}_{\sigma,q}$ 에서 $D^{(p)}$ 가 다시 커지는 것은 식 (E1) 로 Proposed Model 의 $e_{\mu,i}$ 를 Baseline Model 의 값으로 고정했기 때문이다. $R^{\ast}_{\sigma,q}$ 에서는 $(1-R_\sigma)\,e_{\sigma,i}^{(b)}$ 가 $e_{\mu,i}$ 와 상쇄되어 $\lvert e_{\sigma,i}^{(p)} - e_{\mu,i}\rvert$ 가 가장 작고, 표준편차 오차를 더 줄이면 이 상쇄가 줄어 $e_{\mu,i}$ 가 그대로 드러난다. 실제로 Proposed Model 의 $\lvert e_{\mu,i}\rvert$ 가 작으면 ($k \to 0$), 표준편차 예측이 좋아질수록 $D^{(p)}$ 는 계속 줄어든다 (식 (E12)). 측정 data 의 비교는 [case study Appendix C.4](nu-prediction-model-improvement-case-study-ko.md#c4-comparison-with-the-optimal-reduction-rate) 에 있다.
 
 식 (E11) 의 값이 $[0, 1]$ 밖이면, $D^{(p)}$ 가 $R_\sigma$ 의 1 차 함수의 절대값이므로 가까운 경계 0 또는 1 이 최소점이다. 특히 모든 wafer 에서 $e_{\mu,i} = 0$ ($k = 0$) 이면 아래이다.
 

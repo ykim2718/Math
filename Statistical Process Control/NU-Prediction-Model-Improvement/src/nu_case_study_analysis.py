@@ -18,9 +18,10 @@ Printed tables:
     Table 21  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
     Table C1  P95 D^(p) when e_sigma^(p) is scaled by (1 - r_sigma), and (Table C2) the r_sigma that reaches a target T
     Table C3  bounds eps_sigma, eps_sigma^2 on every wafer that guarantee P95 D^(p) <= T
+    Table C4  current and target levels of the Proposed model for each T
 """
 __author__ = 'yRocket'
-__version__ = "0.4.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -198,8 +199,19 @@ def report(data: dict = None) -> str:
         bound = error_bound(data, q, target)
         lines.append(f"| {target:.1f} | {100 * bound['eps_mu']:.2f} % | {bound['nu_q']:.2f} | "
                      f"{100 * bound['eps_sigma']:.1f} % | {100 * bound['eps_variance']:.1f} % |")
-    abs_e_sigma = np.abs(data['p'][1] / data['t'][1] - 1.0)
+    e_sigma = data['p'][1] / data['t'][1] - 1.0
+    abs_e_sigma, abs_e_variance = np.abs(e_sigma), np.abs((1.0 + e_sigma) ** 2 - 1.0)
+    abs_e_mu = np.abs(data['p'][0] / data['t'][0] - 1.0)
     lines.append(f'current abs(e_sigma^(p)) P95 {100 * np.percentile(abs_e_sigma, 95):.1f} %, max {100 * abs_e_sigma.max():.1f} %')
+    lines += ['', 'Table C4. Current and target levels of the Proposed model (P95)', '',
+              '| item | current | ' + ' | '.join(f'T = {t:.1f}' for t in TARGETS) + ' |', '|---|---|---|---|---|',
+              f'| D^(p) | {d_p[q]:.3f} | ' + ' | '.join(f'{t:.1f}' for t in TARGETS) + ' |',
+              '| r_sigma | 0 % | ' + ' | '.join(f'{100 * grid[np.argmax(curve <= t)]:.1f} %' for t in TARGETS) + ' |',
+              f'| eps_sigma | max {100 * abs_e_sigma.max():.1f} % | '
+              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_sigma']:.1f} %" for t in TARGETS) + ' |',
+              f'| eps_sigma^2 | max {100 * abs_e_variance.max():.1f} % | '
+              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_variance']:.1f} %" for t in TARGETS) + ' |',
+              f'| eps_mu | max {100 * abs_e_mu.max():.2f} % | ' + ' | '.join(f'{100 * abs_e_mu.max():.2f} %' for _ in TARGETS) + ' |']
     return '\n'.join(lines)
 
 
