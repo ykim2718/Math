@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 30 | Created: 2026-12-19 | Updated: 2026-12-20 10:50 CST
+Version 31 | Created: 2026-12-19 | Updated: 2026-12-20 11:20 CST
 
 ## 1. Purpose
 
@@ -264,7 +264,14 @@ Table 18. Cautions for the recalibration
 
 ## 9. Effect of $\sigma$ Improvement on $R$
 
-Table 2 의 Shapley 기여 $\phi_\mu$, $\phi_\sigma$ 는 [[1]](#references) 식 (C1), (C2) 이며, 그 합은 [[1]](#references) 식 (C3) 으로 $\Delta D$ 이다. 그러므로 $R$ 는 [[1]](#references) 식 (C4) 로 $\sigma$ 개선의 기여 $-\phi_\sigma / D^{(b)}$ 와 $\mu$ 개선의 기여 $-\phi_\mu / D^{(b)}$ 로 나뉜다.
+Table 2 의 Shapley 기여 $\phi_\mu$, $\phi_\sigma$ 는 [[1]](#references) 식 (C1), (C2) 이며, 그 합은 [[1]](#references) 식 (C3) 으로 $\Delta D$ 이다. $R = -\Delta D / D^{(b)}$ 이므로, $R$ 는 [[1]](#references) 식 (C4) 로 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
+
+```math
+R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{10em} \text{[1] (C4)}
+```
+
+- 각 기여는 그 요인의 Shapley 기여를 Baseline 의 대표 NU 오차 $D^{(b)}$ 로 나눈 값이며, $\phi \lt 0$ (오차 감소) 이면 양의 기여이다.
+- Table 19 의 $\sigma$ 기여, $\mu$ 기여 열은 식 (C4) 의 두 항이고, 두 열의 합이 $R$ 열이다.
 
 Table 19. Split of $R$ into $\sigma$ and $\mu$ contributions
 
@@ -309,7 +316,7 @@ Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 - **P90, P95, P99**: $q$ = 0.90, 0.95, 0.99 인 $Q_q$.
 - **Proposed (PMP)**: Baseline 과 비교하는 예측 model. 웨이퍼마다 $\hat\mu$, $\hat\sigma$ 를 예측한다.
 - **quantile loss**: 특정 percentile 을 맞추도록 과대·과소 오차에 다른 가중을 주는 학습 손실 함수.
-- **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2]](#references).
+- **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법. 이 문서는 [[1]](#references) Appendix C 의 식 (C1)–(C4) 를 쓴다.
 - **split**: 공정 조건을 달리하여 나눈 웨이퍼 군. 번호 (10–90) 로 구분한다.
 - **test set**: model 학습에 쓰지 않고 성능 평가에만 쓰는 데이터. 여기서는 split 70–90 의 44 웨이퍼.
 - **train set**: model 학습에 쓰는 데이터. 여기서는 split 10–50 의 97 웨이퍼.
