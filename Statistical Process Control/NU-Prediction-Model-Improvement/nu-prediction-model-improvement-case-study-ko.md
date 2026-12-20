@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 53 | Created: 2026-12-19 | Updated: 2026-12-20 19:20 CST
+Version 54 | Created: 2026-12-19 | Updated: 2026-12-20 20:10 CST
 
 ## 1. Purpose
 
@@ -387,3 +387,60 @@ Table B1. Why the $\sigma$ contribution equals the variance contribution
 | 상대오차 | $e_{\sigma^2} = (1+e_\sigma)^2 - 1$ 로 매개변수만 바뀌고 두 끝점 ($e_\sigma^{(m)}$ 과 0) 은 같다. Shapley 는 끝점의 값만 쓴다. |
 | 제곱하면 | $\phi_\sigma$ 를 제곱하면 식 [(C5)](nu-prediction-model-improvement-ko.md#eq-c5) 의 $\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)}$ 가 성립하지 않고, 단위도 %p² 가 된다. |
 | 값이 달라지는 경우 | NU 오차 자체를 분산으로 다시 정의할 때 (예: $\lvert\hat\sigma^2/\hat\mu - \sigma^2/\mu\rvert$) 뿐이며, 이는 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(13)](nu-prediction-model-improvement-ko.md#eq-13) 과 다른 지표이다. |
+
+## Appendix C. Baseline-Independent NU Target of the Proposed Model
+
+[[1]](#references) 의 $R_\sigma$ 는 Baseline 의 $e_\sigma^{(b)}$ 를 기준으로 한 감소율이다 (식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)). Baseline 없이 Proposed 의 NU 목표 $T$ (%p) 를 정하려면 기준을 Proposed 자신의 오차 (C.1) 나 절대 오차 상한 (C.2) 으로 둔다. 수치는 $q$ = 0.95 이다.
+
+### C.1 Self-Referenced Reduction Rate
+
+$\mu$ 예측은 그대로 두고 $e_{\sigma,i}^{(p)}$ 를 모든 웨이퍼에서 같은 비율 $r_\sigma$ 만큼 줄이면 ([[1]](#references) 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(13)](nu-prediction-model-improvement-ko.md#eq-13)),
+
+```math
+D^{(p)}(r_\sigma) = Q_q\left\lbrace NU_{i,\mathrm{true}} \frac{\lvert (1-r_\sigma)\, e_{\sigma,i}^{(p)} - e_{\mu,i}^{(p)} \rvert}{1 + e_{\mu,i}^{(p)}} \right\rbrace \hspace{6em} \text{(T1)}
+```
+
+목표 $T$ 에 필요한 $r_\sigma$ 는 $D^{(p)}(r_\sigma) \le T$ 인 가장 작은 $r_\sigma$ 이다.
+
+Table C1. P95 $D^{(p)}$ by the self-referenced reduction rate $r_\sigma$
+
+| $r_\sigma$ | 0 % | 25 % | 50 % | 75 % | 90 % | 100 % |
+| :-- | :--: | :--: | :--: | :--: | :--: | :--: |
+| $D^{(p)}$ (%p) | 1.754 | 1.322 | 0.890 | 0.458 | 0.199 | 0.043 |
+
+Table C2. $r_\sigma$ required for the target $T$
+
+| $T$ (%p) | 1.0 | 0.5 | 0.3 |
+| :-- | :--: | :--: | :--: |
+| 필요한 $r_\sigma$ | 43.6 % | 72.6 % | 84.1 % |
+
+- $D^{(p)}(r_\sigma)$ 는 $r_\sigma$ 에 거의 선형이다. $r_\sigma$ = 100 % 의 0.043 %p 는 $\mu$ 예측오차만 남은 값이다 (Table 21 의 $\sigma$ 참값).
+- 기준이 현재 Proposed 이므로, 같은 $T$ 라도 모델이 바뀌면 필요한 $r_\sigma$ 도 바뀐다.
+
+### C.2 Absolute Error Bound
+
+모든 웨이퍼에서 $\lvert e_{\sigma,i}\rvert \le \varepsilon_\sigma$, $\lvert e_{\mu,i}\rvert \le \varepsilon_\mu$ 이면 $E_i \le NU_{i,\mathrm{true}}(\varepsilon_\sigma + \varepsilon_\mu)/(1-\varepsilon_\mu)$ 이고, $Q_q$ 는 단조이므로
+
+```math
+D^{(p)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1-\varepsilon_\mu}\, Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \hspace{6em} \text{(T2)}
+```
+
+이다. 따라서 $D^{(p)} \le T$ 를 보장하는 $\sigma$ 예측 정확도 사양과, 같은 사양을 분산 상대오차 $e_{\sigma^2} = (1+e_\sigma)^2 - 1$ 로 쓴 값은
+
+```math
+\varepsilon_\sigma = \frac{T\,(1-\varepsilon_\mu)}{Q_q\lbrace NU_{i,\mathrm{true}}\rbrace} - \varepsilon_\mu, \qquad \varepsilon_{\sigma^2} = 2\varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{6em} \text{(T3)}
+```
+
+이다. $\lvert e_{\sigma^2}\rvert \le \varepsilon_{\sigma^2}$ 이면 $\lvert e_\sigma\rvert \le 1 - \sqrt{1-\varepsilon_{\sigma^2}} = \varepsilon_\sigma$ 이다.
+
+Table C3. Error bounds on every wafer that guarantee P95 $D^{(p)} \le T$ ($\varepsilon_\mu$ = 현재 $\lvert e_\mu^{(p)}\rvert$ 최대 2.07 %, $Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace$ = 4.36 %)
+
+| $T$ (%p) | $\varepsilon_\sigma$ | $\varepsilon_{\sigma^2}$ |
+| :--: | :--: | :--: |
+| 1.0 | 20.4 % | 36.6 % |
+| 0.5 | 9.2 % | 17.5 % |
+| 0.3 | 4.7 % | 9.1 % |
+
+- 현재 Proposed 의 $\lvert e_\sigma^{(p)}\rvert$ 는 P95 51.7 %, 최대 70.2 % 이다.
+- (T2) 는 모든 웨이퍼에 대한 충분조건이므로 보수적이다. 실제 $D^{(p)}$ 는 상한보다 작다.
+- C.1 은 현재 모델에서 줄일 비율을, C.2 는 NU 사양 $T$ 에서 $\mu$, $\sigma$ 예측 정확도 사양을 정할 때 쓴다.

@@ -16,9 +16,11 @@ Printed tables:
     Table 20  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
               and R split into the sigma and mu contributions of Eq. (C6) of [1]
     Table 21  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
+    Table C1  P95 D^(p) when e_sigma^(p) is scaled by (1 - r_sigma), and (Table C2) the r_sigma that reaches a target T
+    Table C3  bounds eps_sigma, eps_sigma^2 on every wafer that guarantee P95 D^(p) <= T
 """
 __author__ = 'yRocket'
-__version__ = "0.3.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.4.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -27,13 +29,15 @@ import sys
 
 import numpy as np
 
-__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'report']
+__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'self_referenced_curve', 'error_bound', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
 BASELINE_SIGMA: float = 10.77
 QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
+R_SIGMA_STEPS: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)
+TARGETS: tuple = (1.0, 0.5, 0.3)   # NU target T (%p)
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
@@ -110,6 +114,21 @@ def linearity_check(data: dict = None) -> dict:
             'range': (sigma_hat.min(), sigma_hat.max())}
 
 
+def self_referenced_curve(data: dict = None, q: float = None, r_sigma: np.ndarray = None) -> np.ndarray:
+    """Return Q_q of the Proposed NU error when e_sigma^(p) is scaled by (1 - r_sigma) and mu^(p) is kept."""
+    (mu, sigma), (mu_hat, sigma_hat) = data['t'], data['p']
+    e_mu, e_sigma = mu_hat / mu - 1.0, sigma_hat / sigma - 1.0
+    return np.array([summarize(data['nu'] * np.abs((1.0 - r) * e_sigma - e_mu) / (1.0 + e_mu), q) for r in r_sigma])
+
+
+def error_bound(data: dict = None, q: float = None, target: float = None) -> dict:
+    """Return eps_mu (max of abs e_mu^(p) over the wafers), Q_q of NU and the eps_sigma, eps_sigma^2 that guarantee D <= target."""
+    eps_mu = float(np.abs(data['p'][0] / data['t'][0] - 1.0).max())
+    nu_q = summarize(data['nu'], q)
+    eps_sigma = target * (1.0 - eps_mu) / nu_q - eps_mu
+    return {'eps_mu': eps_mu, 'nu_q': nu_q, 'eps_sigma': eps_sigma, 'eps_variance': 2.0 * eps_sigma - eps_sigma ** 2}
+
+
 def label(q=None) -> str:
     return '평균' if q == 'mean' else f'{q:.2f}'
 
@@ -166,6 +185,21 @@ def report(data: dict = None) -> str:
     lines += ['', 'Table 21. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
+    grid = np.linspace(0.0, 1.0, 100001)
+    curve = self_referenced_curve(data, q, grid)
+    lines += ['', 'Table C1. P95 D^(p) when e_sigma^(p) is scaled by (1 - r_sigma)', '', '| r_sigma | P95 D^(p) |', '|---|---|']
+    for r, value in zip(R_SIGMA_STEPS, self_referenced_curve(data, q, np.array(R_SIGMA_STEPS))):
+        lines.append(f'| {100 * r:.0f} % | {value:.3f} |')
+    for target in TARGETS:
+        lines.append(f'| r_sigma for T = {target:.1f} %p | {100 * grid[np.argmax(curve <= target)]:.1f} % |')
+    lines += ['', 'Table C3. Error bounds on every wafer that guarantee P95 D^(p) <= T', '',
+              '| T | eps_mu | Q_q(NU) | eps_sigma | eps_sigma^2 |', '|---|---|---|---|---|']
+    for target in TARGETS:
+        bound = error_bound(data, q, target)
+        lines.append(f"| {target:.1f} | {100 * bound['eps_mu']:.2f} % | {bound['nu_q']:.2f} | "
+                     f"{100 * bound['eps_sigma']:.1f} % | {100 * bound['eps_variance']:.1f} % |")
+    abs_e_sigma = np.abs(data['p'][1] / data['t'][1] - 1.0)
+    lines.append(f'current abs(e_sigma^(p)) P95 {100 * np.percentile(abs_e_sigma, 95):.1f} %, max {100 * abs_e_sigma.max():.1f} %')
     return '\n'.join(lines)
 
 
