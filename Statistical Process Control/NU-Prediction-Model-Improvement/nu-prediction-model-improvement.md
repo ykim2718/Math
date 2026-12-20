@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 4 | Created: 2026-12-19 | Updated: 2026-12-19 22:45 CST
+Version 5 | Created: 2026-12-19 | Updated: 2026-12-19 23:07 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -36,6 +36,10 @@ Version 4 | Created: 2026-12-19 | Updated: 2026-12-19 22:45 CST
     - [E.1 Definition](#e1-definition)
     - [E.2 Relationship with the NU Arithmetic Mean](#e2-relationship-with-the-nu-arithmetic-mean)
     - [E.3 Application to Model Evaluation](#e3-application-to-model-evaluation)
+- [Appendix F. Relative and Absolute Error Improvement Rates](#appendix-f-relative-and-absolute-error-improvement-rates)
+    - [F.1 Definition](#f1-definition)
+    - [F.2 Wafer Weighting](#f2-wafer-weighting)
+    - [F.3 Relationship with the Representative NU Prediction Error](#f3-relationship-with-the-representative-nu-prediction-error)
 
 ## 1. Purpose
 
@@ -451,6 +455,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - With several Proposed Model candidates, pick the one with the smallest $D_{\mathrm{NU}}^{(p)}$ among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model. The definitions of the two losses and the optimization are in [Appendix C](#appendix-c-model-improvement-optimization).
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation relative prediction error that minimizes $D_{\mathrm{NU}}^{(p)}$, and it depends on $q$. The calculation is in [Appendix D](#appendix-d-within-wafer-improvement-and-nu-improvement).
 - The effects of the factor combinations come from virtual combinations, so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D_{\mathrm{NU}}$.
+- Whether to measure the improvement of the thickness standard deviation prediction by the relative or by the absolute prediction error is discussed in [Appendix F](#appendix-f-relative-and-absolute-error-improvement-rates).
 
 ## References
 
@@ -760,3 +765,59 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 
 - The representative NU writes the NU prediction error with only two values, the mean thickness and the standard deviation over all wafers.
 - It compares after summing, so over-prediction and under-prediction cancel between wafers, and it is a different metric from $D_{\mathrm{NU}}$ of Eq. (13) (Table 2).
+
+## Appendix F. Relative and Absolute Error Improvement Rates
+
+The improvement rate of the thickness standard deviation prediction can be defined on the relative or on the absolute prediction error. The two rates weight the error of each wafer differently.
+
+### F.1 Definition
+
+> **Definition: Relative and absolute error improvement rates**<br>
+> The relative error improvement rate $R_{\mathrm{rel}}$ and the absolute error improvement rate $R_{\mathrm{abs}}$ are the fractions by which the $q$ quantile of the thickness standard deviation prediction errors of $M$ wafers falls from the Baseline Model to the Proposed Model.
+> ```math
+> R_{\mathrm{rel}} := 1 - \frac{Q_q \left( {\lbrace \lvert e_{\sigma,i}^{(p)} \rvert \rbrace}_{i=1}^{M} \right)}{Q_q \left( {\lbrace \lvert e_{\sigma,i}^{(b)} \rvert \rbrace}_{i=1}^{M} \right)} \hspace{19em} (F1)
+> ```
+> ```math
+> R_{\mathrm{abs}} := 1 - \frac{Q_q \left( {\lbrace \lvert \hat{\sigma}_i^{(p)} - \sigma_i \rvert \rbrace}_{i=1}^{M} \right)}{Q_q \left( {\lbrace \lvert \hat{\sigma}_i^{(b)} - \sigma_i \rvert \rbrace}_{i=1}^{M} \right)} \hspace{19em} (F2)
+> ```
+
+- $`\lvert e_{\sigma,i}^{(m)} \rvert`$ in Eq. (F1) is the absolute value of Eq. (17).
+- The improvement rates of the variance replace $\sigma_i$ and $`\hat{\sigma}_i^{(m)}`$ in Eq. (F1) and Eq. (F2) with $\sigma_i^2$ and $`(\hat{\sigma}_i^{(m)})^2`$.
+- Both rates are defined when the denominator is not 0.
+
+### F.2 Wafer Weighting
+
+The relative prediction error of Eq. (17) is the absolute prediction error multiplied by $1 / \sigma_i$.
+
+```math
+\lvert e_{\sigma,i}^{(m)} \rvert = \frac{1}{\sigma_i} \left| \hat{\sigma}_i^{(m)} - \sigma_i \right| \hspace{19em} (F3)
+```
+
+Table F1 compares the two rates.
+
+Table F1. Relative and absolute error improvement rates
+
+| Aspect                                                 | $R_{\mathrm{rel}}$                                                    | $R_{\mathrm{abs}}$                                                             |
+| :----------------------------------------------------: | :-------------------------------------------------------------------: | :----------------------------------------------------------------------------: |
+| Wafer weight                                           | $1 / \sigma_i$                                                        | 1                                                                              |
+| Signed error ($\sigma_i = 10$, $\hat{\sigma}_i = 5$)   | -0.5                                                                  | -5                                                                             |
+| Signed error ($\sigma_i = 10$, $\hat{\sigma}_i = 15$)  | 0.5                                                                   | 5                                                                              |
+| Signed error ($\sigma_i = 10$, $\hat{\sigma}_i = 20$)  | 1.0                                                                   | 10                                                                             |
+| Lower bound of the signed error ($\hat{\sigma}_i = 0$) | -1                                                                    | $-\sigma_i$                                                                    |
+| Use                                                    | Comparison across products and processes of different thickness scale | Control of NU and thickness standard deviation, reading with $D_{\mathrm{NU}}$ |
+
+- The signed error is $e_{\sigma,i}$ in the $R_{\mathrm{rel}}$ column and $`\hat{\sigma}_i - \sigma_i`$ in the $R_{\mathrm{abs}}$ column. The errors in the $R_{\mathrm{abs}}$ column carry the thickness unit.
+- At $\hat{\sigma}_i = 5$ and 15, the two errors have the same size in both columns. Both values differ from $\sigma_i$ by 5.
+- At $\hat{\sigma}_i = 5$ and 20, the two errors differ in size in both columns. The two values are 1/2 and 2 times $\sigma_i$.
+- An under-prediction error has a lower bound, while an over-prediction error has no upper bound.
+
+### F.3 Relationship with the Representative NU Prediction Error
+
+For a wafer whose mean thickness is predicted exactly ($`e_{\mu,i}^{(m)} = 0`$), Eq. (18), Eq. (F3) and Eq. (9) give the NU absolute prediction error below.
+
+```math
+E_{\mathrm{NU},i}^{(m)} = NU_{i,\mathrm{true}} \left| e_{\sigma,i}^{(m)} \right| = \frac{1}{\mu_i} \left| \hat{\sigma}_i^{(m)} - \sigma_i \right| \hspace{19em} (F4)
+```
+
+- The NU absolute prediction error is the absolute prediction error of the thickness standard deviation multiplied by $1 / \mu_i$.
+- When $\mu_i$ varies less across wafers than $\sigma_i$ does, $1 / \mu_i$ is nearly constant. In that case $R_{\mathrm{abs}}$ is the rate close to $R_{\mathrm{NU}}$.

@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 106 | Created: 2026-12-17 | Updated: 2026-12-19 22:45 CST
+Version 107 | Created: 2026-12-17 | Updated: 2026-12-19 23:07 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -36,6 +36,10 @@ Version 106 | Created: 2026-12-17 | Updated: 2026-12-19 22:45 CST
     - [E.1 Definition](#e1-definition)
     - [E.2 Relationship with the NU Arithmetic Mean](#e2-relationship-with-the-nu-arithmetic-mean)
     - [E.3 Application to Model Evaluation](#e3-application-to-model-evaluation)
+- [Appendix F. Relative and Absolute Error Improvement Rates](#appendix-f-relative-and-absolute-error-improvement-rates)
+    - [F.1 Definition](#f1-definition)
+    - [F.2 Wafer Weighting](#f2-wafer-weighting)
+    - [F.3 Relationship with the Representative NU Prediction Error](#f3-relationship-with-the-representative-nu-prediction-error)
 
 ## 1. Purpose
 
@@ -451,6 +455,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하인 후보 가운데 $D_{\mathrm{NU}}^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix C](#appendix-c-model-improvement-optimization) 에 있다.
 - Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D_{\mathrm{NU}}^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다르다. 계산은 [Appendix D](#appendix-d-within-wafer-improvement-and-nu-improvement) 에 있다.
 - 요인 조합의 효과는 가상 조합으로 구하므로, 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D_{\mathrm{NU}}$ 를 확인한다.
+- 두께 표준편차 예측의 개선을 상대예측오차와 절대예측오차 가운데 무엇으로 볼지는 [Appendix F](#appendix-f-relative-and-absolute-error-improvement-rates) 에 있다.
 
 ## References
 
@@ -760,3 +765,59 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 
 - 대표 NU 는 wafer 전체의 평균 두께와 표준편차 두 값만으로 NU 예측오차를 적는다.
 - 합산한 뒤 견주므로 wafer 사이의 과대예측과 과소예측이 상쇄되어, 식 (13) 의 $D_{\mathrm{NU}}$ 와 다른 지표이다 (Table 2).
+
+## Appendix F. Relative and Absolute Error Improvement Rates
+
+두께 표준편차 예측의 개선율은 상대예측오차와 절대예측오차로 정의할 수 있다. 두 개선율은 wafer 마다 오차에 곱하는 가중이 다르다.
+
+### F.1 Definition
+
+> **Definition: Relative and absolute error improvement rates**<br>
+> 상대오차 개선율 $R_{\mathrm{rel}}$ 과 절대오차 개선율 $R_{\mathrm{abs}}$ 는 $M$ 개 wafer 의 두께 표준편차 예측오차의 $q$ 분위수가 Baseline Model 에서 Proposed Model 로 줄어든 비율이다.
+> ```math
+> R_{\mathrm{rel}} := 1 - \frac{Q_q \left( {\lbrace \lvert e_{\sigma,i}^{(p)} \rvert \rbrace}_{i=1}^{M} \right)}{Q_q \left( {\lbrace \lvert e_{\sigma,i}^{(b)} \rvert \rbrace}_{i=1}^{M} \right)} \hspace{19em} (F1)
+> ```
+> ```math
+> R_{\mathrm{abs}} := 1 - \frac{Q_q \left( {\lbrace \lvert \hat{\sigma}_i^{(p)} - \sigma_i \rvert \rbrace}_{i=1}^{M} \right)}{Q_q \left( {\lbrace \lvert \hat{\sigma}_i^{(b)} - \sigma_i \rvert \rbrace}_{i=1}^{M} \right)} \hspace{19em} (F2)
+> ```
+
+- 식 (F1) 의 $`\lvert e_{\sigma,i}^{(m)} \rvert`$ 는 식 (17) 의 절대값이다.
+- 분산의 개선율은 식 (F1) 과 식 (F2) 의 $\sigma_i$ 와 $`\hat{\sigma}_i^{(m)}`$ 를 $\sigma_i^2$ 와 $`(\hat{\sigma}_i^{(m)})^2`$ 로 바꾸어 구한다.
+- 두 식은 분모가 0 이 아닐 때 정의한다.
+
+### F.2 Wafer Weighting
+
+식 (17) 의 상대예측오차는 절대예측오차에 $1 / \sigma_i$ 를 곱한 값이다.
+
+```math
+\lvert e_{\sigma,i}^{(m)} \rvert = \frac{1}{\sigma_i} \left| \hat{\sigma}_i^{(m)} - \sigma_i \right| \hspace{19em} (F3)
+```
+
+두 개선율을 견주면 아래 Table F1 이다.
+
+Table F1. Relative and absolute error improvement rates
+
+| Aspect                                                  | $R_{\mathrm{rel}}$                       | $R_{\mathrm{abs}}$                                         |
+| :-----------------------------------------------------: | :--------------------------------------: | :--------------------------------------------------------: |
+| Wafer 가중                                              | $1 / \sigma_i$                           | 1                                                          |
+| 부호 있는 오차 ($\sigma_i = 10$, $\hat{\sigma}_i = 5$)  | -0.5                                     | -5                                                         |
+| 부호 있는 오차 ($\sigma_i = 10$, $\hat{\sigma}_i = 15$) | 0.5                                      | 5                                                          |
+| 부호 있는 오차 ($\sigma_i = 10$, $\hat{\sigma}_i = 20$) | 1.0                                      | 10                                                         |
+| 부호 있는 오차의 하한 ($\hat{\sigma}_i = 0$)            | -1                                       | $-\sigma_i$                                                |
+| 용도                                                    | 두께 규모가 다른 제품과 공정 사이의 비교 | NU 와 두께 표준편차의 관리, $D_{\mathrm{NU}}$ 와 함께 해석 |
+
+- 부호 있는 오차는 $R_{\mathrm{rel}}$ 열에서 $e_{\sigma,i}$, $R_{\mathrm{abs}}$ 열에서 $`\hat{\sigma}_i - \sigma_i`$ 이다. $R_{\mathrm{abs}}$ 열의 오차는 두께의 단위를 갖는다.
+- $\hat{\sigma}_i = 5$ 와 15 에서는 두 오차의 크기가 두 열에서 모두 같다. 두 값은 $\sigma_i$ 와의 차이가 5 로 같다.
+- $\hat{\sigma}_i = 5$ 와 20 에서는 두 오차의 크기가 두 열에서 모두 다르다. 두 값은 $\sigma_i$ 의 1/2 배와 2 배이다.
+- 과소예측의 오차에는 하한이 있고, 과대예측의 오차에는 상한이 없다.
+
+### F.3 Relationship with the Representative NU Prediction Error
+
+평균 두께를 정확히 예측한 wafer ($`e_{\mu,i}^{(m)} = 0`$) 에서는 식 (18), 식 (F3), 식 (9) 로 NU 절대예측오차가 아래이다.
+
+```math
+E_{\mathrm{NU},i}^{(m)} = NU_{i,\mathrm{true}} \left| e_{\sigma,i}^{(m)} \right| = \frac{1}{\mu_i} \left| \hat{\sigma}_i^{(m)} - \sigma_i \right| \hspace{19em} (F4)
+```
+
+- NU 절대예측오차는 두께 표준편차의 절대예측오차에 $1 / \mu_i$ 를 곱한 값이다.
+- $\mu_i$ 의 wafer 사이 변동이 $\sigma_i$ 의 변동보다 작으면 $1 / \mu_i$ 는 거의 일정하다. 이때 $R_{\mathrm{NU}}$ 와 가까운 것은 $R_{\mathrm{abs}}$ 이다.
