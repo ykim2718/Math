@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 62 | Created: 2026-12-19 | Updated: 2026-12-20 11:48 CST<br>
+Version 63 | Created: 2026-12-19 | Updated: 2026-12-21 00:20 CST<br>
 총 496 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
@@ -20,12 +20,12 @@ NU 예측 모델의 비교와 개선에 대한 정리 [[1]](#references) 를 실
 
 ## 2. Summary
 
-1. $q$ 를 0.01 간격으로 본 0.01–1.00 중 0.02 를 제외한 모든 $q$ 에서 Proposed 의 $D^{(p)}$ 가 Baseline 의 $D^{(b)}$ 보다 낮다 (Fig 1). P95: 2.615 → 1.754 %p ($R$ 32.9 %, paired bootstrap 95 % CI −14.3 – 70.6 %), P90: 2.249 → 1.066 %p (52.6 %, CI 3.0 – 72.7 %). P95 와 P99 의 CI 는 0 을 포함한다 (6.1).
-2. 개선 요인은 $\sigma$ 예측이다. 각 모델의 대표 NU 오차를 참값 기준 Shapley 분해로 나누면 $R$ 의 대부분이 $\sigma$ 기여이다 (P95: $R$ 32.9 % = $\sigma$ 30.5 %p + $\mu$ 2.4 %p, 평균: 41.0 % = 37.6 %p + 3.4 %p). 이 기여는 평가함수 $D$ 에 대한 수학적 기여이다 (근거: 8).
-3. 이 데이터에서 $\mu$ 오차 자체는 크게 줄었으나 ($`\lvert e_\mu\rvert`$ P95 8.43 → 1.63 %) NU 오차에는 거의 영향이 없다. P95 에서 $\sigma$ 를 참값으로 바꾸면 $D^{(p)}$ = 0.043 %p ($R$ 98.4 %), $\mu$ 를 참값으로 바꾸면 1.715 %p 이다 (근거: 8).
-4. 꼬리 (P95) 개선이 작은 데에는 고 NU 웨이퍼 (특히 split 90) 의 $\sigma$ 과대예측이 관여한다. Proposed 의 $\hat\sigma$ 는 양의 편향 ($`e_\sigma`$ 평균 +9.64 %) 과 과대 산포 (sd 비 1.50) 를 보이고, 둘 다 split 번호가 클수록 커져 외삽 가능성이 있다 (증거: 7.2).
-5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, $R$ 70.3 %) 가능하다 (방법: 9.1). 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다.
-6. 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1]](#references) 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않는다 ($`e_\sigma`$ 상관 −0.38). Fig E2 의 등가 $`R_\sigma`$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 6.5).
+1. $q$ 를 0.01 간격으로 본 0.01–1.00 중 0.02 를 제외한 모든 $q$ 에서 Proposed 의 $D^{(p)}$ 가 Baseline 의 $D^{(b)}$ 보다 낮다 ([6.1](#61-dm-vs-q-p), [Fig 1](#fig-1)). P95: 2.615 → 1.754 %p ($R$ 32.9 %, paired bootstrap 95 % CI −14.3 – 70.6 %), P90: 2.249 → 1.066 %p (52.6 %, CI 3.0 – 72.7 %) 이다 ([6.1](#61-dm-vs-q-p)). P95 와 P99 의 CI 는 0 을 포함한다 ([6.1](#61-dm-vs-q-p)).
+2. 개선 요인은 $\sigma$ 예측이다 ([8](#8-effect-of-sigma-improvement-on-r)). 각 모델의 대표 NU 오차를 참값 기준 Shapley 분해로 나누면 $R$ 의 대부분이 $\sigma$ 기여이다 (P95: $R$ 32.9 % = $\sigma$ 30.5 %p + $\mu$ 2.4 %p, 평균: 41.0 % = 37.6 %p + 3.4 %p) ([8](#8-effect-of-sigma-improvement-on-r), [[1]](#references) 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6)). 이 기여는 평가함수 $D$ 에 대한 수학적 기여이다 ([8](#8-effect-of-sigma-improvement-on-r)).
+3. 이 데이터에서 $\mu$ 오차 자체는 크게 줄었으나 ($`\lvert e_\mu\rvert`$ P95 8.43 → 1.63 %) NU 오차에는 거의 영향이 없다 ([6.2](#62-relative-errors-of-mu-and-sigma-), [8](#8-effect-of-sigma-improvement-on-r)). P95 에서 $\sigma$ 를 참값으로 바꾸면 $D^{(p)}$ = 0.043 %p ($R$ 98.4 %), $\mu$ 를 참값으로 바꾸면 1.715 %p 이다 ([8](#8-effect-of-sigma-improvement-on-r)).
+4. 꼬리 (P95) 개선이 작은 데에는 고 NU 웨이퍼 (특히 split 90) 의 $\sigma$ 과대예측이 관여한다 ([7.1](#71-summary), [7.2](#72-evidence-of-sigma-over-prediction-bias-and-over-dispersion)). Proposed 의 $\hat\sigma$ 는 양의 편향 ($`e_\sigma`$ 평균 +9.64 %) 과 과대 산포 (sd 비 1.50) 를 보이고, 둘 다 split 번호가 클수록 커져 외삽 가능성이 있다 ([7.2](#72-evidence-of-sigma-over-prediction-bias-and-over-dispersion)).
+5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, $R$ 70.3 %) 가능하다 ([9.1](#91-linear-recalibration-of-sigma)). 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([9.1](#91-linear-recalibration-of-sigma)).
+6. 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1]](#references) 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않는다 ($`e_\sigma`$ 상관 −0.38) ([6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)). Fig E2 의 등가 $`R_\sigma`$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 ([6.4](#64-fig-e2-1-p95-measured-baseline-errors-with-eq-e1-and-e3), [6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)).
 
 ## 3. Notations
 
