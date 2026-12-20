@@ -1,5 +1,5 @@
 # Shapley Decomposition
-Version 2 | Created: 2026-12-19 | Updated: 2026-12-20 17:20 UTC
+Version 3 | Created: 2026-12-19 | Updated: 2026-12-20 17:30 UTC
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -101,7 +101,7 @@ w(S) := \frac{\lvert S \rvert!\,(n - \lvert S \rvert - 1)!}{n!} = \frac{1}{n} \c
 
 ## 5. Axioms and Uniqueness
 
-Shapley (1953) 는 아래 네 공리를 동시에 만족하는 배분 규칙 $`\phi`$ 가 식 (1) 뿐임을 보였다.
+Shapley (1953) [[1](#ref-1)] 는 아래 네 공리를 동시에 만족하는 배분 규칙 $`\phi`$ 가 식 (1) 뿐임을 보였다.
 
 Table 2. Shapley axioms
 
@@ -114,7 +114,7 @@ Table 2. Shapley axioms
 
 문헌에 따라 null player 조건을 dummy axiom 이라 부르기도 한다. 두 개념의 관계는 [Appendix A](#appendix-a-terminology) 의 dummy player 에 있다.
 
-배분 규칙을 하나로 정하려면 efficiency 외의 공리가 필요하다. 균등 배분 $`\phi_i = [v(N) - v(\varnothing)] / n`$ 도 efficiency 를 만족하지만, 한계 기여가 모두 0 인 참가자에게도 기여도를 주어 null player 를 어긴다. 유일성 증명은 네 단계이다.
+배분 규칙을 하나로 정하려면 efficiency 외의 공리가 필요하다. 균등 배분 $`\phi_i = [v(N) - v(\varnothing)] / n`$ 도 efficiency 를 만족하지만, 한계 기여가 모두 0 인 참가자에게도 기여도를 주어 null player 를 어긴다. 유일성 증명은 네 단계이며, Shapley value 의 성질과 응용은 Roth (1988) [[2](#ref-2)] 에 모여 있다.
 
 1. **Existence**: 식 (1) 은 네 공리를 만족한다. Efficiency 의 증명은 [Appendix B.2](#b2-efficiency) 에 있다. 식 (1) 이 $`v`$ 에 선형이므로 additivity 가, 모든 $`\Delta_i(S) = 0`$ 이면 모든 항이 0 이므로 null player 가, $`w(S)`$ 가 $`\lvert S \rvert`$ 에만 의존하므로 symmetry 가 성립한다.
 2. **Uniqueness**: Unanimity game $`c_T u_T`$ 에서 $`T`$ 밖의 참가자는 null player 이므로 0 을, $`T`$ 의 구성원은 서로 symmetric 하므로 같은 값을 받는다. Efficiency 로 그 값은 $`c_T / \lvert T \rvert`$ 이다.
@@ -166,7 +166,7 @@ Table 4. Marginal contributions by order
 
 ## 7. Application 1: Decomposition of a Change
 
-결과 $`Y = f(x_1, \dots, x_n)`$ 가 기준 시점 0 에서 비교 시점 1 로 바뀌었을 때, 변화량 $`\Delta Y = f(x^1) - f(x^0)`$ 를 요인별로 나눈다 (Shorrocks, 2013). 참가자는 요인이고, 연합 $`S`$ 의 가치는 "$`S`$ 에 속한 요인만 시점 1 값으로 바꾸고 나머지는 시점 0 에 둔 결과" 이다.
+결과 $`Y = f(x_1, \dots, x_n)`$ 가 기준 시점 0 에서 비교 시점 1 로 바뀌었을 때, 변화량 $`\Delta Y = f(x^1) - f(x^0)`$ 를 요인별로 나눈다 [[3](#ref-3)]. 참가자는 요인이고, 연합 $`S`$ 의 가치는 "$`S`$ 에 속한 요인만 시점 1 값으로 바꾸고 나머지는 시점 0 에 둔 결과" 이다.
 
 ```math
 v(S) := f\bigl(x^1_S,\, x^0_{\bar S}\bigr)
@@ -214,7 +214,7 @@ v(S) := R^2(S), \quad v(\varnothing) = 0
 \hspace{19em} (10)
 ```
 
-이 분해를 LMG (Lindeman, Merenda & Gold, 1980) 또는 Shapley–Owen 분해라 부르며, R 의 `relaimpo` package 가 `type = "lmg"` 로 계산한다.
+이 분해를 LMG (Lindeman, Merenda & Gold, 1980) [[4](#ref-4)] 또는 Shapley–Owen 분해라 부르며, R 의 `relaimpo` package [[5](#ref-5)] 가 `type = "lmg"` 로 계산한다.
 
 **예.** 표준화된 세 설명변수 $`x_1, x_2, x_3`$ 와 $`y`$ 의 상관이 $`r_{y} = (0.6,\ 0.5,\ 0.3)`$, 설명변수끼리의 상관이 $`r_{12} = 0.5`$, $`r_{13} = 0.2`$, $`r_{23} = 0.1`$ 이라 하자. 부분집합 $`S`$ 의 R² 는 $`R^2(S) = r_{y,S}^\top R_{SS}^{+}\, r_{y,S}`$ 이다. 여기서 $`r_{y,S}`$ 는 $`S`$ 의 변수와 $`y`$ 의 상관 vector, $`R_{SS}`$ 는 $`S`$ 의 변수끼리의 상관행렬, $`R_{SS}^{+}`$ 는 그 Moore–Penrose pseudoinverse 이다. $`R_{SS}`$ 가 정칙이면 $`R_{SS}^{+} = R_{SS}^{-1}`$ 이다.
 
@@ -264,7 +264,7 @@ R^2 = \sum_{j} \beta_j^2 + 2 \sum_{j \lt k} \beta_j \beta_k r_{jk}
 
 ## 9. Application 3: SHAP for Model Explanation
 
-Lundberg & Lee (2017) 의 SHAP (SHapley Additive exPlanations) 은 **model 예측값 하나**를 feature 별로 나눈다. 참가자는 feature, 연합 $`S`$ 의 가치는 "$`S`$ 의 feature 값만 알 때 model 예측의 기댓값" 이다. 기댓값은 기준 분포 (reference distribution) $`P_{\mathrm{ref}}`$ 에서 구한다.
+Lundberg & Lee (2017) [[6](#ref-6)] 의 SHAP (SHapley Additive exPlanations) 은 **model 예측값 하나**를 feature 별로 나눈다. 참가자는 feature, 연합 $`S`$ 의 가치는 "$`S`$ 의 feature 값만 알 때 model 예측의 기댓값" 이다. 기댓값은 기준 분포 (reference distribution) $`P_{\mathrm{ref}}`$ 에서 구한다.
 
 ```math
 v_x(S) := \mathbb{E}_{X \sim P_{\mathrm{ref}}}\bigl[ f(X) \mid X_S = x_S \bigr]
@@ -279,7 +279,7 @@ f(x) = \phi_0 + \sum_{j=1}^{p} \phi_j(x)
 - $`\phi_0 = v_x(\varnothing) = \mathbb{E}_{X \sim P_{\mathrm{ref}}}[f(X)]`$ 는 기준값 (base value) 이다. $`P_{\mathrm{ref}}`$ 로는 학습 자료, 별도의 background dataset 또는 다른 기준 분포를 쓸 수 있다.
 - $`\phi_j(x)`$ 는 이 sample 에서 feature $`j`$ 가 model 예측값을 기준값에서 얼마나 바꾸었는지이다. 식 (16) 은 efficiency 이며, waterfall plot 의 막대를 모두 더하면 model 예측값이 된다.
 - 선형 model $`f(x) = \beta_0 + \sum_j \beta_j x_j`$ 에서 feature 가 독립이면 $`\phi_j(x) = \beta_j (x_j - \mathbb{E}[x_j])`$ 이다.
-- 조건부 기댓값 대신 $`X_{\bar S}`$ 를 주변분포 (background dataset) 에서 뽑는 interventional SHAP 과, 조건부분포를 쓰는 observational (conditional) SHAP 은 feature 가 상관되어 있으면 결과가 다르다. 어떤 $`v`$ 를 썼는지 밝힌다.
+- 조건부 기댓값 대신 $`X_{\bar S}`$ 를 주변분포 (background dataset) 에서 뽑는 interventional SHAP 과, 조건부분포를 쓰는 observational (conditional) SHAP 은 feature 가 상관되어 있으면 결과가 다르다. 어떤 $`v`$ 를 썼는지 밝힌다 [[7](#ref-7)].
 - Sample 별 $`\lvert\phi_j\rvert`$ 의 평균은 전역 feature importance 로 쓰인다.
 
 세 응용은 가치 함수만 다르고, 모두 $`v(N) - v(\varnothing) = \sum_i \phi_i(v)`$ 를 분해한다.
@@ -346,13 +346,20 @@ Table 10. 75-minute lecture plan
 
 ## References
 
-1. Shapley, L. S. (1953). A value for n-person games. In H. W. Kuhn & A. W. Tucker (Eds.), *Contributions to the Theory of Games II* (pp. 307–317). Princeton University Press.
-2. Lindeman, R. H., Merenda, P. F., & Gold, R. Z. (1980). *Introduction to Bivariate and Multivariate Analysis*. Scott, Foresman.
-3. Grömping, U. (2006). Relative importance for linear regression in R: The package relaimpo. *Journal of Statistical Software*, 17(1), 1–27.
-4. Shorrocks, A. F. (2013). Decomposition procedures for distributional analysis: A unified framework based on the Shapley value. *Journal of Economic Inequality*, 11(1), 99–126.
-5. Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, 30.
-6. Roth, A. E. (Ed.) (1988). *The Shapley Value: Essays in Honor of Lloyd S. Shapley*. Cambridge University Press.
-7. Molnar, C. (2022). *Interpretable Machine Learning* (2nd ed.), Chapters on Shapley values and SHAP.
+<a id="ref-1"></a>
+[1] Shapley, L. S. (1953). [A value for n-person games](https://doi.org/10.1515/9781400881970-018). In H. W. Kuhn & A. W. Tucker (Eds.), *Contributions to the Theory of Games II* (pp. 307–317). Princeton University Press.<br>
+<a id="ref-2"></a>
+[2] Roth, A. E. (Ed.) (1988). [*The Shapley Value: Essays in Honor of Lloyd S. Shapley*](https://doi.org/10.1017/CBO9780511528446). Cambridge University Press.<br>
+<a id="ref-3"></a>
+[3] Shorrocks, A. F. (2013). [Decomposition procedures for distributional analysis: A unified framework based on the Shapley value](https://doi.org/10.1007/s10888-011-9214-z). *Journal of Economic Inequality*, 11(1), 99–126.<br>
+<a id="ref-4"></a>
+[4] Lindeman, R. H., Merenda, P. F., & Gold, R. Z. (1980). [*Introduction to Bivariate and Multivariate Analysis*](https://openlibrary.org/books/OL4415265M). Scott, Foresman. ISBN 0-673-15099-2.<br>
+<a id="ref-5"></a>
+[5] Grömping, U. (2006). [Relative importance for linear regression in R: The package relaimpo](https://doi.org/10.18637/jss.v017.i01). *Journal of Statistical Software*, 17(1), 1–27.<br>
+<a id="ref-6"></a>
+[6] Lundberg, S. M., & Lee, S.-I. (2017). [A unified approach to interpreting model predictions](https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html). *Advances in Neural Information Processing Systems*, 30.<br>
+<a id="ref-7"></a>
+[7] Molnar, C. (2022). [*Interpretable Machine Learning*](https://christophm.github.io/interpretable-ml-book/) (2nd ed.), Chapters on Shapley values and SHAP.
 
 ---
 
