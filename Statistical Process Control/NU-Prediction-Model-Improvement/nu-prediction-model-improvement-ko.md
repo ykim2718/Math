@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 128 | Created: 2026-12-17 | Updated: 2026-12-20 11:37 CST<br>
-총 991 줄 | 읽기 약 90 분 | 이해 약 5 시간 (공대 4학년 기준)
+Version 129 | Created: 2026-12-17 | Updated: 2026-12-20 11:42 CST<br>
+총 991 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)

@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 26 | Created: 2026-12-19 | Updated: 2026-12-20 11:37 CST<br>
-991 lines | Reading: ~120 min | Understanding: ~6.5 h (senior engineering undergraduate)
+Version 27 | Created: 2026-12-19 | Updated: 2026-12-20 11:42 CST<br>
+991 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
