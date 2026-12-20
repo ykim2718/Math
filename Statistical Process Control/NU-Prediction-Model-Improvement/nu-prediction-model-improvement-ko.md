@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 103 | Created: 2026-12-17 | Updated: 2026-12-19 16:31 CST
+Version 104 | Created: 2026-12-17 | Updated: 2026-12-19 18:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -681,7 +681,7 @@ R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D_{\m
 
 그러므로 표준편차 상대예측오차를 더 줄인다고 대표 NU 예측오차가 늘 줄지는 않는다. Test dataset 으로 두 model 을 견주는 예는 아래 Fig D1 이다.
 
-<img src="variance-reduction-percentile-error_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig D1">
+<img src="nu-prediction-model-improvement_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig D1">
 
 Fig D1. Validation example of the Baseline and Proposed models on a test dataset
 
@@ -691,13 +691,13 @@ Fig D1. Validation example of the Baseline and Proposed models on a test dataset
 
 Fig D1 의 wafer 에 대해 $D_{\mathrm{NU}}^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig D2 이다.
 
-<img src="variance-reduction-percentile-error_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D2">
+<img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D2">
 
 Fig D2. Representative NU prediction error of the Proposed model over the reduction rate $R_\sigma$
 
 - 점선은 $D_{\mathrm{NU}}^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D14) 의 $R_{\sigma,q}^{\ast}$ 에서 Proposed 의 최소점이다.
 - $R_{\sigma,q}^{\ast}$ 는 $q$ 에 따라 바뀐다. $k_i$ 가 wafer 마다 달라, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀐다.
-- Fig D1 의 값과 Fig D2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
+- Fig D1 의 값과 Fig D2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D_{\mathrm{NU}}$ 를 보는 interactive chart 는 같은 folder 의 [within-wafer-improvement.html](within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig D1, Fig D2 와 다르다.
 
 ## Appendix E. Representative NU of Multiple Wafers
