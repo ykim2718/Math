@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 31 | Created: 2026-12-19 | Updated: 2026-12-20 11:20 CST
+Version 32 | Created: 2026-12-19 | Updated: 2026-12-20 11:40 CST
 
 ## 1. Purpose
 
@@ -49,9 +49,10 @@ Table 1. Symbols
 | $Q_q$ | $q$ percentile | - |
 | $D_{\mathrm{NU}}$, $D^{(b)}$, $D^{(p)}$ | NU 오차의 $q$ percentile (대표 NU 오차) | %p |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ | %p |
+| $D_{uv}$ | [[1]](#references) 식 (20) 의 요인 조합 $uv$ (Table 4 의 Case 00, 10, 01, 11) 의 대표 NU 오차 | %p |
 | $R$ | 대표 NU 오차 감소율, $1 - D^{(p)}/D^{(b)}$ | % |
 | $I_\mu$, $I_\sigma$, $I_{\mathrm{interaction}}$, $I_{\mathrm{combined}}$ | [[1]](#references) Table 5 의 Between-Wafer, Within-Wafer, 교호, 전체 개선 효과 | %p |
-| $\phi_\mu$, $\phi_\sigma$ | $\Delta D$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
+| $\phi_\mu$, $\phi_\sigma$ | [[1]](#references) 식 (C1), (C2) 의 $\Delta D$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
 | $R_\sigma$ | [[1]](#references) 식 (E2) 의 표준편차 상대오차 감소율 | % |
 | $R^*_\sigma$ | [[1]](#references) 식 (E11) 의 $D^{(p)}$ 최소화 $R_\sigma$ | % |
 | $\beta_0$, $\beta_1$, $\varepsilon$ | $e^{(p)}_\sigma$ 를 $e^{(b)}_\sigma$ 로 회귀한 절편, 기울기, 잔차 | - |
@@ -72,7 +73,7 @@ Table 2. Definitions
 | $D_{\mathrm{NU}}$ | $Q_q\{E_i\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
 | $\Delta D$, $R$ | $\Delta D = D^{(p)} - D^{(b)}$, $R = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
 | 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
-| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (C1)–(C3), [[2]](#references) 식 (1) |
+| Shapley (2 요인) | $\phi_\mu = \tfrac12[(D_{10}-D_{00}) + (D_{11}-D_{01})]$, $\phi_\sigma = \tfrac12[(D_{01}-D_{00}) + (D_{11}-D_{10})]$, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (C1)–(C3) |
 
 ## 5. Dataset
 
@@ -88,7 +89,7 @@ Table 3. Dataset
 
 ## 6. Results
 
-### 6.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition [[2]](#references) (%p)
+### 6.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition [[1]](#references) (%p)
 
 Table 4. $D_{\mathrm{NU}}$ and Shapley decomposition by $q$ (%p)
 
@@ -301,7 +302,6 @@ Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 ## References
 
 1. NU Prediction Model Improvement: [https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-ko.md](https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-ko.md)
-2. Shapley Decomposition: [https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md)
 
 ## Appendix A. Terminology
 
