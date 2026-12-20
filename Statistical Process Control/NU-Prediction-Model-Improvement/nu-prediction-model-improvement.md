@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 9 | Created: 2026-12-19 | Updated: 2026-12-20 10:10 CST
+Version 10 | Created: 2026-12-19 | Updated: 2026-12-20 10:30 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -36,6 +36,7 @@ Version 9 | Created: 2026-12-19 | Updated: 2026-12-20 10:10 CST
     - [E.1 Definition](#e1-definition)
     - [E.2 Relationship with the NU Arithmetic Mean](#e2-relationship-with-the-nu-arithmetic-mean)
     - [E.3 Application to Model Evaluation](#e3-application-to-model-evaluation)
+- [Appendix F. Shapley Contributions of the Improvement Factors](#appendix-f-shapley-contributions-of-the-improvement-factors)
 
 ## 1. Purpose
 
@@ -331,6 +332,8 @@ Case 00 and Case 11 are the Baseline Model and the Proposed Model themselves, so
 I_{\mathrm{combined}} = -\Delta D \hspace{19em} (22)
 ```
 
+The split of $\Delta D$ into the contributions of the two factors by the Shapley decomposition is in [Appendix F](#appendix-f-shapley-contributions-of-the-improvement-factors).
+
 #### Interpretation
 
 Table 6. Interaction effect
@@ -456,6 +459,9 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 
 <a id="ref-1"></a>
 [1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.
+
+<a id="ref-2"></a>
+[2] Shapley Decomposition. [https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md)
 
 ---
 
@@ -760,3 +766,29 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 
 - The representative NU writes the NU prediction error with only two values, the mean thickness and the standard deviation over all wafers.
 - It compares after summing, so over-prediction and under-prediction cancel between wafers, and it is a different metric from $D_{\mathrm{NU}}$ of Eq. (13) (Table 2).
+
+## Appendix F. Shapley Contributions of the Improvement Factors
+
+The Shapley decomposition [[2](#ref-2)] splits the improvement effects of 5.4 into the contribution $\phi_\mu$ of the mean thickness prediction and the contribution $\phi_\sigma$ of the standard deviation prediction to $\Delta D$. Writing the two contributions with $D_{uv}$ of Eq. (20) and substituting $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$ and $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ of Table 5 gives the following.
+
+```math
+\phi_\mu := \frac{1}{2}\left[ (D_{10} - D_{00}) + (D_{11} - D_{01}) \right] = -\left( I_\mu + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (F1)
+```
+
+```math
+\phi_\sigma := \frac{1}{2}\left[ (D_{01} - D_{00}) + (D_{11} - D_{10}) \right] = -\left( I_\sigma + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (F2)
+```
+
+- The Shapley decomposition splits the interaction effect $I_{\mathrm{interaction}}$ in half between the two factors [[2](#ref-2)].
+
+Adding Eq. (F1) and Eq. (F2) and using Eqs. (21) and (22) gives the following.
+
+```math
+\phi_\mu + \phi_\sigma = D_{11} - D_{00} = -I_{\mathrm{combined}} = \Delta D \hspace{19em} (F3)
+```
+
+Since $R = -\Delta D / D^{(b)}$ from Eqs. (14) and (15), $R$ splits into the contribution of the $\sigma$ improvement and that of the $\mu$ improvement when $D^{(b)} \gt 0$.
+
+```math
+R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (F4)
+```

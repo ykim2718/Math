@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 111 | Created: 2026-12-17 | Updated: 2026-12-20 10:10 CST
+Version 112 | Created: 2026-12-17 | Updated: 2026-12-20 10:30 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -36,6 +36,7 @@ Version 111 | Created: 2026-12-17 | Updated: 2026-12-20 10:10 CST
     - [E.1 Definition](#e1-definition)
     - [E.2 Relationship with the NU Arithmetic Mean](#e2-relationship-with-the-nu-arithmetic-mean)
     - [E.3 Application to Model Evaluation](#e3-application-to-model-evaluation)
+- [Appendix F. Shapley Contributions of the Improvement Factors](#appendix-f-shapley-contributions-of-the-improvement-factors)
 
 ## 1. Purpose
 
@@ -331,6 +332,8 @@ Case 00 과 Case 11 은 각각 Baseline Model 과 Proposed Model 그 자체이�
 I_{\mathrm{combined}} = -\Delta D \hspace{19em} (22)
 ```
 
+Shapley 분해로 $\Delta D$ 를 두 요인의 기여로 나누는 식은 [Appendix F](#appendix-f-shapley-contributions-of-the-improvement-factors) 에 있다.
+
 #### Interpretation
 
 Table 6. Interaction effect
@@ -456,6 +459,9 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 
 <a id="ref-1"></a>
 [1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.
+
+<a id="ref-2"></a>
+[2] Shapley Decomposition. [https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md)
 
 ---
 
@@ -760,3 +766,29 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 
 - 대표 NU 는 wafer 전체의 평균 두께와 표준편차 두 값만으로 NU 예측오차를 적는다.
 - 합산한 뒤 견주므로 wafer 사이의 과대예측과 과소예측이 상쇄되어, 식 (13) 의 $D_{\mathrm{NU}}$ 와 다른 지표이다 (Table 2).
+
+## Appendix F. Shapley Contributions of the Improvement Factors
+
+꼭지 5.4 의 개선 효과를 Shapley 분해 [[2](#ref-2)] 로 $\Delta D$ 의 평균 두께 예측 기여 $\phi_\mu$ 와 표준편차 예측 기여 $\phi_\sigma$ 로 나눈다. 두 기여를 식 (20) 의 $D_{uv}$ 로 쓰고, Table 5 의 $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$, $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ 을 대입하면 아래이다.
+
+```math
+\phi_\mu := \frac{1}{2}\left[ (D_{10} - D_{00}) + (D_{11} - D_{01}) \right] = -\left( I_\mu + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (F1)
+```
+
+```math
+\phi_\sigma := \frac{1}{2}\left[ (D_{01} - D_{00}) + (D_{11} - D_{10}) \right] = -\left( I_\sigma + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (F2)
+```
+
+- Shapley 분해는 교호 효과 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나눈다 [[2](#ref-2)].
+
+식 (F1) 과 식 (F2) 를 더하고 식 (21), (22) 를 쓰면 아래이다.
+
+```math
+\phi_\mu + \phi_\sigma = D_{11} - D_{00} = -I_{\mathrm{combined}} = \Delta D \hspace{19em} (F3)
+```
+
+식 (14), (15) 에서 $R = -\Delta D / D^{(b)}$ 이므로, $D^{(b)} \gt 0$ 일 때 $R$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
+
+```math
+R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (F4)
+```
