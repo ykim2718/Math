@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 39 | Created: 2026-12-19 | Updated: 2026-12-20 15:23 CST<br>
+Version 40 | Created: 2026-12-19 | Updated: 2026-12-20 15:27 CST<br>
 1153 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -15,7 +15,7 @@ Version 39 | Created: 2026-12-19 | Updated: 2026-12-20 15:23 CST<br>
     - [5.3 Representative NU Prediction Error and Model Improvement](#53-representative-nu-prediction-error-and-model-improvement)
     - [5.4 Improvement Factor Decomposition](#54-improvement-factor-decomposition)
     - [5.5 Sensitivity](#55-sensitivity)
-    - [5.6 Error Bound](#56-error-bound)
+    - [5.6 Accuracy Specification for the NU Prediction Error Target](#56-accuracy-specification-for-the-nu-prediction-error-target)
 - [6. Worked Example](#6-worked-example)
 - [7. Application](#7-application)
 - [References](#references)
@@ -73,8 +73,8 @@ Version 39 | Created: 2026-12-19 | Updated: 2026-12-20 15:23 CST<br>
     - The magnitude of the sensitivity to the standard deviation relative prediction error divided by that of the sensitivity to the mean thickness relative prediction error equals the true NU divided by the predicted NU ([5.5](#55-sensitivity), [Eq. (28)](#eq-28)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation relative prediction error further does not always reduce the representative NU prediction error ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. The Proposed Model is the candidate with the smallest representative NU prediction error among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose representative NU prediction error is smaller than that of the Baseline Model ([Appendix D.3](#d3-constrained-optimization)).
-4. If the mean thickness and standard deviation relative prediction errors of every wafer are kept within $\varepsilon_\mu$ and $\varepsilon_\sigma$, the representative NU prediction error does not exceed $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ times the $q$ quantile of the true NU ([5.6](#56-error-bound), [Eq. (29)](#eq-29)).
-    - As a result, the allowed range of the standard deviation relative prediction error that guarantees a target $T$ for the representative NU prediction error is set by the $q$ quantile of the true NU alone ([5.6](#56-error-bound), [Eq. (30)](#eq-30)).
+4. If the mean thickness and standard deviation relative prediction errors of every wafer are kept within $\varepsilon_\mu$ and $\varepsilon_\sigma$, the representative NU prediction error does not exceed $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ times the $q$ quantile of the true NU ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target), [Eq. (29)](#eq-29)).
+    - As a result, the allowed range of the standard deviation relative prediction error that guarantees a target $T$ for the representative NU prediction error is set by the $q$ quantile of the true NU alone ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target), [Eq. (30)](#eq-30)).
 
 ## 3. Notations and Assumptions
 
@@ -463,11 +463,11 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 - The sensitivity is the local slope at the current error point and is not the size of the error that can actually be removed.
 - The theoretical limitations of the sensitivity are in [Appendix G.2](#g2-sensitivity).
 
-### 5.6 Error Bound
+### 5.6 Accuracy Specification for the NU Prediction Error Target
 
 #### What
 
-An upper bound on the size of the two relative prediction errors of every wafer sets an upper bound on the representative NU prediction error through the $q$ quantile of the true NU alone. Solving this bound for a target $T$ sets, from the true NU alone, the allowed range of the standard deviation relative prediction error that guarantees $T$.
+**The target is to keep the representative NU prediction error $D^{(m)}$ at or below a set value $T$.** An upper bound on the size of the two relative prediction errors of every wafer sets an upper bound on the representative NU prediction error through the $q$ quantile of the true NU alone. Solving this bound for a target $T$ sets, from the true NU alone, the allowed range of the standard deviation relative prediction error that guarantees $T$.
 
 #### How
 
@@ -584,7 +584,7 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 - With several Proposed Model candidates, pick the one with the smallest $D^{(p)}$ among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose $D^{(p)} \lt D^{(b)}$. The definitions of the two losses and the optimization are in [Appendix D](#appendix-d-model-improvement-optimization).
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation relative prediction error that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement).
 - The effects of the factor combinations are effects of virtual combinations ([3.2](#32-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
-- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target for the representative NU prediction error with Eq. (30) and Eq. (32) ([5.6](#56-error-bound)).
+- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target for the representative NU prediction error with Eq. (30) and Eq. (32) ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target)).
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
