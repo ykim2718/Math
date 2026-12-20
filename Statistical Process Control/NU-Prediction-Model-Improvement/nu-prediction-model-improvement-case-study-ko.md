@@ -1,7 +1,7 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 68 | Created: 2026-12-19 | Updated: 2026-12-21 02:45 CST<br>
-총 496 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
+Version 69 | Created: 2026-12-19 | Updated: 2026-12-21 03:10 CST<br>
+총 507 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
 
@@ -13,6 +13,7 @@ NU 예측 모델의 비교와 개선에 대한 정리 [[1]](#references) 를 실
 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
 2. 파악된 요인의 개선방향을 제시한다.
 3. Baseline model 대비 Proposed model의 개선요인을 비교한다.
+4. Baseline model 과 무관하게 Proposed model 의 NU 정확도 목표치를 정하는 방법을 제시한다.
 
 **Non-Goal**:
 
@@ -24,8 +25,9 @@ NU 예측 모델의 비교와 개선에 대한 정리 [[1]](#references) 를 실
 2. 개선 요인은 $\sigma$ 예측이다 ([8](#8-effect-of-sigma-improvement-on-r)). 각 모델의 대표 NU 오차를 참값 기준 Shapley 분해로 나누면 $R$ 의 대부분이 $\sigma$ 기여이다 (P95: $R$ 32.9 % = $\sigma$ 30.5 %p + $\mu$ 2.4 %p, 평균: 41.0 % = 37.6 %p + 3.4 %p) ([8](#8-effect-of-sigma-improvement-on-r), [[1]](#references) 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6)). 이 기여는 평가함수 $D$ 에 대한 수학적 기여이다 ([8](#8-effect-of-sigma-improvement-on-r)).
 3. 이 데이터에서 $\mu$ 오차 자체는 크게 줄었으나 ($`\lvert e_\mu\rvert`$ P95 8.43 → 1.63 %) NU 오차에는 거의 영향이 없다 ([6.2](#62-relative-errors-of-mu-and-sigma-), [8](#8-effect-of-sigma-improvement-on-r)). P95 에서 $\sigma$ 를 참값으로 바꾸면 $D^{(p)}$ = 0.043 %p ($R$ 98.4 %), $\mu$ 를 참값으로 바꾸면 1.715 %p 이다 ([8](#8-effect-of-sigma-improvement-on-r)).
 4. 꼬리 (P95) 개선이 작은 데에는 고 NU 웨이퍼 (특히 split 90) 의 $\sigma$ 과대예측이 관여한다 ([7.1](#71-summary), [7.2](#72-evidence-of-sigma-over-prediction-bias-and-over-dispersion)). Proposed 의 $\hat\sigma$ 는 양의 편향 ($`e_\sigma`$ 평균 +9.64 %) 과 과대 산포 (sd 비 1.50) 를 보이고, 둘 다 split 번호가 클수록 커져 외삽 가능성이 있다 ([7.2](#72-evidence-of-sigma-over-prediction-bias-and-over-dispersion)).
-5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, $R$ 70.3 %) 가능하다 ([9.1](#91-linear-recalibration-of-sigma)). 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([9.1](#91-linear-recalibration-of-sigma)).
+5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, $R$ 70.3 %) 가능하다 ([10.1](#101-linear-recalibration-of-sigma)). 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([10.1](#101-linear-recalibration-of-sigma)).
 6. 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1]](#references) 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않는다 ($`e_\sigma`$ 상관 −0.38) ([6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)). Fig E2 의 등가 $`R_\sigma`$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 ([6.4](#64-fig-e2-1-p95-measured-baseline-errors-with-eq-e1-and-e3), [6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)).
+7. Baseline 없이 Proposed 의 P95 NU 오차 목표 $T$ 를 정하면, 필요한 $\sigma$ 정확도는 모든 웨이퍼의 $\sigma$ 상대오차 상한 $`\varepsilon_\sigma = T(1-\varepsilon_\mu)/Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace - \varepsilon_\mu`$ 로 구한다 ([9.2](#92-absolute-error-bound), [식 (T3)](#eq-t3)). 이 데이터에서 $T$ = 1.0 %p 이면 $`\varepsilon_\sigma`$ = 20.4 % 이고, 현재 Proposed 의 $\sigma$ 오차를 모든 웨이퍼에서 43.6 % 줄여야 한다 ([9.3](#93-current-and-target-levels)).
 
 ## 3. Notations
 
@@ -271,13 +273,111 @@ Table 15. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 | 현재 | 1.754 | 32.9 % |
 | $\mu$ 를 참값으로 | 1.715 | 34.4 % |
 | $\sigma$ 를 참값으로 | 0.043 | 98.4 % |
-| $\sigma$ 선형 재보정 (LOOCV, 9.1) | 0.777 | 70.3 % |
+| $\sigma$ 선형 재보정 (LOOCV, 10.1) | 0.777 | 70.3 % |
 
 - $\sigma$ 를 참값으로 바꿀 때 실제로 줄어드는 양은 $`D^{(p)} - D_\mu^{(p)}`$ (P95 1.754 − 0.043 = 1.711 %p) 이며, Shapley 기여 $`\phi_\sigma^{(p)}`$ (1.713 %p) 와 개념이 다르다. P95 에서 $\mu$ 를 참값으로 바꾸어도 $R$ 는 1.5 %p 오르지만, $\sigma$ 를 참값으로 바꾸면 98.4 % 가 된다. $\sigma$ 선형 재보정만으로 P95 $R$ 를 70.3 % 까지 올릴 수 있다.
 
-## 9. Improvement Methods
+## 9. Baseline-Independent NU Target of the Proposed Model
 
-Table 16. Improvement methods and P95 $D^{(p)}$
+[[1]](#references) 의 $`R_\sigma`$ 는 Baseline 의 $`e_\sigma^{(b)}`$ 를 기준으로 한 감소율이다 (식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)). Baseline 없이 Proposed 의 NU 목표 $T$ (%p) 를 정하려면 기준을 Proposed 자신의 오차 (9.1) 나 절대 오차 상한 (9.2) 으로 둔다. 수치는 $q$ = 0.95 이다.
+
+### 9.1 Self-Referenced Reduction Rate
+
+$\mu$ 예측은 그대로 두고 $`e_{\sigma,i}^{(p)}`$ 를 모든 웨이퍼에서 같은 비율 $`r_\sigma`$ 만큼 줄이면 ([[1]](#references) 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(13)](nu-prediction-model-improvement-ko.md#eq-13)),
+
+<a id="eq-t1"></a>
+
+```math
+D^{(p)}(r_\sigma) = Q_q\left\lbrace NU_{i,\mathrm{true}} \frac{\lvert (1-r_\sigma)\, e_{\sigma,i}^{(p)} - e_{\mu,i}^{(p)} \rvert}{1 + e_{\mu,i}^{(p)}} \right\rbrace \hspace{6em} \text{(T1)}
+```
+
+목표 $T$ 에 필요한 $`r_\sigma`$ 는 $`D^{(p)}(r_\sigma) \le T`$ 인 가장 작은 $`r_\sigma`$ 이다.
+
+Table 16. P95 $D^{(p)}$ by the self-referenced reduction rate $`r_\sigma`$ and the $`r_\sigma`$ required for the target $T$
+
+| $`r_\sigma`$ | $D^{(p)}$ | 비고 |
+| :--: | :--: | :-- |
+| 0 % | 1.754 %p | 현재 |
+| 14.7 % | 1.5 %p | $T$ = 1.5 %p 에 필요한 $`r_\sigma`$ |
+| 25 % | 1.322 %p | |
+| 43.6 % | 1.0 %p | $T$ = 1.0 %p 에 필요한 $`r_\sigma`$ |
+| 50 % | 0.890 %p | |
+| 72.6 % | 0.5 %p | $T$ = 0.5 %p 에 필요한 $`r_\sigma`$ |
+| 75 % | 0.458 %p | |
+| 84.1 % | 0.3 %p | $T$ = 0.3 %p 에 필요한 $`r_\sigma`$ |
+| 90 % | 0.199 %p | |
+| 100 % | 0.043 %p | $\mu$ 예측오차만 남음 |
+
+- $`D^{(p)}(r_\sigma)`$ 는 $`r_\sigma`$ 에 거의 선형이다. $`r_\sigma`$ = 100 % 의 0.043 %p 는 $\mu$ 예측오차만 남은 값이다 (Table 15 의 $\sigma$ 참값).
+- 기준이 현재 Proposed 이므로, 같은 $T$ 라도 모델이 바뀌면 필요한 $`r_\sigma`$ 도 바뀐다.
+
+### 9.2 Absolute Error Bound
+
+모든 웨이퍼에서 $`\lvert e_{\sigma,i}\rvert \le \varepsilon_\sigma`$, $`\lvert e_{\mu,i}\rvert \le \varepsilon_\mu`$ 이면 $`E_i \le NU_{i,\mathrm{true}}(\varepsilon_\sigma + \varepsilon_\mu)/(1-\varepsilon_\mu)`$ 이고, $`Q_q`$ 는 단조이므로
+
+<a id="eq-t2"></a>
+
+```math
+D^{(p)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1-\varepsilon_\mu}\, Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \hspace{6em} \text{(T2)}
+```
+
+이다. 단, $`0 \le \varepsilon_\mu \lt 1`$, $`\varepsilon_\sigma \ge 0`$ 이다. 따라서 $D^{(p)} \le T$ 를 보장하는 $\sigma$ 예측 정확도 사양과, 같은 사양을 분산 상대오차 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 로 쓴 값은
+
+<a id="eq-t3"></a>
+
+```math
+\varepsilon_\sigma = \frac{T\,(1-\varepsilon_\mu)}{Q_q\lbrace NU_{i,\mathrm{true}}\rbrace} - \varepsilon_\mu, \qquad \varepsilon_{\sigma^2} = 2\varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{6em} \text{(T3)}
+```
+
+이다.
+
+- (T3) 의 $`\varepsilon_\sigma`$ 가 음수이면 현재 $`\varepsilon_\mu`$ 로는 이 충분조건을 만족할 수 없으므로 $\mu$ 예측도 개선해야 한다.
+- $`\varepsilon_{\sigma^2}`$ 는 대칭 상한이다. $`\lvert e_{\sigma^2}\rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lvert e_\sigma\rvert \le 1 - \sqrt{1-\varepsilon_{\sigma^2}} = \varepsilon_\sigma`$ 가 보장되지만, $`\lvert e_\sigma\rvert \le \varepsilon_\sigma`$ 와 동치인 범위는 비대칭인 $`-(2\varepsilon_\sigma - \varepsilon_\sigma^2) \le e_{\sigma^2} \le 2\varepsilon_\sigma + \varepsilon_\sigma^2`$ 이다.
+
+- (T2) 는 모든 웨이퍼에 대한 충분조건이므로, 실제 $D^{(p)}$ 는 상한보다 작다.
+- 수치는 Table 18 에 있다.
+
+Table 17. Comparison of 9.1 and 9.2
+
+| 항목 | 9.1 자기참조 감소율 | 9.2 절대오차 상한 |
+| :-- | :-- | :-- |
+| 목적 | 현재 모델에서 줄일 $\sigma$ 오차 비율 | NU 사양 $T$ 에서 $\mu$, $\sigma$ 예측 정확도 사양 |
+| 기준 | 현재 Proposed 의 $`e_{\sigma,i}^{(p)}`$, $`e_{\mu,i}^{(p)}`$ | 모든 웨이퍼의 $`\lvert e_\sigma\rvert`$, $`\lvert e_\mu\rvert`$ 상한 |
+| 모델 의존성 | 있음 (모델이 바뀌면 $`r_\sigma`$ 도 바뀜) | 없음. 단, 실측 NU 분포 $`Q_q\lbrace NU_{i,\mathrm{true}}\rbrace`$ 와 $`\varepsilon_\mu`$ 에 의존 |
+| 성격 | 비례 축소 시의 정확한 값 | 충분조건 |
+| 용도 | 개선 목표 설정 | 사양 설정 |
+
+### 9.3 Current and Target Levels
+
+Table 18. Conditions on the Proposed model for each P95 NU error target $T$: reduction rate of 9.1 and error bounds of 9.2, with current values ($`\varepsilon_\mu`$ = 현재 $`\lvert e_\mu^{(p)}\rvert`$ 최대 2.07 %, $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 %)
+
+| 항목 | 현재 | $T$ = 1.5 %p | $T$ = 1.0 %p | $T$ = 0.5 %p | $T$ = 0.3 %p |
+| :-- | :--: | :--: | :--: | :--: | :--: |
+| $D^{(p)}$ | 1.754 %p | 1.5 %p | 1.0 %p | 0.5 %p | 0.3 %p |
+| $`r_\sigma`$ (9.1, Table 16) | 0 % | 14.7 % | 43.6 % | 72.6 % | 84.1 % |
+| $`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$ (9.2, T3) | 최대 70.2 % (P95 51.7 %) | 31.6 % | 20.4 % | 9.2 % | 4.7 % |
+| $`\lvert e_{\sigma^2}^{(p)}\rvert`$ 대칭 상한 $`\varepsilon_{\sigma^2}`$ (9.2, T3) | 최대 189.7 % | 53.2 % | 36.6 % | 17.5 % | 9.1 % |
+| $`e_{\sigma^2}^{(p)}`$ 의 동치 범위 | — | −53.2 – +73.3 % | −36.6 – +44.9 % | −17.5 – +19.2 % | −9.1 – +9.6 % |
+| $`\lvert e_\mu^{(p)}\rvert`$ 상한 $`\varepsilon_\mu`$ | 최대 2.07 % | 2.07 % | 2.07 % | 2.07 % | 2.07 % |
+
+- 동치 범위: 위 표의 "$`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$" 행의 조건, 즉 모든 웨이퍼의 $\sigma$ 상대오차 $`e_\sigma = \hat\sigma/\sigma - 1`$ 을 $`\pm\varepsilon_\sigma`$ 이내로 맞추는 조건과 정확히 같은 조건을, 분산 상대오차 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 의 범위 $`-(2\varepsilon_\sigma - \varepsilon_\sigma^2) \le e_{\sigma^2} \le 2\varepsilon_\sigma + \varepsilon_\sigma^2`$ 로 쓴 것이다. 예: $T$ = 1.0 %p 에서 $`\lvert e_\sigma\rvert \le`$ 20.4 % 는 $`e_{\sigma^2}`$ −36.6 – +44.9 % 와 같다. 분산은 $\sigma$ 의 제곱이므로 위쪽 폭이 더 넓다. 바로 위 행의 $`\varepsilon_{\sigma^2}`$ 는 이 범위의 좁은 쪽 (−36.6 %) 에 맞춰 위아래를 같게 자른 값이다.
+
+### 9.4 Comparison with the Optimal Reduction Rate
+
+Table 19. $`R^{\ast}_\sigma`$ of [[1]](#references) and $`r_\sigma`$ of 9.1
+
+| 항목 | $`R^{\ast}_\sigma`$ ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11), 6.4절) | $`r_\sigma`$ (9.1) |
+| :-- | :-- | :-- |
+| 기준 | Baseline 오차: $`e_\sigma \to (1-R_\sigma)e_\sigma^{(b)}`$, $`e_\mu = e_\mu^{(b)}`$ | Proposed 자신의 오차: $`e_\sigma \to (1-r_\sigma)e_\sigma^{(p)}`$, $`e_\mu = e_\mu^{(p)}`$ |
+| 목적 | $D^{(p)}$ 를 최소로 하는 감소율을 찾음 | 목표 $T$ 에 도달하는 최소 감소율을 찾음 |
+| 곡선 모양 | 89.7 % 에서 최소이고, 그 뒤 다시 커짐 (0.142 → 0.296 %p) | 거의 단조 감소. 최소는 $`r_\sigma`$ ≈ 99.7 % (0.042 %p) 로 100 % (0.043 %p) 와 같은 수준 |
+| 내부에 최소가 생기는 이유 | Baseline 의 $`e_\mu^{(b)}`$ 가 커서, $`e_\sigma`$ 가 $`e_\mu`$ 를 일부 상쇄할 때 $`\lvert e_\sigma - e_\mu\rvert`$ 가 가장 작아짐 | $`\lvert e_\mu^{(p)}\rvert`$ 가 작아 (최대 2.07 %) 상쇄 효과가 거의 없음 |
+
+- $`R^{\ast}_\sigma`$ 를 넘어서 오차를 더 줄이면 $D^{(p)}$ 가 오히려 커지는 현상은 Baseline 의 $\mu$ 오차와 상쇄되는 데서 생긴다. Proposed 기준 곡선 (Table 16) 은 거의 단조로 줄어들며, 최소는 $`r_\sigma`$ ≈ 99.7 % 이다 ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 아래).
+
+## 10. Improvement Methods
+
+Table 20. Improvement methods and P95 $D^{(p)}$
 
 | 방법 | P95 $D^{(p)}$ (%p) | 비고 |
 | :-- | :--: | :-- |
@@ -289,7 +389,7 @@ Table 16. Improvement methods and P95 $D^{(p)}$
 | $\log\sigma$ 또는 $\log NU$ 타깃 | — | NU 비례 오차 증폭 억제 기대 (미검증 후보) |
 | split 70–90 영역 train 데이터 추가 | — | 외삽 위험 완화 |
 
-### 9.1 Linear Recalibration of $\sigma$
+### 10.1 Linear Recalibration of $\sigma$
 
 모델 출력 $\hat\sigma$ 를 실측 $\sigma$ 에 맞추는 사후 보정 (post-hoc calibration) 이다. 모델은 다시 학습하지 않고 출력만 고친다.
 
@@ -298,9 +398,9 @@ Proposed 의 $\hat\sigma$ 에는 두 가지 체계적 오차가 있다 (Table 13
 1. 편향: $\hat\sigma$ 가 평균적으로 실측보다 크다 ($`e^{(p)}_\sigma`$ 평균 +9.64 %, 44 장 중 31 장 과대예측).
 2. 과대 분산: 웨이퍼 사이의 $\hat\sigma$ 퍼짐이 실측의 1.50 배이다. $\sigma$ 를 $\hat\sigma$ 에 회귀한 기울기가 0.63 이므로, $\hat\sigma$ 가 1 커질 때 실측 $\sigma$ 는 평균 0.63 만 커진다. 즉 $\hat\sigma$ 가 큰 웨이퍼일수록 실측보다 더 크게 예측한다. 📌
 
-선형 재보정 $\tilde\sigma = a + b\,\hat\sigma$ 는 기울기 $b$ (< 1) 로 퍼짐을 줄이고 절편 $a$ 로 위치를 맞추어 두 오차를 함께 바로잡는다. 이 데이터의 $a$ = 4.60, $b$ = 0.627 (Table 18) 에서 $\hat\sigma$ 가 $a/(1-b) \approx 12.3$ 보다 크면 줄이고 작으면 키우며, 큰 $\hat\sigma$ 일수록 많이 줄인다. 그러므로 NU 오차의 꼬리를 만드는 고 NU 웨이퍼 (7.2) 의 $\sigma$ 과대예측이 주로 바로잡힌다.
+선형 재보정 $\tilde\sigma = a + b\,\hat\sigma$ 는 기울기 $b$ (< 1) 로 퍼짐을 줄이고 절편 $a$ 로 위치를 맞추어 두 오차를 함께 바로잡는다. 이 데이터의 $a$ = 4.60, $b$ = 0.627 (Table 22) 에서 $\hat\sigma$ 가 $a/(1-b) \approx 12.3$ 보다 크면 줄이고 작으면 키우며, 큰 $\hat\sigma$ 일수록 많이 줄인다. 그러므로 NU 오차의 꼬리를 만드는 고 NU 웨이퍼 (7.2) 의 $\sigma$ 과대예측이 주로 바로잡힌다.
 
-Table 17. Steps of the linear recalibration
+Table 21. Steps of the linear recalibration
 
 | 단계 | 내용 |
 | :-- | :-- |
@@ -309,14 +409,14 @@ Table 17. Steps of the linear recalibration
 | 3. 보정 적용 | $`\tilde\sigma_i = a + b\,\hat\sigma_i`$, $`\widetilde{NU}_i = \tilde\sigma_i/\hat\mu_i`$ |
 | 4. 평가 | test set 에서 $`D^{(p)} = Q_q\{\lvert\widetilde{NU}_i - NU_i\rvert\}`$ |
 
-Table 18. Recalibration coefficients
+Table 22. Recalibration coefficients
 
 | 계수 | 의미 | 이 데이터 값 |
 | :-- | :-- | :-- |
 | $b$ (< 1) | over-dispersion 축소 | 0.627 (LOOCV 범위 0.601–0.668) |
 | $a$ | 편향 보정 | 4.60 (LOOCV 범위 4.04–5.01) |
 
-Table 19. P95 $D^{(p)}$ before and after the recalibration
+Table 23. P95 $D^{(p)}$ before and after the recalibration
 
 | 평가 | P95 $D^{(p)}$ (%p) |
 | :-- | :--: |
@@ -326,7 +426,7 @@ Table 19. P95 $D^{(p)}$ before and after the recalibration
 
 선형 재보정은 보정 데이터의 $\hat\sigma$ 범위 (5.6–55.7) 안에서 $E[\sigma \mid \hat\sigma] = a + b\,\hat\sigma$ 를 가정한다. 같은 데이터로 이 가정을 확인한 결과는 아래이다.
 
-Table 20. Linearity check of the recalibration
+Table 24. Linearity check of the recalibration
 
 | 검토 | 결과 | 판단 |
 | :-- | :-- | :-- |
@@ -336,10 +436,10 @@ Table 20. Linearity check of the recalibration
 | $\lvert$잔차$\rvert$ 와 $\hat\sigma$ 의 상관 | 0.31 | 이분산 가능성 |
 | split 별 기울기 (Table 13) | 0.77 / 0.67 / 0.52 | split 간 기울기 차이 |
 
-- 이 범위에서 1차식에서 벗어난 증거는 없으나, 이분산 가능성과 split 간 기울기 차이로 하나의 직선이 모든 웨이퍼에 맞지는 않는다 (split 별 보정, Table 16).
+- 이 범위에서 1차식에서 벗어난 증거는 없으나, 이분산 가능성과 split 간 기울기 차이로 하나의 직선이 모든 웨이퍼에 맞지는 않는다 (split 별 보정, Table 20).
 - 상위 사분위 (21.9–55.7) 는 범위가 넓고 웨이퍼가 적어, 높은 $\hat\sigma$ 쪽의 직선 추정이 불안정하다.
 
-Table 21. Cautions for the recalibration
+Table 25. Cautions for the recalibration
 
 | 주의 | 내용 |
 | :-- | :-- |
@@ -405,95 +505,3 @@ Table B1. Three relations of $\sigma$ and $V$
 - 앞의 둘은 비선형 관계이고, 셋째는 같은 평가함수에서 요인을 다시 매개변수화한 것이므로 값이 같다.
 - (B2) 는 NU 오차에 대한 기여가 같다는 뜻이며, $\sigma$ 와 $V$ 의 예측오차나 그 감소율이 같다는 뜻은 아니다 (Table 6: P95 상대오차 개선율 $\sigma$ 16.6 %, variance −21.1 %).
 - 요인의 교체 방식이나 Shapley 기준 상태를 바꾸면 기여가 달라질 수 있다.
-
-## Appendix C. Baseline-Independent NU Target of the Proposed Model
-
-[[1]](#references) 의 $`R_\sigma`$ 는 Baseline 의 $`e_\sigma^{(b)}`$ 를 기준으로 한 감소율이다 (식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)). Baseline 없이 Proposed 의 NU 목표 $T$ (%p) 를 정하려면 기준을 Proposed 자신의 오차 (C.1) 나 절대 오차 상한 (C.2) 으로 둔다. 수치는 $q$ = 0.95 이다.
-
-### C.1 Self-Referenced Reduction Rate
-
-$\mu$ 예측은 그대로 두고 $`e_{\sigma,i}^{(p)}`$ 를 모든 웨이퍼에서 같은 비율 $`r_\sigma`$ 만큼 줄이면 ([[1]](#references) 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(13)](nu-prediction-model-improvement-ko.md#eq-13)),
-
-```math
-D^{(p)}(r_\sigma) = Q_q\left\lbrace NU_{i,\mathrm{true}} \frac{\lvert (1-r_\sigma)\, e_{\sigma,i}^{(p)} - e_{\mu,i}^{(p)} \rvert}{1 + e_{\mu,i}^{(p)}} \right\rbrace \hspace{6em} \text{(T1)}
-```
-
-목표 $T$ 에 필요한 $`r_\sigma`$ 는 $`D^{(p)}(r_\sigma) \le T`$ 인 가장 작은 $`r_\sigma`$ 이다.
-
-Table C1. P95 $D^{(p)}$ by the self-referenced reduction rate $`r_\sigma`$ and the $`r_\sigma`$ required for the target $T$
-
-| $`r_\sigma`$ | $D^{(p)}$ | 비고 |
-| :--: | :--: | :-- |
-| 0 % | 1.754 %p | 현재 |
-| 14.7 % | 1.5 %p | $T$ = 1.5 %p 에 필요한 $`r_\sigma`$ |
-| 25 % | 1.322 %p | |
-| 43.6 % | 1.0 %p | $T$ = 1.0 %p 에 필요한 $`r_\sigma`$ |
-| 50 % | 0.890 %p | |
-| 72.6 % | 0.5 %p | $T$ = 0.5 %p 에 필요한 $`r_\sigma`$ |
-| 75 % | 0.458 %p | |
-| 84.1 % | 0.3 %p | $T$ = 0.3 %p 에 필요한 $`r_\sigma`$ |
-| 90 % | 0.199 %p | |
-| 100 % | 0.043 %p | $\mu$ 예측오차만 남음 |
-
-- $`D^{(p)}(r_\sigma)`$ 는 $`r_\sigma`$ 에 거의 선형이다. $`r_\sigma`$ = 100 % 의 0.043 %p 는 $\mu$ 예측오차만 남은 값이다 (Table 15 의 $\sigma$ 참값).
-- 기준이 현재 Proposed 이므로, 같은 $T$ 라도 모델이 바뀌면 필요한 $`r_\sigma`$ 도 바뀐다.
-
-### C.2 Absolute Error Bound
-
-모든 웨이퍼에서 $`\lvert e_{\sigma,i}\rvert \le \varepsilon_\sigma`$, $`\lvert e_{\mu,i}\rvert \le \varepsilon_\mu`$ 이면 $`E_i \le NU_{i,\mathrm{true}}(\varepsilon_\sigma + \varepsilon_\mu)/(1-\varepsilon_\mu)`$ 이고, $`Q_q`$ 는 단조이므로
-
-```math
-D^{(p)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1-\varepsilon_\mu}\, Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \hspace{6em} \text{(T2)}
-```
-
-이다. 단, $`0 \le \varepsilon_\mu \lt 1`$, $`\varepsilon_\sigma \ge 0`$ 이다. 따라서 $D^{(p)} \le T$ 를 보장하는 $\sigma$ 예측 정확도 사양과, 같은 사양을 분산 상대오차 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 로 쓴 값은
-
-```math
-\varepsilon_\sigma = \frac{T\,(1-\varepsilon_\mu)}{Q_q\lbrace NU_{i,\mathrm{true}}\rbrace} - \varepsilon_\mu, \qquad \varepsilon_{\sigma^2} = 2\varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{6em} \text{(T3)}
-```
-
-이다.
-
-- (T3) 의 $`\varepsilon_\sigma`$ 가 음수이면 현재 $`\varepsilon_\mu`$ 로는 이 충분조건을 만족할 수 없으므로 $\mu$ 예측도 개선해야 한다.
-- $`\varepsilon_{\sigma^2}`$ 는 보수적 대칭 상한이다. $`\lvert e_{\sigma^2}\rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lvert e_\sigma\rvert \le 1 - \sqrt{1-\varepsilon_{\sigma^2}} = \varepsilon_\sigma`$ 가 보장되지만, $`\lvert e_\sigma\rvert \le \varepsilon_\sigma`$ 와 동치인 범위는 비대칭인 $`-(2\varepsilon_\sigma - \varepsilon_\sigma^2) \le e_{\sigma^2} \le 2\varepsilon_\sigma + \varepsilon_\sigma^2`$ 이다.
-
-- (T2) 는 모든 웨이퍼에 대한 충분조건이므로 보수적이다. 실제 $D^{(p)}$ 는 상한보다 작다.
-- 수치는 Table C2 에 있다.
-
-Table C1-2. Comparison of C.1 and C.2
-
-| 항목 | C.1 자기참조 감소율 | C.2 절대오차 상한 |
-| :-- | :-- | :-- |
-| 목적 | 현재 모델에서 줄일 $\sigma$ 오차 비율 | NU 사양 $T$ 에서 $\mu$, $\sigma$ 예측 정확도 사양 |
-| 기준 | 현재 Proposed 의 $`e_{\sigma,i}^{(p)}`$, $`e_{\mu,i}^{(p)}`$ | 모든 웨이퍼의 $`\lvert e_\sigma\rvert`$, $`\lvert e_\mu\rvert`$ 상한 |
-| 모델 의존성 | 있음 (모델이 바뀌면 $`r_\sigma`$ 도 바뀜) | 없음. 단, 실측 NU 분포 $`Q_q\lbrace NU_{i,\mathrm{true}}\rbrace`$ 와 $`\varepsilon_\mu`$ 에 의존 |
-| 성격 | 비례 축소 시의 정확한 값 | 충분조건 (보수적) |
-| 용도 | 개선 목표 설정 | 사양 설정 |
-
-### C.3 Current and Target Levels
-
-Table C2. Conditions on the Proposed model for each P95 NU error target $T$: reduction rate of C.1 and error bounds of C.2, with current values ($`\varepsilon_\mu`$ = 현재 $`\lvert e_\mu^{(p)}\rvert`$ 최대 2.07 %, $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 %)
-
-| 항목 | 현재 | $T$ = 1.5 %p | $T$ = 1.0 %p | $T$ = 0.5 %p | $T$ = 0.3 %p |
-| :-- | :--: | :--: | :--: | :--: | :--: |
-| $D^{(p)}$ | 1.754 %p | 1.5 %p | 1.0 %p | 0.5 %p | 0.3 %p |
-| $`r_\sigma`$ (C.1, Table C1) | 0 % | 14.7 % | 43.6 % | 72.6 % | 84.1 % |
-| $`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$ (C.2, T3) | 최대 70.2 % (P95 51.7 %) | 31.6 % | 20.4 % | 9.2 % | 4.7 % |
-| $`\lvert e_{\sigma^2}^{(p)}\rvert`$ 보수적 대칭 상한 $`\varepsilon_{\sigma^2}`$ (C.2, T3) | 최대 189.7 % | 53.2 % | 36.6 % | 17.5 % | 9.1 % |
-| $`e_{\sigma^2}^{(p)}`$ 의 동치 범위 | — | −53.2 – +73.3 % | −36.6 – +44.9 % | −17.5 – +19.2 % | −9.1 – +9.6 % |
-| $`\lvert e_\mu^{(p)}\rvert`$ 상한 $`\varepsilon_\mu`$ | 최대 2.07 % | 2.07 % | 2.07 % | 2.07 % | 2.07 % |
-
-- 동치 범위: 위 표의 "$`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$" 행의 조건, 즉 모든 웨이퍼의 $\sigma$ 상대오차 $`e_\sigma = \hat\sigma/\sigma - 1`$ 을 $`\pm\varepsilon_\sigma`$ 이내로 맞추는 조건과 정확히 같은 조건을, 분산 상대오차 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 의 범위 $`-(2\varepsilon_\sigma - \varepsilon_\sigma^2) \le e_{\sigma^2} \le 2\varepsilon_\sigma + \varepsilon_\sigma^2`$ 로 쓴 것이다. 예: $T$ = 1.0 %p 에서 $`\lvert e_\sigma\rvert \le`$ 20.4 % 는 $`e_{\sigma^2}`$ −36.6 – +44.9 % 와 같다. 분산은 $\sigma$ 의 제곱이므로 위쪽 폭이 더 넓다. 바로 위 행의 $`\varepsilon_{\sigma^2}`$ 는 이 범위의 좁은 쪽 (−36.6 %) 에 맞춰 위아래를 같게 자른 값이다.
-
-### C.4 Comparison with the Optimal Reduction Rate
-
-Table C3. $`R^{\ast}_\sigma`$ of [[1]](#references) and $`r_\sigma`$ of C.1
-
-| 항목 | $`R^{\ast}_\sigma`$ ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11), 6.4절) | $`r_\sigma`$ (C.1) |
-| :-- | :-- | :-- |
-| 기준 | Baseline 오차: $`e_\sigma \to (1-R_\sigma)e_\sigma^{(b)}`$, $`e_\mu = e_\mu^{(b)}`$ | Proposed 자신의 오차: $`e_\sigma \to (1-r_\sigma)e_\sigma^{(p)}`$, $`e_\mu = e_\mu^{(p)}`$ |
-| 목적 | $D^{(p)}$ 를 최소로 하는 감소율을 찾음 | 목표 $T$ 에 도달하는 최소 감소율을 찾음 |
-| 곡선 모양 | 89.7 % 에서 최소이고, 그 뒤 다시 커짐 (0.142 → 0.296 %p) | 거의 단조 감소. 최소는 $`r_\sigma`$ ≈ 99.7 % (0.042 %p) 로 100 % (0.043 %p) 와 같은 수준 |
-| 내부에 최소가 생기는 이유 | Baseline 의 $`e_\mu^{(b)}`$ 가 커서, $`e_\sigma`$ 가 $`e_\mu`$ 를 일부 상쇄할 때 $`\lvert e_\sigma - e_\mu\rvert`$ 가 가장 작아짐 | $`\lvert e_\mu^{(p)}\rvert`$ 가 작아 (최대 2.07 %) 상쇄 효과가 거의 없음 |
-
-- $`R^{\ast}_\sigma`$ 를 넘어서 오차를 더 줄이면 $D^{(p)}$ 가 오히려 커지는 현상은 Baseline 의 $\mu$ 오차와 상쇄되는 데서 생긴다. Proposed 기준 곡선 (Table C1) 은 거의 단조로 줄어들며, 최소는 $`r_\sigma`$ ≈ 99.7 % 이다 ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 아래).

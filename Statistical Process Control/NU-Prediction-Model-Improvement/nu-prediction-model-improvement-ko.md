@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 138 | Created: 2026-12-17 | Updated: 2026-12-20 12:44 CST<br>
+Version 139 | Created: 2026-12-17 | Updated: 2026-12-21 03:10 CST<br>
 총 1041 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -872,7 +872,7 @@ Table E2. $D^{(p)}$ over $R_\sigma \in [0, 1]$ by $k$
 | $k \gt 1$     | 단조 증가                           | 0                 |
 | $k = 1$       | $D^{(b)} = 0$ 이므로 $R$ 정의 불가  | -                 |
 
-$R_\sigma \gt R_\sigma^{\ast}$ 에서 $D^{(p)}$ 가 다시 커지는 것은 식 (E1) 로 $e_{\mu,i}$ 를 고정하여, 식 (23) 의 상쇄가 $R_\sigma^{\ast}$ 에서 가장 크고 그 뒤로 줄기 때문이다. 측정 data 의 비교는 [case study Appendix C.4](nu-prediction-model-improvement-case-study-ko.md#c4-comparison-with-the-optimal-reduction-rate) 에 있다.
+$R_\sigma \gt R_\sigma^{\ast}$ 에서 $D^{(p)}$ 가 다시 커지는 것은 식 (E1) 로 $e_{\mu,i}$ 를 고정하여, 식 (23) 의 상쇄가 $R_\sigma^{\ast}$ 에서 가장 크고 그 뒤로 줄기 때문이다. 측정 data 의 비교는 [case study 9.4](nu-prediction-model-improvement-case-study-ko.md#94-comparison-with-the-optimal-reduction-rate) 에 있다.
 
 특히 모든 wafer 에서 $e_{\mu,i} = 0$ ($k = 0$) 이면 아래이다.
 
