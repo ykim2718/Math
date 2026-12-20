@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 36 | Created: 2026-12-19 | Updated: 2026-12-20 12:44 CST<br>
+Version 37 | Created: 2026-12-19 | Updated: 2026-12-21 03:10 CST<br>
 1041 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -872,7 +872,7 @@ Table E2. $D^{(p)}$ over $R_\sigma \in [0, 1]$ by $k$
 | $k \gt 1$       | monotonically increasing                        | 0                 |
 | $k = 1$         | $D^{(b)} = 0$, so $R$ is undefined              | -                 |
 
-That $D^{(p)}$ grows again for $R_\sigma \gt R_\sigma^{\ast}$ is because Eq. (E1) fixes $e_{\mu,i}$, so the cancellation of Eq. (23) is largest at $R_\sigma^{\ast}$ and weakens beyond it. A comparison on measured data is in [case study Appendix C.4](nu-prediction-model-improvement-case-study-ko.md#c4-comparison-with-the-optimal-reduction-rate) (Korean).
+That $D^{(p)}$ grows again for $R_\sigma \gt R_\sigma^{\ast}$ is because Eq. (E1) fixes $e_{\mu,i}$, so the cancellation of Eq. (23) is largest at $R_\sigma^{\ast}$ and weakens beyond it. A comparison on measured data is in [Section 9.4 of the case study](nu-prediction-model-improvement-case-study-ko.md#94-comparison-with-the-optimal-reduction-rate) (Korean).
 
 In particular, if $e_{\mu,i} = 0$ ($k = 0$) on every wafer, the following holds.
 
