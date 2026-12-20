@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 4 | Created: 2026-12-19 | Updated: 2026-12-19 18:30 CST
+Version 5 | Created: 2026-12-19 | Updated: 2026-12-19 18:40 CST
 
 ## 1. Purpose
 
@@ -29,7 +29,7 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 | 6 | 식 (B2) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig B2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5). |
 | 7 | $D_{\mathrm{NU}}$ 와 연계 해석에는 절대오차 기준 개선율이 적합하다 (P95 stdev 41.7 % ≈ $R_{\mathrm{NU}}$ 32.9 %). 상대오차 기준은 과대예측 비대칭으로 꼬리가 왜곡된다. |
 
-## 3. 데이터셋
+## 3. Dataset
 
 | 구분 | 내용 |
 | :-- | :-- |
@@ -39,7 +39,7 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 | Proposed (PMP) | 웨이퍼별 $\hat\mu$, $\hat\sigma$, PNU = $\hat\sigma/\hat\mu$ |
 | 오차 | EBNU = $\lvert BNU - NU\rvert$, EPNU = $\lvert PNU - NU\rvert$ (%p) |
 
-## 4. 정의
+## 4. Definitions
 
 | 기호 | 식 |
 | :-- | :-- |
@@ -50,7 +50,7 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 | 개선율 (일반) | $R = 1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) |
 | Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta$ |
 
-## 5. 결과
+## 5. Results
 
 ### 5.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition (%p)
 
@@ -115,7 +115,7 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 | 편향 성분 누락 | 부호 반전된 편향 (+9.65 %) 이 꼬리 악화의 주원인인데, 식 (B2) 는 편향을 표현하지 못한다. |
 | 대안 | 실측 $e_\sigma$ 의 percentile 비로 직접 평가 (5.3), Shapley 분해 (5.1), 또는 일반화 모형 $e^{(p)}_\sigma = \beta_0 + \beta_1 e^{(b)}_\sigma + \varepsilon$ 로 편향·축소·잔차를 분리. |
 
-## 6. 꼬리 개선이 작은 원인
+## 6. Causes of the Small Tail Improvement
 
 ### 6.1 Summary
 
@@ -156,7 +156,7 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 | 90 | 7 | 7/7 | +34.3 % | 1.78 | 0.52 | 2.651 |
 | 전체 | 44 | 31/44 | +9.65 % | 1.50 | 0.63 | 1.754 |
 
-## 7. 개선 방법
+## 7. Improvement Methods
 
 | 방법 | P95 $D^{(p)}$ (%p) | 비고 |
 | :-- | :--: | :-- |
@@ -196,7 +196,7 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 | 외삽 | 보정 데이터의 $\hat\sigma$ 범위 밖에서는 선형 보정의 신뢰성 저하. |
 | 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
 
-## 8. 상대오차 vs 절대오차 개선율
+## 8. Relative vs Absolute Error Improvement Rates
 
 | 구분 | 상대오차 개선율 | 절대오차 개선율 |
 | :-- | :-- | :-- |
