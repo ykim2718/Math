@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 24 | Created: 2026-12-19 | Updated: 2026-12-20 11:24 CST
+Version 25 | Created: 2026-12-19 | Updated: 2026-12-20 11:25 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -59,13 +59,13 @@ Version 24 | Created: 2026-12-19 | Updated: 2026-12-20 11:24 CST
 
 ## 2. Summary
 
-1. The NU prediction improvement of a model is judged by the change and the reduction rate of the representative NU prediction error, which is the $q$th quantile of the NU absolute prediction errors computed wafer by wafer.
-    - The two metrics that summarize the wafers without pairing them let over-prediction on one wafer cancel under-prediction on another, so they are not used to judge an improvement.
-2. The NU prediction error is a joint function of the relative prediction errors of the mean thickness and of the standard deviation, and because the interaction effect is defined as the residual term, the improvement splits exactly into a Between-Wafer effect, a Within-Wafer effect and an interaction effect.
-    - On a wafer where the two relative prediction errors are equal, the NU prediction error is 0 and the two errors cancel each other.
-    - The magnitude of the sensitivity to the standard deviation relative prediction error divided by that of the sensitivity to the mean thickness relative prediction error equals the true NU divided by the predicted NU.
-    - When only the Within-Wafer factor is improved, reducing the standard deviation relative prediction error further does not always reduce the representative NU prediction error.
-3. The Proposed Model is the candidate with the smallest representative NU prediction error among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose representative NU prediction error is smaller than that of the Baseline Model.
+1. The NU prediction improvement of a model is judged by the change and the reduction rate of the representative NU prediction error, which is the $q$th quantile of the NU absolute prediction errors computed wafer by wafer ([5.3](#53-representative-nu-prediction-error-and-model-improvement)).
+    - The two metrics that summarize the wafers without pairing them let over-prediction on one wafer cancel under-prediction on another, so they are not used to judge an improvement ([4.1](#41-comparison)).
+2. The NU prediction error is a joint function of the relative prediction errors of the mean thickness and of the standard deviation, and because the interaction effect is defined as the residual term, the improvement splits exactly into a Between-Wafer effect, a Within-Wafer effect and an interaction effect ([5.4](#54-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
+    - On a wafer where the two relative prediction errors are equal, the NU prediction error is 0 and the two errors cancel each other ([5.4](#54-improvement-factor-decomposition), [Eq. (23)](#eq-23)).
+    - The magnitude of the sensitivity to the standard deviation relative prediction error divided by that of the sensitivity to the mean thickness relative prediction error equals the true NU divided by the predicted NU ([5.5](#55-sensitivity), [Eq. (28)](#eq-28)).
+    - When only the Within-Wafer factor is improved, reducing the standard deviation relative prediction error further does not always reduce the representative NU prediction error ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
+3. The Proposed Model is the candidate with the smallest representative NU prediction error among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose representative NU prediction error is smaller than that of the Baseline Model ([Appendix D.3](#d3-constrained-optimization)).
 
 ## 3. Notations and Assumptions
 
