@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 33 | Created: 2026-12-19 | Updated: 2026-12-20 12:21 CST<br>
+Version 34 | Created: 2026-12-19 | Updated: 2026-12-20 12:35 CST<br>
 999 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -324,7 +324,7 @@ The fraction on the right-hand side, once rearranged, is the NU relative predict
 
 #### How
 
-The right side of Eq. (18) is taken as a function of the two relative prediction errors, where $a$ is the value put in for the mean thickness relative prediction error and $c$ the value put in for the standard deviation relative prediction error.
+The right-hand side of Eq. (18) is defined as a function $F_i$ of any two relative prediction errors, where $a$ is the value put in for the mean thickness relative prediction error and $c$ the value put in for the standard deviation relative prediction error.
 
 <a id="eq-19"></a>
 
