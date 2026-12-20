@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:03 CST
+Version 4 | Created: 2026-12-19 | Updated: 2026-12-19 22:45 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -41,7 +41,7 @@ Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:03 CST
 
 **Problem Statement**:
 
-- There is no definition for comparing two wafer site-level deposition thickness prediction models by their Non-Uniformity (NU) prediction performance.
+- There is no guide for comparing and improving models that predict wafer site-level deposition thickness from the Non-Uniformity (NU) perspective.
 
 **Goal**:
 
