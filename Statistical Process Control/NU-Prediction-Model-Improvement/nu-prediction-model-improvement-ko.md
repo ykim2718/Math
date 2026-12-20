@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 135 | Created: 2026-12-17 | Updated: 2026-12-20 12:21 CST<br>
+Version 136 | Created: 2026-12-17 | Updated: 2026-12-20 12:35 CST<br>
 총 999 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -324,7 +324,7 @@ E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m
 
 #### How
 
-식 (18) 의 우변을 두 상대예측오차의 함수로 둔다. 여기서 $a$ 는 평균 두께 상대예측오차, $c$ 는 표준편차 상대예측오차에 넣는 값이다.
+식 (18) 의 우변을 임의의 두 상대예측오차에 대한 함수 $F_i$ 로 정의한다. 여기서 $a$ 는 평균 두께 상대예측오차, $c$ 는 표준편차 상대예측오차에 넣는 값이다.
 
 <a id="eq-19"></a>
 
