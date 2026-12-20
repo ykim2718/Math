@@ -1,6 +1,6 @@
-# NU Model Improvement
+# NU Prediction Model Improvement: Case Study
 
-Version 2 | Created: 2026-12-19 | Updated: 2026-12-19 17:54 CST
+Version 3 | Created: 2026-12-19 | Updated: 2026-12-19 18:16 CST
 
 ## 1. Purpose
 
