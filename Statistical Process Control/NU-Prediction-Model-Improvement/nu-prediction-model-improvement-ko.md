@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 109 | Created: 2026-12-17 | Updated: 2026-12-19 23:34 CST
+Version 110 | Created: 2026-12-17 | Updated: 2026-12-20 09:40 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -78,9 +78,9 @@ Table 1. Symbols
 | $N$                          | wafer 당 측정 위치 수            | -      | $E_{\mathrm{NU},i}^{(m)}$    | NU 절대예측오차                      | %p   |
 | $i$                          | wafer index, $1 \le i \le M$     | -      | $q$                          | 분위수의 확률, $0 \le q \le 1$       | -    |
 | $j$                          | 측정 위치 index, $1 \le j \le N$ | -      | $Q_q$                        | $q$ 분위수                           | -    |
-| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model     | -      | $D_{\mathrm{NU}}^{(m)}$      | 대표 NU 예측오차                     | %p   |
-| $y_{ij}$                     | 실측 증착두께                    | length | $\Delta D_{\mathrm{NU}}$     | 대표 NU 예측오차 변화량              | %p   |
-| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                    | length | $R_{\mathrm{NU}}$            | 대표 NU 예측오차 감소율              | -    |
+| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model     | -      | $D^{(m)}$      | 대표 NU 예측오차                     | %p   |
+| $y_{ij}$                     | 실측 증착두께                    | length | $\Delta D$     | 대표 NU 예측오차 변화량              | %p   |
+| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                    | length | $R$            | 대표 NU 예측오차 감소율              | -    |
 | $\mu_i$                      | 실측 평균 두께                   | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차               | -    |
 | $\hat{\mu}_i^{(m)}$          | 예측 평균 두께                   | length | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차                | -    |
 | $s_{ij}$                     | 실측 공간 변동 성분              | length | $I_\mu$                      | Between-Wafer 개선 효과              | %p   |
@@ -97,7 +97,7 @@ Table 1. Symbols
 - 실측과 예측 평균 두께는 양수이다. 그러므로 $`1 + e_{\mu,i}^{(m)} = \hat{\mu}_i^{(m)} / \mu_i \gt 0`$ 이다.
 - 실측 두께 표준편차는 양수이다. 표준편차 상대예측오차는 이 값으로 나누어 정의한다.
 - 대표 NU 예측오차는 $q$ 분위수 $Q_q$ 로 정의한다. 식은 $q$ 와 무관하게 같고, 이 문서의 계산 예는 $q = 0.95$ (P95) 를 쓴다.
-- 대표 NU 예측오차 감소율은 $D_{\mathrm{NU}}^{(b)} \gt 0$ 일 때 정의한다.
+- 대표 NU 예측오차 감소율은 $D^{(b)} \gt 0$ 일 때 정의한다.
 - 요인 조합별 개선 효과는 두 model 의 상대예측오차를 섞어 만든 가상 조합으로 구한 이 문서의 자체 제안이며, model 을 요인 하나씩 실제로 개선했을 때의 효과를 보장하지 않는다.
 
 ## 4. Taxonomy and its Hierarchy
@@ -126,7 +126,7 @@ NU 예측오차에서 개선 판정까지의 계층은 아래 Fig 2 이다.
 ```text
 Wafer-level NU absolute prediction error   E_NU,i                       one value per wafer
   └─ Representative NU prediction error    D_NU = Q_q                   drops which wafer gave the value
-       └─ Model improvement                Delta D_NU, R_NU             drops the scale of D_NU in R_NU
+       └─ Model improvement                Delta D, R                   drops the scale of D_NU in R
             └─ Factor decomposition        I_mu, I_sigma, I_interaction drops the causal effect of each factor
 ```
 
@@ -233,35 +233,35 @@ $M$ 개 wafer 의 NU 절대예측오차를 하나의 수로 요약하고, 그 �
 > **Definition: Representative NU prediction error**<br>
 > Model $m$ 의 대표 NU 예측오차는 $M$ 개 wafer 의 NU 절대예측오차의 $q$ 분위수이다. $Q_q$ 는 Hyndman–Fan type 7 선형 보간 분위수 [[1](#ref-1)] 이다.
 > ```math
-> D_{\mathrm{NU}}^{(m)} := Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
+> D^{(m)} := Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
 > ```
 
 변화량과 감소율은 아래이다.
 
 ```math
-\Delta D_{\mathrm{NU}} := D_{\mathrm{NU}}^{(p)} - D_{\mathrm{NU}}^{(b)} \hspace{19em} (14)
+\Delta D := D^{(p)} - D^{(b)} \hspace{19em} (14)
 ```
 
 ```math
-R_{\mathrm{NU}} := 1 - \frac{D_{\mathrm{NU}}^{(p)}}{D_{\mathrm{NU}}^{(b)}} \hspace{19em} (15)
+R := 1 - \frac{D^{(p)}}{D^{(b)}} \hspace{19em} (15)
 ```
 
 1. 두 model 로 wafer 마다 식 (11) 의 $E_{\mathrm{NU},i}^{(m)}$ 를 구한다.
-2. 식 (13) 으로 $D_{\mathrm{NU}}^{(b)}$ 와 $D_{\mathrm{NU}}^{(p)}$ 를 구한다. Python 에서는 `numpy.quantile(errors, q)` 의 기본값 `method="linear"` 가 type 7 이다.
-3. 식 (14) 와 식 (15) 로 $\Delta D_{\mathrm{NU}}$ 와 $R_{\mathrm{NU}}$ 를 구한다.
+2. 식 (13) 으로 $D^{(b)}$ 와 $D^{(p)}$ 를 구한다. Python 에서는 `numpy.quantile(errors, q)` 의 기본값 `method="linear"` 가 type 7 이다.
+3. 식 (14) 와 식 (15) 로 $\Delta D$ 와 $R$ 를 구한다.
 
 #### Interpretation
 
 Table 3. Model performance
 
-| Model performance | $\Delta D_{\mathrm{NU}}$ | $R_{\mathrm{NU}}$ |
+| Model performance | $\Delta D$ | $R$ |
 | :---------------: | :----------------------: | :---------------: |
 | 개선              | $\lt 0$                  | $\gt 0$           |
 | 동일              | $= 0$                    | $= 0$             |
 | 악화              | $\gt 0$                  | $\lt 0$           |
 
-- $R_{\mathrm{NU}}$ 는 $q$ 에 따라 달라진다. Proposed Model 의 wafer 별 오차가 Baseline Model 의 오차에 모든 wafer 에서 같은 수를 곱한 값이면 $q$ 와 무관하다 ([Appendix D.4](#d4-common-error-ratio)).
-- $D_{\mathrm{NU}}^{(b)} = 0$ 이면 $R_{\mathrm{NU}}$ 를 구할 수 없으므로 $\Delta D_{\mathrm{NU}}$ 만 쓴다.
+- $R$ 는 $q$ 에 따라 달라진다. Proposed Model 의 wafer 별 오차가 Baseline Model 의 오차에 모든 wafer 에서 같은 수를 곱한 값이면 $q$ 와 무관하다 ([Appendix D.4](#d4-common-error-ratio)).
+- $D^{(b)} = 0$ 이면 $R$ 를 구할 수 없으므로 $\Delta D$ 만 쓴다.
 
 ### 5.4 Improvement Factor Decomposition
 
@@ -328,7 +328,7 @@ I_{\mathrm{combined}} = I_\mu + I_\sigma + I_{\mathrm{interaction}} \hspace{19em
 Case 00 과 Case 11 은 각각 Baseline Model 과 Proposed Model 그 자체이므로, 전체 개선 효과는 대표 NU 예측오차 변화량의 부호를 바꾼 값이다. 근거는 [Appendix B.2](#b2-combined-effect-and-model-improvement) 에 있다.
 
 ```math
-I_{\mathrm{combined}} = -\Delta D_{\mathrm{NU}} \hspace{19em} (22)
+I_{\mathrm{combined}} = -\Delta D \hspace{19em} (22)
 ```
 
 #### Interpretation
@@ -421,17 +421,17 @@ Table 8. NU absolute prediction errors of the four cases (%p)
 
 Table 8 의 마지막 행으로 꼭지 5.3 과 5.4 의 값을 구하면 아래 Table 9 이다.
 
-Table 9. Model improvement of the example (%p except $R_{\mathrm{NU}}$)
+Table 9. Model improvement of the example (%p except $R$)
 
 | Quantity                 | Value   | Quantity                   | Value   |
 | :----------------------: | :-----: | :------------------------: | :-----: |
-| $D_{\mathrm{NU}}^{(b)}$  | 0.8059  | $I_\mu$                    | 0.0277  |
-| $D_{\mathrm{NU}}^{(p)}$  | 0.2254  | $I_\sigma$                 | 0.5586  |
-| $\Delta D_{\mathrm{NU}}$ | -0.5805 | $I_{\mathrm{combined}}$    | 0.5805  |
-| $R_{\mathrm{NU}}$ (%)    | 72.0    | $I_{\mathrm{interaction}}$ | -0.0058 |
+| $D^{(b)}$  | 0.8059  | $I_\mu$                    | 0.0277  |
+| $D^{(p)}$  | 0.2254  | $I_\sigma$                 | 0.5586  |
+| $\Delta D$ | -0.5805 | $I_{\mathrm{combined}}$    | 0.5805  |
+| $R$ (%)    | 72.0    | $I_{\mathrm{interaction}}$ | -0.0058 |
 
-- $\Delta D_{\mathrm{NU}} \lt 0$ 이므로 Table 3 에서 Proposed Model 은 개선이다.
-- $I_{\mathrm{combined}} = -\Delta D_{\mathrm{NU}}$ 로 식 (22) 가 성립한다.
+- $\Delta D \lt 0$ 이므로 Table 3 에서 Proposed Model 은 개선이다.
+- $I_{\mathrm{combined}} = -\Delta D$ 로 식 (22) 가 성립한다.
 - $I_\sigma$ 가 $I_\mu$ 의 약 20 배이므로, 이 데이터에서 개선의 대부분은 Within-Wafer 요인의 효과이다.
 - Wafer 4 는 Between-Wafer 요인만 바꾼 Case 10 에서 오차가 0.8750 에서 0.8317 %p 로 줄지만, wafer 1, 2, 3, 5 는 늘어난다. Wafer 1 은 Baseline 에서 $e_{\sigma,1} - e_{\mu,1} = 0.18$ 이고, $e_{\mu,1}$ 을 0.02 에서 0.01 로 줄인 Case 10 에서는 그 차이가 0.19 로 커진다.
 
@@ -448,8 +448,8 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 ## 7. Application
 
 - 두 model 의 예측을 같은 sample wafer 의 같은 측정 위치에서 얻을 수 있을 때 쓴다 ([3.2](#32-assumptions)).
-- Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하인 후보 가운데 $D_{\mathrm{NU}}^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix C](#appendix-c-model-improvement-optimization) 에 있다.
-- Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D_{\mathrm{NU}}^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다르다. 계산은 [Appendix D](#appendix-d-within-wafer-improvement-and-nu-improvement) 에 있다.
+- Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하인 후보 가운데 $D^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix C](#appendix-c-model-improvement-optimization) 에 있다.
+- Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다르다. 계산은 [Appendix D](#appendix-d-within-wafer-improvement-and-nu-improvement) 에 있다.
 - 요인 조합의 효과는 가상 조합으로 구하므로, 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D_{\mathrm{NU}}$ 를 확인한다.
 
 ## References
@@ -508,7 +508,7 @@ NU_{i,\mathrm{pred}}^{(m)} = NU_{i,\mathrm{true}}\, \frac{1 + e_{\sigma,i}^{(m)}
 
 ### B.2 Combined Effect and Model Improvement
 
-Table 4 의 Case 00 에서 $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$ 이고, 식 (18) 에 따라 이 값은 $E_{\mathrm{NU},i}^{(b)}$ 이다. 그러므로 식 (13) 과 식 (20) 에서 $D_{00} = D_{\mathrm{NU}}^{(b)}$ 이다. 같은 이유로 $D_{11} = D_{\mathrm{NU}}^{(p)}$ 이다. Table 5 의 $I_{\mathrm{combined}} = D_{00} - D_{11} = D_{\mathrm{NU}}^{(b)} - D_{\mathrm{NU}}^{(p)}$ 이고, 식 (14) 에 의해 이 값은 $-\Delta D_{\mathrm{NU}}$ 이므로 식 (22) 가 성립한다.
+Table 4 의 Case 00 에서 $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$ 이고, 식 (18) 에 따라 이 값은 $E_{\mathrm{NU},i}^{(b)}$ 이다. 그러므로 식 (13) 과 식 (20) 에서 $D_{00} = D^{(b)}$ 이다. 같은 이유로 $D_{11} = D^{(p)}$ 이다. Table 5 의 $I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)}$ 이고, 식 (14) 에 의해 이 값은 $-\Delta D$ 이므로 식 (22) 가 성립한다.
 
 ### B.3 Sensitivity
 
@@ -528,15 +528,15 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 ### C.1 Objective Function
 
-Baseline Model 이 고정되어 있으므로 $D_{\mathrm{NU}}^{(b)}$ 는 상수이고, 식 (14) 의 $\Delta D_{\mathrm{NU}}$ 를 최소화하는 것과 $D_{\mathrm{NU}}^{(p)}$ 를 최소화하는 것은 같다.
+Baseline Model 이 고정되어 있으므로 $D^{(b)}$ 는 상수이고, 식 (14) 의 $\Delta D$ 를 최소화하는 것과 $D^{(p)}$ 를 최소화하는 것은 같다.
 
 ```math
-\min \Delta D_{\mathrm{NU}} \iff \min D_{\mathrm{NU}}^{(p)} \hspace{19em} (C1)
+\min \Delta D \iff \min D^{(p)} \hspace{19em} (C1)
 ```
 
 ### C.2 Constraints
 
-식 (23) 의 상쇄 때문에, 두 두께 성분을 더 틀리게 예측하는 model 도 $D_{\mathrm{NU}}^{(p)}$ 가 작을 수 있다. 그런 model 을 고르지 않도록 두 성분의 예측 손실을 따로 정의한다.
+식 (23) 의 상쇄 때문에, 두 두께 성분을 더 틀리게 예측하는 model 도 $D^{(p)}$ 가 작을 수 있다. 그런 model 을 고르지 않도록 두 성분의 예측 손실을 따로 정의한다.
 
 ```math
 L_{\mathrm{between}}^{(m)} := \frac{1}{M} \sum_{i=1}^{M} \left( \hat{\mu}_i^{(m)} - \mu_i \right)^2 \hspace{19em} (C2)
@@ -550,7 +550,7 @@ L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \
 
 ```math
 \begin{array}{ll}
-\min & D_{\mathrm{NU}}^{(p)} \\
+\min & D^{(p)} \\
 \mathrm{subject\ to} & L_{\mathrm{between}}^{(p)} \le L_{\mathrm{between}}^{(b)} \\
 & L_{\mathrm{within}}^{(p)} \le L_{\mathrm{within}}^{(b)}
 \end{array}
@@ -561,7 +561,7 @@ L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \
 
 1. 식 (C2) 와 식 (C3) 으로 $L_{\mathrm{between}}^{(p)}$ 와 $L_{\mathrm{within}}^{(p)}$ 를 구한다.
 2. 두 값 가운데 하나라도 Baseline Model 의 값보다 크면 후보에서 뺀다.
-3. 남은 후보마다 식 (13) 으로 $D_{\mathrm{NU}}^{(p)}$ 를 구하고, 가장 작은 후보를 고른다.
+3. 남은 후보마다 식 (13) 으로 $D^{(p)}$ 를 구하고, 가장 작은 후보를 고른다.
 
 남은 후보가 없으면 두 성분을 모두 악화시키지 않고 $D_{\mathrm{NU}}$ 를 줄인 후보가 없다는 뜻이므로, Baseline Model 을 유지한다.
 
@@ -580,7 +580,7 @@ Table D1. Symbols of Appendix D
 | $e_{\sigma,i}^{(p)}$  | wafer $i$ 의 Proposed 표준편차 상대예측오차             |
 | $R_\sigma$            | 표준편차 상대예측오차 감소율 (모든 wafer 공통)          |
 | $k_i$                 | wafer $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$ |
-| $R_{\sigma,q}^{\ast}$ | $D_{\mathrm{NU}}^{(p)}$ 를 최소화하는 $R_\sigma$        |
+| $R_{\sigma,q}^{\ast}$ | $D^{(p)}$ 를 최소화하는 $R_\sigma$        |
 | $m_\mu$               | Baseline model 의 $e_{\mu,i}$ 분포의 평균               |
 | $s_\mu$               | Baseline model 의 $e_{\mu,i}$ 분포의 표준편차           |
 | $m_\sigma$            | Baseline model 의 $e_{\sigma,i}^{(b)}$ 분포의 평균      |
@@ -594,7 +594,7 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (D1)
 
 - 모든 wafer 에 같은 $R_\sigma$ 를 쓴다. Wafer 마다 감소율이 다르면 식 (D5) 에 wafer 별 감소율을 넣어 $Q_q$ 를 구한다.
 - 표준편차 상대예측오차의 부호는 바뀌지 않는다 ($0 \le R_\sigma \le 1$).
-- $e_{\sigma,i}^{(b)} \ne 0$ 이고 $D_{\mathrm{NU}}^{(b)} \gt 0$ 이다.
+- $e_{\sigma,i}^{(b)} \ne 0$ 이고 $D^{(b)} \gt 0$ 이다.
 - 표준편차의 예측 개선이 Within-Wafer 공간 변동 성분 전체의 예측 개선을 보장하지는 않는다.
 
 ### D.2 Standard Deviation Prediction Error Reduction
@@ -626,14 +626,14 @@ E_{\mathrm{NU},i}^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{
 식 (D5) 에 $R_\sigma = 0$ 을 넣으면 식 (D4) 와 같다. 식 (13) 으로 요약하면 아래이다.
 
 ```math
-D_{\mathrm{NU}}^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D6)
+D^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D6)
 ```
 
 ```math
-D_{\mathrm{NU}}^{(p)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D7)
+D^{(p)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D7)
 ```
 
-$\Delta D_{\mathrm{NU}}$ 와 $R_{\mathrm{NU}}$ 는 식 (14) 와 식 (15) 이며, $D_{\mathrm{NU}}^{(p)}$ 가 식 (D5) 를 통해 $R_\sigma$ 에 따라 변한다.
+$\Delta D$ 와 $R$ 는 식 (14) 와 식 (15) 이며, $D^{(p)}$ 가 식 (D5) 를 통해 $R_\sigma$ 에 따라 변한다.
 
 ### D.4 Common Error Ratio
 
@@ -646,37 +646,37 @@ E_{\mathrm{NU},i}^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \r
 모든 wafer 의 오차에 같은 수를 곱하므로, $Q_q$ 의 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 에 의해 아래이다.
 
 ```math
-D_{\mathrm{NU}}^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, D_{\mathrm{NU}}^{(b)} \hspace{19em} (D9)
+D^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, D^{(b)} \hspace{19em} (D9)
 ```
 
 ```math
-R_{\mathrm{NU}} = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19em} (D10)
+R = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19em} (D10)
 ```
 
-식 (D10) 에 $q$ 가 없으므로 $R_{\mathrm{NU}}$ 는 $q$ 와 무관하다. 식 (D9) 의 분자는 $R_\sigma = 1 - k$ 에서 0 이 되므로, $D_{\mathrm{NU}}^{(p)}$ 를 최소화하는 감소율은 아래이다.
+식 (D10) 에 $q$ 가 없으므로 $R$ 는 $q$ 와 무관하다. 식 (D9) 의 분자는 $R_\sigma = 1 - k$ 에서 0 이 되므로, $D^{(p)}$ 를 최소화하는 감소율은 아래이다.
 
 ```math
 R_{\sigma,q}^{\ast} = 1 - k \hspace{19em} (D11)
 ```
 
-식 (D11) 의 값이 $[0, 1]$ 밖이면, $D_{\mathrm{NU}}^{(p)}$ 가 $R_\sigma$ 의 1 차 함수의 절대값이므로 가까운 경계 0 또는 1 이 최소점이다. 특히 모든 wafer 에서 $e_{\mu,i} = 0$ ($k = 0$) 이면 아래이다.
+식 (D11) 의 값이 $[0, 1]$ 밖이면, $D^{(p)}$ 가 $R_\sigma$ 의 1 차 함수의 절대값이므로 가까운 경계 0 또는 1 이 최소점이다. 특히 모든 wafer 에서 $e_{\mu,i} = 0$ ($k = 0$) 이면 아래이다.
 
 ```math
-\Delta D_{\mathrm{NU}} = -R_\sigma\, D_{\mathrm{NU}}^{(b)} \hspace{19em} (D12)
+\Delta D = -R_\sigma\, D^{(b)} \hspace{19em} (D12)
 ```
 
 ```math
-R_{\mathrm{NU}} = R_\sigma \hspace{19em} (D13)
+R = R_\sigma \hspace{19em} (D13)
 ```
 
 이때 표준편차 상대예측오차 감소율과 대표 NU 예측오차 감소율이 같다.
 
 ### D.5 Wafer-Dependent Error Ratio
 
-$k_i$ 가 wafer 마다 다르면, 식 (D5) 에서 wafer $i$ 의 오차는 $R_\sigma = 1 - k_i$ 에서 0 이 되므로 wafer 마다 최소점이 다르다. 그러므로 $D_{\mathrm{NU}}^{(p)}$ 는 0 에 이르지 않고, $R_{\mathrm{NU}} \ne R_\sigma$ 이며, $R_{\mathrm{NU}}$ 와 최소점이 $q$ 에 따라 달라진다. 최소점은 닫힌 식이 없으므로 $R_\sigma$ 의 격자 위에서 $D_{\mathrm{NU}}^{(p)}$ 가 가장 작은 값을 찾는다.
+$k_i$ 가 wafer 마다 다르면, 식 (D5) 에서 wafer $i$ 의 오차는 $R_\sigma = 1 - k_i$ 에서 0 이 되므로 wafer 마다 최소점이 다르다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않고, $R \ne R_\sigma$ 이며, $R$ 와 최소점이 $q$ 에 따라 달라진다. 최소점은 닫힌 식이 없으므로 $R_\sigma$ 의 격자 위에서 $D^{(p)}$ 가 가장 작은 값을 찾는다.
 
 ```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D_{\mathrm{NU}}^{(p)} \hspace{19em} (D14)
+R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D14)
 ```
 
 그러므로 표준편차 상대예측오차를 더 줄인다고 대표 NU 예측오차가 늘 줄지는 않는다. Test dataset 으로 두 model 을 견주는 예는 아래 Fig D1 이다.
@@ -689,13 +689,13 @@ Fig D1. Validation example of the Baseline and Proposed models on a test dataset
 - Baseline model 의 상대예측오차는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $X_i \sim$ 분포 는 wafer 마다 다른 값을 같은 분포에서 뽑는다는 표기이다.
 - Proposed model 의 상대예측오차는 식 (D1) 과 식 (D3) 으로 구한다.
 
-Fig D1 의 wafer 에 대해 $D_{\mathrm{NU}}^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig D2 이다.
+Fig D1 의 wafer 에 대해 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig D2 이다.
 
 <img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D2">
 
 Fig D2. Representative NU prediction error of the Proposed model over the reduction rate $R_\sigma$
 
-- 점선은 $D_{\mathrm{NU}}^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D14) 의 $R_{\sigma,q}^{\ast}$ 에서 Proposed 의 최소점이다.
+- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D14) 의 $R_{\sigma,q}^{\ast}$ 에서 Proposed 의 최소점이다.
 - $R_{\sigma,q}^{\ast}$ 는 $q$ 에 따라 바뀐다. $k_i$ 가 wafer 마다 달라, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀐다.
 - Fig D1 의 값과 Fig D2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D_{\mathrm{NU}}$ 를 보는 interactive chart 는 같은 folder 의 [within-wafer-improvement.html](within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig D1, Fig D2 와 다르다.
