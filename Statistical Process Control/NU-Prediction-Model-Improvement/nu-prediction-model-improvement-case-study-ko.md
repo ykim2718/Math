@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 17 | Created: 2026-12-19 | Updated: 2026-12-19 21:10 CST
+Version 18 | Created: 2026-12-19 | Updated: 2026-12-19 21:20 CST
 
 ## 1. Purpose
 
@@ -241,18 +241,10 @@ Table 18. Relative vs absolute error improvement rates
 | P95 결과 | stdev 16.6 %, variance −21.1 % | stdev 41.7 %, variance 21.4 % |
 | 용도 | 스케일이 다른 제품·공정 간 비교 | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
 
-Table 18 의 "웨이퍼 가중" 은 각 오차가 웨이퍼의 차이 $\hat\sigma-\sigma$ 에 곱하는 값이다. 두 오차의 기준값 (실측 $\sigma$) 과 대상 (예측 $\hat\sigma$) 은 같고, 상대오차는 그 차이를 기준값 $\sigma$ 로 나눈 것이다.
+Table 18 의 "웨이퍼 가중" 은 각 오차가 웨이퍼의 차이 $\hat\sigma-\sigma$ 에 곱하는 값이며, 두 오차의 기준값 (실측 $\sigma$) 과 대상 (예측 $\hat\sigma$) 은 같다.
 
-```math
-\begin{aligned}
-\text{absolute:}\quad & \lvert\hat\sigma - \sigma\rvert = 1 \cdot \lvert\hat\sigma - \sigma\rvert \\
-\text{relative:}\quad & \lvert e_\sigma\rvert = \frac{1}{\sigma}\,\lvert\hat\sigma - \sigma\rvert
-\end{aligned}
-```
-
-- 절대오차: 차이에 아무것도 곱하지 않으므로 가중이 없다 (1, 모든 웨이퍼 동일). 고 $\sigma$ 웨이퍼가 percentile 꼬리를 차지하는 것은 가중 때문이 아니라 그 웨이퍼의 차이 자체가 크기 때문이다.
-- 상대오차: 차이를 $\sigma$ 로 나누므로 가중이 $1/\sigma$ 이다. 같은 두께만큼 빗나가도 저 $\sigma$ 웨이퍼가 증폭되어 꼬리로 올라간다.
-- $D_{\mathrm{NU}}$ 와의 연계: $\hat\mu \approx \mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma - \sigma\rvert/\mu$ 이므로 NU 오차의 가중은 $1/\mu$ 이다. $\mu$ 의 웨이퍼 간 변동이 $\sigma$ 의 변동보다 작으면 이 가중은 거의 일정해 절대오차의 가중 (없음) 과 같아진다. 그래서 $D_{\mathrm{NU}}$ 개선율과 맞는 것은 절대오차 개선율이다 (P95 stdev 41.7 % vs $R_{\mathrm{NU}}$ 32.9 %, Summary 7).
+- 절대오차에서 고 $\sigma$ 웨이퍼가 percentile 꼬리를 차지하는 것은 가중 때문이 아니라 그 웨이퍼의 차이 자체가 크기 때문이다.
+- NU 오차의 가중은 $1/\mu$ 이다. $\mu$ 의 웨이퍼 간 변동이 $\sigma$ 의 변동보다 작으면 이 가중은 거의 일정해 절대오차와 같아지므로, $D_{\mathrm{NU}}$ 개선율과 맞는 것은 절대오차 개선율이다 (P95 stdev 41.7 % vs $R_{\mathrm{NU}}$ 32.9 %, Summary 7).
 
 ## References
 
