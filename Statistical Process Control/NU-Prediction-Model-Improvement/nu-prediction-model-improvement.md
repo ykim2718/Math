@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 31 | Created: 2026-12-19 | Updated: 2026-12-20 12:12 CST<br>
+Version 32 | Created: 2026-12-19 | Updated: 2026-12-20 12:18 CST<br>
 999 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -444,7 +444,7 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 <a id="eq-28"></a>
 
 ```math
-\frac{\lvert S_{\sigma,i} \rvert}{\lvert S_{\mu,i} \rvert} = \frac{1 + e_{\mu,i}}{1 + e_{\sigma,i}} = \frac{NU_{i,\mathrm{true}}}{NU_{i,\mathrm{pred}}} \hspace{19em} (28)
+\frac{\lvert S_{\sigma,i} \rvert}{\lvert S_{\mu,i} \rvert} = \frac{1 + e_{\mu,i}}{1 + e_{\sigma,i}} = \frac{NU_{i,\mathrm{true}}}{NU_{i,\mathrm{pred}}} \hspace{19em} (28)\ \text{📌}
 ```
 
 - On a wafer whose NU is over-predicted ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$), the error is more sensitive to the mean thickness relative prediction error.

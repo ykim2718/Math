@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 133 | Created: 2026-12-17 | Updated: 2026-12-20 12:12 CST<br>
+Version 134 | Created: 2026-12-17 | Updated: 2026-12-20 12:18 CST<br>
 총 999 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -444,7 +444,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 <a id="eq-28"></a>
 
 ```math
-\frac{\lvert S_{\sigma,i} \rvert}{\lvert S_{\mu,i} \rvert} = \frac{1 + e_{\mu,i}}{1 + e_{\sigma,i}} = \frac{NU_{i,\mathrm{true}}}{NU_{i,\mathrm{pred}}} \hspace{19em} (28)
+\frac{\lvert S_{\sigma,i} \rvert}{\lvert S_{\mu,i} \rvert} = \frac{1 + e_{\mu,i}}{1 + e_{\sigma,i}} = \frac{NU_{i,\mathrm{true}}}{NU_{i,\mathrm{pred}}} \hspace{19em} (28)\ \text{📌}
 ```
 
 - NU 를 과대예측한 wafer ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$) 에서는 평균 두께 상대예측오차에 더 민감하다.
