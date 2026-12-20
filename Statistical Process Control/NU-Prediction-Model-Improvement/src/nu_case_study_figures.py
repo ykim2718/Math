@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Draw the figures of the NU case study (nu-prediction-model-improvement-case-study-ko.md) from the test dataset.
+
+Figures:
+    case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (13) of [1] (section 6.1)
+    case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
+                                 with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (section 6.4)
+
+The dataset and the Baseline constants are those of nu_case_study_analysis.py.
+"""
+__author__ = 'yRocket'
+__version__ = "0.1.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+
+import argparse
+import pathlib
+import sys
+
+import numpy as np
+from matplotlib import pyplot as plt
+
+from nu_case_study_analysis import load_dataset, representative_error
+from within_wafer_improvement_figure import content_bbox
+
+__all__ = ['relative_errors', 'curve_over_r_sigma', 'draw_d_vs_q', 'draw_d_vs_r_sigma']
+
+FIGSIZE: tuple = (8.0, 5.0)
+FONT_SIZE: float = 12.0   # points
+Q: float = 0.95
+Q_GRID: np.ndarray = np.linspace(0.0, 1.0, 201)
+R_GRID: np.ndarray = np.linspace(0.0, 1.0, 1001)
+BASELINE_COLOR, PROPOSED_COLOR, MEASURED_COLOR = 'gray', 'royalblue', 'darkorange'
+
+
+def relative_errors(data: dict = None, m: str = None) -> tuple:
+    """Return e_mu^(m), e_sigma^(m) of every wafer, Eqs. (16), (17) of [1]."""
+    (mu, sigma), (mu_hat, sigma_hat) = data['t'], data[m]
+    return mu_hat / mu - 1.0, sigma_hat / sigma - 1.0
+
+
+def curve_over_r_sigma(data: dict = None, q: float = None) -> np.ndarray:
+    """Return D^(p)(R_sigma) on R_GRID with e_mu^(p) = e_mu^(b) and e_sigma^(p) = (1 - R_sigma) e_sigma^(b)."""
+    e_mu, e_sigma = relative_errors(data, 'b')
+    nu = data['nu']
+    return np.array([np.percentile(nu * np.abs((1.0 - r) * e_sigma - e_mu) / (1.0 + e_mu), 100.0 * q) for r in R_GRID])
+
+
+def save(fig: plt.Figure = None, path: pathlib.Path = None) -> pathlib.Path:
+    """Save fig as SVG cropped to its drawn content."""
+    fig.savefig(path, bbox_inches=content_bbox(fig=fig, margin=FONT_SIZE / 72.0))
+    plt.close(fig)
+    return path
+
+
+def draw_d_vs_q(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
+    """Draw D^(b) and D^(p) over q and mark q = Q."""
+    d_b = np.array([representative_error(data, 'b', 'b', q) for q in Q_GRID])
+    d_p = np.array([representative_error(data, 'p', 'p', q) for q in Q_GRID])
+    b_q, p_q = representative_error(data, 'b', 'b', Q), representative_error(data, 'p', 'p', Q)
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    ax.plot(Q_GRID, d_b, color=BASELINE_COLOR, linestyle='--', linewidth=2, label=r'Baseline $D^{(b)}$')
+    ax.plot(Q_GRID, d_p, color=PROPOSED_COLOR, linewidth=2, label=r'Proposed $D^{(p)}$')
+    ax.plot([Q, Q], [b_q, p_q], 'o', color=MEASURED_COLOR, markersize=8,
+            label=f"q = {Q:.2f}: {b_q:.3f} → {p_q:.3f} %p ($R$ = {100 * (1 - p_q / b_q):.1f} %)")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, None)
+    ax.grid(alpha=0.3)
+    ax.set_title(f"Test dataset, {data['nu'].size} wafers", fontsize=FONT_SIZE)
+    ax.set_xlabel('$q$')
+    ax.set_ylabel(r'$D^{(m)} = Q_q\{E_i^{(m)}\}$ (%p)')
+    ax.legend(loc='upper left', fontsize=FONT_SIZE * 0.9)
+    fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
+    return save(fig, folder / 'case-study-d-vs-q.svg')
+
+
+def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
+    """Draw P95 D^(p)(R_sigma), the measured D^(b), D^(p), the equivalent R_sigma and R*_sigma."""
+    curve = curve_over_r_sigma(data, Q)
+    d_b, d_p = representative_error(data, 'b', 'b', Q), representative_error(data, 'p', 'p', Q)
+    k_opt = int(np.argmin(curve))
+    k_eq = int(np.argmin(np.abs(curve[:k_opt + 1] - d_p)))
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    ax.axhline(d_b, color=BASELINE_COLOR, linestyle='--', linewidth=1.5, label=f"Baseline $D^{{(b)}}$ = {d_b:.3f} %p")
+    ax.axhline(d_p, color=MEASURED_COLOR, linestyle=':', linewidth=2, label=f"Proposed measured $D^{{(p)}}$ = {d_p:.3f} %p")
+    ax.plot(R_GRID * 100, curve, color=PROPOSED_COLOR, linewidth=2, label=r'$D^{(p)}(R_\sigma)$ by (E1), (E3)')
+    ax.plot(R_GRID[k_eq] * 100, curve[k_eq], 'D', color=MEASURED_COLOR, markersize=8,
+            label=f"Equivalent $R_\\sigma$ = {R_GRID[k_eq] * 100:.1f} %")
+    ax.plot(R_GRID[k_opt] * 100, curve[k_opt], 'o', color=PROPOSED_COLOR, markersize=9,
+            label=f"$R^*_\\sigma$ = {R_GRID[k_opt] * 100:.1f} %, $D^{{(p)}}$ = {curve[k_opt]:.3f} %p (E11)")
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, d_b * 1.15)
+    ax.grid(alpha=0.3)
+    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.2f}", fontsize=FONT_SIZE)
+    ax.set_xlabel(r'Std. dev. relative prediction error reduction rate $R_\sigma$ (%)')
+    ax.set_ylabel(f"$D^{{(p)}}$ at P{Q * 100:.0f} (%p)")
+    ax.legend(loc='lower left', fontsize=FONT_SIZE * 0.85)
+    fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
+    print(f"D^(b) {d_b:.3f}, D^(p) {d_p:.3f}, D^(p)(100 %) {curve[-1]:.3f}, equivalent R_sigma {R_GRID[k_eq] * 100:.1f} %, "
+          f"R*_sigma {R_GRID[k_opt] * 100:.1f} % with D^(p) {curve[k_opt]:.3f}")
+    return save(fig, folder / 'case-study-d-vs-r-sigma.svg')
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description=f"{pathlib.Path(__file__).name} {__version__}\nDraw the figures of the NU case study.",
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('-v', '--version', action='version', version=__version__)
+    here = pathlib.Path(__file__).resolve().parent
+    parser.add_argument('--data', type=pathlib.Path, default=here.parent / 'data' / 'test_actual_and_predictions.csv',
+                        help='test dataset (default: ../data/test_actual_and_predictions.csv)')
+    parser.add_argument('--output-folder', type=pathlib.Path,
+                        default=here.parent / 'nu-prediction-model-improvement-case-study_fig',
+                        help='folder that receives the figures (default: ../nu-prediction-model-improvement-case-study_fig)')
+    return parser.parse_args()
+
+
+if __name__ == '__main__':
+    arguments = parse_args()
+    plt.rcParams.update({'font.size': FONT_SIZE, 'svg.hashsalt': 'nu-case-study'})
+    arguments.output_folder.mkdir(parents=True, exist_ok=True)
+    dataset = load_dataset(arguments.data)
+    for saved in (draw_d_vs_q(dataset, arguments.output_folder), draw_d_vs_r_sigma(dataset, arguments.output_folder)):
+        print(f"saved {saved}")
+    sys.exit(0)
