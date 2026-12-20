@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 136 | Created: 2026-12-17 | Updated: 2026-12-20 12:35 CST<br>
-총 999 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
+Version 137 | Created: 2026-12-17 | Updated: 2026-12-20 12:42 CST<br>
+총 1039 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -38,6 +38,9 @@ Version 136 | Created: 2026-12-17 | Updated: 2026-12-20 12:35 CST<br>
     - [F.1 Definition](#f1-definition)
     - [F.2 Relationship with the NU Arithmetic Mean](#f2-relationship-with-the-nu-arithmetic-mean)
     - [F.3 Application to Model Evaluation](#f3-application-to-model-evaluation)
+- [Appendix G. Theoretical Limitations](#appendix-g-theoretical-limitations)
+    - [G.1 Improvement Factor Decomposition](#g1-improvement-factor-decomposition)
+    - [G.2 Sensitivity](#g2-sensitivity)
 
 ## 1. Purpose
 
@@ -997,3 +1000,40 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 
 - 대표 NU 는 wafer 별 평균 두께의 평균과 표준편차의 평균 두 값만으로 NU 예측오차를 적는다.
 - 합산한 뒤 견주므로 식 (13) 의 $D^{(m)}$ 와 다른 지표이다 ([4.1](#41-comparison)).
+
+## Appendix G. Theoretical Limitations
+
+### G.1 Improvement Factor Decomposition
+
+[5.4](#54-improvement-factor-decomposition) 의 요인 분해가 갖는 이론적·수학적 한계는 아래이다.
+
+Table G1. Theoretical limitations of the improvement factor decomposition
+
+| No. | Limitation | Mathematical content |
+| :-: | :-- | :-- |
+| 1 | 경로 의존성 | $`I_\mu = D_{00} - D_{10}`$ 은 단계적 분해의 한 경로이며, 다른 경로의 $`D_{01} - D_{11}`$ 과 일반적으로 다르다. 두 값은 $`Q_q \circ F`$ 가 두 인수에 대해 가법 분리 가능할 때만 같다. |
+| 2 | 상호작용의 비식별성 | $`I_{\mathrm{interaction}}`$ 은 잔여항으로 정의되므로 식 (21) 은 정의상 항등식이며 반증할 수 없다. 상호작용을 두 요인에 나누는 규칙 (Shapley 는 반씩) 은 공리의 선택이며 유일하지 않다. |
+| 3 | $`F`$ 의 비가법성 | $`F_i(a, c) = NU_{i,\mathrm{true}} \lvert c - a \rvert / (1 + a)`$ 는 절대값 때문에 $`a`$ 와 $`c`$ 에 대해 가법 분리되지 않고, $`a`$ 는 분모에도 있다. 그러므로 wafer 수준에서도 상호작용이 0 이 아니다. |
+| 4 | 비평활성 | $`c = a`$ 에서 $`F_i`$ 는 미분할 수 없고, 부호가 바뀌는 wafer 에서는 한 요인을 개선해도 오차가 커질 수 있다. 그러므로 $`I_\mu \lt 0`$ 또는 $`I_\sigma \lt 0`$ 일 수 있다 ([6](#6-worked-example) 의 Case 10). |
+| 5 | $`Q_q`$ 의 비선형성 | 분위수는 합에 대해 가법적이지 않다: $`Q_q(X + Y) \ne Q_q(X) + Q_q(Y)`$. 조합마다 순서통계량을 정하는 wafer 가 바뀌므로, wafer 수준의 분해가 대표값 수준으로 옮겨지지 않는다. |
+| 6 | $`Q_q`$ 의 불연속적 민감도 | 순위가 바뀌는 점에서 $`D_{uv}`$ 는 입력에 대해 미분할 수 없으므로, 작은 오차 변화에도 $`I_\mu`$ 와 $`I_\sigma`$ 가 계단처럼 바뀔 수 있다. |
+| 7 | 반사실 조합의 정의역 | Case 10 과 01 의 $`(e_{\mu,i}^{(p)}, e_{\sigma,i}^{(b)})`$ 는 어떤 model 이 실제로 만든 점이 아니다. 두 상대예측오차가 서로 상관되면 이 점은 실현 가능한 집합 밖에 있을 수 있다. |
+| 8 | 매개화 의존성 | 상대오차 $`(e_\mu, e_\sigma)`$, 절대오차 $`(\hat{\mu} - \mu, \hat{\sigma} - \sigma)`$, 로그비 $`(\ln \hat{\mu}/\mu, \ln \hat{\sigma}/\sigma)`$ 처럼 같은 예측을 다르게 매개화하면 $`I_\mu`$ 와 $`I_\sigma`$ 가 달라질 수 있다. 상대오차를 고르는 이론적 근거는 없다. |
+| 9 | 2 요인 투영 | NU 는 $`\sigma`$ 와 $`\mu`$ 만의 함수이므로 공간 profile 의 정보는 $`\sigma`$ 하나로 줄어든다. 같은 $`\sigma`$ 를 갖는 서로 다른 profile 오차는 구별되지 않는다. |
+
+- 로그비로 매개화하면 $`\ln (NU_{i,\mathrm{pred}} / NU_{i,\mathrm{true}}) = \ln (1 + e_{\sigma,i}) - \ln (1 + e_{\mu,i})`$ 로 가법 분리되므로, 절대값을 씌우기 전 단계에서는 1–3 의 상호작용이 사라진다.
+
+### G.2 Sensitivity
+
+[5.5](#55-sensitivity) 의 민감도가 갖는 이론적·수학적 한계는 아래이다.
+
+Table G2. Theoretical limitations of the sensitivity
+
+| No. | Limitation | Mathematical content |
+| :-: | :-- | :-- |
+| 1 | 국소성 | 민감도는 1 차 편미분이므로 작은 변화에서만 $`\Delta E_i \approx S_{\mu,i}\, \Delta e_{\mu,i} + S_{\sigma,i}\, \Delta e_{\sigma,i}`$ 가 성립한다. $`E_i`$ 는 $`e_{\mu,i}`$ 에 대해 비선형이므로 ($`\partial^2 E_i / \partial e_{\mu,i}^2 \ne 0`$), 유한한 변화에서는 1 차 근사가 어긋난다. |
+| 2 | 꺾인 점 | $`e_{\sigma,i} = e_{\mu,i}`$ 에서 미분할 수 없고, 그 점을 지나면 $`\mathrm{sgn}`$ 이 바뀌어 두 민감도의 부호가 뒤집힌다. 꺾인 점을 넘는 변화에는 1 차 근사를 쓸 수 없다. |
+| 3 | 독립 변화 가정 | 편미분은 다른 상대예측오차를 고정한다. 실제 model 에서 두 상대예측오차가 함께 변하면 한 민감도만으로 $`E_i`$ 의 변화를 예측할 수 없다. |
+| 4 | 매개화 의존성 | 민감도는 상대예측오차 한 단위당 변화이다. 예를 들어 $`\partial E_i / \partial \hat{\mu}_i = S_{\mu,i} / \mu_i`$ 이므로, 변수의 척도를 바꾸면 크기와 식 (28) 의 비가 달라진다. 식 (28) 의 비는 두 요인의 개선 난이도를 비교하지 않는다. |
+| 5 | Wafer 수준 한정 | 민감도는 $`E_i`$ 에 대한 값이다. $`D^{(m)} = Q_q`$ 의 민감도는 순위가 고정된 구간에서 분위수를 정하는 wafer (보간 시 두 wafer) 의 민감도의 가중합이고, 순위가 바뀌는 점에서는 정의되지 않는다. |
+| 6 | 평가점 의존성 | 민감도는 model $`m`$ 의 현재 오차 점에서 계산하므로, 다른 model 이나 개선 후의 점에서는 값과 부호가 달라질 수 있다. |

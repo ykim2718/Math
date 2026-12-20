@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 34 | Created: 2026-12-19 | Updated: 2026-12-20 12:35 CST<br>
-999 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
+Version 35 | Created: 2026-12-19 | Updated: 2026-12-20 12:42 CST<br>
+1039 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -38,6 +38,9 @@ Version 34 | Created: 2026-12-19 | Updated: 2026-12-20 12:35 CST<br>
     - [F.1 Definition](#f1-definition)
     - [F.2 Relationship with the NU Arithmetic Mean](#f2-relationship-with-the-nu-arithmetic-mean)
     - [F.3 Application to Model Evaluation](#f3-application-to-model-evaluation)
+- [Appendix G. Theoretical Limitations](#appendix-g-theoretical-limitations)
+    - [G.1 Improvement Factor Decomposition](#g1-improvement-factor-decomposition)
+    - [G.2 Sensitivity](#g2-sensitivity)
 
 ## 1. Purpose
 
@@ -997,3 +1000,40 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 
 - The representative NU writes the NU prediction error with only two values, the mean of the wafer mean thicknesses and the mean of the wafer standard deviations.
 - It compares after summing, so it is a different metric from $D^{(m)}$ of Eq. (13) ([4.1](#41-comparison)).
+
+## Appendix G. Theoretical Limitations
+
+### G.1 Improvement Factor Decomposition
+
+The theoretical and mathematical limitations of the factor decomposition of [5.4](#54-improvement-factor-decomposition) are below.
+
+Table G1. Theoretical limitations of the improvement factor decomposition
+
+| No. | Limitation | Mathematical content |
+| :-: | :-- | :-- |
+| 1 | Path dependence | $`I_\mu = D_{00} - D_{10}`$ is one path of a sequential decomposition and generally differs from $`D_{01} - D_{11}`$ of the other path. The two are equal only when $`Q_q \circ F`$ is additively separable in its two arguments. |
+| 2 | Non-identifiability of the interaction | $`I_{\mathrm{interaction}}`$ is defined as a residual, so Eq. (21) is an identity by definition and cannot be falsified. The rule that splits the interaction between the two factors (half each for Shapley) is a choice of axioms and is not unique. |
+| 3 | Non-additivity of $`F`$ | $`F_i(a, c) = NU_{i,\mathrm{true}} \lvert c - a \rvert / (1 + a)`$ is not additively separable in $`a`$ and $`c`$ because of the absolute value, and $`a`$ also appears in the denominator. So the interaction is not 0 even at the wafer level. |
+| 4 | Non-smoothness | $`F_i`$ is not differentiable at $`c = a`$, and on a wafer where the sign flips, improving one factor can increase the error. So $`I_\mu \lt 0`$ or $`I_\sigma \lt 0`$ is possible (Case 10 of [6](#6-worked-example)). |
+| 5 | Nonlinearity of $`Q_q`$ | A quantile is not additive over sums: $`Q_q(X + Y) \ne Q_q(X) + Q_q(Y)`$. The wafer that sets the order statistic changes with the case, so a wafer-level decomposition does not carry over to the representative value. |
+| 6 | Discontinuous sensitivity of $`Q_q`$ | Where the ranks change, $`D_{uv}`$ is not differentiable in its inputs, so $`I_\mu`$ and $`I_\sigma`$ can jump with a small change of the errors. |
+| 7 | Domain of the counterfactual cases | $`(e_{\mu,i}^{(p)}, e_{\sigma,i}^{(b)})`$ of Case 10 and 01 is not a point that any model actually produced. If the two relative prediction errors are correlated, the point can lie outside the feasible set. |
+| 8 | Dependence on the parametrization | Parametrizing the same predictions differently, as relative errors $`(e_\mu, e_\sigma)`$, absolute errors $`(\hat{\mu} - \mu, \hat{\sigma} - \sigma)`$ or log ratios $`(\ln \hat{\mu}/\mu, \ln \hat{\sigma}/\sigma)`$, can change $`I_\mu`$ and $`I_\sigma`$. There is no theoretical basis for choosing the relative errors. |
+| 9 | Two-factor projection | NU is a function of $`\sigma`$ and $`\mu`$ only, so the information of the spatial profile is reduced to the single value $`\sigma`$. Different profile errors with the same $`\sigma`$ are not distinguished. |
+
+- With log ratios, $`\ln (NU_{i,\mathrm{pred}} / NU_{i,\mathrm{true}}) = \ln (1 + e_{\sigma,i}) - \ln (1 + e_{\mu,i})`$ is additively separable, so the interaction of items 1–3 vanishes before the absolute value is taken.
+
+### G.2 Sensitivity
+
+The theoretical and mathematical limitations of the sensitivity of [5.5](#55-sensitivity) are below.
+
+Table G2. Theoretical limitations of the sensitivity
+
+| No. | Limitation | Mathematical content |
+| :-: | :-- | :-- |
+| 1 | Locality | The sensitivity is a first-order partial derivative, so $`\Delta E_i \approx S_{\mu,i}\, \Delta e_{\mu,i} + S_{\sigma,i}\, \Delta e_{\sigma,i}`$ holds only for small changes. $`E_i`$ is nonlinear in $`e_{\mu,i}`$ ($`\partial^2 E_i / \partial e_{\mu,i}^2 \ne 0`$), so the first-order approximation fails for finite changes. |
+| 2 | Kink | At $`e_{\sigma,i} = e_{\mu,i}`$ it is not differentiable, and past that point $`\mathrm{sgn}`$ flips and both sensitivities change sign. The first-order approximation cannot be used for a change across the kink. |
+| 3 | Independent-change assumption | A partial derivative fixes the other relative prediction error. When both change together in an actual model, one sensitivity alone cannot predict the change of $`E_i`$. |
+| 4 | Dependence on the parametrization | The sensitivity is a change per unit relative prediction error. For example $`\partial E_i / \partial \hat{\mu}_i = S_{\mu,i} / \mu_i`$, so rescaling the variables changes the magnitudes and the ratio of Eq. (28). The ratio of Eq. (28) does not compare how hard each factor is to improve. |
+| 5 | Wafer level only | The sensitivity is for $`E_i`$. The sensitivity of $`D^{(m)} = Q_q`$ is, on an interval where the ranks are fixed, a weighted sum of the sensitivities of the wafer (two wafers when interpolating) that sets the quantile, and it is undefined where the ranks change. |
+| 6 | Dependence on the evaluation point | The sensitivity is computed at the current error point of model $`m`$, so at the point of another model or after an improvement its value and sign can differ. |
