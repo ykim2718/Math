@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 56 | Created: 2026-12-19 | Updated: 2026-12-20 21:20 CST
+Version 57 | Created: 2026-12-19 | Updated: 2026-12-20 21:30 CST
 
 ## 1. Purpose
 
@@ -54,7 +54,7 @@ Table 1. Symbols
 | $D_\mu^{(m)}$, $D_\sigma^{(m)}$ | [[1]](#references) 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU 오차 | %p |
 | $\phi_\mu^{(m)}$, $\phi_\sigma^{(m)}$ | [[1]](#references) 식 [(C3)](nu-prediction-model-improvement-ko.md#eq-c3), [(C4)](nu-prediction-model-improvement-ko.md#eq-c4) 의 모델 $m$ 의 $D^{(m)}$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
 | $R_\sigma$ | [[1]](#references) 식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2) 의 표준편차 상대오차 감소율 | % |
-| $R^*_\sigma$ | [[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $D^{(p)}$ 최소화 $R_\sigma$ | % |
+| $R^{\ast}_\sigma$ | [[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $D^{(p)}$ 최소화 $R_\sigma$ | % |
 | $\beta_0$, $\beta_1$, $\varepsilon$ | $e^{(p)}_\sigma$ 를 $e^{(b)}_\sigma$ 로 회귀한 절편, 기울기, 잔차 | - |
 | $a$, $b$ | $\sigma$ 선형 재보정의 절편, 기울기 | 두께, - |
 | $\tilde\sigma_i$, $\widetilde{NU}_i$ | 재보정한 예측 두께 표준편차, 예측 NU | 두께, % |
@@ -149,7 +149,7 @@ Table 7. Fig E2 values at P95
 | :-- | :-- |
 | $D^{(b)}$ | 2.615 %p |
 | $D^{(p)}(R_\sigma = 100\,\%)$ | 0.296 %p |
-| $R^*_\sigma$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) | 89.7 %, $D^{(p)}$ = 0.142 %p |
+| $R^{\ast}_\sigma$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) | 89.7 %, $D^{(p)}$ = 0.142 %p |
 | 실측 Proposed 의 등가 $R_\sigma$ | 32.9 % ($D^{(p)}$ = 1.754) |
 | 실측 $\sigma$ 개선율 (P95, 상대) | 16.6 % |
 
@@ -157,7 +157,7 @@ Table 7. Fig E2 values at P95
 
 ![P95 D^(p) vs R_sigma](nu-prediction-model-improvement-case-study_fig/case-study-d-vs-r-sigma.svg)
 
-Fig 2. P95 $D^{(p)}(R_\sigma)$. Baseline 실측 오차에 [[1]](#references) 식 [(E1)](nu-prediction-model-improvement-ko.md#eq-e1), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 를 적용한 곡선, 실측 $D^{(p)}$ 의 등가 $R_\sigma$ (◆), 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $R^*_\sigma$ (●).
+Fig 2. P95 $D^{(p)}(R_\sigma)$. Baseline 실측 오차에 [[1]](#references) 식 [(E1)](nu-prediction-model-improvement-ko.md#eq-e1), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 를 적용한 곡선, 실측 $D^{(p)}$ 의 등가 $R_\sigma$ (◆), 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $R^{\ast}_\sigma$ (●).
 
 ### 6.5 Impact When the Proportional Assumption of Eq. [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) Fails
 
@@ -178,7 +178,7 @@ Table 9. Impact of the failed proportional assumption
 | $R_\sigma$ 의 비유일성 | 웨이퍼별 비 $e^{(p)}_{\sigma,i}/e^{(b)}_{\sigma,i}$ 가 일정하지 않고 부호도 바뀌어, 단일 $R_\sigma$ 로 Proposed 를 표현할 수 없다. |
 | Fig E2 곡선의 의미 축소 | $D^{(p)}(R_\sigma)$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
 | 등가 $R_\sigma$ ≠ 실측 개선율 | 곡선에서 $D^{(p)}$ = 1.754 를 주는 $R_\sigma$ = 32.9 % 이나, 실측 $\sigma$ 개선율은 P95 16.6 % (상대), 41.7 % (절대) 로 서로 다르다. |
-| $R^*_\sigma$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 해석 불가 | 89.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
+| $R^{\ast}_\sigma$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 해석 불가 | 89.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
 | variance 환산 무효 | $1-(1-R_\sigma)^2$ 환산은 비례 가정에 의존하므로 사용 불가. 실측 variance 오차로 직접 계산해야 한다 (6.3). |
 | 편향 성분 누락 | 부호 반전된 편향 (+9.64 %) 이 꼬리 악화의 주원인인데, 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 는 편향을 표현하지 못한다. |
 | 대안 | 실측 $e_\sigma$ 의 percentile 비로 직접 평가 (6.3), Shapley 분해 (9), 또는 일반화 모형 $e^{(p)}_\sigma = \beta_0 + \beta_1 e^{(b)}_\sigma + \varepsilon$ 로 편향·축소·잔차를 분리. |
@@ -390,7 +390,7 @@ Table B1. Why the $\sigma$ contribution equals the variance contribution
 
 ## Appendix C. Baseline-Independent NU Target of the Proposed Model
 
-이 부록의 결과는 [Fig 2](#fig-2) 의 $R^*_\sigma$ (89.7 %) 보다 작은 $R_\sigma$, 즉 $\sigma$ 오차를 줄일수록 $D^{(p)}$ 가 줄어드는 영역의 결과이다 (목표 $T$ = 1.0–0.3 %p 에 필요한 $r_\sigma$ 43.6–84.1 %, Table C2). $R^*_\sigma$ 와의 차이는 [C.4](#c4-comparison-with-the-optimal-reduction-rate) 에 있다.
+이 부록의 결과는 [Fig 2](#fig-2) 의 $R^{\ast}_\sigma$ (89.7 %) 보다 작은 $R_\sigma$, 즉 $\sigma$ 오차를 줄일수록 $D^{(p)}$ 가 줄어드는 영역의 결과이다 (목표 $T$ = 1.0–0.3 %p 에 필요한 $r_\sigma$ 43.6–84.1 %, Table C2). $R^{\ast}_\sigma$ 와의 차이는 [C.4](#c4-comparison-with-the-optimal-reduction-rate) 에 있다.
 
 [[1]](#references) 의 $R_\sigma$ 는 Baseline 의 $e_\sigma^{(b)}$ 를 기준으로 한 감소율이다 (식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)). Baseline 없이 Proposed 의 NU 목표 $T$ (%p) 를 정하려면 기준을 Proposed 자신의 오차 (C.1) 나 절대 오차 상한 (C.2) 으로 둔다. 수치는 $q$ = 0.95 이다.
 
@@ -461,13 +461,13 @@ Table C4. Current and target levels of the Proposed model (P95)
 
 ### C.4 Comparison with the Optimal Reduction Rate
 
-Table C5. $R^*_\sigma$ of [[1]](#references) and $r_\sigma$ of C.1
+Table C5. $R^{\ast}_\sigma$ of [[1]](#references) and $r_\sigma$ of C.1
 
-| 항목 | $R^*_\sigma$ ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11), 6.4절) | $r_\sigma$ (C.1) |
+| 항목 | $R^{\ast}_\sigma$ ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11), 6.4절) | $r_\sigma$ (C.1) |
 | :-- | :-- | :-- |
 | 기준 | Baseline 오차: $e_\sigma \to (1-R_\sigma)e_\sigma^{(b)}$, $e_\mu = e_\mu^{(b)}$ | Proposed 자신의 오차: $e_\sigma \to (1-r_\sigma)e_\sigma^{(p)}$, $e_\mu = e_\mu^{(p)}$ |
 | 목적 | $D^{(p)}$ 를 최소로 하는 감소율을 찾음 | 목표 $T$ 에 도달하는 최소 감소율을 찾음 |
 | 곡선 모양 | 89.7 % 에서 최소이고, 그 뒤 다시 커짐 (0.142 → 0.296 %p) | 거의 단조 감소. 최소는 $r_\sigma$ ≈ 99.7 % (0.042 %p) 로 100 % (0.043 %p) 와 같은 수준 |
 | 내부에 최소가 생기는 이유 | Baseline 의 $e_\mu^{(b)}$ 가 커서, $e_\sigma$ 가 $e_\mu$ 를 일부 상쇄할 때 $\lvert e_\sigma - e_\mu\rvert$ 가 가장 작아짐 | $\lvert e_\mu^{(p)}\rvert$ 가 작아 (최대 2.07 %) 상쇄 효과가 거의 없음 |
 
-- $R^*_\sigma$ 를 넘어서 오차를 더 줄이면 $D^{(p)}$ 가 오히려 커지는 현상은 Baseline 의 $\mu$ 오차와 상쇄되는 데서 생긴다. 실제로 $\sigma$ 예측이 좋아지면 대표 NU 오차는 Proposed 기준 곡선 (Table C1) 처럼 계속 줄어든다 ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 아래).
+- $R^{\ast}_\sigma$ 를 넘어서 오차를 더 줄이면 $D^{(p)}$ 가 오히려 커지는 현상은 Baseline 의 $\mu$ 오차와 상쇄되는 데서 생긴다. 실제로 $\sigma$ 예측이 좋아지면 대표 NU 오차는 Proposed 기준 곡선 (Table C1) 처럼 계속 줄어든다 ([[1]](#references) 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 아래).
