@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 55 | Created: 2026-12-19 | Updated: 2026-12-20 21:00 CST
+Version 56 | Created: 2026-12-19 | Updated: 2026-12-20 21:20 CST
 
 ## 1. Purpose
 
@@ -453,7 +453,7 @@ Table C4. Current and target levels of the Proposed model (P95)
 
 | 항목 | 현재 | $T$ = 1.0 %p | $T$ = 0.5 %p | $T$ = 0.3 %p |
 | :-- | :--: | :--: | :--: | :--: |
-| $D^{(p)}$ (%p) | 1.754 | 1.0 | 0.5 | 0.3 |
+| $D^{(p)}$ | 1.754 %p | 1.0 %p | 0.5 %p | 0.3 %p |
 | $r_\sigma$ (C.1, Table C2) | 0 % | 43.6 % | 72.6 % | 84.1 % |
 | $\lvert e_\sigma^{(p)}\rvert$ 상한 $\varepsilon_\sigma$ (C.2, Table C3) | 최대 70.2 % (P95 51.7 %) | 20.4 % | 9.2 % | 4.7 % |
 | $\lvert e_{\sigma^2}^{(p)}\rvert$ 상한 $\varepsilon_{\sigma^2}$ (C.2, Table C3) | 최대 189.7 % | 36.6 % | 17.5 % | 9.1 % |
