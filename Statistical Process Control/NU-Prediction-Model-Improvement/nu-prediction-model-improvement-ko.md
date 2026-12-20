@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 112 | Created: 2026-12-17 | Updated: 2026-12-20 10:30 CST
+Version 113 | Created: 2026-12-17 | Updated: 2026-12-20 10:50 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -22,21 +22,21 @@ Version 112 | Created: 2026-12-17 | Updated: 2026-12-20 10:30 CST
     - [B.1 NU Prediction Error in the Relative Errors](#b1-nu-prediction-error-in-the-relative-errors)
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Sensitivity](#b3-sensitivity)
-- [Appendix C. Model Improvement Optimization](#appendix-c-model-improvement-optimization)
-    - [C.1 Objective Function](#c1-objective-function)
-    - [C.2 Constraints](#c2-constraints)
-    - [C.3 Constrained Optimization](#c3-constrained-optimization)
-- [Appendix D. Within-Wafer Improvement and NU Improvement](#appendix-d-within-wafer-improvement-and-nu-improvement)
-    - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
-    - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
-    - [D.3 Wafer-Level and Representative NU Prediction Error](#d3-wafer-level-and-representative-nu-prediction-error)
-    - [D.4 Common Error Ratio](#d4-common-error-ratio)
-    - [D.5 Wafer-Dependent Error Ratio](#d5-wafer-dependent-error-ratio)
-- [Appendix E. Representative NU of Multiple Wafers](#appendix-e-representative-nu-of-multiple-wafers)
-    - [E.1 Definition](#e1-definition)
-    - [E.2 Relationship with the NU Arithmetic Mean](#e2-relationship-with-the-nu-arithmetic-mean)
-    - [E.3 Application to Model Evaluation](#e3-application-to-model-evaluation)
-- [Appendix F. Shapley Contributions of the Improvement Factors](#appendix-f-shapley-contributions-of-the-improvement-factors)
+- [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
+- [Appendix D. Model Improvement Optimization](#appendix-d-model-improvement-optimization)
+    - [D.1 Objective Function](#d1-objective-function)
+    - [D.2 Constraints](#d2-constraints)
+    - [D.3 Constrained Optimization](#d3-constrained-optimization)
+- [Appendix E. Within-Wafer Improvement and NU Improvement](#appendix-e-within-wafer-improvement-and-nu-improvement)
+    - [E.1 Notation and Assumptions](#e1-notation-and-assumptions)
+    - [E.2 Standard Deviation Prediction Error Reduction](#e2-standard-deviation-prediction-error-reduction)
+    - [E.3 Wafer-Level and Representative NU Prediction Error](#e3-wafer-level-and-representative-nu-prediction-error)
+    - [E.4 Common Error Ratio](#e4-common-error-ratio)
+    - [E.5 Wafer-Dependent Error Ratio](#e5-wafer-dependent-error-ratio)
+- [Appendix F. Representative NU of Multiple Wafers](#appendix-f-representative-nu-of-multiple-wafers)
+    - [F.1 Definition](#f1-definition)
+    - [F.2 Relationship with the NU Arithmetic Mean](#f2-relationship-with-the-nu-arithmetic-mean)
+    - [F.3 Application to Model Evaluation](#f3-application-to-model-evaluation)
 
 ## 1. Purpose
 
@@ -151,7 +151,7 @@ Table 2. Representative metrics over multiple wafers
 
 - $D_{\mathrm{NU}}$ 만 같은 wafer 의 실측 NU 와 예측 NU 를 견준 뒤 요약하므로, 한 wafer 의 과대예측과 다른 wafer 의 과소예측이 서로 상쇄되지 않는다.
 - $Q_q\lbrace NU_i\rbrace$ 는 두 분위수가 서로 다른 wafer 에서 나올 수 있어, 모든 wafer 의 NU 를 틀리게 예측해도 오차가 0 이 될 수 있다.
-- $NU_{\mathrm{rep}}$ 는 평균 두께로 가중한 NU 평균이며, wafer 별 NU 만으로는 구할 수 없고 평균 두께가 함께 필요하다. 정의는 [Appendix E](#appendix-e-representative-nu-of-multiple-wafers) 에 있다.
+- $NU_{\mathrm{rep}}$ 는 평균 두께로 가중한 NU 평균이며, wafer 별 NU 만으로는 구할 수 없고 평균 두께가 함께 필요하다. 정의는 [Appendix F](#appendix-f-representative-nu-of-multiple-wafers) 에 있다.
 - 그러므로 이 문서는 $D_{\mathrm{NU}}$ 로 model 개선을 판정한다.
 
 ## 5. Principle
@@ -261,7 +261,7 @@ Table 3. Model performance
 | 동일              | $= 0$                    | $= 0$             |
 | 악화              | $\gt 0$                  | $\lt 0$           |
 
-- $R$ 는 $q$ 에 따라 달라진다. Proposed Model 의 wafer 별 오차가 Baseline Model 의 오차에 모든 wafer 에서 같은 수를 곱한 값이면 $q$ 와 무관하다 ([Appendix D.4](#d4-common-error-ratio)).
+- $R$ 는 $q$ 에 따라 달라진다. Proposed Model 의 wafer 별 오차가 Baseline Model 의 오차에 모든 wafer 에서 같은 수를 곱한 값이면 $q$ 와 무관하다 ([Appendix F.4](#e4-common-error-ratio)).
 - $D^{(b)} = 0$ 이면 $R$ 를 구할 수 없으므로 $\Delta D$ 만 쓴다.
 
 ### 5.4 Improvement Factor Decomposition
@@ -332,7 +332,7 @@ Case 00 과 Case 11 은 각각 Baseline Model 과 Proposed Model 그 자체이�
 I_{\mathrm{combined}} = -\Delta D \hspace{19em} (22)
 ```
 
-Shapley 분해로 $\Delta D$ 를 두 요인의 기여로 나누는 식은 [Appendix F](#appendix-f-shapley-contributions-of-the-improvement-factors) 에 있다.
+Shapley 분해로 $\Delta D$ 를 두 요인의 기여로 나누는 식은 [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors) 에 있다.
 
 #### Interpretation
 
@@ -351,7 +351,7 @@ Table 6. Interaction effect
 e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspace{19em} (23)
 ```
 
-- 식 (23) 의 상쇄는 평균 두께와 표준편차를 모두 틀리게 예측해도 일어나므로, $D_{\mathrm{NU}}$ 가 작다고 두 성분의 예측이 정확한 것은 아니다. 두 성분의 예측 손실은 [Appendix C](#appendix-c-model-improvement-optimization) 의 제약으로 따로 확인한다.
+- 식 (23) 의 상쇄는 평균 두께와 표준편차를 모두 틀리게 예측해도 일어나므로, $D_{\mathrm{NU}}$ 가 작다고 두 성분의 예측이 정확한 것은 아니다. 두 성분의 예측 손실은 [Appendix D](#appendix-d-model-improvement-optimization) 의 제약으로 따로 확인한다.
 
 ### 5.5 Sensitivity
 
@@ -451,8 +451,8 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 ## 7. Application
 
 - 두 model 의 예측을 같은 sample wafer 의 같은 측정 위치에서 얻을 수 있을 때 쓴다 ([3.2](#32-assumptions)).
-- Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하인 후보 가운데 $D^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix C](#appendix-c-model-improvement-optimization) 에 있다.
-- Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다르다. 계산은 [Appendix D](#appendix-d-within-wafer-improvement-and-nu-improvement) 에 있다.
+- Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하인 후보 가운데 $D^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix D](#appendix-d-model-improvement-optimization) 에 있다.
+- Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다르다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement) 에 있다.
 - 요인 조합의 효과는 가상 조합으로 구하므로, 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D_{\mathrm{NU}}$ 를 확인한다.
 
 ## References
@@ -530,29 +530,55 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 식 (B4) 와 식 (B5) 에 $NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})$ 를 곱하면 식 (26) 과 식 (27) 이다.
 
-## Appendix C. Model Improvement Optimization
+## Appendix C. Shapley Contributions of the Improvement Factors
 
-### C.1 Objective Function
+꼭지 5.4 의 개선 효과를 Shapley 분해 [[2](#ref-2)] 로 $\Delta D$ 의 평균 두께 예측 기여 $\phi_\mu$ 와 표준편차 예측 기여 $\phi_\sigma$ 로 나눈다. 두 기여를 식 (20) 의 $D_{uv}$ 로 쓰고, Table 5 의 $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$, $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ 을 대입하면 아래이다.
+
+```math
+\phi_\mu := \frac{1}{2}\left[ (D_{10} - D_{00}) + (D_{11} - D_{01}) \right] = -\left( I_\mu + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (C1)
+```
+
+```math
+\phi_\sigma := \frac{1}{2}\left[ (D_{01} - D_{00}) + (D_{11} - D_{10}) \right] = -\left( I_\sigma + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (C2)
+```
+
+- Shapley 분해는 교호 효과 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나눈다 [[2](#ref-2)].
+
+식 (C1) 과 식 (C2) 를 더하고 식 (21), (22) 를 쓰면 아래이다.
+
+```math
+\phi_\mu + \phi_\sigma = D_{11} - D_{00} = -I_{\mathrm{combined}} = \Delta D \hspace{19em} (C3)
+```
+
+식 (14), (15) 에서 $R = -\Delta D / D^{(b)}$ 이므로, $D^{(b)} \gt 0$ 일 때 $R$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
+
+```math
+R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (C4)
+```
+
+## Appendix D. Model Improvement Optimization
+
+### D.1 Objective Function
 
 Baseline Model 이 고정되어 있으므로 $D^{(b)}$ 는 상수이고, 식 (14) 의 $\Delta D$ 를 최소화하는 것과 $D^{(p)}$ 를 최소화하는 것은 같다.
 
 ```math
-\min \Delta D \iff \min D^{(p)} \hspace{19em} (C1)
+\min \Delta D \iff \min D^{(p)} \hspace{19em} (D1)
 ```
 
-### C.2 Constraints
+### D.2 Constraints
 
 식 (23) 의 상쇄 때문에, 두 두께 성분을 더 틀리게 예측하는 model 도 $D^{(p)}$ 가 작을 수 있다. 그런 model 을 고르지 않도록 두 성분의 예측 손실을 따로 정의한다.
 
 ```math
-L_{\mathrm{between}}^{(m)} := \frac{1}{M} \sum_{i=1}^{M} \left( \hat{\mu}_i^{(m)} - \mu_i \right)^2 \hspace{19em} (C2)
+L_{\mathrm{between}}^{(m)} := \frac{1}{M} \sum_{i=1}^{M} \left( \hat{\mu}_i^{(m)} - \mu_i \right)^2 \hspace{19em} (D2)
 ```
 
 ```math
-L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \hat{s}_{ij}^{(m)} - s_{ij} \right)^2 \hspace{19em} (C3)
+L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \hat{s}_{ij}^{(m)} - s_{ij} \right)^2 \hspace{19em} (D3)
 ```
 
-### C.3 Constrained Optimization
+### D.3 Constrained Optimization
 
 ```math
 \begin{array}{ll}
@@ -560,24 +586,24 @@ L_{\mathrm{within}}^{(m)} := \frac{1}{MN} \sum_{i=1}^{M} \sum_{j=1}^{N} \left( \
 \mathrm{subject\ to} & L_{\mathrm{between}}^{(p)} \le L_{\mathrm{between}}^{(b)} \\
 & L_{\mathrm{within}}^{(p)} \le L_{\mathrm{within}}^{(b)}
 \end{array}
-\hspace{19em} (C4)
+\hspace{19em} (D4)
 ```
 
 최소화 대상은 Proposed Model 후보의 집합이다. 후보마다 아래를 차례로 한다.
 
-1. 식 (C2) 와 식 (C3) 으로 $L_{\mathrm{between}}^{(p)}$ 와 $L_{\mathrm{within}}^{(p)}$ 를 구한다.
+1. 식 (D2) 와 식 (D3) 으로 $L_{\mathrm{between}}^{(p)}$ 와 $L_{\mathrm{within}}^{(p)}$ 를 구한다.
 2. 두 값 가운데 하나라도 Baseline Model 의 값보다 크면 후보에서 뺀다.
 3. 남은 후보마다 식 (13) 으로 $D^{(p)}$ 를 구하고, 가장 작은 후보를 고른다.
 
 남은 후보가 없으면 두 성분을 모두 악화시키지 않고 $D_{\mathrm{NU}}$ 를 줄인 후보가 없다는 뜻이므로, Baseline Model 을 유지한다.
 
-## Appendix D. Within-Wafer Improvement and NU Improvement
+## Appendix E. Within-Wafer Improvement and NU Improvement
 
 Within-Wafer 예측 성능만 개선될 때, 표준편차 상대예측오차의 감소율과 대표 NU 예측오차 $D_{\mathrm{NU}} = Q_q$ 의 개선 사이의 관계를 정한다.
 
-### D.1 Notation and Assumptions
+### E.1 Notation and Assumptions
 
-Table D1. Symbols of Appendix D
+Table E1. Symbols of Appendix E
 
 | Symbol                | Meaning                                                 |
 | :-------------------: | :-----------------------------------------------------: |
@@ -595,200 +621,174 @@ Table D1. Symbols of Appendix D
 - Within-Wafer 예측 성능만 개선되므로 평균 두께 상대예측오차는 두 model 에서 같다.
 
 ```math
-e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (D1)
+e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (E1)
 ```
 
-- 모든 wafer 에 같은 $R_\sigma$ 를 쓴다. Wafer 마다 감소율이 다르면 식 (D5) 에 wafer 별 감소율을 넣어 $Q_q$ 를 구한다.
+- 모든 wafer 에 같은 $R_\sigma$ 를 쓴다. Wafer 마다 감소율이 다르면 식 (E5) 에 wafer 별 감소율을 넣어 $Q_q$ 를 구한다.
 - 표준편차 상대예측오차의 부호는 바뀌지 않는다 ($0 \le R_\sigma \le 1$).
 - $e_{\sigma,i}^{(b)} \ne 0$ 이고 $D^{(b)} \gt 0$ 이다.
 - 표준편차의 예측 개선이 Within-Wafer 공간 변동 성분 전체의 예측 개선을 보장하지는 않는다.
 
-### D.2 Standard Deviation Prediction Error Reduction
+### E.2 Standard Deviation Prediction Error Reduction
 
 ```math
-R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b)} \right|} \hspace{19em} (D2)
+R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b)} \right|} \hspace{19em} (E2)
 ```
 
-부호가 바뀌지 않으므로 식 (D2) 를 Proposed 상대예측오차에 대해 풀면 아래이다.
+부호가 바뀌지 않으므로 식 (E2) 를 Proposed 상대예측오차에 대해 풀면 아래이다.
 
 ```math
-e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \hspace{19em} (D3)
+e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \hspace{19em} (E3)
 ```
 
-$R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이고, 식 (D1) 에 의해 평균 두께 상대예측오차도 같으므로 Proposed Model 은 Baseline Model 과 같아진다.
+$R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이고, 식 (E1) 에 의해 평균 두께 상대예측오차도 같으므로 Proposed Model 은 Baseline Model 과 같아진다.
 
-### D.3 Wafer-Level and Representative NU Prediction Error
+### E.3 Wafer-Level and Representative NU Prediction Error
 
-식 (18) 에 식 (D1) 과 식 (D3) 을 넣으면 wafer $i$ 의 NU 절대예측오차는 아래이다.
-
-```math
-E_i^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
-```
+식 (18) 에 식 (E1) 과 식 (E3) 을 넣으면 wafer $i$ 의 NU 절대예측오차는 아래이다.
 
 ```math
-E_i^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D5)
-```
-
-식 (D5) 에 $R_\sigma = 0$ 을 넣으면 식 (D4) 와 같다. 식 (13) 으로 요약하면 아래이다.
-
-```math
-D^{(b)} = Q_q \left( {\lbrace E_i^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D6)
+E_i^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (E4)
 ```
 
 ```math
-D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D7)
+E_i^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (E5)
 ```
 
-$\Delta D$ 와 $R$ 는 식 (14) 와 식 (15) 이며, $D^{(p)}$ 가 식 (D5) 를 통해 $R_\sigma$ 에 따라 변한다.
-
-### D.4 Common Error Ratio
-
-모든 wafer 에서 $k_i = k$ ($k \ne 1$) 이면 $e_{\mu,i} = k\, e_{\sigma,i}^{(b)}$ 이다. 이것을 식 (D4) 와 식 (D5) 에 넣고 두 식을 나누면, 공통인 $NU_{i,\mathrm{true}}\, \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})$ 가 약분된다.
+식 (E5) 에 $R_\sigma = 0$ 을 넣으면 식 (E4) 와 같다. 식 (13) 으로 요약하면 아래이다.
 
 ```math
-E_i^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_i^{(b)} \hspace{19em} (D8)
+D^{(b)} = Q_q \left( {\lbrace E_i^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (E6)
+```
+
+```math
+D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (E7)
+```
+
+$\Delta D$ 와 $R$ 는 식 (14) 와 식 (15) 이며, $D^{(p)}$ 가 식 (E5) 를 통해 $R_\sigma$ 에 따라 변한다.
+
+### E.4 Common Error Ratio
+
+모든 wafer 에서 $k_i = k$ ($k \ne 1$) 이면 $e_{\mu,i} = k\, e_{\sigma,i}^{(b)}$ 이다. 이것을 식 (E4) 와 식 (E5) 에 넣고 두 식을 나누면, 공통인 $NU_{i,\mathrm{true}}\, \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})$ 가 약분된다.
+
+```math
+E_i^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_i^{(b)} \hspace{19em} (E8)
 ```
 
 모든 wafer 의 오차에 같은 수를 곱하므로, $Q_q$ 의 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 에 의해 아래이다.
 
 ```math
-D^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, D^{(b)} \hspace{19em} (D9)
+D^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, D^{(b)} \hspace{19em} (E9)
 ```
 
 ```math
-R = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19em} (D10)
+R = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19em} (E10)
 ```
 
-식 (D10) 에 $q$ 가 없으므로 $R$ 는 $q$ 와 무관하다. 식 (D9) 의 분자는 $R_\sigma = 1 - k$ 에서 0 이 되므로, $D^{(p)}$ 를 최소화하는 감소율은 아래이다.
+식 (E10) 에 $q$ 가 없으므로 $R$ 는 $q$ 와 무관하다. 식 (E9) 의 분자는 $R_\sigma = 1 - k$ 에서 0 이 되므로, $D^{(p)}$ 를 최소화하는 감소율은 아래이다.
 
 ```math
-R_{\sigma,q}^{\ast} = 1 - k \hspace{19em} (D11)
+R_{\sigma,q}^{\ast} = 1 - k \hspace{19em} (E11)
 ```
 
-식 (D11) 의 값이 $[0, 1]$ 밖이면, $D^{(p)}$ 가 $R_\sigma$ 의 1 차 함수의 절대값이므로 가까운 경계 0 또는 1 이 최소점이다. 특히 모든 wafer 에서 $e_{\mu,i} = 0$ ($k = 0$) 이면 아래이다.
+식 (E11) 의 값이 $[0, 1]$ 밖이면, $D^{(p)}$ 가 $R_\sigma$ 의 1 차 함수의 절대값이므로 가까운 경계 0 또는 1 이 최소점이다. 특히 모든 wafer 에서 $e_{\mu,i} = 0$ ($k = 0$) 이면 아래이다.
 
 ```math
-\Delta D = -R_\sigma\, D^{(b)} \hspace{19em} (D12)
+\Delta D = -R_\sigma\, D^{(b)} \hspace{19em} (E12)
 ```
 
 ```math
-R = R_\sigma \hspace{19em} (D13)
+R = R_\sigma \hspace{19em} (E13)
 ```
 
 이때 표준편차 상대예측오차 감소율과 대표 NU 예측오차 감소율이 같다.
 
-### D.5 Wafer-Dependent Error Ratio
+### E.5 Wafer-Dependent Error Ratio
 
-$k_i$ 가 wafer 마다 다르면, 식 (D5) 에서 wafer $i$ 의 오차는 $R_\sigma = 1 - k_i$ 에서 0 이 되므로 wafer 마다 최소점이 다르다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않고, $R \ne R_\sigma$ 이며, $R$ 와 최소점이 $q$ 에 따라 달라진다. 최소점은 닫힌 식이 없으므로 $R_\sigma$ 의 격자 위에서 $D^{(p)}$ 가 가장 작은 값을 찾는다.
+$k_i$ 가 wafer 마다 다르면, 식 (E5) 에서 wafer $i$ 의 오차는 $R_\sigma = 1 - k_i$ 에서 0 이 되므로 wafer 마다 최소점이 다르다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않고, $R \ne R_\sigma$ 이며, $R$ 와 최소점이 $q$ 에 따라 달라진다. 최소점은 닫힌 식이 없으므로 $R_\sigma$ 의 격자 위에서 $D^{(p)}$ 가 가장 작은 값을 찾는다.
 
 ```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D14)
+R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (E14)
 ```
 
-그러므로 표준편차 상대예측오차를 더 줄인다고 대표 NU 예측오차가 늘 줄지는 않는다. Test dataset 으로 두 model 을 견주는 예는 아래 Fig D1 이다.
+그러므로 표준편차 상대예측오차를 더 줄인다고 대표 NU 예측오차가 늘 줄지는 않는다. Test dataset 으로 두 model 을 견주는 예는 아래 Fig E1 이다.
 
-<img src="nu-prediction-model-improvement_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig D1">
+<img src="nu-prediction-model-improvement_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig E1">
 
-Fig D1. Validation example of the Baseline and Proposed models on a test dataset
+Fig E1. Validation example of the Baseline and Proposed models on a test dataset
 
 - Test dataset 은 wafer $i = 1, \dots, M$ ($M = 100$) 이며, 실측 NU 는 $NU_{i,\mathrm{true}} \sim U[2, 4]$ % (seed 1) 에서 뽑는다.
 - Baseline model 의 상대예측오차는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $X_i \sim$ 분포 는 wafer 마다 다른 값을 같은 분포에서 뽑는다는 표기이다.
-- Proposed model 의 상대예측오차는 식 (D1) 과 식 (D3) 으로 구한다.
+- Proposed model 의 상대예측오차는 식 (E1) 과 식 (E3) 으로 구한다.
 
-Fig D1 의 wafer 에 대해 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig D2 이다.
+Fig E1 의 wafer 에 대해 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig E2 이다.
 
-<img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D2">
+<img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig E2">
 
-Fig D2. Representative NU prediction error of the Proposed model over the reduction rate $R_\sigma$
+Fig E2. Representative NU prediction error of the Proposed model over the reduction rate $R_\sigma$
 
-- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D14) 의 $R_{\sigma,q}^{\ast}$ 에서 Proposed 의 최소점이다.
+- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (E14) 의 $R_{\sigma,q}^{\ast}$ 에서 Proposed 의 최소점이다.
 - $R_{\sigma,q}^{\ast}$ 는 $q$ 에 따라 바뀐다. $k_i$ 가 wafer 마다 달라, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀐다.
-- Fig D1 의 값과 Fig D2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
-- $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D_{\mathrm{NU}}$ 를 보는 interactive chart 는 같은 folder 의 [within-wafer-improvement.html](within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig D1, Fig D2 와 다르다.
+- Fig E1 의 값과 Fig E2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 값이다.
+- $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D_{\mathrm{NU}}$ 를 보는 interactive chart 는 같은 folder 의 [within-wafer-improvement.html](within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig E1, Fig E2 와 다르다.
 
-## Appendix E. Representative NU of Multiple Wafers
+## Appendix F. Representative NU of Multiple Wafers
 
 [4.1](#41-comparison) 의 $NU_{\mathrm{rep}}$ 는 평균 두께의 평균과 두께 표준편차의 평균을 먼저 구한 뒤 NU 를 구한 값이다.
 
-### E.1 Definition
+### F.1 Definition
 
 $M$ 개 wafer 의 평균 두께 $\mu_i$ 와 두께 표준편차 $\sigma_i$ 의 평균은 아래이다.
 
 ```math
-\bar{\mu} = \frac{1}{M} \sum_{i=1}^{M} \mu_i \hspace{19em} (E1)
+\bar{\mu} = \frac{1}{M} \sum_{i=1}^{M} \mu_i \hspace{19em} (F1)
 ```
 
 ```math
-\bar{\sigma} = \frac{1}{M} \sum_{i=1}^{M} \sigma_i \hspace{19em} (E2)
+\bar{\sigma} = \frac{1}{M} \sum_{i=1}^{M} \sigma_i \hspace{19em} (F2)
 ```
 
 > **Definition: Representative NU**<br>
 > $M$ 개 wafer 의 대표 NU 는 두께 표준편차의 평균을 평균 두께의 평균으로 나눈 값이다.
 > ```math
-> NU_{\mathrm{rep}} := \frac{\bar{\sigma}}{\bar{\mu}} = \frac{\sum_{i=1}^{M} \sigma_i}{\sum_{i=1}^{M} \mu_i} \hspace{19em} (E3)
+> NU_{\mathrm{rep}} := \frac{\bar{\sigma}}{\bar{\mu}} = \frac{\sum_{i=1}^{M} \sigma_i}{\sum_{i=1}^{M} \mu_i} \hspace{19em} (F3)
 > ```
 
-### E.2 Relationship with the NU Arithmetic Mean
+### F.2 Relationship with the NU Arithmetic Mean
 
 Wafer 별 NU $NU_i = \sigma_i / \mu_i$ 의 산술평균은 아래이다.
 
 ```math
-NU_{\mathrm{avg}} = \frac{1}{M} \sum_{i=1}^{M} \frac{\sigma_i}{\mu_i} \hspace{19em} (E4)
+NU_{\mathrm{avg}} = \frac{1}{M} \sum_{i=1}^{M} \frac{\sigma_i}{\mu_i} \hspace{19em} (F4)
 ```
 
-$\sigma_i = \mu_i\, NU_i$ 를 식 (E3) 에 넣으면, 대표 NU 는 평균 두께를 weight 로 한 NU 가중평균이다.
+$\sigma_i = \mu_i\, NU_i$ 를 식 (F3) 에 넣으면, 대표 NU 는 평균 두께를 weight 로 한 NU 가중평균이다.
 
 ```math
-NU_{\mathrm{rep}} = \sum_{i=1}^{M} w_i\, NU_i \hspace{19em} (E5)
+NU_{\mathrm{rep}} = \sum_{i=1}^{M} w_i\, NU_i \hspace{19em} (F5)
 ```
 
 ```math
-w_i = \frac{\mu_i}{\sum_{k=1}^{M} \mu_k} \hspace{19em} (E6)
+w_i = \frac{\mu_i}{\sum_{k=1}^{M} \mu_k} \hspace{19em} (F6)
 ```
 
 모든 wafer 의 평균 두께가 같으면 $w_i = 1/M$ 이므로 $NU_{\mathrm{rep}} = NU_{\mathrm{avg}}$ 이다.
 
-### E.3 Application to Model Evaluation
+### F.3 Application to Model Evaluation
 
-Baseline Model 과 Proposed Model 에 같은 식을 쓰면 아래이다. $\overline{\hat{\sigma}}^{(m)}$ 와 $\overline{\hat{\mu}}^{(m)}$ 는 예측값으로 구한 식 (E2) 와 식 (E1) 이다.
+Baseline Model 과 Proposed Model 에 같은 식을 쓰면 아래이다. $\overline{\hat{\sigma}}^{(m)}$ 와 $\overline{\hat{\mu}}^{(m)}$ 는 예측값으로 구한 식 (F2) 와 식 (F1) 이다.
 
 ```math
-NU_{\mathrm{rep,true}} = \frac{\bar{\sigma}}{\bar{\mu}} \hspace{19em} (E7)
+NU_{\mathrm{rep,true}} = \frac{\bar{\sigma}}{\bar{\mu}} \hspace{19em} (F7)
 ```
 
 ```math
-NU_{\mathrm{rep,pred}}^{(m)} = \frac{\overline{\hat{\sigma}}^{(m)}}{\overline{\hat{\mu}}^{(m)}} \hspace{19em} (E8)
+NU_{\mathrm{rep,pred}}^{(m)} = \frac{\overline{\hat{\sigma}}^{(m)}}{\overline{\hat{\mu}}^{(m)}} \hspace{19em} (F8)
 ```
 
 ```math
-E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{rep,true}} \right| \hspace{19em} (E9)
+E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{rep,true}} \right| \hspace{19em} (F9)
 ```
 
 - 대표 NU 는 wafer 전체의 평균 두께와 표준편차 두 값만으로 NU 예측오차를 적는다.
 - 합산한 뒤 견주므로 wafer 사이의 과대예측과 과소예측이 상쇄되어, 식 (13) 의 $D_{\mathrm{NU}}$ 와 다른 지표이다 (Table 2).
-
-## Appendix F. Shapley Contributions of the Improvement Factors
-
-꼭지 5.4 의 개선 효과를 Shapley 분해 [[2](#ref-2)] 로 $\Delta D$ 의 평균 두께 예측 기여 $\phi_\mu$ 와 표준편차 예측 기여 $\phi_\sigma$ 로 나눈다. 두 기여를 식 (20) 의 $D_{uv}$ 로 쓰고, Table 5 의 $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$, $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ 을 대입하면 아래이다.
-
-```math
-\phi_\mu := \frac{1}{2}\left[ (D_{10} - D_{00}) + (D_{11} - D_{01}) \right] = -\left( I_\mu + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (F1)
-```
-
-```math
-\phi_\sigma := \frac{1}{2}\left[ (D_{01} - D_{00}) + (D_{11} - D_{10}) \right] = -\left( I_\sigma + \frac{1}{2} I_{\mathrm{interaction}} \right) \hspace{19em} (F2)
-```
-
-- Shapley 분해는 교호 효과 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나눈다 [[2](#ref-2)].
-
-식 (F1) 과 식 (F2) 를 더하고 식 (21), (22) 를 쓰면 아래이다.
-
-```math
-\phi_\mu + \phi_\sigma = D_{11} - D_{00} = -I_{\mathrm{combined}} = \Delta D \hspace{19em} (F3)
-```
-
-식 (14), (15) 에서 $R = -\Delta D / D^{(b)}$ 이므로, $D^{(b)} \gt 0$ 일 때 $R$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
-
-```math
-R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{19em} (F4)
-```
