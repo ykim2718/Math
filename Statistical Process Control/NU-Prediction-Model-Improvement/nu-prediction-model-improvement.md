@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 27 | Created: 2026-12-19 | Updated: 2026-12-20 11:42 CST<br>
-991 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
+Version 28 | Created: 2026-12-19 | Updated: 2026-12-20 12:06 CST<br>
+997 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -312,7 +312,7 @@ e_{\mu,i}^{(m)} := \frac{\hat{\mu}_i^{(m)} - \mu_i}{\mu_i} \hspace{19em} (16)
 e_{\sigma,i}^{(m)} := \frac{\hat{\sigma}_i^{(m)} - \sigma_i}{\sigma_i} \hspace{19em} (17)
 ```
 
-In the two relative prediction errors, the NU absolute prediction error is written as below. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors).
+In the two relative prediction errors, the NU absolute prediction error is written as below. The fraction on the right-hand side, once rearranged, is the NU relative prediction error whose denominator is the true NU, so multiplying it by the true NU gives the NU absolute prediction error $\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors).
 
 <a id="eq-18"></a>
 
@@ -574,7 +574,13 @@ Substituting the two into Eq. (10) and using Eq. (9), the predicted NU is the tr
 NU_{i,\mathrm{pred}}^{(m)} = NU_{i,\mathrm{true}}\, \frac{1 + e_{\sigma,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \hspace{19em} (B3)
 ```
 
-Subtracting $NU_{i,\mathrm{true}}$ from Eq. (B3) leaves $(1 + e_{\sigma,i}^{(m)} - 1 - e_{\mu,i}^{(m)}) / (1 + e_{\mu,i}^{(m)})$ in the parentheses, and since $NU_{i,\mathrm{true}} \gt 0$, taking the absolute value gives Eq. (18).
+Dividing Eq. (B3) by the true NU and subtracting 1 writes the NU relative prediction error, whose denominator is the true NU, in the two relative prediction errors.
+
+```math
+\frac{NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}}}{NU_{i,\mathrm{true}}} = \frac{1 + e_{\sigma,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} - 1 = \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}}
+```
+
+Multiplying this by $NU_{i,\mathrm{true}} \gt 0$ and taking the absolute value gives Eq. (18).
 
 ### B.2 Combined Effect and Model Improvement
 
