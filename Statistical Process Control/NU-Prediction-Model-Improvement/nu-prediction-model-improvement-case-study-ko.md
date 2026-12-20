@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 66 | Created: 2026-12-19 | Updated: 2026-12-21 02:10 CST<br>
+Version 67 | Created: 2026-12-19 | Updated: 2026-12-21 02:30 CST<br>
 총 496 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
@@ -425,6 +425,7 @@ Table C1. P95 $D^{(p)}$ by the self-referenced reduction rate $`r_\sigma`$ and t
 | $`r_\sigma`$ | $D^{(p)}$ | 비고 |
 | :--: | :--: | :-- |
 | 0 % | 1.754 %p | 현재 |
+| 14.7 % | 1.5 %p | $T$ = 1.5 %p 에 필요한 $`r_\sigma`$ |
 | 25 % | 1.322 %p | |
 | 43.6 % | 1.0 %p | $T$ = 1.0 %p 에 필요한 $`r_\sigma`$ |
 | 50 % | 0.890 %p | |
