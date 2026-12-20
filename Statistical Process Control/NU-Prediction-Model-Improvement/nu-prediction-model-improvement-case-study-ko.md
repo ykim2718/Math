@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 14 | Created: 2026-12-19 | Updated: 2026-12-19 20:30 CST
+Version 15 | Created: 2026-12-19 | Updated: 2026-12-19 20:40 CST
 
 ## 1. Purpose
 
@@ -233,12 +233,15 @@ Table 17. Cautions for the recalibration
 
 Table 18. Relative vs absolute error improvement rates
 
-| 구분 | 웨이퍼 가중 (상대오차가 같을 때) | 웨이퍼 가중 (절대오차가 같을 때) | 대칭성 | NU 오차와의 관계 | P95 결과 | 용도 |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| 상대오차 개선율 | 1, 동일 | $1/\sigma$ 에 비례 (저 $\sigma$ 웨이퍼 증폭) | 비대칭 (과소 −100 % 한계, 과대 무한), variance 는 더 심함 | $NU_{\mathrm{true}}$ 를 곱해야 연결 | stdev 16.6 %, variance −21.1 % | 스케일이 다른 제품·공정 간 비교 |
-| 절대오차 개선율 | $\sigma$ 에 비례 (고 $\sigma$ 웨이퍼 지배) | 1, 동일 | 대칭 | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ | stdev 41.7 %, variance 21.4 % | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
+| 구분 | 상대오차 개선율 | 절대오차 개선율 |
+| :-- | :-- | :-- |
+| 웨이퍼 가중 | 동일 (저 $\sigma$ 웨이퍼 증폭) | $\sigma$ 에 비례 (고 $\sigma$ 웨이퍼 지배) |
+| 대칭성 | 비대칭 (과소 −100 % 한계, 과대 무한), variance 는 더 심함 | 대칭 |
+| NU 오차와의 관계 | $NU_{\mathrm{true}}$ 를 곱해야 연결 | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ |
+| P95 결과 | stdev 16.6 %, variance −21.1 % | stdev 41.7 %, variance 21.4 % |
+| 용도 | 스케일이 다른 제품·공정 간 비교 | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
 
-Table 18 의 두 "웨이퍼 가중" 열은 각 웨이퍼가 percentile 에 얼마나 크게 들어가는지를 **상대오차 $e_\sigma$ 가 같을 때** 와 **절대오차 $\hat\sigma-\sigma$ 가 같을 때** 로 나누어 적은 것이다. 두 오차의 기준값 (실측 $\sigma$) 과 대상 (예측 $\hat\sigma$) 은 같고, 상대오차는 절대오차를 기준값 $\sigma$ 로 나눈 것이다.
+Table 18 의 "웨이퍼 가중" 은 각 웨이퍼가 percentile 에 얼마나 크게 들어가는지를 뜻하며, **상대오차 $e_\sigma$ 가 같을 때** 와 **절대오차 $\hat\sigma-\sigma$ 가 같을 때** 달라진다. 두 오차의 기준값 (실측 $\sigma$) 과 대상 (예측 $\hat\sigma$) 은 같고, 상대오차는 절대오차를 기준값 $\sigma$ 로 나눈 것이다.
 
 ```math
 \lvert\hat\sigma - \sigma\rvert = \sigma\,\lvert e_\sigma\rvert, \qquad \lvert e_\sigma\rvert = \frac{\lvert\hat\sigma - \sigma\rvert}{\sigma}
@@ -246,7 +249,7 @@ Table 18 의 두 "웨이퍼 가중" 열은 각 웨이퍼가 percentile 에 얼�
 
 - 상대오차가 같을 때: 상대오차 개선율은 모든 웨이퍼의 $e_\sigma$ 를 그대로 percentile 에 넣으므로 가중이 1 이다. 절대오차는 같은 $e_\sigma$ 에 $\sigma$ 를 곱하므로 가중이 $\sigma$ 이고, 같은 비율로 빗나가도 고 $\sigma$ 웨이퍼가 꼬리를 차지한다.
 - 절대오차가 같을 때: 절대오차의 가중이 1, 상대오차의 가중이 $1/\sigma$ 가 되어 같은 두께만큼 빗나가도 저 $\sigma$ 웨이퍼가 증폭된다.
-- 두 열은 무엇을 같게 두느냐만 다를 뿐 같은 사실을 말한다. 상대오차는 저 $\sigma$ 웨이퍼를, 절대오차는 고 $\sigma$ 웨이퍼를 percentile 꼬리로 끌어올린다.
+- 두 경우는 무엇을 같게 두느냐만 다를 뿐 같은 사실을 말한다. 상대오차는 저 $\sigma$ 웨이퍼를, 절대오차는 고 $\sigma$ 웨이퍼를 percentile 꼬리로 끌어올린다.
 - $D_{\mathrm{NU}}$ 와의 연계: $\hat\mu \approx \mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma - \sigma\rvert/\mu$ 이므로, $\mu$ 의 웨이퍼 간 변동이 $\sigma$ 의 변동보다 작으면 NU 오차는 절대오차와 같은 가중을 갖는다. 그래서 $D_{\mathrm{NU}}$ 개선율과 맞는 것은 절대오차 개선율이다 (P95 stdev 41.7 % vs $R_{\mathrm{NU}}$ 32.9 %, Summary 7).
 
 ## References
