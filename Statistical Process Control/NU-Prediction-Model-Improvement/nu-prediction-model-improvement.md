@@ -1,9 +1,9 @@
 # NU Prediction Model Improvement
-Version 23 | Created: 2026-12-19 | Updated: 2026-12-20 11:22 CST
+Version 24 | Created: 2026-12-19 | Updated: 2026-12-20 11:24 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
-- [3. Notation](#3-notation)
+- [3. Notations and Assumptions](#3-notations-and-assumptions)
     - [3.1 Symbols](#31-symbols)
     - [3.2 Assumptions](#32-assumptions)
 - [4. Taxonomy and its Hierarchy](#4-taxonomy-and-its-hierarchy)
@@ -67,7 +67,7 @@ Version 23 | Created: 2026-12-19 | Updated: 2026-12-20 11:22 CST
     - When only the Within-Wafer factor is improved, reducing the standard deviation relative prediction error further does not always reduce the representative NU prediction error.
 3. The Proposed Model is the candidate with the smallest representative NU prediction error among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose representative NU prediction error is smaller than that of the Baseline Model.
 
-## 3. Notation
+## 3. Notations and Assumptions
 
 ### 3.1 Symbols
 
