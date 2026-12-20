@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 35 | Created: 2026-12-19 | Updated: 2026-12-20 12:42 CST<br>
-1039 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
+Version 36 | Created: 2026-12-19 | Updated: 2026-12-20 12:44 CST<br>
+1041 lines | Reading: ~120 min | Understanding: ~6.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -403,6 +403,7 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 ```
 
 - The cancellation of Eq. (23) also occurs when both the mean thickness and the standard deviation are predicted wrongly, so a small $D^{(m)}$ does not mean that the two components are predicted accurately. The prediction losses of the two components are checked separately by the constraints of [Appendix D](#appendix-d-model-improvement-optimization).
+- The theoretical limitations of the factor decomposition are in [Appendix G.1](#g1-improvement-factor-decomposition).
 
 ### 5.5 Sensitivity
 
@@ -453,6 +454,7 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 - On a wafer whose NU is over-predicted ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$), the error is more sensitive to the mean thickness relative prediction error.
 - On a wafer whose NU is under-predicted, the error is more sensitive to the standard deviation relative prediction error.
 - The sensitivity is the local slope at the current error point and is not the size of the error that can actually be removed.
+- The theoretical limitations of the sensitivity are in [Appendix G.2](#g2-sensitivity).
 
 ## 6. Worked Example
 

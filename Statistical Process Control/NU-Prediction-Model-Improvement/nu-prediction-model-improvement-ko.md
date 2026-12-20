@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 137 | Created: 2026-12-17 | Updated: 2026-12-20 12:42 CST<br>
-총 1039 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
+Version 138 | Created: 2026-12-17 | Updated: 2026-12-20 12:44 CST<br>
+총 1041 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -403,6 +403,7 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 ```
 
 - 식 (23) 의 상쇄는 평균 두께와 표준편차를 모두 틀리게 예측해도 일어나므로, $D^{(m)}$ 가 작다고 두 성분의 예측이 정확한 것은 아니다. 두 성분의 예측 손실은 [Appendix D](#appendix-d-model-improvement-optimization) 의 제약으로 따로 확인한다.
+- 요인 분해의 이론적 한계는 [Appendix G.1](#g1-improvement-factor-decomposition) 에 있다.
 
 ### 5.5 Sensitivity
 
@@ -453,6 +454,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 - NU 를 과대예측한 wafer ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$) 에서는 평균 두께 상대예측오차에 더 민감하다.
 - NU 를 과소예측한 wafer 에서는 표준편차 상대예측오차에 더 민감하다.
 - 민감도는 현재 오차 점에서의 국소 기울기이며, 실제로 줄일 수 있는 오차의 크기는 아니다.
+- 민감도의 이론적 한계는 [Appendix G.2](#g2-sensitivity) 에 있다.
 
 ## 6. Worked Example
 
