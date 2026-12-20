@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 11 | Created: 2026-12-19 | Updated: 2026-12-20 10:50 CST
+Version 12 | Created: 2026-12-19 | Updated: 2026-12-20 11:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -476,6 +476,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - **P95**: $Q_q$ with $q = 0.95$.
 - **Proposed Model**: the prediction model compared with the Baseline Model. $m = p$.
 - **sgn**: sign function. The function that gives 1 for a positive number, 0 for 0 and -1 for a negative number.
+- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits $\Delta D$ into the contribution $\phi_\mu$ of the mean thickness prediction and the contribution $\phi_\sigma$ of the standard deviation prediction ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **subgradient**: a slope $g$ of a convex function $f$ at a point $x_0$ that satisfies $f(x) \ge f(x_0) + g\,(x - x_0)$ for every $x$. At a differentiable point it is the single derivative.
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
 
