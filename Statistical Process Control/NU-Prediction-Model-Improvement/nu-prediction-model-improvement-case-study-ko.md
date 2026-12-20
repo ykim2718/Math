@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 26 | Created: 2026-12-19 | Updated: 2026-12-20 09:20 CST
+Version 27 | Created: 2026-12-19 | Updated: 2026-12-20 09:50 CST
 
 ## 1. Purpose
 
@@ -19,13 +19,13 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 
 ## 2. Summary
 
-1. Proposed 는 test 44 웨이퍼 전 $q$ 에서 Baseline 보다 $D_{\mathrm{NU}}$ 가 낮다. P95: 2.615 → 1.754 %p ($R_{\mathrm{NU}}$ 32.9 %), P90: 2.249 → 1.065 %p (52.6 %).
+1. Proposed 는 test 44 웨이퍼 전 $q$ 에서 Baseline 보다 $D_{\mathrm{NU}}$ 가 낮다. P95: 2.615 → 1.754 %p ($R$ 32.9 %), P90: 2.249 → 1.065 %p (52.6 %).
 2. 개선 요인은 $\sigma$ 예측이다. Shapley 분해로 $\Delta D$ 의 약 97 % (평균 기준) 가 $\sigma$ 기여, $\mu$ 기여는 ≈ 0 (P95 에서는 +0.129 %p 악화).
 3. $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.44 → 1.62 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.716 %p.
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 7.2).
-5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R_{\mathrm{NU}}$ 70.3 %) 가능 (방법: 8.1).
+5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R$ 70.3 %) 가능 (방법: 8.1).
 6. 식 (D3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig D2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 6.5).
-7. $R_{\mathrm{NU}}$ 의 대부분은 $\sigma$ 개선의 기여이다 (P95: $\sigma$ 기여 37.8 %, $\mu$ 기여 −4.9 %, $R_{\mathrm{NU}}$ 32.9 %). $\sigma$ 를 참값으로 두면 P95 $R_{\mathrm{NU}}$ 는 98.4 % 이다 (근거: 9).
+7. $R$ 의 대부분은 $\sigma$ 개선의 기여이다 (P95: $\sigma$ 기여 37.8 %, $\mu$ 기여 −4.9 %, $R$ 32.9 %). $\sigma$ 를 참값으로 두면 P95 $R$ 는 98.4 % 이다 (근거: 9).
 
 ## 3. Notations
 
@@ -49,7 +49,7 @@ Table 1. Symbols
 | $Q_q$ | $q$ percentile | - |
 | $D_{\mathrm{NU}}$, $D^{(b)}$, $D^{(p)}$ | NU 오차의 $q$ percentile (대표 NU 오차) | %p |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ | %p |
-| $R_{\mathrm{NU}}$ | 대표 NU 오차 감소율, $1 - D^{(p)}/D^{(b)}$ | % |
+| $R$ | 대표 NU 오차 감소율, $1 - D^{(p)}/D^{(b)}$ | % |
 | $I_\mu$, $I_\sigma$, $I_{\mathrm{interaction}}$, $I_{\mathrm{combined}}$ | [[1]](#references) Table 5 의 Between-Wafer, Within-Wafer, 교호, 전체 개선 효과 | %p |
 | $\phi_\mu$, $\phi_\sigma$ | $\Delta D$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
 | $R_\sigma$ | [[1]](#references) 식 (D2) 의 표준편차 상대오차 감소율 | % |
@@ -70,9 +70,9 @@ Table 2. Definitions
 | 상대오차 | 절대오차 / 기준값: $e_\mu = (\hat\mu - \mu)/\mu = \hat\mu/\mu - 1$, $e_\sigma = (\hat\sigma - \sigma)/\sigma = \hat\sigma/\sigma - 1$ (무차원) | [[1]](#references) 식 (16), (17) |
 | NU 오차 | $E_{\mathrm{NU},i} = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ | [[1]](#references) 식 (11), (18) |
 | $D_{\mathrm{NU}}$ | $Q_q\{E_{\mathrm{NU},i}\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
-| $\Delta D$, $R_{\mathrm{NU}}$ | $\Delta D = D^{(p)} - D^{(b)}$, $R_{\mathrm{NU}} = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
-| 개선율 (일반) | $R = 1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
-| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D_{\mathrm{NU}}$ | [[1]](#references) 식 (19), (20) 과 Table 4, [[2]](#references) 식 (1) |
+| $\Delta D$, $R$ | $\Delta D = D^{(p)} - D^{(b)}$, $R = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
+| 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
+| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (19), (20) 과 Table 4, [[2]](#references) 식 (1) |
 
 ## 5. Dataset
 
@@ -92,7 +92,7 @@ Table 3. Dataset
 
 Table 4. $D_{\mathrm{NU}}$ and Shapley decomposition by $q$ (%p)
 
-| $q$ | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R_{\mathrm{NU}}$ | $\phi_\mu$ | $\phi_\sigma$ |
+| $q$ | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R$ | $\phi_\mu$ | $\phi_\sigma$ |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
 | 0.50 | 0.579 | 0.359 | −0.220 | 38.0 % | −0.008 | −0.213 |
 | 0.75 | 1.041 | 0.541 | −0.500 | 48.0 % | | |
@@ -262,7 +262,7 @@ Table 18. Cautions for the recalibration
 | 외삽 | 보정 데이터의 $\hat\sigma$ 범위 밖에서는 선형 보정의 신뢰성 저하. |
 | 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
 
-## 9. Effect of $\sigma$ Improvement on $R_{\mathrm{NU}}$
+## 9. Effect of $\sigma$ Improvement on $R$
 
 Table 2 의 Shapley 기여를 [[1]](#references) 식 (20) 의 $D_{uv}$ 로 쓰고, [[1]](#references) Table 5 의 $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$, $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ 을 대입하면 아래이다.
 
@@ -274,17 +274,17 @@ Table 2 의 Shapley 기여를 [[1]](#references) 식 (20) 의 $D_{uv}$ 로 쓰�
 ```
 
 - Shapley 분해는 교호 효과 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나눈다 ([[2]](#references) 7 절).
-- 두 식을 더하면 $\phi_\mu + \phi_\sigma = D_{11} - D_{00} = \Delta D_{\mathrm{NU}}$ 이며, 이는 [[1]](#references) 식 (21), (22) 의 $-I_{\mathrm{combined}}$ 와 같다.
+- 두 식을 더하면 $\phi_\mu + \phi_\sigma = D_{11} - D_{00} = \Delta D$ 이며, 이는 [[1]](#references) 식 (21), (22) 의 $-I_{\mathrm{combined}}$ 와 같다.
 
-$R_{\mathrm{NU}} = -\Delta D_{\mathrm{NU}} / D_{\mathrm{NU}}^{(b)}$ ([[1]](#references) 식 (14), (15)) 이므로, $R_{\mathrm{NU}}$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
+$R = -\Delta D / D^{(b)}$ ([[1]](#references) 식 (14), (15)) 이므로, $R$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
 
 ```math
-R_{\mathrm{NU}} = \underbrace{-\frac{\phi_\sigma}{D_{\mathrm{NU}}^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D_{\mathrm{NU}}^{(b)}}}_{\mu\ \text{contribution}}
+R = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}}
 ```
 
-Table 19. Split of $R_{\mathrm{NU}}$ into $\sigma$ and $\mu$ contributions
+Table 19. Split of $R$ into $\sigma$ and $\mu$ contributions
 
-| $q$ | $D^{(b)}$ (%p) | $\phi_\sigma$ (%p) | $\phi_\mu$ (%p) | $\sigma$ 기여 | $\mu$ 기여 | $R_{\mathrm{NU}}$ |
+| $q$ | $D^{(b)}$ (%p) | $\phi_\sigma$ (%p) | $\phi_\mu$ (%p) | $\sigma$ 기여 | $\mu$ 기여 | $R$ |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
 | 0.50 | 0.579 | −0.213 | −0.008 | 36.8 % | 1.4 % | 38.0 % |
 | 0.90 | 2.249 | −1.079 | −0.104 | 48.0 % | 4.6 % | 52.6 % |
@@ -292,20 +292,20 @@ Table 19. Split of $R_{\mathrm{NU}}$ into $\sigma$ and $\mu$ contributions
 | 0.99 | 3.775 | −1.205 | +0.088 | 31.9 % | −2.3 % | 29.6 % |
 | 평균 | 0.856 | −0.342 | −0.009 | 40.0 % | 1.1 % | 41.0 % |
 
-- $q$ = 0.50 의 두 기여 합 (38.2 %) 과 $R_{\mathrm{NU}}$ (38.0 %) 의 차는 Table 4 의 $\phi$ 반올림 때문이다.
+- $q$ = 0.50 의 두 기여 합 (38.2 %) 과 $R$ (38.0 %) 의 차는 Table 4 의 $\phi$ 반올림 때문이다.
 
-Table 20. P95 $R_{\mathrm{NU}}$ when the $\sigma$ or $\mu$ prediction changes
+Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
-| Proposed 의 예측 | P95 $D^{(p)}$ (%p) | P95 $R_{\mathrm{NU}}$ |
+| Proposed 의 예측 | P95 $D^{(p)}$ (%p) | P95 $R$ |
 | :-- | :--: | :--: |
 | 현재 | 1.754 | 32.9 % |
 | $\mu$ 를 참값으로 | 1.716 | 34.4 % |
 | $\sigma$ 를 참값으로 | 0.043 | 98.4 % |
 | $\sigma$ 선형 재보정 (LOOCV, 8.1) | 0.777 | 70.3 % |
 
-- $R_{\mathrm{NU}}$ 의 대부분은 $\sigma$ 기여이다. P95, P99 에서는 $\mu$ 기여가 음수여서 $R_{\mathrm{NU}}$ 가 $\sigma$ 기여보다 작다.
+- $R$ 의 대부분은 $\sigma$ 기여이다. P95, P99 에서는 $\mu$ 기여가 음수여서 $R$ 가 $\sigma$ 기여보다 작다.
 - $\sigma$ 기여는 P90 에서 가장 크고 (48.0 %) 꼬리로 갈수록 줄어든다 (P95 37.8 %, P99 31.9 %). 꼬리를 차지하는 고 NU 웨이퍼에서 $\sigma$ 를 과대예측하기 때문이다 (7.2).
-- P95 에서 $\mu$ 를 참값으로 바꾸어도 $R_{\mathrm{NU}}$ 는 1.5 %p 오르지만, $\sigma$ 를 참값으로 바꾸면 98.4 % 가 된다. 남은 NU 오차는 거의 모두 $\sigma$ 예측오차이며, $\sigma$ 선형 재보정만으로 P95 $R_{\mathrm{NU}}$ 를 70.3 % 까지 올릴 수 있다.
+- P95 에서 $\mu$ 를 참값으로 바꾸어도 $R$ 는 1.5 %p 오르지만, $\sigma$ 를 참값으로 바꾸면 98.4 % 가 된다. 남은 NU 오차는 거의 모두 $\sigma$ 예측오차이며, $\sigma$ 선형 재보정만으로 P95 $R$ 를 70.3 % 까지 올릴 수 있다.
 
 ## References
 
