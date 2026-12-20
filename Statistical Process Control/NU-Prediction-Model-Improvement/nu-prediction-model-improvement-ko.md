@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 126 | Created: 2026-12-17 | Updated: 2026-12-20 11:24 CST
+Version 127 | Created: 2026-12-17 | Updated: 2026-12-20 11:25 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -59,13 +59,13 @@ Version 126 | Created: 2026-12-17 | Updated: 2026-12-20 11:24 CST
 
 ## 2. Summary
 
-1. Model 의 NU 예측 개선은 wafer 마다 NU 절대예측오차를 구한 뒤 그 $q$ 분위수로 요약한 대표 NU 예측오차의 변화량과 감소율로 판정한다.
-    - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측과 과소예측이 상쇄되므로 개선 판정에 쓰지 않는다.
-2. NU 예측오차는 평균 두께 상대예측오차와 표준편차 상대예측오차의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다.
-    - 두 상대예측오차가 같은 wafer 에서는 NU 예측오차가 0 이 되어, 두 오차가 서로 상쇄된다.
-    - 표준편차 상대예측오차에 대한 민감도의 크기를 평균 두께 상대예측오차에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다.
-    - Within-Wafer 요인만 개선할 때, 표준편차 상대예측오차를 더 줄여도 대표 NU 예측오차가 늘 줄지는 않는다.
-3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 대표 NU 예측오차가 Baseline Model 보다 작은 후보 가운데 대표 NU 예측오차가 가장 작은 것으로 고른다.
+1. Model 의 NU 예측 개선은 wafer 마다 NU 절대예측오차를 구한 뒤 그 $q$ 분위수로 요약한 대표 NU 예측오차의 변화량과 감소율로 판정한다 ([5.3](#53-representative-nu-prediction-error-and-model-improvement)).
+    - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측과 과소예측이 상쇄되므로 개선 판정에 쓰지 않는다 ([4.1](#41-comparison)).
+2. NU 예측오차는 평균 두께 상대예측오차와 표준편차 상대예측오차의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([5.4](#54-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
+    - 두 상대예측오차가 같은 wafer 에서는 NU 예측오차가 0 이 되어, 두 오차가 서로 상쇄된다 ([5.4](#54-improvement-factor-decomposition), [식 (23)](#eq-23)).
+    - 표준편차 상대예측오차에 대한 민감도의 크기를 평균 두께 상대예측오차에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([5.5](#55-sensitivity), [식 (28)](#eq-28)).
+    - Within-Wafer 요인만 개선할 때, 표준편차 상대예측오차를 더 줄여도 대표 NU 예측오차가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
+3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 대표 NU 예측오차가 Baseline Model 보다 작은 후보 가운데 대표 NU 예측오차가 가장 작은 것으로 고른다 ([Appendix D.3](#d3-constrained-optimization)).
 
 ## 3. Notations and Assumptions
 
