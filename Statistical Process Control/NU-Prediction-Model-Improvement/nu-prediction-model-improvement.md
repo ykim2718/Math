@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 16 | Created: 2026-12-19 | Updated: 2026-12-20 15:50 CST
+Version 17 | Created: 2026-12-19 | Updated: 2026-12-20 16:20 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -454,7 +454,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - With several Proposed Model candidates, pick the one with the smallest $D^{(p)}$ among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model. The definitions of the two losses and the optimization are in [Appendix D](#appendix-d-model-improvement-optimization).
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation relative prediction error that minimizes $D^{(p)}$, and it depends on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement).
 - The effects of the factor combinations come from virtual combinations, so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D_{\mathrm{NU}}$.
-- An application of this method to a measured test set of 44 wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
+- An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
 

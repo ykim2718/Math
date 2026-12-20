@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 118 | Created: 2026-12-17 | Updated: 2026-12-20 15:50 CST
+Version 119 | Created: 2026-12-17 | Updated: 2026-12-20 16:20 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -454,7 +454,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하인 후보 가운데 $D^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix D](#appendix-d-model-improvement-optimization) 에 있다.
 - Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다르다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement) 에 있다.
 - 요인 조합의 효과는 가상 조합으로 구하므로, 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D_{\mathrm{NU}}$ 를 확인한다.
-- 측정한 test 44 wafer 에 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
+- 반도체 웨이퍼의 증착 두께 모델 개발을 위해서 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
 
 ## References
 
