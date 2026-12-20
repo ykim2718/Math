@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 45 | Created: 2026-12-19 | Updated: 2026-12-20 15:20 CST
+Version 46 | Created: 2026-12-19 | Updated: 2026-12-20 15:30 CST
 
 ## 1. Purpose
 
@@ -240,7 +240,7 @@ Table 14. Improvement methods and P95 $D^{(p)}$
 Proposed 의 $\hat\sigma$ 에는 두 가지 체계적 오차가 있다 (Table 13).
 
 1. 편향: $\hat\sigma$ 가 평균적으로 실측보다 크다 ($e^{(p)}_\sigma$ 평균 +9.64 %, 44 장 중 31 장 과대예측).
-2. 과대 분산: 웨이퍼 사이의 $\hat\sigma$ 퍼짐이 실측의 1.50 배이다. $\sigma$ 를 $\hat\sigma$ 에 회귀한 기울기가 0.63 이므로, $\hat\sigma$ 가 1 커질 때 실측 $\sigma$ 는 평균 0.63 만 커진다. 즉 $\hat\sigma$ 가 큰 웨이퍼일수록 실측보다 더 크게 예측한다.
+2. 과대 분산: 웨이퍼 사이의 $\hat\sigma$ 퍼짐이 실측의 1.50 배이다. $\sigma$ 를 $\hat\sigma$ 에 회귀한 기울기가 0.63 이므로, $\hat\sigma$ 가 1 커질 때 실측 $\sigma$ 는 평균 0.63 만 커진다. 즉 $\hat\sigma$ 가 큰 웨이퍼일수록 실측보다 더 크게 예측한다. 📌
 
 선형 재보정 $\tilde\sigma = a + b\,\hat\sigma$ 는 기울기 $b$ (< 1) 로 퍼짐을 줄이고 절편 $a$ 로 위치를 맞추어 두 오차를 함께 바로잡는다. 이 데이터의 $a$ = 4.60, $b$ = 0.627 (Table 16) 에서 $\hat\sigma$ 가 $a/(1-b) \approx 12.3$ 보다 크면 줄이고 작으면 키우며, 큰 $\hat\sigma$ 일수록 많이 줄인다. 그러므로 NU 오차의 꼬리를 만드는 고 NU 웨이퍼 (7.2) 의 $\sigma$ 과대예측이 주로 바로잡힌다.
 
