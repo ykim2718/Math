@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 27 | Created: 2026-12-19 | Updated: 2026-12-20 09:50 CST
+Version 28 | Created: 2026-12-19 | Updated: 2026-12-20 10:10 CST
 
 ## 1. Purpose
 
@@ -44,7 +44,7 @@ Table 1. Symbols
 | BNU, PNU | Baseline, Proposed 의 예측 NU | % |
 | EBNU, EPNU | Baseline, Proposed 의 NU 오차, $\lvert BNU - NU\rvert$, $\lvert PNU - NU\rvert$ | %p |
 | $e_\mu$, $e_\sigma$ | 평균 두께, 두께 표준편차의 상대오차 | - |
-| $E_{\mathrm{NU},i}$ | 웨이퍼 $i$ 의 NU 오차 | %p |
+| $E_i$ | 웨이퍼 $i$ 의 NU 오차 | %p |
 | $q$ | percentile 의 확률, $0 \le q \le 1$ | - |
 | $Q_q$ | $q$ percentile | - |
 | $D_{\mathrm{NU}}$, $D^{(b)}$, $D^{(p)}$ | NU 오차의 $q$ percentile (대표 NU 오차) | %p |
@@ -68,8 +68,8 @@ Table 2. Definitions
 | :-- | :-- | :-- |
 | 절대오차 | $\hat\mu - \mu$, $\hat\sigma - \sigma$ (기준값: 실측 $\mu$, $\sigma$, 대상: 예측 $\hat\mu$, $\hat\sigma$, 단위: 두께) | [[1]](#references) 식 (16), (17) 의 분자 |
 | 상대오차 | 절대오차 / 기준값: $e_\mu = (\hat\mu - \mu)/\mu = \hat\mu/\mu - 1$, $e_\sigma = (\hat\sigma - \sigma)/\sigma = \hat\sigma/\sigma - 1$ (무차원) | [[1]](#references) 식 (16), (17) |
-| NU 오차 | $E_{\mathrm{NU},i} = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ | [[1]](#references) 식 (11), (18) |
-| $D_{\mathrm{NU}}$ | $Q_q\{E_{\mathrm{NU},i}\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
+| NU 오차 | $E_i = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ | [[1]](#references) 식 (11), (18) |
+| $D_{\mathrm{NU}}$ | $Q_q\{E_i\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
 | $\Delta D$, $R$ | $\Delta D = D^{(p)} - D^{(b)}$, $R = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
 | 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
 | Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (19), (20) 과 Table 4, [[2]](#references) 식 (1) |
@@ -171,7 +171,7 @@ Table 10. Causes of the small tail improvement
 
 | 원인 | 근거 |
 | :-- | :-- |
-| 오차 증폭 | $E_{\mathrm{NU}} \propto NU_{\mathrm{true}}$ → 고 NU 웨이퍼가 꼬리 점유 |
+| 오차 증폭 | $E \propto NU_{\mathrm{true}}$ → 고 NU 웨이퍼가 꼬리 점유 |
 | 고 $\sigma$ 과대예측 (over-dispersion) | 7.2 ①–③ |
 | 외삽 | 7.2 ④ |
 | 이상치 | 20260127_0008: $e^{(p)}_\sigma$ = −53.0 % |
