@@ -34,7 +34,7 @@
      and reduces the std. dev. error by the same rate <code>R_sigma</code> on every wafer, <code>e_sigma,i^(p) = (1 - R_sigma) e_sigma,i^(b)</code> (eq. (E3)).
      Both models are validated on the same test dataset: each wafer error follows eq. (E4) for the Baseline and eq. (E5) for the Proposed,
      <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
-     and the chart shows <code>D_NU = Q_q</code> of the M wafer errors (eqs. (E6) and (E7), linear interpolation of Appendix A).
+     and the chart shows <code>D^(p) = Q_q</code> of the M wafer errors (eqs. (E6) and (E7), linear interpolation of Appendix A).
      Substituting <code>R_sigma = 0</code> gives the baseline <code>D^(b)</code>.
      The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D^(p)</code> (eq. (E14)),
      found on a grid because the wafers differ.
@@ -131,7 +131,7 @@ function draw() {
   const layout = { paper_bgcolor: '#262626', plot_bgcolor: '#262626', font: { color: '#eee' },
                    margin: { l: 60, r: 10, t: 10, b: 50 }, annotations: optArrow, legend: { orientation: 'h', x: 0, y: 1.08 },
                    xaxis: { title: 'Std. dev. error reduction rate R_sigma (%)', range: [0, 100], ticksuffix: '%', gridcolor: '#444', zeroline: false },
-                   yaxis: { title: 'D_NU = Q_q of NU absolute prediction error (%p)', range: [0, top], gridcolor: '#444', zeroline: false } };
+                   yaxis: { title: 'D^(p) = Q_q of NU absolute prediction error (%p)', range: [0, top], gridcolor: '#444', zeroline: false } };
   Plotly.react('chart', [base, proposed, point], layout, { responsive: true });
 
   $('qText').textContent = q.toFixed(2);

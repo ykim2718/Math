@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the representative NU prediction error D_NU = Q_q of the proposed model over the standard deviation
+"""Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the standard deviation
 relative prediction error reduction rate R_sigma, when only the within-wafer prediction is improved (Appendix E).
 
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (E1)),
@@ -128,7 +128,7 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     ax.grid(alpha=0.3)
     ax.set_title(f"M = {M} simulated wafers, q = {Q:.2f}", fontsize=FONT_SIZES['text'] * scale)
     ax.set_xlabel(r'Std. dev. relative prediction error reduction rate $R_\sigma$ (%)')
-    ax.set_ylabel(r'$D_{\mathrm{NU}} = Q_q$ of NU absolute prediction error (%p)')
+    ax.set_ylabel(r'$D^{(p)} = Q_q$ of NU absolute prediction error (%p)')
     ax.legend(loc='upper right', fontsize=FONT_SIZES['text'] * scale * 0.9)
 
     fig.subplots_adjust(left=0.12, right=0.96, bottom=0.14, top=0.92)

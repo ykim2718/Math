@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 17 | Created: 2026-12-19 | Updated: 2026-12-20 16:20 CST
+Version 18 | Created: 2026-12-19 | Updated: 2026-12-20 17:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -126,8 +126,8 @@ The hierarchy from the NU prediction error to the improvement judgment is in Fig
 
 ```text
 Wafer-level NU absolute prediction error   E_i                          one value per wafer
-  └─ Representative NU prediction error    D_NU = Q_q                   drops which wafer gave the value
-       └─ Model improvement                Delta D, R                   drops the scale of D_NU in R
+  └─ Representative NU prediction error    D^(m) = Q_q                  drops which wafer gave the value
+       └─ Model improvement                Delta D, R                   drops the scale of D^(m) in R
             └─ Factor decomposition        I_mu, I_sigma, I_interaction drops the causal effect of each factor
 ```
 
@@ -145,14 +145,14 @@ Table 2. Representative metrics over multiple wafers
 
 | Metric                                                    | Wafer pairing | Over/under cancellation | Error                                                                                             | Required data                              |
 | :-------------------------------------------------------: | :-----------: | :---------------------: | :-----------------------------------------------------------------------------------------------: | :----------------------------------------: |
-| $`D_{\mathrm{NU}} = Q_q\lbrace E_i\rbrace`$ | yes           | none                    | $`Q_q\lbrace \lvert NU_{i,\mathrm{pred}} - NU_{i,\mathrm{true}} \rvert\rbrace`$                   | true and predicted NU of each wafer        |
+| $`D^{(m)} = Q_q\lbrace E_i^{(m)}\rbrace`$ | yes           | none                    | $`Q_q\lbrace \lvert NU_{i,\mathrm{pred}} - NU_{i,\mathrm{true}} \rvert\rbrace`$                   | true and predicted NU of each wafer        |
 | $`Q_q\lbrace NU_i\rbrace`$                                | no            | occurs                  | $`\lvert Q_q\lbrace NU_{i,\mathrm{pred}}\rbrace - Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \rvert`$ | true and predicted NU of each wafer        |
 | $NU_{\mathrm{rep}} = \bar\sigma / \bar\mu$                | no            | occurs                  | $\lvert NU_{\mathrm{rep,pred}} - NU_{\mathrm{rep,true}} \rvert$                                   | mean thickness and std. dev. of each wafer |
 
-- Only $D_{\mathrm{NU}}$ compares the true and predicted NU of the same wafer before summarizing, so over-prediction on one wafer does not cancel under-prediction on another.
+- Only $D^{(m)}$ compares the true and predicted NU of the same wafer before summarizing, so over-prediction on one wafer does not cancel under-prediction on another.
 - The two quantiles of $Q_q\lbrace NU_i\rbrace$ can come from different wafers, so its error can be 0 even when the NU of every wafer is predicted wrongly.
 - $NU_{\mathrm{rep}}$ is the NU average weighted by mean thickness; it cannot be computed from the wafer NU values alone and also needs the mean thicknesses. Its definition is in [Appendix F](#appendix-f-representative-nu-of-multiple-wafers).
-- This document therefore judges a model improvement by $D_{\mathrm{NU}}$.
+- This document therefore judges a model improvement by $D^{(m)}$.
 
 ## 5. Principle
 
@@ -351,7 +351,7 @@ Table 6. Interaction effect
 e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspace{19em} (23)
 ```
 
-- The cancellation of Eq. (23) also occurs when both the mean thickness and the standard deviation are predicted wrongly, so a small $D_{\mathrm{NU}}$ does not mean that the two components are predicted accurately. The prediction losses of the two components are checked separately by the constraints of [Appendix D](#appendix-d-model-improvement-optimization).
+- The cancellation of Eq. (23) also occurs when both the mean thickness and the standard deviation are predicted wrongly, so a small $D^{(m)}$ does not mean that the two components are predicted accurately. The prediction losses of the two components are checked separately by the constraints of [Appendix D](#appendix-d-model-improvement-optimization).
 
 ### 5.5 Sensitivity
 
@@ -453,7 +453,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 - Use this method when the predictions of both models are available at the same measurement sites of the same sample wafers ([3.2](#32-assumptions)).
 - With several Proposed Model candidates, pick the one with the smallest $D^{(p)}$ among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model. The definitions of the two losses and the optimization are in [Appendix D](#appendix-d-model-improvement-optimization).
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation relative prediction error that minimizes $D^{(p)}$, and it depends on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement).
-- The effects of the factor combinations come from virtual combinations, so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D_{\mathrm{NU}}$.
+- The effects of the factor combinations come from virtual combinations, so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
@@ -611,11 +611,11 @@ The minimization runs over the set of Proposed Model candidates. For each candid
 2. Drop the candidate if either value exceeds that of the Baseline Model.
 3. Compute $D^{(p)}$ of every remaining candidate with Eq. (13) and pick the smallest.
 
-If no candidate remains, no candidate reduced $D_{\mathrm{NU}}$ without worsening either component, so the Baseline Model is kept.
+If no candidate remains, no candidate reduced $D^{(p)}$ without worsening either component, so the Baseline Model is kept.
 
 ## Appendix E. Within-Wafer Improvement and NU Improvement
 
-When only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation relative prediction error and the improvement of the representative NU prediction error $D_{\mathrm{NU}} = Q_q$.
+When only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation relative prediction error and the improvement of the representative NU prediction error $D^{(p)} = Q_q$.
 
 ### E.1 Notation and Assumptions
 
@@ -746,7 +746,7 @@ Fig E2. Representative NU prediction error of the Proposed model over the reduct
 - The dashed line is $D^{(b)}$, and the arrow head touches the Proposed minimum at $R_{\sigma,q}^{\ast}$ of Eq. (E14).
 - $R_{\sigma,q}^{\ast}$ changes with $q$. The $k_i$ differ by wafer, so when $q$ changes, the wafer that sets $Q_q$ changes.
 - The values of Fig E1 and Fig E2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is searched over $R_\sigma$ in steps of 0.1 %.
-- The interactive chart that shows $D_{\mathrm{NU}}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement.html](within-wafer-improvement.html) in the same folder. It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
+- The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement.html](within-wafer-improvement.html) in the same folder. It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
 
 ## Appendix F. Representative NU of Multiple Wafers
 
@@ -807,4 +807,4 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 ```
 
 - The representative NU writes the NU prediction error with only two values, the mean thickness and the standard deviation over all wafers.
-- It compares after summing, so over-prediction and under-prediction cancel between wafers, and it is a different metric from $D_{\mathrm{NU}}$ of Eq. (13) (Table 2).
+- It compares after summing, so over-prediction and under-prediction cancel between wafers, and it is a different metric from $D^{(m)}$ of Eq. (13) (Table 2).
