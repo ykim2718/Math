@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 48 | Created: 2026-12-19 | Updated: 2026-12-20 17:30 CST
+Version 49 | Created: 2026-12-19 | Updated: 2026-12-20 17:50 CST
 
 ## 1. Purpose
 
@@ -11,7 +11,7 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 
 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
 2. 파악된 요인의 개선방향을 제시한다.
-3. Baseline model 대비 개선요인을 비교한다.
+3. Baseline model 대비 Proposed model의 개선요인을 비교한다.
 
 **Non-Goal**:
 
