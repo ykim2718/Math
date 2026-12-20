@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 24 | Created: 2026-12-19 | Updated: 2026-12-19 23:10 CST
+Version 25 | Created: 2026-12-19 | Updated: 2026-12-20 09:00 CST
 
 ## 1. Purpose
 
@@ -50,6 +50,7 @@ Table 1. Symbols
 | $D_{\mathrm{NU}}$, $D^{(b)}$, $D^{(p)}$ | NU 오차의 $q$ percentile (대표 NU 오차) | %p |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ | %p |
 | $R_{\mathrm{NU}}$ | 대표 NU 오차 감소율, $1 - D^{(p)}/D^{(b)}$ | % |
+| $I_\mu$, $I_\sigma$, $I_{\mathrm{interaction}}$, $I_{\mathrm{combined}}$ | [[1]](#references) Table 5 의 Between-Wafer, Within-Wafer, 교호, 전체 개선 효과 | %p |
 | $\phi_\mu$, $\phi_\sigma$ | $\Delta D$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
 | $R_\sigma$ | [[1]](#references) 식 (D2) 의 표준편차 상대오차 감소율 | % |
 | $R^*_\sigma$ | [[1]](#references) 식 (D11) 의 $D^{(p)}$ 최소화 $R_\sigma$ | % |
@@ -71,7 +72,7 @@ Table 2. Definitions
 | $D_{\mathrm{NU}}$ | $Q_q\{E_{\mathrm{NU},i}\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
 | $\Delta D$, $R_{\mathrm{NU}}$ | $\Delta D = D^{(p)} - D^{(b)}$, $R_{\mathrm{NU}} = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
 | 개선율 (일반) | $R = 1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
-| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta$ | [[1]](#references) 식 (19), (20) 과 Table 4, [[2]](#references) 식 (1) |
+| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D_{\mathrm{NU}}$ | [[1]](#references) 식 (19), (20) 과 Table 4, [[2]](#references) 식 (1) |
 
 ## 5. Dataset
 
@@ -263,10 +264,10 @@ Table 18. Cautions for the recalibration
 
 ## 9. Effect of $\sigma$ Improvement on $R_{\mathrm{NU}}$
 
-$R_{\mathrm{NU}} = -\Delta D / D^{(b)}$ 이고 $\Delta D = \phi_\mu + \phi_\sigma$ (Table 2) 이므로, $R_{\mathrm{NU}}$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
+[[1]](#references) 의 식 (21), (22) 에서 $\Delta D_{\mathrm{NU}} = -I_{\mathrm{combined}} = -(I_\mu + I_\sigma + I_{\mathrm{interaction}})$ 이다. Shapley 분해 [[2]](#references) 는 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나누어 $\phi_\mu = -(I_\mu + \tfrac12 I_{\mathrm{interaction}})$, $\phi_\sigma = -(I_\sigma + \tfrac12 I_{\mathrm{interaction}})$ 로 두므로 $\Delta D_{\mathrm{NU}} = \phi_\mu + \phi_\sigma$ 이다. $R_{\mathrm{NU}} = -\Delta D_{\mathrm{NU}} / D_{\mathrm{NU}}^{(b)}$ ([[1]](#references) 식 (14), (15)) 이므로, $R_{\mathrm{NU}}$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
 
 ```math
-R_{\mathrm{NU}} = \underbrace{-\frac{\phi_\sigma}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D^{(b)}}}_{\mu\ \text{contribution}}
+R_{\mathrm{NU}} = \underbrace{-\frac{\phi_\sigma}{D_{\mathrm{NU}}^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D_{\mathrm{NU}}^{(b)}}}_{\mu\ \text{contribution}}
 ```
 
 Table 19. Split of $R_{\mathrm{NU}}$ into $\sigma$ and $\mu$ contributions
