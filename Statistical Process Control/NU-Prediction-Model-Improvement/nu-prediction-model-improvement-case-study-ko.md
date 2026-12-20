@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 25 | Created: 2026-12-19 | Updated: 2026-12-20 09:00 CST
+Version 26 | Created: 2026-12-19 | Updated: 2026-12-20 09:20 CST
 
 ## 1. Purpose
 
@@ -264,7 +264,19 @@ Table 18. Cautions for the recalibration
 
 ## 9. Effect of $\sigma$ Improvement on $R_{\mathrm{NU}}$
 
-[[1]](#references) 의 식 (21), (22) 에서 $\Delta D_{\mathrm{NU}} = -I_{\mathrm{combined}} = -(I_\mu + I_\sigma + I_{\mathrm{interaction}})$ 이다. Shapley 분해 [[2]](#references) 는 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나누어 $\phi_\mu = -(I_\mu + \tfrac12 I_{\mathrm{interaction}})$, $\phi_\sigma = -(I_\sigma + \tfrac12 I_{\mathrm{interaction}})$ 로 두므로 $\Delta D_{\mathrm{NU}} = \phi_\mu + \phi_\sigma$ 이다. $R_{\mathrm{NU}} = -\Delta D_{\mathrm{NU}} / D_{\mathrm{NU}}^{(b)}$ ([[1]](#references) 식 (14), (15)) 이므로, $R_{\mathrm{NU}}$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
+Table 2 의 Shapley 기여를 [[1]](#references) 식 (20) 의 $D_{uv}$ 로 쓰고, [[1]](#references) Table 5 의 $I_\mu = D_{00} - D_{10}$, $I_\sigma = D_{00} - D_{01}$, $I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}$ 을 대입하면 아래이다.
+
+```math
+\begin{aligned}
+\phi_\mu &= \tfrac12\left[(D_{10} - D_{00}) + (D_{11} - D_{01})\right] = -\left(I_\mu + \tfrac12 I_{\mathrm{interaction}}\right) \\
+\phi_\sigma &= \tfrac12\left[(D_{01} - D_{00}) + (D_{11} - D_{10})\right] = -\left(I_\sigma + \tfrac12 I_{\mathrm{interaction}}\right)
+\end{aligned}
+```
+
+- Shapley 분해는 교호 효과 $I_{\mathrm{interaction}}$ 을 두 요인에 반씩 나눈다 ([[2]](#references) 7 절).
+- 두 식을 더하면 $\phi_\mu + \phi_\sigma = D_{11} - D_{00} = \Delta D_{\mathrm{NU}}$ 이며, 이는 [[1]](#references) 식 (21), (22) 의 $-I_{\mathrm{combined}}$ 와 같다.
+
+$R_{\mathrm{NU}} = -\Delta D_{\mathrm{NU}} / D_{\mathrm{NU}}^{(b)}$ ([[1]](#references) 식 (14), (15)) 이므로, $R_{\mathrm{NU}}$ 는 $\sigma$ 개선의 기여와 $\mu$ 개선의 기여로 나뉜다.
 
 ```math
 R_{\mathrm{NU}} = \underbrace{-\frac{\phi_\sigma}{D_{\mathrm{NU}}^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{-\frac{\phi_\mu}{D_{\mathrm{NU}}^{(b)}}}_{\mu\ \text{contribution}}
