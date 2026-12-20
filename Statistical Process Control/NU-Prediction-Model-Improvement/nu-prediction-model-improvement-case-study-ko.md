@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 16 | Created: 2026-12-19 | Updated: 2026-12-19 20:50 CST
+Version 17 | Created: 2026-12-19 | Updated: 2026-12-19 21:10 CST
 
 ## 1. Purpose
 
@@ -236,7 +236,7 @@ Table 18. Relative vs absolute error improvement rates
 | 구분 | 상대오차 개선율 | 절대오차 개선율 |
 | :-- | :-- | :-- |
 | 웨이퍼 가중 | $1/\sigma$: $\lvert e_\sigma\rvert = \lvert\hat\sigma-\sigma\rvert/\sigma$ (저 $\sigma$ 웨이퍼 증폭) | 없음 (1, 동일): $\lvert\hat\sigma-\sigma\rvert$ |
-| 대칭성 | 비대칭 (과소 −100 % 한계, 과대 무한), variance 는 더 심함 | 대칭 |
+| 대칭성 (과소·과대예측, 예: $\sigma = 10$) | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −50 %, +50 % (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −50 %, +100 % (비대칭)<br>하한 −100 % | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −5, +5 (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −5, +10 (비대칭)<br>하한 $-\sigma$ |
 | NU 오차와의 관계 | $NU_{\mathrm{true}}$ 를 곱해야 연결 | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ |
 | P95 결과 | stdev 16.6 %, variance −21.1 % | stdev 41.7 %, variance 21.4 % |
 | 용도 | 스케일이 다른 제품·공정 간 비교 | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
