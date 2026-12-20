@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 129 | Created: 2026-12-17 | Updated: 2026-12-20 11:42 CST<br>
-총 991 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
+Version 130 | Created: 2026-12-17 | Updated: 2026-12-20 12:06 CST<br>
+총 997 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -312,7 +312,7 @@ e_{\mu,i}^{(m)} := \frac{\hat{\mu}_i^{(m)} - \mu_i}{\mu_i} \hspace{19em} (16)
 e_{\sigma,i}^{(m)} := \frac{\hat{\sigma}_i^{(m)} - \sigma_i}{\sigma_i} \hspace{19em} (17)
 ```
 
-NU 절대예측오차는 두 상대예측오차로 아래처럼 적힌다. 유도는 [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors) 에 있다.
+NU 절대예측오차는 두 상대예측오차로 아래처럼 적힌다. 우변의 분수는 정리하면 분모가 실측 NU 인 NU 상대예측오차이므로, 여기에 실측 NU 를 곱한 값이 NU 절대예측오차 $\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$ 이다. 유도는 [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors) 에 있다.
 
 <a id="eq-18"></a>
 
@@ -574,7 +574,13 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 NU_{i,\mathrm{pred}}^{(m)} = NU_{i,\mathrm{true}}\, \frac{1 + e_{\sigma,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \hspace{19em} (B3)
 ```
 
-식 (B3) 에서 $NU_{i,\mathrm{true}}$ 를 빼면 괄호 안이 $(1 + e_{\sigma,i}^{(m)} - 1 - e_{\mu,i}^{(m)}) / (1 + e_{\mu,i}^{(m)})$ 이 되고, $NU_{i,\mathrm{true}} \gt 0$ 이므로 절대값을 씌우면 식 (18) 이다.
+식 (B3) 을 실측 NU 로 나누고 1 을 빼면, 분모가 실측 NU 인 NU 상대예측오차가 두 상대예측오차로 정리된다.
+
+```math
+\frac{NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}}}{NU_{i,\mathrm{true}}} = \frac{1 + e_{\sigma,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} - 1 = \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}}
+```
+
+이 식에 $NU_{i,\mathrm{true}} \gt 0$ 을 곱하고 절대값을 씌우면 식 (18) 이다.
 
 ### B.2 Combined Effect and Model Improvement
 
