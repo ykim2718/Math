@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 29 | Created: 2026-12-19 | Updated: 2026-12-20 10:30 CST
+Version 30 | Created: 2026-12-19 | Updated: 2026-12-20 10:50 CST
 
 ## 1. Purpose
 
@@ -24,7 +24,7 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 3. $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.44 → 1.62 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.716 %p.
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 7.2).
 5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R$ 70.3 %) 가능 (방법: 8.1).
-6. 식 (D3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig D2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 6.5).
+6. 식 (E3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig E2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 6.5).
 7. $R$ 의 대부분은 $\sigma$ 개선의 기여이다 (P95: $\sigma$ 기여 37.8 %, $\mu$ 기여 −4.9 %, $R$ 32.9 %). $\sigma$ 를 참값으로 두면 P95 $R$ 는 98.4 % 이다 (근거: 9).
 
 ## 3. Notations
@@ -52,8 +52,8 @@ Table 1. Symbols
 | $R$ | 대표 NU 오차 감소율, $1 - D^{(p)}/D^{(b)}$ | % |
 | $I_\mu$, $I_\sigma$, $I_{\mathrm{interaction}}$, $I_{\mathrm{combined}}$ | [[1]](#references) Table 5 의 Between-Wafer, Within-Wafer, 교호, 전체 개선 효과 | %p |
 | $\phi_\mu$, $\phi_\sigma$ | $\Delta D$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
-| $R_\sigma$ | [[1]](#references) 식 (D2) 의 표준편차 상대오차 감소율 | % |
-| $R^*_\sigma$ | [[1]](#references) 식 (D11) 의 $D^{(p)}$ 최소화 $R_\sigma$ | % |
+| $R_\sigma$ | [[1]](#references) 식 (E2) 의 표준편차 상대오차 감소율 | % |
+| $R^*_\sigma$ | [[1]](#references) 식 (E11) 의 $D^{(p)}$ 최소화 $R_\sigma$ | % |
 | $\beta_0$, $\beta_1$, $\varepsilon$ | $e^{(p)}_\sigma$ 를 $e^{(b)}_\sigma$ 로 회귀한 절편, 기울기, 잔차 | - |
 | $a$, $b$ | $\sigma$ 선형 재보정의 절편, 기울기 | 두께, - |
 | $\tilde\sigma_i$, $\widetilde{NU}_i$ | 재보정한 예측 두께 표준편차, 예측 NU | 두께, % |
@@ -72,7 +72,7 @@ Table 2. Definitions
 | $D_{\mathrm{NU}}$ | $Q_q\{E_i\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
 | $\Delta D$, $R$ | $\Delta D = D^{(p)} - D^{(b)}$, $R = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
 | 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
-| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (F1)–(F3), [[2]](#references) 식 (1) |
+| Shapley (2 요인) | $\phi_\sigma = \tfrac12\{[E(\mu^b,\sigma^p)-E(\mu^b,\sigma^b)] + [E(\mu^p,\sigma^p)-E(\mu^p,\sigma^b)]\}$, $\phi_\mu$ 동일 구조, $\phi_\mu + \phi_\sigma = \Delta D$ | [[1]](#references) 식 (C1)–(C3), [[2]](#references) 식 (1) |
 
 ## 5. Dataset
 
@@ -127,40 +127,40 @@ Table 6. P90 and P95 improvement rates of stdev and variance errors
 | variance 절대 | $\lvert\hat\sigma^2-\sigma^2\rvert$ (두께²) | P90 | 448.81 | 244.61 | 45.5 % |
 | | | P95 | 684.45 | 537.74 | 21.4 % |
 
-### 6.4 Fig D2 [[1]](#references) (P95, Measured Baseline Errors with Eq. (D1) and (D3))
+### 6.4 Fig E2 [[1]](#references) (P95, Measured Baseline Errors with Eq. (E1) and (E3))
 
-Table 7. Fig D2 values at P95
+Table 7. Fig E2 values at P95
 
 | 항목 | 값 |
 | :-- | :-- |
 | $D^{(b)}$ | 2.615 %p |
 | $D^{(p)}(R_\sigma = 100\,\%)$ | 0.296 %p |
-| $R^*_\sigma$ (D11) | 89.7 %, $D^{(p)}$ = 0.143 %p |
+| $R^*_\sigma$ (E11) | 89.7 %, $D^{(p)}$ = 0.143 %p |
 | 실측 Proposed 의 등가 $R_\sigma$ | 32.9 % ($D^{(p)}$ = 1.754) |
 | 실측 $\sigma$ 개선율 (P95, 상대) | 16.6 % |
 
-### 6.5 Impact When the Proportional Assumption of Eq. (D3) Fails
+### 6.5 Impact When the Proportional Assumption of Eq. (E3) Fails
 
-식 (D3) [[1]](#references) $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
+식 (E3) [[1]](#references) $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
 
-Table 8. Measured departures from Eq. (D1) and (D3)
+Table 8. Measured departures from Eq. (E1) and (E3)
 
 | 실측 | 값 |
 | :-- | :-- |
 | corr($`e^{(b)}_\sigma`$, $`e^{(p)}_\sigma`$) | −0.38 (가정: +1) |
 | $e_\sigma$ 평균 (편향) | Baseline −22.85 %, Proposed +9.65 % (부호 반전) |
-| 식 (D1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
+| 식 (E1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
 
 Table 9. Impact of the failed proportional assumption
 
 | 영향 | 내용 |
 | :-- | :-- |
 | $R_\sigma$ 의 비유일성 | 웨이퍼별 비 $e^{(p)}_{\sigma,i}/e^{(b)}_{\sigma,i}$ 가 일정하지 않고 부호도 바뀌어, 단일 $R_\sigma$ 로 Proposed 를 표현할 수 없다. |
-| Fig D2 곡선의 의미 축소 | $D^{(p)}(R_\sigma)$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
+| Fig E2 곡선의 의미 축소 | $D^{(p)}(R_\sigma)$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
 | 등가 $R_\sigma$ ≠ 실측 개선율 | 곡선에서 $D^{(p)}$ = 1.754 를 주는 $R_\sigma$ = 32.9 % 이나, 실측 $\sigma$ 개선율은 P95 16.6 % (상대), 41.7 % (절대) 로 서로 다르다. |
-| $R^*_\sigma$ (D11) 해석 불가 | 89.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
+| $R^*_\sigma$ (E11) 해석 불가 | 89.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
 | variance 환산 무효 | $1-(1-R_\sigma)^2$ 환산은 비례 가정에 의존하므로 사용 불가. 실측 variance 오차로 직접 계산해야 한다 (6.3). |
-| 편향 성분 누락 | 부호 반전된 편향 (+9.65 %) 이 꼬리 악화의 주원인인데, 식 (D3) 는 편향을 표현하지 못한다. |
+| 편향 성분 누락 | 부호 반전된 편향 (+9.65 %) 이 꼬리 악화의 주원인인데, 식 (E3) 는 편향을 표현하지 못한다. |
 | 대안 | 실측 $e_\sigma$ 의 percentile 비로 직접 평가 (6.3), Shapley 분해 (6.1), 또는 일반화 모형 $e^{(p)}_\sigma = \beta_0 + \beta_1 e^{(b)}_\sigma + \varepsilon$ 로 편향·축소·잔차를 분리. |
 
 ## 7. Causes of the Small Tail Improvement
@@ -264,7 +264,7 @@ Table 18. Cautions for the recalibration
 
 ## 9. Effect of $\sigma$ Improvement on $R$
 
-Table 2 의 Shapley 기여 $\phi_\mu$, $\phi_\sigma$ 는 [[1]](#references) 식 (F1), (F2) 이며, 그 합은 [[1]](#references) 식 (F3) 으로 $\Delta D$ 이다. 그러므로 $R$ 는 [[1]](#references) 식 (F4) 로 $\sigma$ 개선의 기여 $-\phi_\sigma / D^{(b)}$ 와 $\mu$ 개선의 기여 $-\phi_\mu / D^{(b)}$ 로 나뉜다.
+Table 2 의 Shapley 기여 $\phi_\mu$, $\phi_\sigma$ 는 [[1]](#references) 식 (C1), (C2) 이며, 그 합은 [[1]](#references) 식 (C3) 으로 $\Delta D$ 이다. 그러므로 $R$ 는 [[1]](#references) 식 (C4) 로 $\sigma$ 개선의 기여 $-\phi_\sigma / D^{(b)}$ 와 $\mu$ 개선의 기여 $-\phi_\mu / D^{(b)}$ 로 나뉜다.
 
 Table 19. Split of $R$ into $\sigma$ and $\mu$ contributions
 
@@ -317,8 +317,8 @@ Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 - **과대예측, 과소예측**: 예측값이 실측값보다 큰 경우, 작은 경우.
 - **꼬리 (tail)**: 웨이퍼별 NU 오차 분포의 상위 percentile (P95, P99) 영역.
 - **데이터 누설 (data leakage)**: 평가에 쓸 데이터가 model 이나 보정 계수의 추정에 들어가 성능이 낙관적으로 나오는 현상.
-- **등가 $R_\sigma$**: [[1]](#references) 의 Fig D2 곡선에서 실측 Proposed 의 $D^{(p)}$ 를 주는 $R_\sigma$.
-- **비례 가정**: Proposed 의 $\sigma$ 상대오차가 모든 웨이퍼에서 Baseline 오차의 $(1-R_\sigma)$ 배라는 [[1]](#references) 식 (D3) 의 가정.
+- **등가 $R_\sigma$**: [[1]](#references) 의 Fig E2 곡선에서 실측 Proposed 의 $D^{(p)}$ 를 주는 $R_\sigma$.
+- **비례 가정**: Proposed 의 $\sigma$ 상대오차가 모든 웨이퍼에서 Baseline 오차의 $(1-R_\sigma)$ 배라는 [[1]](#references) 식 (E3) 의 가정.
 - **사후 보정 (post-hoc calibration)**: model 을 바꾸지 않고 출력값만 실측에 맞게 변환하는 보정.
 - **선형 재보정**: 실측 $\sigma$ 를 예측 $\hat\sigma$ 에 OLS 로 회귀한 직선으로 $\hat\sigma$ 를 바꾸는 사후 보정.
 - **외삽 (extrapolation)**: 학습 데이터의 범위 (split 10–50) 밖 조건 (split 70–90) 에서 예측하는 것.
