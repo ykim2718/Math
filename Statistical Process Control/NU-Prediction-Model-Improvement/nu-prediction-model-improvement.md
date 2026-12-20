@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 21 | Created: 2026-12-19 | Updated: 2026-12-20 10:53 CST
+Version 22 | Created: 2026-12-19 | Updated: 2026-12-20 10:54 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -965,10 +965,10 @@ With the covariance defined with denominator $M$, Eqs. (F4) and (F5) give the fo
 <a id="eq-f7"></a>
 
 ```math
-NU_{\mathrm{rep}} = NU_{\mathrm{avg}} + \frac{\operatorname{Cov}(\mu, NU)}{\bar{\mu}} \hspace{19em} (F7)
+NU_{\mathrm{rep}} = NU_{\mathrm{avg}} + \frac{\mathrm{Cov}(\mu, NU)}{\bar{\mu}} \hspace{19em} (F7)
 ```
 
-So $NU_{\mathrm{rep}} = NU_{\mathrm{avg}} \iff \operatorname{Cov}(\mu, NU) = 0$, and equal mean thickness on every wafer is one such case.
+So $NU_{\mathrm{rep}} = NU_{\mathrm{avg}} \iff \mathrm{Cov}(\mu, NU) = 0$, and equal mean thickness on every wafer is one such case.
 
 ### F.3 Application to Model Evaluation
 

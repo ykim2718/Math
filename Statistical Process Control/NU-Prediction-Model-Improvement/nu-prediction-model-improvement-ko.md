@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 123 | Created: 2026-12-17 | Updated: 2026-12-20 10:53 CST
+Version 124 | Created: 2026-12-17 | Updated: 2026-12-20 10:54 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -965,10 +965,10 @@ w_i = \frac{\mu_i}{\sum_{k=1}^{M} \mu_k} \hspace{19em} (F6)
 <a id="eq-f7"></a>
 
 ```math
-NU_{\mathrm{rep}} = NU_{\mathrm{avg}} + \frac{\operatorname{Cov}(\mu, NU)}{\bar{\mu}} \hspace{19em} (F7)
+NU_{\mathrm{rep}} = NU_{\mathrm{avg}} + \frac{\mathrm{Cov}(\mu, NU)}{\bar{\mu}} \hspace{19em} (F7)
 ```
 
-그러므로 $NU_{\mathrm{rep}} = NU_{\mathrm{avg}} \iff \operatorname{Cov}(\mu, NU) = 0$ 이며, 모든 wafer 의 평균 두께가 같은 경우는 그 한 예이다.
+그러므로 $NU_{\mathrm{rep}} = NU_{\mathrm{avg}} \iff \mathrm{Cov}(\mu, NU) = 0$ 이며, 모든 wafer 의 평균 두께가 같은 경우는 그 한 예이다.
 
 ### F.3 Application to Model Evaluation
 
