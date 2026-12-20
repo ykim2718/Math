@@ -1,5 +1,5 @@
 # Bipartite Graph Quick Start
-Version 5 | Created: 2026-10-30 | Updated: 2026-11-07 13:46 UTC
+Version 6 | Created: 2026-10-30 | Updated: 2026-12-20 11:27 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Taxonomy](#2-taxonomy)
@@ -19,7 +19,7 @@ Version 5 | Created: 2026-10-30 | Updated: 2026-11-07 13:46 UTC
 
 ## 1. Purpose
 
-- **Problem Statement**: Bipartite graph 에 대한 quick start guide 가 없다.
+- **Problem Statement**: Bipartite graph 의 quick start guide 가 필요하다.
 - **Goal**: Bipartite graph 의 quick start guide 를 제공한다.
 - **Non-Goal**: Bipartite graph 의 세부, 곧 matching algorithm 의 증명과 복잡도 분석은 다루지 않는다.
 
