@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 110 | Created: 2026-12-17 | Updated: 2026-12-20 09:40 CST
+Version 111 | Created: 2026-12-17 | Updated: 2026-12-20 10:10 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -75,7 +75,7 @@ Table 1. Symbols
 | Symbol                       | Meaning                          | Unit   | Symbol                       | Meaning                              | Unit |
 | :--------------------------: | :------------------------------: | :----: | :--------------------------: | :----------------------------------: | :--: |
 | $M$                          | sample wafer 수                  | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | 예측 NU                              | %    |
-| $N$                          | wafer 당 측정 위치 수            | -      | $E_{\mathrm{NU},i}^{(m)}$    | NU 절대예측오차                      | %p   |
+| $N$                          | wafer 당 측정 위치 수            | -      | $E_i^{(m)}$    | NU 절대예측오차                      | %p   |
 | $i$                          | wafer index, $1 \le i \le M$     | -      | $q$                          | 분위수의 확률, $0 \le q \le 1$       | -    |
 | $j$                          | 측정 위치 index, $1 \le j \le N$ | -      | $Q_q$                        | $q$ 분위수                           | -    |
 | $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model     | -      | $D^{(m)}$      | 대표 NU 예측오차                     | %p   |
@@ -124,7 +124,7 @@ Fig 1. Two axes of the NU prediction error
 NU 예측오차에서 개선 판정까지의 계층은 아래 Fig 2 이다.
 
 ```text
-Wafer-level NU absolute prediction error   E_NU,i                       one value per wafer
+Wafer-level NU absolute prediction error   E_i                          one value per wafer
   └─ Representative NU prediction error    D_NU = Q_q                   drops which wafer gave the value
        └─ Model improvement                Delta D, R                   drops the scale of D_NU in R
             └─ Factor decomposition        I_mu, I_sigma, I_interaction drops the causal effect of each factor
@@ -144,7 +144,7 @@ Table 2. Representative metrics over multiple wafers
 
 | Metric                                                    | Wafer pairing | Over/under cancellation | Error                                                                                             | Required data                 |
 | :-------------------------------------------------------: | :-----------: | :---------------------: | :-----------------------------------------------------------------------------------------------: | :---------------------------: |
-| $`D_{\mathrm{NU}} = Q_q\lbrace E_{\mathrm{NU},i}\rbrace`$ | 있음          | 없음                    | $`Q_q\lbrace \lvert NU_{i,\mathrm{pred}} - NU_{i,\mathrm{true}} \rvert\rbrace`$                   | wafer 별 실측 NU 와 예측 NU   |
+| $`D_{\mathrm{NU}} = Q_q\lbrace E_i\rbrace`$ | 있음          | 없음                    | $`Q_q\lbrace \lvert NU_{i,\mathrm{pred}} - NU_{i,\mathrm{true}} \rvert\rbrace`$                   | wafer 별 실측 NU 와 예측 NU   |
 | $`Q_q\lbrace NU_i\rbrace`$                                | 없음          | 발생                    | $`\lvert Q_q\lbrace NU_{i,\mathrm{pred}}\rbrace - Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \rvert`$ | wafer 별 실측 NU 와 예측 NU   |
 | $NU_{\mathrm{rep}} = \bar\sigma / \bar\mu$                | 없음          | 발생                    | $\lvert NU_{\mathrm{rep,pred}} - NU_{\mathrm{rep,true}} \rvert$                                   | wafer 별 평균 두께와 표준편차 |
 
@@ -211,16 +211,16 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 > **Definition: NU absolute prediction error**<br>
 > Model $m$ 의 wafer $i$ 에서 NU 절대예측오차는 예측 NU 와 실측 NU 의 차이의 절대값이다.
 > ```math
-> E_{\mathrm{NU},i}^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \right| \hspace{19em} (11)
+> E_i^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \right| \hspace{19em} (11)
 > ```
 
 Wafer 별 NU 절대예측오차의 변화량은 아래이다.
 
 ```math
-\Delta E_{\mathrm{NU},i} := E_{\mathrm{NU},i}^{(p)} - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (12)
+\Delta E_i := E_i^{(p)} - E_i^{(b)} \hspace{19em} (12)
 ```
 
-NU 를 백분율 (%) 로 적으면 $E_{\mathrm{NU},i}^{(m)}$ 의 단위는 %p 이다.
+NU 를 백분율 (%) 로 적으면 $E_i^{(m)}$ 의 단위는 %p 이다.
 
 ### 5.3 Representative NU Prediction Error and Model Improvement
 
@@ -233,7 +233,7 @@ $M$ 개 wafer 의 NU 절대예측오차를 하나의 수로 요약하고, 그 �
 > **Definition: Representative NU prediction error**<br>
 > Model $m$ 의 대표 NU 예측오차는 $M$ 개 wafer 의 NU 절대예측오차의 $q$ 분위수이다. $Q_q$ 는 Hyndman–Fan type 7 선형 보간 분위수 [[1](#ref-1)] 이다.
 > ```math
-> D^{(m)} := Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
+> D^{(m)} := Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
 > ```
 
 변화량과 감소율은 아래이다.
@@ -246,7 +246,7 @@ $M$ 개 wafer 의 NU 절대예측오차를 하나의 수로 요약하고, 그 �
 R := 1 - \frac{D^{(p)}}{D^{(b)}} \hspace{19em} (15)
 ```
 
-1. 두 model 로 wafer 마다 식 (11) 의 $E_{\mathrm{NU},i}^{(m)}$ 를 구한다.
+1. 두 model 로 wafer 마다 식 (11) 의 $E_i^{(m)}$ 를 구한다.
 2. 식 (13) 으로 $D^{(b)}$ 와 $D^{(p)}$ 를 구한다. Python 에서는 `numpy.quantile(errors, q)` 의 기본값 `method="linear"` 가 type 7 이다.
 3. 식 (14) 와 식 (15) 로 $\Delta D$ 와 $R$ 를 구한다.
 
@@ -280,7 +280,7 @@ e_{\sigma,i}^{(m)} := \frac{\hat{\sigma}_i^{(m)} - \sigma_i}{\sigma_i} \hspace{1
 NU 절대예측오차는 두 상대예측오차로 아래처럼 적힌다. 유도는 [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors) 에 있다.
 
 ```math
-E_{\mathrm{NU},i}^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
+E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
 ```
 
 #### How
@@ -345,7 +345,7 @@ Table 6. Interaction effect
 - 식 (18) 의 분자가 두 상대예측오차의 차이이므로, 두 값이 같은 wafer 에서는 NU 절대예측오차가 0 이다.
 
 ```math
-e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_{\mathrm{NU},i}^{(m)} = 0 \hspace{19em} (23)
+e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspace{19em} (23)
 ```
 
 - 식 (23) 의 상쇄는 평균 두께와 표준편차를 모두 틀리게 예측해도 일어나므로, $D_{\mathrm{NU}}$ 가 작다고 두 성분의 예측이 정확한 것은 아니다. 두 성분의 예측 손실은 [Appendix C](#appendix-c-model-improvement-optimization) 의 제약으로 따로 확인한다.
@@ -357,11 +357,11 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_{\mathrm{NU},i}^{
 Wafer $i$ 의 NU 절대예측오차가 두 상대예측오차의 변화에 얼마나 반응하는지를 확인한다.
 
 ```math
-S_{\mu,i} := \frac{\partial E_{\mathrm{NU},i}}{\partial e_{\mu,i}} \hspace{19em} (24)
+S_{\mu,i} := \frac{\partial E_i}{\partial e_{\mu,i}} \hspace{19em} (24)
 ```
 
 ```math
-S_{\sigma,i} := \frac{\partial E_{\mathrm{NU},i}}{\partial e_{\sigma,i}} \hspace{19em} (25)
+S_{\sigma,i} := \frac{\partial E_i}{\partial e_{\sigma,i}} \hspace{19em} (25)
 ```
 
 #### How
@@ -376,7 +376,7 @@ S_{\mu,i} = -NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})\, \fr
 S_{\sigma,i} = NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})\, \frac{1}{1 + e_{\mu,i}} \hspace{19em} (27)
 ```
 
-$e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 때문에 미분할 수 없다. 그 점에서 $E_{\mathrm{NU},i} = 0$ 이 최솟값이므로, 민감도는 subgradient 로 적는다. 식 (26) 과 식 (27) 에서 $\mathrm{sgn}$ 대신 $[-1, 1]$ 의 모든 값을 넣은 구간이 각 민감도의 subgradient 이다.
+$e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 때문에 미분할 수 없다. 그 점에서 $E_i = 0$ 이 최솟값이므로, 민감도는 subgradient 로 적는다. 식 (26) 과 식 (27) 에서 $\mathrm{sgn}$ 대신 $[-1, 1]$ 의 모든 값을 넣은 구간이 각 민감도의 subgradient 이다.
 
 #### Interpretation
 
@@ -508,7 +508,7 @@ NU_{i,\mathrm{pred}}^{(m)} = NU_{i,\mathrm{true}}\, \frac{1 + e_{\sigma,i}^{(m)}
 
 ### B.2 Combined Effect and Model Improvement
 
-Table 4 의 Case 00 에서 $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$ 이고, 식 (18) 에 따라 이 값은 $E_{\mathrm{NU},i}^{(b)}$ 이다. 그러므로 식 (13) 과 식 (20) 에서 $D_{00} = D^{(b)}$ 이다. 같은 이유로 $D_{11} = D^{(p)}$ 이다. Table 5 의 $I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)}$ 이고, 식 (14) 에 의해 이 값은 $-\Delta D$ 이므로 식 (22) 가 성립한다.
+Table 4 의 Case 00 에서 $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$ 이고, 식 (18) 에 따라 이 값은 $E_i^{(b)}$ 이다. 그러므로 식 (13) 과 식 (20) 에서 $D_{00} = D^{(b)}$ 이다. 같은 이유로 $D_{11} = D^{(p)}$ 이다. Table 5 의 $I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)}$ 이고, 식 (14) 에 의해 이 값은 $-\Delta D$ 이므로 식 (22) 가 성립한다.
 
 ### B.3 Sensitivity
 
@@ -616,21 +616,21 @@ $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이고, 식 (D1)
 식 (18) 에 식 (D1) 과 식 (D3) 을 넣으면 wafer $i$ 의 NU 절대예측오차는 아래이다.
 
 ```math
-E_{\mathrm{NU},i}^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
+E_i^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
 ```
 
 ```math
-E_{\mathrm{NU},i}^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D5)
+E_i^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D5)
 ```
 
 식 (D5) 에 $R_\sigma = 0$ 을 넣으면 식 (D4) 와 같다. 식 (13) 으로 요약하면 아래이다.
 
 ```math
-D^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D6)
+D^{(b)} = Q_q \left( {\lbrace E_i^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D6)
 ```
 
 ```math
-D^{(p)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D7)
+D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D7)
 ```
 
 $\Delta D$ 와 $R$ 는 식 (14) 와 식 (15) 이며, $D^{(p)}$ 가 식 (D5) 를 통해 $R_\sigma$ 에 따라 변한다.
@@ -640,7 +640,7 @@ $\Delta D$ 와 $R$ 는 식 (14) 와 식 (15) 이며, $D^{(p)}$ 가 식 (D5) 를 
 모든 wafer 에서 $k_i = k$ ($k \ne 1$) 이면 $e_{\mu,i} = k\, e_{\sigma,i}^{(b)}$ 이다. 이것을 식 (D4) 와 식 (D5) 에 넣고 두 식을 나누면, 공통인 $NU_{i,\mathrm{true}}\, \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})$ 가 약분된다.
 
 ```math
-E_{\mathrm{NU},i}^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_{\mathrm{NU},i}^{(b)} \hspace{19em} (D8)
+E_i^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_i^{(b)} \hspace{19em} (D8)
 ```
 
 모든 wafer 의 오차에 같은 수를 곱하므로, $Q_q$ 의 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 에 의해 아래이다.

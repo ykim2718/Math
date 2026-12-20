@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 8 | Created: 2026-12-19 | Updated: 2026-12-20 09:50 CST
+Version 9 | Created: 2026-12-19 | Updated: 2026-12-20 10:10 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -75,7 +75,7 @@ Table 1. Symbols
 | Symbol                       | Meaning                                 | Unit   | Symbol                       | Meaning                                                         | Unit |
 | :--------------------------: | :-------------------------------------: | :----: | :--------------------------: | :-------------------------------------------------------------: | :--: |
 | $M$                          | number of sample wafers                 | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | predicted NU                                                    | %    |
-| $N$                          | number of measurement sites per wafer   | -      | $E_{\mathrm{NU},i}^{(m)}$    | NU absolute prediction error                                    | %p   |
+| $N$                          | number of measurement sites per wafer   | -      | $E_i^{(m)}$    | NU absolute prediction error                                    | %p   |
 | $i$                          | wafer index, $1 \le i \le M$            | -      | $q$                          | probability of the quantile, $0 \le q \le 1$                    | -    |
 | $j$                          | measurement site index, $1 \le j \le N$ | -      | $Q_q$                        | $q$th quantile                                                  | -    |
 | $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model              | -      | $D^{(m)}$      | representative NU prediction error                              | %p   |
@@ -124,7 +124,7 @@ Fig 1. Two axes of the NU prediction error
 The hierarchy from the NU prediction error to the improvement judgment is in Fig 2 below.
 
 ```text
-Wafer-level NU absolute prediction error   E_NU,i                       one value per wafer
+Wafer-level NU absolute prediction error   E_i                          one value per wafer
   └─ Representative NU prediction error    D_NU = Q_q                   drops which wafer gave the value
        └─ Model improvement                Delta D, R                   drops the scale of D_NU in R
             └─ Factor decomposition        I_mu, I_sigma, I_interaction drops the causal effect of each factor
@@ -144,7 +144,7 @@ Table 2. Representative metrics over multiple wafers
 
 | Metric                                                    | Wafer pairing | Over/under cancellation | Error                                                                                             | Required data                              |
 | :-------------------------------------------------------: | :-----------: | :---------------------: | :-----------------------------------------------------------------------------------------------: | :----------------------------------------: |
-| $`D_{\mathrm{NU}} = Q_q\lbrace E_{\mathrm{NU},i}\rbrace`$ | yes           | none                    | $`Q_q\lbrace \lvert NU_{i,\mathrm{pred}} - NU_{i,\mathrm{true}} \rvert\rbrace`$                   | true and predicted NU of each wafer        |
+| $`D_{\mathrm{NU}} = Q_q\lbrace E_i\rbrace`$ | yes           | none                    | $`Q_q\lbrace \lvert NU_{i,\mathrm{pred}} - NU_{i,\mathrm{true}} \rvert\rbrace`$                   | true and predicted NU of each wafer        |
 | $`Q_q\lbrace NU_i\rbrace`$                                | no            | occurs                  | $`\lvert Q_q\lbrace NU_{i,\mathrm{pred}}\rbrace - Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \rvert`$ | true and predicted NU of each wafer        |
 | $NU_{\mathrm{rep}} = \bar\sigma / \bar\mu$                | no            | occurs                  | $\lvert NU_{\mathrm{rep,pred}} - NU_{\mathrm{rep,true}} \rvert$                                   | mean thickness and std. dev. of each wafer |
 
@@ -211,16 +211,16 @@ The standard deviation is the population standard deviation divided by $N$. Meas
 > **Definition: NU absolute prediction error**<br>
 > The NU absolute prediction error of model $m$ on wafer $i$ is the absolute difference between the predicted NU and the true NU.
 > ```math
-> E_{\mathrm{NU},i}^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \right| \hspace{19em} (11)
+> E_i^{(m)} := \left| NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \right| \hspace{19em} (11)
 > ```
 
 The change of the NU absolute prediction error on each wafer is below.
 
 ```math
-\Delta E_{\mathrm{NU},i} := E_{\mathrm{NU},i}^{(p)} - E_{\mathrm{NU},i}^{(b)} \hspace{19em} (12)
+\Delta E_i := E_i^{(p)} - E_i^{(b)} \hspace{19em} (12)
 ```
 
-When NU is written in percent (%), $E_{\mathrm{NU},i}^{(m)}$ is in %p.
+When NU is written in percent (%), $E_i^{(m)}$ is in %p.
 
 ### 5.3 Representative NU Prediction Error and Model Improvement
 
@@ -233,7 +233,7 @@ The NU absolute prediction errors of the $M$ wafers are summarized into one numb
 > **Definition: Representative NU prediction error**<br>
 > The representative NU prediction error of model $m$ is the $q$th quantile of the NU absolute prediction errors of the $M$ wafers. $Q_q$ is the Hyndman–Fan type 7 linearly interpolated quantile [[1](#ref-1)].
 > ```math
-> D^{(m)} := Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
+> D^{(m)} := Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (13)
 > ```
 
 The change and the reduction rate are below.
@@ -246,7 +246,7 @@ The change and the reduction rate are below.
 R := 1 - \frac{D^{(p)}}{D^{(b)}} \hspace{19em} (15)
 ```
 
-1. Compute $E_{\mathrm{NU},i}^{(m)}$ of Eq. (11) on every wafer for both models.
+1. Compute $E_i^{(m)}$ of Eq. (11) on every wafer for both models.
 2. Compute $D^{(b)}$ and $D^{(p)}$ with Eq. (13). In Python, the default `method="linear"` of `numpy.quantile(errors, q)` is type 7.
 3. Compute $\Delta D$ and $R$ with Eqs. (14) and (15).
 
@@ -280,7 +280,7 @@ e_{\sigma,i}^{(m)} := \frac{\hat{\sigma}_i^{(m)} - \sigma_i}{\sigma_i} \hspace{1
 In the two relative prediction errors, the NU absolute prediction error is written as below. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors).
 
 ```math
-E_{\mathrm{NU},i}^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
+E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
 ```
 
 #### How
@@ -345,7 +345,7 @@ Table 6. Interaction effect
 - The numerator of Eq. (18) is the difference of the two relative prediction errors, so on a wafer where the two are equal the NU absolute prediction error is 0.
 
 ```math
-e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_{\mathrm{NU},i}^{(m)} = 0 \hspace{19em} (23)
+e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspace{19em} (23)
 ```
 
 - The cancellation of Eq. (23) also occurs when both the mean thickness and the standard deviation are predicted wrongly, so a small $D_{\mathrm{NU}}$ does not mean that the two components are predicted accurately. The prediction losses of the two components are checked separately by the constraints of [Appendix C](#appendix-c-model-improvement-optimization).
@@ -357,11 +357,11 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_{\mathrm{NU},i}^{
 How strongly the NU absolute prediction error of wafer $i$ responds to changes in the two relative prediction errors is checked.
 
 ```math
-S_{\mu,i} := \frac{\partial E_{\mathrm{NU},i}}{\partial e_{\mu,i}} \hspace{19em} (24)
+S_{\mu,i} := \frac{\partial E_i}{\partial e_{\mu,i}} \hspace{19em} (24)
 ```
 
 ```math
-S_{\sigma,i} := \frac{\partial E_{\mathrm{NU},i}}{\partial e_{\sigma,i}} \hspace{19em} (25)
+S_{\sigma,i} := \frac{\partial E_i}{\partial e_{\sigma,i}} \hspace{19em} (25)
 ```
 
 #### How
@@ -376,7 +376,7 @@ S_{\mu,i} = -NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})\, \fr
 S_{\sigma,i} = NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})\, \frac{1}{1 + e_{\mu,i}} \hspace{19em} (27)
 ```
 
-At $e_{\sigma,i} = e_{\mu,i}$ the absolute value is not differentiable. There $E_{\mathrm{NU},i} = 0$ is the minimum, so the sensitivity is written as a subgradient. The interval obtained by putting every value of $[-1, 1]$ in place of $\mathrm{sgn}$ in Eqs. (26) and (27) is the subgradient of each sensitivity.
+At $e_{\sigma,i} = e_{\mu,i}$ the absolute value is not differentiable. There $E_i = 0$ is the minimum, so the sensitivity is written as a subgradient. The interval obtained by putting every value of $[-1, 1]$ in place of $\mathrm{sgn}$ in Eqs. (26) and (27) is the subgradient of each sensitivity.
 
 #### Interpretation
 
@@ -508,7 +508,7 @@ Subtracting $NU_{i,\mathrm{true}}$ from Eq. (B3) leaves $(1 + e_{\sigma,i}^{(m)}
 
 ### B.2 Combined Effect and Model Improvement
 
-In Case 00 of Table 4, $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$, which by Eq. (18) is $E_{\mathrm{NU},i}^{(b)}$. Eqs. (13) and (20) then give $D_{00} = D^{(b)}$, and for the same reason $D_{11} = D^{(p)}$. In Table 5, $I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)}$, which is $-\Delta D$ by Eq. (14), so Eq. (22) holds.
+In Case 00 of Table 4, $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$, which by Eq. (18) is $E_i^{(b)}$. Eqs. (13) and (20) then give $D_{00} = D^{(b)}$, and for the same reason $D_{11} = D^{(p)}$. In Table 5, $I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)}$, which is $-\Delta D$ by Eq. (14), so Eq. (22) holds.
 
 ### B.3 Sensitivity
 
@@ -616,21 +616,21 @@ At $R_\sigma = 0$, $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$, and by Eq. (D1) th
 Substituting Eqs. (D1) and (D3) into Eq. (18) gives the NU absolute prediction error of wafer $i$.
 
 ```math
-E_{\mathrm{NU},i}^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
+E_i^{(b)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
 ```
 
 ```math
-E_{\mathrm{NU},i}^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D5)
+E_i^{(p)} = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D5)
 ```
 
 Eq. (D5) with $R_\sigma = 0$ equals Eq. (D4). Summarizing with Eq. (13) gives the following.
 
 ```math
-D^{(b)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D6)
+D^{(b)} = Q_q \left( {\lbrace E_i^{(b)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D6)
 ```
 
 ```math
-D^{(p)} = Q_q \left( {\lbrace E_{\mathrm{NU},i}^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D7)
+D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \hspace{19em} (D7)
 ```
 
 $\Delta D$ and $R$ are Eqs. (14) and (15), and $D^{(p)}$ changes with $R_\sigma$ through Eq. (D5).
@@ -640,7 +640,7 @@ $\Delta D$ and $R$ are Eqs. (14) and (15), and $D^{(p)}$ changes with $R_\sigma$
 If $k_i = k$ ($k \ne 1$) on every wafer, then $e_{\mu,i} = k\, e_{\sigma,i}^{(b)}$. Substituting this into Eqs. (D4) and (D5) and dividing the two cancels the common factor $NU_{i,\mathrm{true}}\, \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})$.
 
 ```math
-E_{\mathrm{NU},i}^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_{\mathrm{NU},i}^{(b)} \hspace{19em} (D8)
+E_i^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_i^{(b)} \hspace{19em} (D8)
 ```
 
 Every wafer error is multiplied by the same number, so the positive homogeneity of $Q_q$, $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$), gives the following.
