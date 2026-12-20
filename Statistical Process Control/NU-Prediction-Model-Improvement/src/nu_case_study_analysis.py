@@ -21,7 +21,7 @@ Printed tables:
               of Eq. (T3) and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= eps_sigma
 """
 __author__ = 'yRocket'
-__version__ = "0.6.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.6.1+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -38,7 +38,8 @@ BASELINE_SIGMA: float = 10.77
 QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
 R_SIGMA_STEPS: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)
-TARGETS: tuple = (1.0, 0.5, 0.3)   # NU target T (%p)
+TARGETS: tuple = (1.0, 0.5, 0.3)   # NU target T (%p) of Table C1
+C2_TARGETS: tuple = (1.5, 1.0, 0.5, 0.3)   # NU target T (%p) of Table C2
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
@@ -213,17 +214,17 @@ def report(data: dict = None) -> str:
     abs_e_mu = np.abs(data['p'][0] / data['t'][0] - 1.0)
     lines.append(f'current abs(e_sigma^(p)) P95 {100 * np.percentile(abs_e_sigma, 95):.1f} %, max {100 * abs_e_sigma.max():.1f} %')
     lines += ['', 'Table C2. Current and target levels of the Proposed model (P95)', '',
-              '| item | current | ' + ' | '.join(f'T = {t:.1f}' for t in TARGETS) + ' |', '|---|---|---|---|---|',
-              f'| D^(p) | {d_p[q]:.3f} | ' + ' | '.join(f'{t:.1f}' for t in TARGETS) + ' |',
-              '| r_sigma | 0 % | ' + ' | '.join(f'{100 * grid[np.argmax(curve <= t)]:.1f} %' for t in TARGETS) + ' |',
+              '| item | current | ' + ' | '.join(f'T = {t:.1f}' for t in C2_TARGETS) + ' |', '|---|---|' + '---|' * len(C2_TARGETS),
+              f'| D^(p) | {d_p[q]:.3f} | ' + ' | '.join(f'{t:.1f}' for t in C2_TARGETS) + ' |',
+              '| r_sigma | 0 % | ' + ' | '.join(f'{100 * grid[np.argmax(curve <= t)]:.1f} %' for t in C2_TARGETS) + ' |',
               f'| eps_sigma | max {100 * abs_e_sigma.max():.1f} % | '
-              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_sigma']:.1f} %" for t in TARGETS) + ' |',
+              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_sigma']:.1f} %" for t in C2_TARGETS) + ' |',
               f'| eps_sigma^2 | max {100 * abs_e_variance.max():.1f} % | '
-              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_variance']:.1f} %" for t in TARGETS) + ' |',
+              + ' | '.join(f"{100 * error_bound(data, q, t)['eps_variance']:.1f} %" for t in C2_TARGETS) + ' |',
               '| e_sigma^2 equivalent range | - | ' + ' | '.join(
                   f"{-100 * (2 * e - e * e):.1f} to +{100 * (2 * e + e * e):.1f} %"
-                  for e in (error_bound(data, q, t)['eps_sigma'] for t in TARGETS)) + ' |',
-              f'| eps_mu | max {100 * abs_e_mu.max():.2f} % | ' + ' | '.join(f'{100 * abs_e_mu.max():.2f} %' for _ in TARGETS) + ' |']
+                  for e in (error_bound(data, q, t)['eps_sigma'] for t in C2_TARGETS)) + ' |',
+              f'| eps_mu | max {100 * abs_e_mu.max():.2f} % | ' + ' | '.join(f'{100 * abs_e_mu.max():.2f} %' for _ in C2_TARGETS) + ' |']
     return '\n'.join(lines)
 
 
