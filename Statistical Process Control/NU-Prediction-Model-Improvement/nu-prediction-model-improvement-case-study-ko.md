@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 51 | Created: 2026-12-19 | Updated: 2026-12-20 18:30 CST
+Version 53 | Created: 2026-12-19 | Updated: 2026-12-20 19:20 CST
 
 ## 1. Purpose
 
@@ -87,7 +87,7 @@ Table 3. Dataset
 | Baseline (BMP) | 전 웨이퍼 상수 $\hat\mu$ = 617.13, $\hat\sigma$ = 10.77, BNU = 1.745 % |
 | Proposed (PMP) | 웨이퍼별 $\hat\mu$, $\hat\sigma$, PNU = $\hat\sigma/\hat\mu$ |
 | 오차 | EBNU = $\lvert BNU - NU\rvert$, EPNU = $\lvert PNU - NU\rvert$ (%p) |
-| 파일 | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv): test 44 웨이퍼의 13 점 실측 두께 `p1`–`p13` 과 Proposed 예측 두께 `pred_p1`–`pred_p13`. $\mu$, $\sigma$ 는 13 점의 평균, 표본 표준편차 (ddof = 1). 분석 script 는 [src/nu_case_study_analysis.py](src/nu_case_study_analysis.py) |
+| 파일 | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv): test 44 웨이퍼의 13 점 실측 두께 `p1`–`p13` 과 Proposed 예측 두께 `pred_p1`–`pred_p13`. $\mu$, $\sigma$ 는 13 점의 평균, 표본 표준편차 (ddof = 1). 분석 script 는 [src/nu_case_study_analysis.py](src/nu_case_study_analysis.py). 그림: [src/nu_case_study_figures.py](src/nu_case_study_figures.py) |
 
 ## 6. Results
 
@@ -103,6 +103,12 @@ Table 4. $D^{(m)}$ by $q$ (%p)
 | 0.95 | 2.615 | 1.754 | −0.860 | 32.9 % |
 | 0.99 | 3.775 | 2.658 | −1.117 | 29.6 % |
 | 평균 | 0.856 | 0.505 | −0.351 | 41.0 % |
+
+<a id="fig-1"></a>
+
+![D^(m) vs q](nu-prediction-model-improvement-case-study_fig/case-study-d-vs-q.svg)
+
+Fig 1. $D^{(m)}$ vs $q$ ([[1]](#references) 식 [(13)](nu-prediction-model-improvement-ko.md#eq-13)). 점은 $q$ = 0.95 의 $D^{(b)}$, $D^{(p)}$.
 
 ### 6.2 Relative Errors of $\mu$ and $\sigma$ (%)
 
@@ -143,9 +149,15 @@ Table 7. Fig E2 values at P95
 | :-- | :-- |
 | $D^{(b)}$ | 2.615 %p |
 | $D^{(p)}(R_\sigma = 100\,\%)$ | 0.296 %p |
-| $R^*_\sigma$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) | 89.7 %, $D^{(p)}$ = 0.143 %p |
+| $R^*_\sigma$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) | 89.7 %, $D^{(p)}$ = 0.142 %p |
 | 실측 Proposed 의 등가 $R_\sigma$ | 32.9 % ($D^{(p)}$ = 1.754) |
 | 실측 $\sigma$ 개선율 (P95, 상대) | 16.6 % |
+
+<a id="fig-2"></a>
+
+![P95 D^(p) vs R_sigma](nu-prediction-model-improvement-case-study_fig/case-study-d-vs-r-sigma.svg)
+
+Fig 2. P95 $D^{(p)}(R_\sigma)$. Baseline 실측 오차에 [[1]](#references) 식 [(E1)](nu-prediction-model-improvement-ko.md#eq-e1), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 를 적용한 곡선, 실측 $D^{(p)}$ 의 등가 $R_\sigma$ (◆), 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $R^*_\sigma$ (●).
 
 ### 6.5 Impact When the Proportional Assumption of Eq. [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) Fails
 
@@ -315,12 +327,7 @@ Table 20. Split of each model's error and of $R$ into $\sigma$ and $\mu$ contrib
 - 두 모델 모두 대표 NU 오차의 대부분이 $\phi_\sigma^{(m)}$ 이다 (P95 $\phi_\sigma^{(m)} / D^{(m)}$: Baseline 96.0 %, Proposed 97.7 %).
 - $R$ 의 대부분은 $\sigma$ 기여이다. $\sigma$ 기여는 P90 에서 가장 크고 (46.4 %) 꼬리로 갈수록 줄어든다 (P95 30.5 %, P99 27.2 %). 꼬리를 차지하는 고 NU 웨이퍼에서 $\sigma$ 를 과대예측하기 때문이다 (7.2).
 - $\mu$ 기여는 모든 $q$ 에서 양수이지만 작다 (2.3–6.7 %). $\lvert e_\mu\rvert$ P95 는 8.43 → 1.63 % 로 크게 줄었으나 (Table 5), 두 모델 모두 $\phi_\mu^{(m)}$ 가 작기 때문이다.
-- Table 20 의 $\sigma$ 기여를 variance 기여로 불러도 값을 $\sigma^2$ 로 바꾸거나 제곱할 필요는 없다. 수치는 그대로이고 이름만 달라진다. 이유는 아래와 같다.
-  - 기여는 요인 하나를 예측값과 참값 두 상태로 바꾸는 2 요인 Shapley 로 구한다 ([[1]](#references) 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5)).
-  - $\sigma \gt 0$ 이므로 $\hat\sigma \to \sigma$ 와 $\hat\sigma^2 \to \sigma^2$ 는 같은 조작이다. 따라서 $D_\mu^{(m)}$, $D_\sigma^{(m)}$, $\phi^{(m)}$ 가 같다.
-  - 상대오차로 써도 $e_{\sigma^2} = (1+e_\sigma)^2 - 1$ 로 매개변수만 바뀌고 두 끝점 ($e_\sigma^{(m)}$ 과 0) 은 같다. Shapley 는 끝점의 값만 쓴다.
-  - $\phi_\sigma$ 를 제곱하면 식 [(C5)](nu-prediction-model-improvement-ko.md#eq-c5) 의 $\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)}$ 가 성립하지 않고, 단위도 %p² 가 된다.
-  - 값이 달라지는 것은 NU 오차 자체를 분산으로 다시 정의할 때 (예: $\lvert\hat\sigma^2/\hat\mu - \sigma^2/\mu\rvert$) 뿐이며, 이는 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(13)](nu-prediction-model-improvement-ko.md#eq-13) 과 다른 지표이다.
+- $\sigma$ 기여를 variance 기여로 부를 때의 해석은 [Appendix B](#appendix-b-sigma-contribution-and-variance-contribution) 에 있다.
 
 Table 21. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
@@ -366,3 +373,17 @@ Table 21. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 - **이분산 (heteroscedasticity)**: 회귀 잔차의 분산이 설명변수의 값에 따라 달라지는 성질.
 - **이상치 (outlier)**: 다른 웨이퍼와 동떨어진 오차를 보이는 웨이퍼.
 - **편향 (bias)**: 오차의 평균이 0 에서 벗어난 정도. 여기서는 $e_\sigma$ 의 평균.
+
+## Appendix B. Sigma Contribution and Variance Contribution
+
+Table 20 의 $\sigma$ 기여를 variance 기여로 불러도 값을 $\sigma^2$ 로 바꾸거나 제곱할 필요는 없다. 수치는 그대로이고 이름만 달라진다.
+
+Table B1. Why the $\sigma$ contribution equals the variance contribution
+
+| 근거 | 내용 |
+| :-- | :-- |
+| 분해 방식 | 기여는 요인 하나를 예측값과 참값 두 상태로 바꾸는 2 요인 Shapley 로 구한다 ([[1]](#references) 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5)). |
+| 같은 조작 | $\sigma \gt 0$ 이므로 $\hat\sigma \to \sigma$ 와 $\hat\sigma^2 \to \sigma^2$ 는 같은 조작이다. 따라서 $D_\mu^{(m)}$, $D_\sigma^{(m)}$, $\phi^{(m)}$ 가 같다. |
+| 상대오차 | $e_{\sigma^2} = (1+e_\sigma)^2 - 1$ 로 매개변수만 바뀌고 두 끝점 ($e_\sigma^{(m)}$ 과 0) 은 같다. Shapley 는 끝점의 값만 쓴다. |
+| 제곱하면 | $\phi_\sigma$ 를 제곱하면 식 [(C5)](nu-prediction-model-improvement-ko.md#eq-c5) 의 $\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)}$ 가 성립하지 않고, 단위도 %p² 가 된다. |
+| 값이 달라지는 경우 | NU 오차 자체를 분산으로 다시 정의할 때 (예: $\lvert\hat\sigma^2/\hat\mu - \sigma^2/\mu\rvert$) 뿐이며, 이는 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(13)](nu-prediction-model-improvement-ko.md#eq-13) 과 다른 지표이다. |
