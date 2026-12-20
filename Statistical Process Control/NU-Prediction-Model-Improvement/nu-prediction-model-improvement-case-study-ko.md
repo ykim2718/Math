@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 44 | Created: 2026-12-19 | Updated: 2026-12-20 15:00 CST
+Version 45 | Created: 2026-12-19 | Updated: 2026-12-20 15:20 CST
 
 ## 1. Purpose
 
@@ -23,9 +23,9 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 2. 개선 요인은 $\sigma$ 예측이다. 각 모델의 대표 NU 오차를 참값 기준 Shapley 분해로 나누면, 평균 기준 $R$ 41.0 % 중 $\sigma$ 기여가 37.6 %, $\mu$ 기여가 3.4 % 이다 (근거: 9).
 3. $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.43 → 1.63 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.715 %p.
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 7.2).
-5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R$ 70.3 %) 가능 (방법: 8.1).
+5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, $R$ 70.3 %) 가능 (방법: 8.1).
 6. 식 (E3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig E2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 6.5).
-7. Baseline 대비 대표 NU 오차 감소율 $R = 1 - D^{(p)}/D^{(b)}$ 의 대부분은 $\sigma$ 개선의 기여이다 (P95: $\sigma$ 기여 30.5 %, $\mu$ 기여 2.4 %, $R$ 32.9 %). $\sigma$ 를 참값으로 두면 P95 $R$ 는 98.4 % 이다 (근거: 9).
+7. $R$ 의 대부분은 $\sigma$ 개선의 기여이다 (P95: $\sigma$ 기여 30.5 %, $\mu$ 기여 2.4 %, $R$ 32.9 %). $\sigma$ 를 참값으로 두면 P95 $R$ 는 98.4 % 이다 (근거: 9).
 
 ## 3. Notations
 
@@ -49,7 +49,7 @@ Table 1. Symbols
 | $Q_q$ | $q$ percentile | - |
 | $D_{\mathrm{NU}}$, $D^{(b)}$, $D^{(p)}$ | NU 오차의 $q$ percentile (대표 NU 오차) | %p |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ | %p |
-| $R$ | 대표 NU 오차 감소율, $1 - D^{(p)}/D^{(b)}$ | % |
+| $R$ | 대표 NU 오차 감소율 (Table 2) | % |
 | $D_\mu^{(m)}$, $D_\sigma^{(m)}$ | [[1]](#references) 식 (C1), (C2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU 오차 | %p |
 | $\phi_\mu^{(m)}$, $\phi_\sigma^{(m)}$ | [[1]](#references) 식 (C3), (C4) 의 모델 $m$ 의 $D^{(m)}$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
 | $R_\sigma$ | [[1]](#references) 식 (E2) 의 표준편차 상대오차 감소율 | % |
@@ -70,7 +70,8 @@ Table 2. Definitions
 | 상대오차 | 절대오차 / 기준값: $e_\mu = (\hat\mu - \mu)/\mu = \hat\mu/\mu - 1$, $e_\sigma = (\hat\sigma - \sigma)/\sigma = \hat\sigma/\sigma - 1$ (무차원) | [[1]](#references) 식 (16), (17) |
 | NU 오차 | $E_i = NU_{i,\mathrm{true}}\lvert e_\sigma - e_\mu\rvert/(1+e_\mu) = \lvert NU_{\mathrm{pred}} - NU_{\mathrm{true}}\rvert$ | [[1]](#references) 식 (11), (18) |
 | $D_{\mathrm{NU}}$ | $Q_q\{E_i\}$ (웨이퍼 대응 후 percentile) | [[1]](#references) 식 (13) |
-| $\Delta D$, $R$ | $\Delta D = D^{(p)} - D^{(b)}$, $R = 1 - D^{(p)}/D^{(b)}$ | [[1]](#references) 식 (14), (15) |
+| $\Delta D$ | $D^{(p)} - D^{(b)}$ (대표 NU 오차 변화량, 음수이면 개선) | [[1]](#references) 식 (14) |
+| $R$ | $1 - D^{(p)}/D^{(b)}$. Baseline 대비 Proposed 의 대표 NU 오차 감소율. $R \gt 0$ 이면 개선, $R = 100$ % 이면 $D^{(p)} = 0$, $D^{(b)} \gt 0$ 일 때만 정의 | [[1]](#references) 식 (15) |
 | 개선율 (일반) | $1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})$ (무차원, %) | [[1]](#references) 식 (15) 의 형태 |
 | Shapley (2 요인) | $\phi_\sigma^{(m)} = \tfrac12[D_\sigma^{(m)} + (D^{(m)} - D_\mu^{(m)})]$, $\phi_\mu^{(m)} = \tfrac12[D_\mu^{(m)} + (D^{(m)} - D_\sigma^{(m)})]$, $\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)}$ | [[1]](#references) 식 (C1)–(C5) |
 
@@ -117,16 +118,21 @@ Table 5. Relative errors of $\mu$ and $\sigma$ (%)
 
 Table 6. P90 and P95 improvement rates of stdev and variance errors
 
-| 기준 | 오차 (단위) | $q$ | Baseline | Proposed | 개선율 |
-| :-- | :-- | :--: | :--: | :--: | :--: |
-| stdev 상대 | $\lvert\hat\sigma/\sigma-1\rvert$ (%) | P90 | 54.67 | 37.92 | 30.6 % |
-| | | P95 | 61.93 | 51.65 | 16.6 % |
-| stdev 절대 | $\lvert\hat\sigma-\sigma\rvert$ (두께) | P90 | 12.99 | 6.80 | 47.7 % |
-| | | P95 | 17.52 | 10.21 | 41.7 % |
-| variance 상대 | $\lvert\hat\sigma^2/\sigma^2-1\rvert$ (%) | P90 | 83.25 | 74.67 | 10.3 % |
-| | | P95 | 85.71 | 103.83 | −21.1 % |
-| variance 절대 | $\lvert\hat\sigma^2-\sigma^2\rvert$ (두께²) | P90 | 448.81 | 244.61 | 45.5 % |
-| | | P95 | 684.45 | 537.74 | 21.4 % |
+<table>
+<thead>
+<tr><th align="left">기준</th><th align="left">오차 (단위)</th><th align="center">q</th><th align="center">Baseline</th><th align="center">Proposed</th><th align="center">개선율</th></tr>
+</thead>
+<tbody>
+<tr><td rowspan="2">stdev 상대</td><td rowspan="2">|σ̂/σ − 1| (%)</td><td align="center">P90</td><td align="center">54.67</td><td align="center">37.92</td><td align="center">30.6 %</td></tr>
+<tr><td align="center">P95</td><td align="center">61.93</td><td align="center">51.65</td><td align="center">16.6 %</td></tr>
+<tr><td rowspan="2">stdev 절대</td><td rowspan="2">|σ̂ − σ| (두께)</td><td align="center">P90</td><td align="center">12.99</td><td align="center">6.80</td><td align="center">47.7 %</td></tr>
+<tr><td align="center">P95</td><td align="center">17.52</td><td align="center">10.21</td><td align="center">41.7 %</td></tr>
+<tr><td rowspan="2">variance 상대</td><td rowspan="2">|σ̂²/σ² − 1| (%)</td><td align="center">P90</td><td align="center">83.25</td><td align="center">74.67</td><td align="center">10.3 %</td></tr>
+<tr><td align="center">P95</td><td align="center">85.71</td><td align="center">103.83</td><td align="center">−21.1 %</td></tr>
+<tr><td rowspan="2">variance 절대</td><td rowspan="2">|σ̂² − σ²| (두께²)</td><td align="center">P90</td><td align="center">448.81</td><td align="center">244.61</td><td align="center">45.5 %</td></tr>
+<tr><td align="center">P95</td><td align="center">684.45</td><td align="center">537.74</td><td align="center">21.4 %</td></tr>
+</tbody>
+</table>
 
 ### 6.4 Fig E2 [[1]](#references) (P95, Measured Baseline Errors with Eq. (E1) and (E3))
 
@@ -229,7 +235,14 @@ Table 14. Improvement methods and P95 $D^{(p)}$
 
 ### 8.1 Linear Recalibration of $\sigma$
 
-모델 출력 $\hat\sigma$ 를 실측 $\sigma$ 에 맞추는 사후 보정 (post-hoc calibration). 모델 자체는 변경하지 않는다.
+모델 출력 $\hat\sigma$ 를 실측 $\sigma$ 에 맞추는 사후 보정 (post-hoc calibration) 이다. 모델은 다시 학습하지 않고 출력만 고친다.
+
+Proposed 의 $\hat\sigma$ 에는 두 가지 체계적 오차가 있다 (Table 13).
+
+1. 편향: $\hat\sigma$ 가 평균적으로 실측보다 크다 ($e^{(p)}_\sigma$ 평균 +9.64 %, 44 장 중 31 장 과대예측).
+2. 과대 분산: 웨이퍼 사이의 $\hat\sigma$ 퍼짐이 실측의 1.50 배이다. $\sigma$ 를 $\hat\sigma$ 에 회귀한 기울기가 0.63 이므로, $\hat\sigma$ 가 1 커질 때 실측 $\sigma$ 는 평균 0.63 만 커진다. 즉 $\hat\sigma$ 가 큰 웨이퍼일수록 실측보다 더 크게 예측한다.
+
+선형 재보정 $\tilde\sigma = a + b\,\hat\sigma$ 는 기울기 $b$ (< 1) 로 퍼짐을 줄이고 절편 $a$ 로 위치를 맞추어 두 오차를 함께 바로잡는다. 이 데이터의 $a$ = 4.60, $b$ = 0.627 (Table 16) 에서 $\hat\sigma$ 가 $a/(1-b) \approx 12.3$ 보다 크면 줄이고 작으면 키우며, 큰 $\hat\sigma$ 일수록 많이 줄인다. 그러므로 NU 오차의 꼬리를 만드는 고 NU 웨이퍼 (7.2) 의 $\sigma$ 과대예측이 주로 바로잡힌다.
 
 Table 15. Steps of the linear recalibration
 
@@ -279,8 +292,6 @@ Table 19. Cautions for the recalibration
 | 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
 
 ## 9. Effect of $\sigma$ Improvement on $R$
-
-$R = 1 - D^{(p)}/D^{(b)}$ 는 Baseline 대비 Proposed 의 대표 NU 오차 감소율이다 ([[1]](#references) 식 (15)). $R \gt 0$ 이면 Proposed 가 개선이며, 100 % 는 Proposed 의 대표 NU 오차가 0 임을 뜻한다.
 
 [[1]](#references) 식 (C1)–(C5) 로 각 모델의 대표 NU 오차 $D^{(m)}$ 를 참값 기준의 $\sigma$ 기여 $\phi_\sigma^{(m)}$ 와 $\mu$ 기여 $\phi_\mu^{(m)}$ 로 나누면, $R$ 는 [[1]](#references) 식 (C6) 으로 두 모델의 기여 차이로 나뉜다.
 
