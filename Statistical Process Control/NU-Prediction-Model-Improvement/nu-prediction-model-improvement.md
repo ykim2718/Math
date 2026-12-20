@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 40 | Created: 2026-12-19 | Updated: 2026-12-20 15:27 CST<br>
+Version 41 | Created: 2026-12-19 | Updated: 2026-12-21 05:40 CST<br>
 1153 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -484,7 +484,7 @@ Setting the right-hand side of Eq. (29) equal to $T$ and solving gives the large
 <a id="eq-30"></a>
 
 ```math
-\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{19em} (30)
+\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{19em} (30)\ \text{📌}
 ```
 
 The same condition is written for the variance with the variance relative prediction error.

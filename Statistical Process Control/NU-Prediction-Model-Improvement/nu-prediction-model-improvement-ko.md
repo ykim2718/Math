@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 142 | Created: 2026-12-17 | Updated: 2026-12-20 15:27 CST<br>
+Version 143 | Created: 2026-12-17 | Updated: 2026-12-21 05:40 CST<br>
 총 1153 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -484,7 +484,7 @@ D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q
 <a id="eq-30"></a>
 
 ```math
-\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{19em} (30)
+\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{19em} (30)\ \text{📌}
 ```
 
 같은 조건을 분산으로 적으려면 분산 상대예측오차를 쓴다.
