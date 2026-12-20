@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 20 | Created: 2026-12-19 | Updated: 2026-12-19 21:50 CST
+Version 21 | Created: 2026-12-19 | Updated: 2026-12-19 22:00 CST
 
 ## 1. Purpose
 
@@ -25,7 +25,7 @@ NU 예측 모델의 비교와 개선에 대한 정리가 되어 있으나 [[1]](
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 6.2).
 5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R_{\mathrm{NU}}$ 70.3 %) 가능 (방법: 7.1).
 6. 식 (D3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig D2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5).
-7. $\sigma$ 개선율 가운데 $R_{\mathrm{NU}}$ 에 가장 가까운 것은 stdev 절대오차 개선율 $R_{\mathrm{abs}}$ 이다 (P90 47.7 vs 52.6 %, P95 41.7 vs 32.9 %). 식 (F4) [[1]](#references) 와 맞으며, 남은 차이의 부호는 $\mu$ 기여 $\phi_\mu$ 의 부호와 같다 (근거: 8).
+7. $\sigma$ 개선율 가운데 $R_{\mathrm{NU}}$ 에 가장 가까운 것은 stdev 절대오차 개선율이다 (P90 47.7 vs 52.6 %, P95 41.7 vs 32.9 %, Table 3, 5). 남은 차이의 부호는 $\mu$ 기여 $\phi_\mu$ 의 부호와 같다.
 
 ## 3. Dataset
 
@@ -228,28 +228,6 @@ Table 17. Cautions for the recalibration
 | 데이터 누설 | 위 수치는 test 44 장으로 계수를 추정했다. 실제 적용 시 별도 validation set 필요. |
 | 외삽 | 보정 데이터의 $\hat\sigma$ 범위 밖에서는 선형 보정의 신뢰성 저하. |
 | 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
-
-## 8. $\sigma$ Improvement Rates vs $R_{\mathrm{NU}}$
-
-상대오차 개선율 $R_{\mathrm{rel}}$ 과 절대오차 개선율 $R_{\mathrm{abs}}$ 는 식 (F1), (F2) [[1]](#references) 이다. Table 5 의 값을 $R_{\mathrm{NU}}$ (Table 3) 와 나란히 두면 Table 18 이다.
-
-Table 18. $\sigma$ improvement rates against $R_{\mathrm{NU}}$
-
-| $q$ | $R_{\mathrm{NU}}$ | stdev $R_{\mathrm{abs}}$ | stdev $R_{\mathrm{rel}}$ | variance $R_{\mathrm{abs}}$ | variance $R_{\mathrm{rel}}$ | $\phi_\mu$ (%p) |
-| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
-| P90 | 52.6 % | 47.7 % | 30.6 % | 45.5 % | 10.3 % | −0.104 |
-| P95 | 32.9 % | 41.7 % | 16.6 % | 21.4 % | −21.1 % | +0.129 |
-
-Table 19. Gap from $R_{\mathrm{NU}}$ (%p)
-
-| $q$ | stdev $R_{\mathrm{abs}}$ | stdev $R_{\mathrm{rel}}$ | variance $R_{\mathrm{abs}}$ | variance $R_{\mathrm{rel}}$ |
-| :--: | :--: | :--: | :--: | :--: |
-| P90 | 4.9 | 22.0 | 7.1 | 42.3 |
-| P95 | 8.8 | 16.3 | 11.5 | 54.0 |
-
-- 두 $q$ 모두 $R_{\mathrm{NU}}$ 와의 차는 stdev $R_{\mathrm{abs}}$ < variance $R_{\mathrm{abs}}$ < stdev $R_{\mathrm{rel}}$ < variance $R_{\mathrm{rel}}$ 순이다. $e_\mu = 0$ 이면 NU 절대예측오차는 $\sigma$ 절대예측오차에 $1/\mu_i$ 를 곱한 값이므로 (식 (F4) [[1]](#references)), $\sigma$ 에 1 차이고 $1/\sigma_i$ 가중이 없는 stdev $R_{\mathrm{abs}}$ 가 가장 가깝다.
-- 남은 차이는 식 (F4) 의 전제 $e_\mu = 0$ 이 Baseline 에서 맞지 않기 때문이다 ($e_\mu$ 평균 −2.62 %, sd 3.62 %, Table 4). 그 차이의 부호는 Shapley 분해의 $\mu$ 기여와 같다. P90 에서는 $\phi_\mu < 0$ ($\mu$ 개선이 NU 오차를 줄임) 이어서 $R_{\mathrm{NU}} > R_{\mathrm{abs}}$ 이고, P95 에서는 $\phi_\mu > 0$ ($\mu$ 가 NU 오차를 늘림) 이어서 $R_{\mathrm{NU}} < R_{\mathrm{abs}}$ 이다.
-- 따라서 이 데이터에서 $\sigma$ 예측의 개선을 NU 개선으로 옮겨 읽을 때는 stdev $R_{\mathrm{abs}}$ 를 쓰고, $\mu$ 기여 $\phi_\mu$ 만큼을 보정해 읽는다. 상대오차 기준인 stdev $R_{\mathrm{rel}}$ 은 두 $q$ 에서 $R_{\mathrm{NU}}$ 를 과소평가하므로 (22.0, 16.3 %p), 상대예측오차로 정의된 [1] 의 $R_\sigma$ (식 (D2)) 를 이 데이터에 적용할 때도 같은 점을 유의한다.
 
 ## References
 
