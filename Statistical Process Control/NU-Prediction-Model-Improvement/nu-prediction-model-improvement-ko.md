@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 143 | Created: 2026-12-17 | Updated: 2026-12-21 05:40 CST<br>
+Version 144 | Created: 2026-12-17 | Updated: 2026-12-20 15:38 CST<br>
 총 1153 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -55,7 +55,7 @@ Version 143 | Created: 2026-12-17 | Updated: 2026-12-21 05:40 CST<br>
 1. Baseline Model 대비 Proposed Model 의 NU 예측 개선을, 같은 wafer 끼리 짝지은 대표 NU 예측오차 하나로 판정한다.
 2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별로 관측된 개선 효과를 견준다.
 3. Between-Wafer 와 Within-Wafer 예측 손실이 Baseline Model 보다 커지지 않고 대표 NU 예측오차가 줄어드는 개선 조건을 정한다.
-4. 대표 NU 예측오차의 목표를 보장하는 평균 두께와 표준편차 상대예측오차의 허용 범위를 실측 NU 만으로 정한다.
+4. NU 절대예측오차의 $q$ 분위수가 목표 최대값을 넘지 않게 하는 평균 두께와 표준편차 상대예측오차의 허용 범위를 실측 NU 로부터 정한다.
 
 **Non-Goal**:
 

@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 41 | Created: 2026-12-19 | Updated: 2026-12-21 05:40 CST<br>
+Version 42 | Created: 2026-12-19 | Updated: 2026-12-20 15:38 CST<br>
 1153 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -55,7 +55,7 @@ Version 41 | Created: 2026-12-19 | Updated: 2026-12-21 05:40 CST<br>
 1. Judge the NU prediction improvement of the Proposed Model over the Baseline Model by a single representative NU prediction error that pairs each wafer with itself.
 2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, and compare the observed improvement effect of each factor.
 3. Set the improvement conditions under which neither the Between-Wafer nor the Within-Wafer prediction loss exceeds that of the Baseline Model and the representative NU prediction error decreases.
-4. Set, from the true NU alone, the allowed ranges of the mean thickness and standard deviation relative prediction errors that guarantee a target for the representative NU prediction error.
+4. Set, from the true NU, the allowed ranges of the mean thickness and standard deviation relative prediction errors that keep the $q$ quantile of the NU absolute prediction errors at or below a target maximum.
 
 **Non-Goal**:
 
