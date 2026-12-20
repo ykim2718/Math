@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 11 | Created: 2026-12-19 | Updated: 2026-12-19 19:50 CST
+Version 12 | Created: 2026-12-19 | Updated: 2026-12-19 20:10 CST
 
 ## 1. Purpose
 
@@ -24,7 +24,7 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 3. $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.44 → 1.62 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.716 %p.
 4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 6.2).
 5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R_{\mathrm{NU}}$ 70.3 %) 가능 (방법: 7.1).
-6. 식 (B2) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig B2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5).
+6. 식 (D3) [[1]](#references) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig D2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5).
 7. $D_{\mathrm{NU}}$ 와 연계 해석에는 절대오차 기준 개선율이 적합하다 (P95 stdev 41.7 % ≈ $R_{\mathrm{NU}}$ 32.9 %). 상대오차 기준은 과대예측 비대칭으로 꼬리가 왜곡된다.
 
 ## 3. Dataset
@@ -55,7 +55,7 @@ Table 2. Definitions
 
 ## 5. Results
 
-### 5.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition [[1]](#references) (%p)
+### 5.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition [[2]](#references) (%p)
 
 Table 3. $D_{\mathrm{NU}}$ and Shapley decomposition by $q$ (%p)
 
@@ -94,40 +94,40 @@ Table 5. P90 and P95 improvement rates of stdev and variance errors
 | variance 절대 | $\lvert\hat\sigma^2-\sigma^2\rvert$ (두께²) | P90 | 448.81 | 244.61 | 45.5 % |
 | | | P95 | 684.45 | 537.74 | 21.4 % |
 
-### 5.4 Fig B2 (P95, Measured Baseline Errors with Eq. (B1) and (B2))
+### 5.4 Fig D2 [[1]](#references) (P95, Measured Baseline Errors with Eq. (D1) and (D3))
 
-Table 6. Fig B2 values at P95
+Table 6. Fig D2 values at P95
 
 | 항목 | 값 |
 | :-- | :-- |
 | $D^{(b)}$ | 2.615 %p |
 | $D^{(p)}(R_\sigma = 100\,\%)$ | 0.296 %p |
-| $R^*_\sigma$ (B11) | 89.7 %, $D^{(p)}$ = 0.143 %p |
+| $R^*_\sigma$ (D11) | 89.7 %, $D^{(p)}$ = 0.143 %p |
 | 실측 Proposed 의 등가 $R_\sigma$ | 32.9 % ($D^{(p)}$ = 1.754) |
 | 실측 $\sigma$ 개선율 (P95, 상대) | 16.6 % |
 
-### 5.5 Impact When the Proportional Assumption of Eq. (B2) Fails
+### 5.5 Impact When the Proportional Assumption of Eq. (D3) Fails
 
-식 (B2) $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
+식 (D3) [[1]](#references) $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
 
-Table 7. Measured departures from Eq. (B1) and (B2)
+Table 7. Measured departures from Eq. (D1) and (D3)
 
 | 실측 | 값 |
 | :-- | :-- |
 | corr($`e^{(b)}_\sigma`$, $`e^{(p)}_\sigma`$) | −0.38 (가정: +1) |
 | $e_\sigma$ 평균 (편향) | Baseline −22.85 %, Proposed +9.65 % (부호 반전) |
-| 식 (B1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
+| 식 (D1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
 
 Table 8. Impact of the failed proportional assumption
 
 | 영향 | 내용 |
 | :-- | :-- |
 | $R_\sigma$ 의 비유일성 | 웨이퍼별 비 $e^{(p)}_{\sigma,i}/e^{(b)}_{\sigma,i}$ 가 일정하지 않고 부호도 바뀌어, 단일 $R_\sigma$ 로 Proposed 를 표현할 수 없다. |
-| Fig B2 곡선의 의미 축소 | $D^{(p)}(R_\sigma)$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
+| Fig D2 곡선의 의미 축소 | $D^{(p)}(R_\sigma)$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
 | 등가 $R_\sigma$ ≠ 실측 개선율 | 곡선에서 $D^{(p)}$ = 1.754 를 주는 $R_\sigma$ = 32.9 % 이나, 실측 $\sigma$ 개선율은 P95 16.6 % (상대), 41.7 % (절대) 로 서로 다르다. |
-| $R^*_\sigma$ (B11) 해석 불가 | 89.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
+| $R^*_\sigma$ (D11) 해석 불가 | 89.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
 | variance 환산 무효 | $1-(1-R_\sigma)^2$ 환산은 비례 가정에 의존하므로 사용 불가. 실측 variance 오차로 직접 계산해야 한다 (5.3). |
-| 편향 성분 누락 | 부호 반전된 편향 (+9.65 %) 이 꼬리 악화의 주원인인데, 식 (B2) 는 편향을 표현하지 못한다. |
+| 편향 성분 누락 | 부호 반전된 편향 (+9.65 %) 이 꼬리 악화의 주원인인데, 식 (D3) 는 편향을 표현하지 못한다. |
 | 대안 | 실측 $e_\sigma$ 의 percentile 비로 직접 평가 (5.3), Shapley 분해 (5.1), 또는 일반화 모형 $e^{(p)}_\sigma = \beta_0 + \beta_1 e^{(b)}_\sigma + \varepsilon$ 로 편향·축소·잔차를 분리. |
 
 ## 6. Causes of the Small Tail Improvement
@@ -255,4 +255,5 @@ Table 18 의 두 "웨이퍼 가중" 행은 각 웨이퍼가 percentile 에 얼�
 
 ## References
 
-1. Shapley Decomposition: [https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md)
+1. NU Prediction Model Improvement: [https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-ko.md](https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-ko.md)
+2. Shapley Decomposition: [https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md)
