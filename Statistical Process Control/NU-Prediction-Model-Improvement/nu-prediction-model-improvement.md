@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 42 | Created: 2026-12-19 | Updated: 2026-12-20 15:38 CST<br>
+Version 43 | Created: 2026-12-19 | Updated: 2026-12-20 15:46 CST<br>
 1153 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -15,7 +15,7 @@ Version 42 | Created: 2026-12-19 | Updated: 2026-12-20 15:38 CST<br>
     - [5.3 Representative NU Prediction Error and Model Improvement](#53-representative-nu-prediction-error-and-model-improvement)
     - [5.4 Improvement Factor Decomposition](#54-improvement-factor-decomposition)
     - [5.5 Sensitivity](#55-sensitivity)
-    - [5.6 Accuracy Specification for the NU Prediction Error Target](#56-accuracy-specification-for-the-nu-prediction-error-target)
+    - [5.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)
 - [6. Worked Example](#6-worked-example)
 - [7. Application](#7-application)
 - [References](#references)
@@ -73,8 +73,8 @@ Version 42 | Created: 2026-12-19 | Updated: 2026-12-20 15:38 CST<br>
     - The magnitude of the sensitivity to the standard deviation relative prediction error divided by that of the sensitivity to the mean thickness relative prediction error equals the true NU divided by the predicted NU ([5.5](#55-sensitivity), [Eq. (28)](#eq-28)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation relative prediction error further does not always reduce the representative NU prediction error ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. The Proposed Model is the candidate with the smallest representative NU prediction error among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose representative NU prediction error is smaller than that of the Baseline Model ([Appendix D.3](#d3-constrained-optimization)).
-4. If the mean thickness and standard deviation relative prediction errors of every wafer are kept within $\varepsilon_\mu$ and $\varepsilon_\sigma$, the representative NU prediction error does not exceed $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ times the $q$ quantile of the true NU ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target), [Eq. (29)](#eq-29)).
-    - As a result, the allowed range of the standard deviation relative prediction error that guarantees a target $T$ for the representative NU prediction error is set by the $q$ quantile of the true NU alone ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target), [Eq. (30)](#eq-30)).
+4. If the mean thickness and standard deviation relative prediction errors of every wafer are kept within $\varepsilon_\mu$ and $\varepsilon_\sigma$, the representative NU prediction error does not exceed $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ times the $q$ quantile of the true NU ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [Eq. (29)](#eq-29)).
+    - As a result, the allowed range of the standard deviation relative prediction error that guarantees a target $T$ for the representative NU prediction error is set by the $q$ quantile of the true NU alone ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [Eq. (30)](#eq-30)).
 
 ## 3. Notations and Assumptions
 
@@ -463,15 +463,15 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 - The sensitivity is the local slope at the current error point and is not the size of the error that can actually be removed.
 - The theoretical limitations of the sensitivity are in [Appendix G.2](#g2-sensitivity).
 
-### 5.6 Accuracy Specification for the NU Prediction Error Target
+### 5.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile
 
 #### What
 
-**The target is to keep the representative NU prediction error $D^{(m)}$ at or below a set value $T$.** An upper bound on the size of the two relative prediction errors of every wafer sets an upper bound on the representative NU prediction error through the $q$ quantile of the true NU alone. Solving this bound for a target $T$ sets, from the true NU alone, the allowed range of the standard deviation relative prediction error that guarantees $T$.
+**The target is to keep the $q$ quantile of the NU absolute prediction errors, $D^{(m)}$, at or below a target maximum $T$.** An upper bound on the size of the two relative prediction errors of every wafer sets an upper bound on $D^{(m)}$ through the $q$ quantile of the true NU alone. Solving this bound for $T$ sets, from the true NU, the allowed range of the standard deviation relative prediction error that guarantees $D^{(m)} \le T$.
 
 #### How
 
-If $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ on every wafer, the representative NU prediction error does not exceed the bound below. Here $`0 \le \varepsilon_\mu \lt 1`$ and $`\varepsilon_\sigma \ge 0`$. The derivation is in [Appendix B.4](#b4-error-bound).
+If $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ on every wafer, $D^{(m)}$ does not exceed the bound below. Here $`0 \le \varepsilon_\mu \lt 1`$ and $`\varepsilon_\sigma \ge 0`$. The derivation is in [Appendix B.4](#b4-error-bound).
 
 <a id="eq-29"></a>
 
@@ -506,7 +506,7 @@ The largest $\varepsilon_{\sigma^2}$ for which $`\lvert e_{\sigma^2,i}^{(m)} \rv
 #### Interpretation
 
 - Eq. (29) is a sufficient condition over all wafers. The actual $D^{(m)}$ can be smaller than the bound.
-- If $\varepsilon_\sigma$ of Eq. (30) is negative, that $\varepsilon_\mu$ cannot guarantee the target $T$ through Eq. (29).
+- If $\varepsilon_\sigma$ of Eq. (30) is negative, that $\varepsilon_\mu$ cannot guarantee the target maximum $T$ through Eq. (29).
 - A 0.01 increase of $\varepsilon_\mu$ reduces $\varepsilon_\sigma$ of Eq. (30) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
 - The range of Eq. (32) has equal widths above and below. The range of the variance relative prediction error equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ is wider above, at $2 \varepsilon_\sigma + \varepsilon_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
 - Eq. (30) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
@@ -584,7 +584,7 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 - With several Proposed Model candidates, pick the one with the smallest $D^{(p)}$ among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose $D^{(p)} \lt D^{(b)}$. The definitions of the two losses and the optimization are in [Appendix D](#appendix-d-model-improvement-optimization).
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation relative prediction error that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement).
 - The effects of the factor combinations are effects of virtual combinations ([3.2](#32-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
-- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target for the representative NU prediction error with Eq. (30) and Eq. (32) ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target)).
+- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target for the representative NU prediction error with Eq. (30) and Eq. (32) ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)).
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References

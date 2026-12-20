@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 144 | Created: 2026-12-17 | Updated: 2026-12-20 15:38 CST<br>
+Version 145 | Created: 2026-12-17 | Updated: 2026-12-20 15:46 CST<br>
 총 1153 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -15,7 +15,7 @@ Version 144 | Created: 2026-12-17 | Updated: 2026-12-20 15:38 CST<br>
     - [5.3 Representative NU Prediction Error and Model Improvement](#53-representative-nu-prediction-error-and-model-improvement)
     - [5.4 Improvement Factor Decomposition](#54-improvement-factor-decomposition)
     - [5.5 Sensitivity](#55-sensitivity)
-    - [5.6 Accuracy Specification for the NU Prediction Error Target](#56-accuracy-specification-for-the-nu-prediction-error-target)
+    - [5.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)
 - [6. Worked Example](#6-worked-example)
 - [7. Application](#7-application)
 - [References](#references)
@@ -73,8 +73,8 @@ Version 144 | Created: 2026-12-17 | Updated: 2026-12-20 15:38 CST<br>
     - 표준편차 상대예측오차에 대한 민감도의 크기를 평균 두께 상대예측오차에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([5.5](#55-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 상대예측오차를 더 줄여도 대표 NU 예측오차가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 대표 NU 예측오차가 Baseline Model 보다 작은 후보 가운데 대표 NU 예측오차가 가장 작은 것으로 고른다 ([Appendix D.3](#d3-constrained-optimization)).
-4. 모든 wafer 의 평균 두께와 표준편차 상대예측오차를 각각 $\varepsilon_\mu$, $\varepsilon_\sigma$ 이내로 맞추면, 대표 NU 예측오차는 $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 값을 넘지 않는다 ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target), [식 (29)](#eq-29)).
-    - 그 결과 대표 NU 예측오차의 목표 $T$ 를 보장하는 표준편차 상대예측오차의 허용 범위는 실측 NU 의 $q$ 분위수 하나로 정해진다 ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target), [식 (30)](#eq-30)).
+4. 모든 wafer 의 평균 두께와 표준편차 상대예측오차를 각각 $\varepsilon_\mu$, $\varepsilon_\sigma$ 이내로 맞추면, 대표 NU 예측오차는 $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 값을 넘지 않는다 ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (29)](#eq-29)).
+    - 그 결과 대표 NU 예측오차의 목표 $T$ 를 보장하는 표준편차 상대예측오차의 허용 범위는 실측 NU 의 $q$ 분위수 하나로 정해진다 ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (30)](#eq-30)).
 
 ## 3. Notations and Assumptions
 
@@ -463,15 +463,15 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 - 민감도는 현재 오차 점에서의 국소 기울기이며, 실제로 줄일 수 있는 오차의 크기는 아니다.
 - 민감도의 이론적 한계는 [Appendix G.2](#g2-sensitivity) 에 있다.
 
-### 5.6 Accuracy Specification for the NU Prediction Error Target
+### 5.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile
 
 #### What
 
-**목표는 대표 NU 예측오차 $D^{(m)}$ 를 정해 둔 값 $T$ 이하로 두는 것이다.** 모든 wafer 에서 두 상대예측오차의 크기에 상한을 두면, 대표 NU 예측오차의 상한은 실측 NU 의 $q$ 분위수 하나로 정해진다. 이 상한을 목표 $T$ 에 대해 풀어, $T$ 를 보장하는 표준편차 상대예측오차의 허용 범위를 실측 NU 만으로 정한다.
+**목표는 NU 절대예측오차의 $q$ 분위수 $D^{(m)}$ 가 목표 최대값 $T$ 를 넘지 않게 하는 것이다.** 모든 wafer 에서 두 상대예측오차의 크기에 상한을 두면, $D^{(m)}$ 의 상한은 실측 NU 의 $q$ 분위수 하나로 정해진다. 이 상한을 $T$ 에 대해 풀어, $D^{(m)} \le T$ 를 보장하는 표준편차 상대예측오차의 허용 범위를 실측 NU 로부터 정한다.
 
 #### How
 
-모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, 대표 NU 예측오차는 아래 상한을 넘지 않는다. 여기서 $`0 \le \varepsilon_\mu \lt 1`$ 이고 $`\varepsilon_\sigma \ge 0`$ 이다. 유도는 [Appendix B.4](#b4-error-bound) 에 있다.
+모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, $D^{(m)}$ 는 아래 상한을 넘지 않는다. 여기서 $`0 \le \varepsilon_\mu \lt 1`$ 이고 $`\varepsilon_\sigma \ge 0`$ 이다. 유도는 [Appendix B.4](#b4-error-bound) 에 있다.
 
 <a id="eq-29"></a>
 
@@ -506,7 +506,7 @@ $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lver
 #### Interpretation
 
 - 식 (29) 는 모든 wafer 에 대한 충분조건이다. 실제 $D^{(m)}$ 는 상한보다 작을 수 있다.
-- 식 (30) 의 $\varepsilon_\sigma$ 가 음수이면, 그 $\varepsilon_\mu$ 로는 목표 $T$ 를 식 (29) 로 보장할 수 없다.
+- 식 (30) 의 $\varepsilon_\sigma$ 가 음수이면, 그 $\varepsilon_\mu$ 로는 목표 최대값 $T$ 를 식 (29) 로 보장할 수 없다.
 - $\varepsilon_\mu$ 가 0.01 커지면 식 (30) 의 $\varepsilon_\sigma$ 는 $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$ 만큼 줄어든다.
 - 식 (32) 의 범위는 위아래 폭이 같다. $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 와 동치인 분산 상대예측오차의 범위는 위쪽 폭이 $2 \varepsilon_\sigma + \varepsilon_\sigma^2$ 로 더 넓다 ([Appendix B.4](#b4-error-bound)).
 - 식 (30) 에 필요한 데이터는 실측 NU 의 $q$ 분위수 하나이다. 따라서 model 을 만들기 전에 정확도 사양을 정할 수 있다.
@@ -584,7 +584,7 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 - Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 $D^{(p)} \lt D^{(b)}$ 인 후보 가운데 $D^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix D](#appendix-d-model-improvement-optimization) 에 있다.
 - Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement) 에 있다.
 - 요인 조합의 효과는 가상 조합의 효과이므로 ([3.2](#32-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
-- 실측 NU 만 있고 model 이 아직 없을 때, 대표 NU 예측오차의 목표를 보장하는 정확도 사양은 식 (30) 과 식 (32) 로 정한다 ([5.6](#56-accuracy-specification-for-the-nu-prediction-error-target)).
+- 실측 NU 만 있고 model 이 아직 없을 때, 대표 NU 예측오차의 목표를 보장하는 정확도 사양은 식 (30) 과 식 (32) 로 정한다 ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)).
 - 반도체 웨이퍼의 증착 두께 모델 개발을 위해서 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
 
 ## References
