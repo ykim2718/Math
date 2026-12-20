@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 5 | Created: 2026-12-19 | Updated: 2026-12-19 18:40 CST
+Version 6 | Created: 2026-12-19 | Updated: 2026-12-19 18:50 CST
 
 ## 1. Purpose
 
@@ -19,17 +19,17 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 
 ## 2. Summary
 
-| # | 결론 |
-| :-- | :-- |
-| 1 | Proposed 는 test 44 웨이퍼 전 $q$ 에서 Baseline 보다 $D_{\mathrm{NU}}$ 가 낮다. P95: 2.615 → 1.754 %p ($R_{\mathrm{NU}}$ 32.9 %), P90: 2.249 → 1.065 %p (52.6 %). |
-| 2 | 개선 요인은 $\sigma$ 예측이다. Shapley 분해로 $\Delta D$ 의 약 97 % (평균 기준) 가 $\sigma$ 기여, $\mu$ 기여는 ≈ 0 (P95 에서는 +0.129 %p 악화). |
-| 3 | $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.44 → 1.62 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.716 %p. |
-| 4 | 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 6.2). |
-| 5 | $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R_{\mathrm{NU}}$ 70.3 %) 가능 (방법: 7.1). |
-| 6 | 식 (B2) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig B2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5). |
-| 7 | $D_{\mathrm{NU}}$ 와 연계 해석에는 절대오차 기준 개선율이 적합하다 (P95 stdev 41.7 % ≈ $R_{\mathrm{NU}}$ 32.9 %). 상대오차 기준은 과대예측 비대칭으로 꼬리가 왜곡된다. |
+1. Proposed 는 test 44 웨이퍼 전 $q$ 에서 Baseline 보다 $D_{\mathrm{NU}}$ 가 낮다. P95: 2.615 → 1.754 %p ($R_{\mathrm{NU}}$ 32.9 %), P90: 2.249 → 1.065 %p (52.6 %).
+2. 개선 요인은 $\sigma$ 예측이다. Shapley 분해로 $\Delta D$ 의 약 97 % (평균 기준) 가 $\sigma$ 기여, $\mu$ 기여는 ≈ 0 (P95 에서는 +0.129 %p 악화).
+3. $\mu$ 오차 자체는 크게 줄었으나 ($\lvert e_\mu\rvert$ P95 8.44 → 1.62 %) NU 오차에는 거의 영향이 없다. $\sigma$ 를 참값으로 바꾸면 P95 $D^{(p)}$ = 0.043, $\mu$ 를 참값으로 바꾸면 1.716 %p.
+4. 꼬리 (P95) 개선이 작은 원인은 고 NU 웨이퍼 (특히 split 90) 에서의 $\sigma$ 과대예측 (over-dispersion, 외삽) 이다 (증거: 6.2).
+5. $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 1.754 → 0.777 %p (LOOCV, Baseline 대비 $R_{\mathrm{NU}}$ 70.3 %) 가능 (방법: 7.1).
+6. 식 (B2) 의 비례 가정 $e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma$ 은 이 데이터에서 성립하지 않는다 ($e_\sigma$ 상관 −0.38). Fig B2 의 등가 $R_\sigma$ (32.9 %) 는 실측 $\sigma$ 개선율 (P95 16.6 %) 과 다르다 (영향: 5.5).
+7. $D_{\mathrm{NU}}$ 와 연계 해석에는 절대오차 기준 개선율이 적합하다 (P95 stdev 41.7 % ≈ $R_{\mathrm{NU}}$ 32.9 %). 상대오차 기준은 과대예측 비대칭으로 꼬리가 왜곡된다.
 
 ## 3. Dataset
+
+Table 1. Dataset
 
 | 구분 | 내용 |
 | :-- | :-- |
@@ -40,6 +40,8 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 | 오차 | EBNU = $\lvert BNU - NU\rvert$, EPNU = $\lvert PNU - NU\rvert$ (%p) |
 
 ## 4. Definitions
+
+Table 2. Definitions
 
 | 기호 | 식 |
 | :-- | :-- |
@@ -54,6 +56,8 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 
 ### 5.1 $D_{\mathrm{NU}}$ vs $q$ and Shapley Decomposition (%p)
 
+Table 3. $D_{\mathrm{NU}}$ and Shapley decomposition by $q$ (%p)
+
 | $q$ | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R_{\mathrm{NU}}$ | $\phi_\mu$ | $\phi_\sigma$ |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
 | 0.50 | 0.579 | 0.359 | −0.220 | 38.0 % | −0.008 | −0.213 |
@@ -65,6 +69,8 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 
 ### 5.2 Relative Errors of $\mu$ and $\sigma$ (%)
 
+Table 4. Relative errors of $\mu$ and $\sigma$ (%)
+
 | 항목 | Baseline | Proposed |
 | :-- | :--: | :--: |
 | $e_\mu$ 평균 / sd | −2.62 / 3.62 | +0.37 / 0.78 |
@@ -73,6 +79,8 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 | $\lvert e_\sigma\rvert$ 평균 | 29.3 | 19.2 |
 
 ### 5.3 P90 / P95 Stdev and Variance Improvement Rates
+
+Table 5. P90 and P95 improvement rates of stdev and variance errors
 
 | 기준 | 오차 (단위) | $q$ | Baseline | Proposed | 개선율 |
 | :-- | :-- | :--: | :--: | :--: | :--: |
@@ -87,6 +95,8 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 
 ### 5.4 Fig B2 (P95, Measured Baseline Errors with Eq. (B1) and (B2))
 
+Table 6. Fig B2 values at P95
+
 | 항목 | 값 |
 | :-- | :-- |
 | $D^{(b)}$ | 2.615 %p |
@@ -99,11 +109,15 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 
 식 (B2) $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $(1-R_\sigma)$ 만큼 축소된다고 가정한다.
 
+Table 7. Measured departures from Eq. (B1) and (B2)
+
 | 실측 | 값 |
 | :-- | :-- |
 | corr($`e^{(b)}_\sigma`$, $`e^{(p)}_\sigma`$) | −0.38 (가정: +1) |
 | $e_\sigma$ 평균 (편향) | Baseline −22.85 %, Proposed +9.65 % (부호 반전) |
 | 식 (B1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($\lvert e_\mu\rvert$ P95: 8.44 vs 1.62 %) |
+
+Table 8. Impact of the failed proportional assumption
 
 | 영향 | 내용 |
 | :-- | :-- |
@@ -119,6 +133,8 @@ NU model 을 개선하기 위한 체계적 방법이 정리되어 있지 않다.
 
 ### 6.1 Summary
 
+Table 9. Causes of the small tail improvement
+
 | 원인 | 근거 |
 | :-- | :-- |
 | 오차 증폭 | $E_{\mathrm{NU}} \propto NU_{\mathrm{true}}$ → 고 NU 웨이퍼가 꼬리 점유 |
@@ -132,6 +148,8 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 
 ① 산포 비: 예측 $\sigma$ 의 퍼짐이 실측보다 크다.
 
+Table 10. Dispersion of predicted and measured $\sigma$
+
 | 항목 | $\hat\sigma^{(p)}$ | $\sigma$ (실측) | 비 |
 | :-- | :--: | :--: | :--: |
 | 평균 | 17.95 | 15.87 | 1.13 |
@@ -141,6 +159,8 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 
 ③ $\hat\sigma^{(p)}$ 구간별 편향: 작은 $\sigma$ 는 과소, 큰 $\sigma$ 는 과대예측.
 
+Table 11. Bias by $\hat\sigma^{(p)}$ range
+
 | $\hat\sigma^{(p)}$ 구간 | n | $e^{(p)}_\sigma$ 평균 | $\hat\sigma - \sigma$ 평균 |
 | :-- | :--: | :--: | :--: |
 | < 12 | 13 | −10.2 % | −1.22 |
@@ -148,6 +168,8 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 | ≥ 20 | 13 | +24.9 % | +5.96 |
 
 ④ split 별 (외삽 거리): train split 10–50 에서 멀어질수록 편향·산포 비 증가, 기울기 감소.
+
+Table 12. Bias and dispersion by split
 
 | split | n | 과대예측 웨이퍼 | $e^{(p)}_\sigma$ 평균 | sd 비 ($\hat\sigma/\sigma$) | 기울기 ($\sigma$ on $\hat\sigma$) | EPNU P95 (%p) |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -157,6 +179,8 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 | 전체 | 44 | 31/44 | +9.65 % | 1.50 | 0.63 | 1.754 |
 
 ## 7. Improvement Methods
+
+Table 13. Improvement methods and P95 $D^{(p)}$
 
 | 방법 | P95 $D^{(p)}$ (%p) | 비고 |
 | :-- | :--: | :-- |
@@ -172,6 +196,8 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 
 모델 출력 $\hat\sigma$ 를 실측 $\sigma$ 에 맞추는 사후 보정 (post-hoc calibration). 모델 자체는 변경하지 않는다.
 
+Table 14. Steps of the linear recalibration
+
 | 단계 | 내용 |
 | :-- | :-- |
 | 1. 보정 데이터 | 실측 $\sigma_i$ 와 Proposed 예측 $\hat\sigma_i$ 가 있는 validation set (test 와 분리) |
@@ -179,16 +205,22 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 | 3. 보정 적용 | $\tilde\sigma_i = a + b\,\hat\sigma_i$, $\widetilde{NU}_i = \tilde\sigma_i/\hat\mu_i$ |
 | 4. 평가 | test set 에서 $D_{\mathrm{NU}} = Q_q\{\lvert\widetilde{NU}_i - NU_i\rvert\}$ |
 
+Table 15. Recalibration coefficients
+
 | 계수 | 의미 | 이 데이터 값 |
 | :-- | :-- | :-- |
 | $b$ (< 1) | over-dispersion 축소 | 0.627 (LOOCV 범위 0.601–0.668) |
 | $a$ | 편향 보정 | 4.60 (LOOCV 범위 4.04–5.01) |
+
+Table 16. P95 $D^{(p)}$ before and after the recalibration
 
 | 평가 | P95 $D^{(p)}$ (%p) |
 | :-- | :--: |
 | 보정 전 | 1.754 |
 | LOOCV (1 웨이퍼 제외 43 장으로 $a, b$ 추정 후 제외 웨이퍼 예측, 44 회 반복) | 0.777 |
 | in-sample (44 장 전체로 추정·평가, 낙관치) | 0.735 |
+
+Table 17. Cautions for the recalibration
 
 | 주의 | 내용 |
 | :-- | :-- |
@@ -197,6 +229,8 @@ EPNU 상위 웨이퍼: 20260127_0023 (split 90, EPNU 3.001, $e_\sigma$ +70.2 %),
 | 변형 | split 별 보정 (split 마다 $a, b$), log–log 보정 $\ln\sigma = a + b\ln\hat\sigma$. |
 
 ## 8. Relative vs Absolute Error Improvement Rates
+
+Table 18. Relative vs absolute error improvement rates
 
 | 구분 | 상대오차 개선율 | 절대오차 개선율 |
 | :-- | :-- | :-- |
