@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 64 | Created: 2026-12-19 | Updated: 2026-12-21 01:30 CST<br>
+Version 65 | Created: 2026-12-19 | Updated: 2026-12-21 01:50 CST<br>
 총 496 줄 | 읽기 약 70 분 | 이해 약 3.5 시간 (이공계 학부 4학년 기준)
 
 ## 1. Purpose
@@ -473,14 +473,14 @@ Table C1-2. Comparison of C.1 and C.2
 
 Table C2. Conditions on the Proposed model for each P95 NU error target $T$: reduction rate of C.1 and error bounds of C.2, with current values ($`\varepsilon_\mu`$ = 현재 $`\lvert e_\mu^{(p)}\rvert`$ 최대 2.07 %, $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 %)
 
-| 항목 | 현재 | $T$ = 1.0 %p | $T$ = 0.5 %p | $T$ = 0.3 %p |
-| :-- | :--: | :--: | :--: | :--: |
-| $D^{(p)}$ | 1.754 %p | 1.0 %p | 0.5 %p | 0.3 %p |
-| $`r_\sigma`$ (C.1, Table C1) | 0 % | 43.6 % | 72.6 % | 84.1 % |
-| $`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$ (C.2, T3) | 최대 70.2 % (P95 51.7 %) | 20.4 % | 9.2 % | 4.7 % |
-| $`\lvert e_{\sigma^2}^{(p)}\rvert`$ 보수적 대칭 상한 $`\varepsilon_{\sigma^2}`$ (C.2, T3) | 최대 189.7 % | 36.6 % | 17.5 % | 9.1 % |
-| $`e_{\sigma^2}^{(p)}`$ 의 동치 범위 | — | −36.6 – +44.9 % | −17.5 – +19.2 % | −9.1 – +9.6 % |
-| $`\lvert e_\mu^{(p)}\rvert`$ 상한 $`\varepsilon_\mu`$ | 최대 2.07 % | 2.07 % | 2.07 % | 2.07 % |
+| 항목 | 현재 | $T$ = 1.5 %p | $T$ = 1.0 %p | $T$ = 0.5 %p | $T$ = 0.3 %p |
+| :-- | :--: | :--: | :--: | :--: | :--: |
+| $D^{(p)}$ | 1.754 %p | 1.5 %p | 1.0 %p | 0.5 %p | 0.3 %p |
+| $`r_\sigma`$ (C.1, Table C1) | 0 % | 14.7 % | 43.6 % | 72.6 % | 84.1 % |
+| $`\lvert e_\sigma^{(p)}\rvert`$ 상한 $`\varepsilon_\sigma`$ (C.2, T3) | 최대 70.2 % (P95 51.7 %) | 31.6 % | 20.4 % | 9.2 % | 4.7 % |
+| $`\lvert e_{\sigma^2}^{(p)}\rvert`$ 보수적 대칭 상한 $`\varepsilon_{\sigma^2}`$ (C.2, T3) | 최대 189.7 % | 53.2 % | 36.6 % | 17.5 % | 9.1 % |
+| $`e_{\sigma^2}^{(p)}`$ 의 동치 범위 | — | −53.2 – +73.3 % | −36.6 – +44.9 % | −17.5 – +19.2 % | −9.1 – +9.6 % |
+| $`\lvert e_\mu^{(p)}\rvert`$ 상한 $`\varepsilon_\mu`$ | 최대 2.07 % | 2.07 % | 2.07 % | 2.07 % | 2.07 % |
 
 ### C.4 Comparison with the Optimal Reduction Rate
 
