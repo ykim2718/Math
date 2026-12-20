@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 130 | Created: 2026-12-17 | Updated: 2026-12-20 12:06 CST<br>
-총 997 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
+Version 131 | Created: 2026-12-17 | Updated: 2026-12-20 12:09 CST<br>
+총 999 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -312,13 +312,15 @@ e_{\mu,i}^{(m)} := \frac{\hat{\mu}_i^{(m)} - \mu_i}{\mu_i} \hspace{19em} (16)
 e_{\sigma,i}^{(m)} := \frac{\hat{\sigma}_i^{(m)} - \sigma_i}{\sigma_i} \hspace{19em} (17)
 ```
 
-NU 절대예측오차는 두 상대예측오차로 아래처럼 적힌다. 우변의 분수는 정리하면 분모가 실측 NU 인 NU 상대예측오차이므로, 여기에 실측 NU 를 곱한 값이 NU 절대예측오차 $\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$ 이다. 유도는 [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors) 에 있다.
+NU 절대예측오차는 두 상대예측오차로 아래처럼 적힌다.
 
 <a id="eq-18"></a>
 
 ```math
 E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)
 ```
+
+우변의 분수는 정리하면 분모가 실측 NU 인 NU 상대예측오차이므로, 여기에 실측 NU 를 곱한 값이 NU 절대예측오차 $\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$ 이다. 유도는 [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors) 에 있다.
 
 #### How
 
