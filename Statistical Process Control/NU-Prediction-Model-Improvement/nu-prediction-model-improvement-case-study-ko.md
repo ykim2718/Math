@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 43 | Created: 2026-12-19 | Updated: 2026-12-20 14:50 CST
+Version 44 | Created: 2026-12-19 | Updated: 2026-12-20 15:00 CST
 
 ## 1. Purpose
 
@@ -255,7 +255,22 @@ Table 17. P95 $D^{(p)}$ before and after the recalibration
 | LOOCV (1 웨이퍼 제외 43 장으로 $a, b$ 추정 후 제외 웨이퍼 예측, 44 회 반복) | 0.777 |
 | in-sample (44 장 전체로 추정·평가, 낙관치) | 0.735 |
 
-Table 18. Cautions for the recalibration
+선형 재보정은 보정 데이터의 $\hat\sigma$ 범위 (5.6–55.7) 안에서 $E[\sigma \mid \hat\sigma] = a + b\,\hat\sigma$ 를 가정한다. 같은 데이터로 이 가정을 확인한 결과는 아래이다.
+
+Table 18. Linearity check of the recalibration
+
+| 검토 | 결과 | 판단 |
+| :-- | :-- | :-- |
+| 2차항 추가 OLS: $\sigma_i = a + b\,\hat\sigma_i + c\,\hat\sigma_i^2 + \varepsilon_i$ | $c$ 의 t = 0.43, $R^2$ 0.886 → 0.887 | 2차항 불필요 |
+| LOOCV P95 / P99 $D^{(p)}$ (%p) | 1차 0.777 / 1.124, 2차 0.860 / 1.179 | 1차가 우수 |
+| $\hat\sigma$ 사분위 구간별 잔차 평균 | 5.6–11.5: +0.05, 11.8–15.2: −0.38, 15.7–21.6: −0.13, 21.9–55.7: +0.46 | 단조 곡률 없음 |
+| $\lvert$잔차$\rvert$ 와 $\hat\sigma$ 의 상관 | 0.31 | 이분산 |
+| split 별 기울기 (Table 13) | 0.77 / 0.67 / 0.52 | split 간 기울기 차이 |
+
+- 이 범위에서 1차식에서 벗어난 증거는 없으나, 이분산과 split 간 기울기 차이로 하나의 직선이 모든 웨이퍼에 맞지는 않는다 (split 별 보정, Table 14).
+- 상위 사분위 (21.9–55.7) 는 범위가 넓고 웨이퍼가 적어, 높은 $\hat\sigma$ 쪽의 직선 추정이 불안정하다.
+
+Table 19. Cautions for the recalibration
 
 | 주의 | 내용 |
 | :-- | :-- |
@@ -275,7 +290,7 @@ R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ 
 
 - $\sigma$ 기여는 $\phi_\sigma^{(b)} - \phi_\sigma^{(p)}$ 를 $D^{(b)}$ 로 나눈 값이며, $\mu$ 기여는 $\phi_\mu^{(b)} - \phi_\mu^{(p)}$ 를 $D^{(b)}$ 로 나눈 값이다. 두 기여의 합이 $R$ 이다.
 
-Table 19. Split of each model's error and of $R$ into $\sigma$ and $\mu$ contributions
+Table 20. Split of each model's error and of $R$ into $\sigma$ and $\mu$ contributions
 
 | $q$ | $D^{(b)}$ (%p) | $\phi_\sigma^{(b)}$ (%p) | $\phi_\mu^{(b)}$ (%p) | $D^{(p)}$ (%p) | $\phi_\sigma^{(p)}$ (%p) | $\phi_\mu^{(p)}$ (%p) | $\sigma$ 기여 | $\mu$ 기여 | $R$ |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -289,7 +304,7 @@ Table 19. Split of each model's error and of $R$ into $\sigma$ and $\mu$ contrib
 - $R$ 의 대부분은 $\sigma$ 기여이다. $\sigma$ 기여는 P90 에서 가장 크고 (46.4 %) 꼬리로 갈수록 줄어든다 (P95 30.5 %, P99 27.2 %). 꼬리를 차지하는 고 NU 웨이퍼에서 $\sigma$ 를 과대예측하기 때문이다 (7.2).
 - $\mu$ 기여는 모든 $q$ 에서 양수이지만 작다 (2.3–6.7 %). $\lvert e_\mu\rvert$ P95 는 8.43 → 1.63 % 로 크게 줄었으나 (Table 5), 두 모델 모두 $\phi_\mu^{(m)}$ 가 작기 때문이다.
 
-Table 20. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
+Table 21. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
 | Proposed 의 예측 | P95 $D^{(p)}$ (%p) | P95 $R$ |
 | :-- | :--: | :--: |

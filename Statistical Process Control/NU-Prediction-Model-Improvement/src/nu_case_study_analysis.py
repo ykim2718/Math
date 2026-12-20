@@ -12,12 +12,13 @@ Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q
     Table 5   relative errors e_mu, e_sigma of both models
     Table 17  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 8.1)
-    Table 19  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
+    Table 18  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
+    Table 20  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
               and R split into the sigma and mu contributions of Eq. (C6) of [1]
-    Table 20  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
+    Table 21  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
 """
 __author__ = 'yRocket'
-__version__ = "0.2.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.3.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -26,7 +27,7 @@ import sys
 
 import numpy as np
 
-__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'report']
+__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
@@ -85,6 +86,30 @@ def loocv_recalibration(data: dict = None) -> tuple:
     return recalibrated, coefficients[:, 0], coefficients[:, 1]
 
 
+def linearity_check(data: dict = None) -> dict:
+    """Return the checks of E[sigma | sigma^] = a + b sigma^ used by the linear recalibration (section 8.1)."""
+    sigma_true, sigma_hat = data['t'][1], data['p'][1]
+    b, a = np.polyfit(sigma_hat, sigma_true, 1)
+    residual = sigma_true - (a + b * sigma_hat)
+    x = np.column_stack([np.ones_like(sigma_hat), sigma_hat, sigma_hat ** 2])
+    beta = np.linalg.lstsq(x, sigma_true, rcond=None)[0]
+    residual_2 = sigma_true - x @ beta
+    covariance = residual_2 @ residual_2 / (sigma_hat.size - 3) * np.linalg.inv(x.T @ x)
+    loocv = {}
+    for degree in (1, 2):
+        predicted = np.empty_like(sigma_hat)
+        for i in range(sigma_hat.size):
+            keep = np.arange(sigma_hat.size) != i
+            predicted[i] = np.polyval(np.polyfit(sigma_hat[keep], sigma_true[keep], degree), sigma_hat[i])
+        loocv[degree] = {q: representative_error(data, 'p', 'p', q, sigma=predicted) for q in (0.95, 0.99)}
+    bins = np.array_split(np.argsort(sigma_hat), 4)
+    return {'r2_linear': 1 - residual.var() / sigma_true.var(), 'r2_quadratic': 1 - residual_2.var() / sigma_true.var(),
+            't_quadratic': beta[2] / np.sqrt(covariance[2, 2]), 'loocv': loocv,
+            'bins': [(sigma_hat[k].min(), sigma_hat[k].max(), residual[k].mean()) for k in bins],
+            'corr_abs_residual': np.corrcoef(np.abs(residual), sigma_hat)[0, 1],
+            'range': (sigma_hat.min(), sigma_hat.max())}
+
+
 def label(q=None) -> str:
     return '평균' if q == 'mean' else f'{q:.2f}'
 
@@ -115,7 +140,16 @@ def report(data: dict = None) -> str:
               f'a range {a.min():.2f}-{a.max():.2f}, b range {b.min():.3f}-{b.max():.3f}, '
               f'P95 D^(p) {d_recal[0.95]:.3f} %p, P99 D^(p) {d_recal[0.99]:.3f} %p']
 
-    lines += ['', 'Table 19. Split of each model error and of R into sigma and mu contributions', '',
+    check = linearity_check(data)
+    lines += ['', 'Table 18. Linearity check of the recalibration', '',
+              f"sigma^ range {check['range'][0]:.1f}-{check['range'][1]:.1f}",
+              f"quadratic term t {check['t_quadratic']:.2f}, R^2 {check['r2_linear']:.3f} -> {check['r2_quadratic']:.3f}",
+              f"LOOCV P95 / P99 D^(p): degree 1 {check['loocv'][1][0.95]:.3f} / {check['loocv'][1][0.99]:.3f}, "
+              f"degree 2 {check['loocv'][2][0.95]:.3f} / {check['loocv'][2][0.99]:.3f}",
+              'mean residual by sigma^ quartile: ' + ', '.join(f'{lo:.1f}-{hi:.1f}: {m:+.2f}' for lo, hi, m in check['bins']),
+              f"corr(abs residual, sigma^) {check['corr_abs_residual']:.2f}"]
+
+    lines += ['', 'Table 20. Split of each model error and of R into sigma and mu contributions', '',
               '| q | D^(b) | phi_sigma^(b) | phi_mu^(b) | D^(p) | phi_sigma^(p) | phi_mu^(p) '
               '| sigma contribution | mu contribution | R |', '|---|---|---|---|---|---|---|---|---|---|']
     for q in SHAPLEY_QUANTILES:
@@ -129,7 +163,7 @@ def report(data: dict = None) -> str:
     q = 0.95
     cases = {'current': d_p[q], 'mu true': representative_error(data, 't', 'p', q),
              'sigma true': representative_error(data, 'p', 't', q), 'sigma recalibration (LOOCV)': d_recal[q]}
-    lines += ['', 'Table 20. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
+    lines += ['', 'Table 21. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
     return '\n'.join(lines)
