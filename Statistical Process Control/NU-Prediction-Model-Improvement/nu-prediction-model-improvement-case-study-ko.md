@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 
-Version 18 | Created: 2026-12-19 | Updated: 2026-12-19 21:20 CST
+Version 19 | Created: 2026-12-19 | Updated: 2026-12-19 21:30 CST
 
 ## 1. Purpose
 
@@ -231,13 +231,23 @@ Table 17. Cautions for the recalibration
 
 ## 8. Relative vs Absolute Error Improvement Rates
 
+상대오차 개선율 $R_{\mathrm{rel}}$ 과 절대오차 개선율 $R_{\mathrm{abs}}$ 는 test 웨이퍼 $i = 1, \dots, M$ ($M = 44$) 의 오차 percentile $Q_q$ 로 아래와 같이 정의한다. 위첨자 $(b)$, $(p)$ 는 Baseline, Proposed 이고, variance 는 $\sigma$ 를 $\sigma^2$ 으로 바꾼다.
+
+```math
+R_{\mathrm{rel}} = 1 - \frac{Q_q\left( \left\{ \lvert \hat\sigma_i^{(p)} - \sigma_i \rvert / \sigma_i \right\}_{i=1}^{M} \right)}{Q_q\left( \left\{ \lvert \hat\sigma_i^{(b)} - \sigma_i \rvert / \sigma_i \right\}_{i=1}^{M} \right)}
+```
+
+```math
+R_{\mathrm{abs}} = 1 - \frac{Q_q\left( \left\{ \lvert \hat\sigma_i^{(p)} - \sigma_i \rvert \right\}_{i=1}^{M} \right)}{Q_q\left( \left\{ \lvert \hat\sigma_i^{(b)} - \sigma_i \rvert \right\}_{i=1}^{M} \right)}
+```
+
 Table 18. Relative vs absolute error improvement rates
 
 | 구분 | 상대오차 개선율 | 절대오차 개선율 |
 | :-- | :-- | :-- |
 | 웨이퍼 가중 | $1/\sigma$: $\lvert e_\sigma\rvert = \lvert\hat\sigma-\sigma\rvert/\sigma$ (저 $\sigma$ 웨이퍼 증폭) | 없음 (1, 동일): $\lvert\hat\sigma-\sigma\rvert$ |
-| 대칭성 (과소·과대예측, 예: $\sigma = 10$) | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −50 %, +50 % (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −50 %, +100 % (비대칭)<br>하한 −100 % | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −5, +5 (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −5, +10 (비대칭)<br>하한 $-\sigma$ |
-| NU 오차와의 관계 | $NU_{\mathrm{true}}$ 를 곱해야 연결 | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ |
+| 대칭성 (과소·과대예측, 예: $\sigma = 10$) | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −50 %, +50 % (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −50 %, +100 % (비대칭)<br>오차 하한 −100 % | 같은 오차 차이 ($\hat\sigma$ = 5, 15): −5, +5 (대칭)<br>같은 오차 배수 (실측의 ½ 배, 2 배: $\hat\sigma$ = 5, 20): −5, +10 (비대칭)<br>오차 하한 $-\sigma$ |
+| NU 오차와의 관계 | $E_{\mathrm{NU}} = NU_{\mathrm{true}}\,\lvert e_\sigma - e_\mu\rvert/(1+e_\mu)$, $e_\mu \approx 0$ 이면 $E_{\mathrm{NU}} \approx NU_{\mathrm{true}}\,\lvert e_\sigma\rvert$ | $\hat\mu\approx\mu$ 이면 $E_{\mathrm{NU}} \approx \lvert\hat\sigma-\sigma\rvert/\mu$ |
 | P95 결과 | stdev 16.6 %, variance −21.1 % | stdev 41.7 %, variance 21.4 % |
 | 용도 | 스케일이 다른 제품·공정 간 비교 | NU·산포 spec 관리, $D_{\mathrm{NU}}$ 연계 해석 |
 
