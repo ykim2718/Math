@@ -1,5 +1,5 @@
 # Variance Reduction and Percentile NU Prediction Error
-Version 1 | Created: 2026-12-19 | Updated: 2026-12-19 16:31 CST
+Version 2 | Created: 2026-12-19 | Updated: 2026-12-19 18:00 CST
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -681,7 +681,7 @@ R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D_{\m
 
 Reducing the standard deviation relative prediction error further therefore does not always reduce the representative NU prediction error. An example that compares the two models on a test dataset is in Fig D1 below.
 
-<img src="variance-reduction-percentile-error_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig D1">
+<img src="nu-prediction-model-improvement_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig D1">
 
 Fig D1. Validation example of the Baseline and Proposed models on a test dataset
 
@@ -691,13 +691,13 @@ Fig D1. Validation example of the Baseline and Proposed models on a test dataset
 
 Plotting $D_{\mathrm{NU}}^{(p)}$ over $R_\sigma$ for the wafers of Fig D1 gives Fig D2 below.
 
-<img src="variance-reduction-percentile-error_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D2">
+<img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D2">
 
 Fig D2. Representative NU prediction error of the Proposed model over the reduction rate $R_\sigma$
 
 - The dashed line is $D_{\mathrm{NU}}^{(b)}$, and the arrow head touches the Proposed minimum at $R_{\sigma,q}^{\ast}$ of Eq. (D14).
 - $R_{\sigma,q}^{\ast}$ changes with $q$. The $k_i$ differ by wafer, so when $q$ changes, the wafer that sets $Q_q$ changes.
-- The values of Fig D1 and Fig D2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder variance-reduction-percentile-error_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is searched over $R_\sigma$ in steps of 0.1 %.
+- The values of Fig D1 and Fig D2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is searched over $R_\sigma$ in steps of 0.1 %.
 - The interactive chart that shows $D_{\mathrm{NU}}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement.html](within-wafer-improvement.html) in the same folder. It draws its own random sample, so its values differ from Fig D1 and Fig D2 for the same settings.
 
 ## Appendix E. Representative NU of Multiple Wafers
