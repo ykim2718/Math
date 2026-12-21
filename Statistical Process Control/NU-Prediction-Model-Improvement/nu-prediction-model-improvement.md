@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 46 | Created: 2026-12-19 | Updated: 2026-12-21 07:29 CST<br>
-1154 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
+Version 47 | Created: 2026-12-19 | Updated: 2026-12-21 07:48 CST<br>
+1155 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -102,6 +102,10 @@ Table 1. Symbols
 | $\varepsilon_{\sigma^2}$     | upper bound on the size of the variance relative prediction error over all wafers       | -      | $T$                          | target maximum of the $q$ quantile of the NU absolute prediction errors                     | %p   |
 
 $Q_q$ is the quantile operator that maps $M$ values to one value, and every other symbol is a scalar. NU and its errors are computed as ratios in the equations and written in % and %p, multiplied by 100, in the tables and numbers. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A.2](#a2-symbol-pronunciation).
+
+- **$Q_q$**: $q$th quantile ($0 \le q \le 1$). With the $M$ values sorted as $x_{(1)} \le \cdots \le x_{(M)}$ and $h = (M - 1)\, q + 1$, the linearly interpolated value $Q_q = x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \left( x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)} \right)$ (Hyndman–Fan type 7). If $h = M$, $Q_q = x_{(M)}$. $q = 0$ gives the minimum and $q = 1$ the maximum.
+- **%p**: percentage point. The plain difference of two percentage (%) values.
+- **P95**: $Q_q$ with $q = 0.95$.
 
 ## 4. Assumptions
 
@@ -537,7 +541,7 @@ Table 8. NU absolute prediction errors of the four cases (%p)
 | 5        | 0.1633     | 0.1818     | 0.0816     | 0.0606     |
 | $D_{uv}$ | 0.8059     | 0.7782     | 0.2473     | 0.2254     |
 
-- For $Q_{0.95}$, the equation of [Appendix A.1](#a1-glossary) gives $h = (5 - 1) \times 0.95 + 1 = 4.8$, so the quantile interpolates 0.8 of the way from the fourth to the fifth sorted value: $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p.
+- For $Q_{0.95}$, the equation of [Section 3](#3-notation) gives $h = (5 - 1) \times 0.95 + 1 = 4.8$, so the quantile interpolates 0.8 of the way from the fourth to the fifth sorted value: $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p.
 - $E_{00,1}$ is $3.0 \times \lvert 0.20 - 0.02 \rvert / 1.02 = 0.5294$ %p.
 
 The last row of Table 8 gives the quantities of Sections 6.3 and 6.4 in Table 9 below.
@@ -600,13 +604,10 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 
 ### A.1 Glossary
 
-- **$Q_q$**: $q$th quantile ($0 \le q \le 1$). With the $M$ values sorted as $x_{(1)} \le \cdots \le x_{(M)}$ and $h = (M - 1)\, q + 1$, the linearly interpolated value $Q_q = x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \left( x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)} \right)$ (Hyndman–Fan type 7). If $h = M$, $Q_q = x_{(M)}$. $q = 0$ gives the minimum and $q = 1$ the maximum.
-- **%p**: percentage point. The plain difference of two percentage (%) values.
 - **APC**: advanced process control. Process control that adjusts the conditions of the next process from measurements.
 - **Baseline Model**: the prediction model fixed as the reference of the comparison. $m = b$.
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
 - **NU**: Non-Uniformity. The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
-- **P95**: $Q_q$ with $q = 0.95$.
 - **Proposed Model**: the prediction model compared with the Baseline Model. $m = p$.
 - **sgn**: sign function. The function that gives 1 for a positive number, 0 for 0 and -1 for a negative number.
 - **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits the $q$ quantile of the NU absolute prediction errors $D^{(m)}$ of each model into the contribution $\phi_\mu^{(m)}$ of the mean thickness prediction error and the contribution $\phi_\sigma^{(m)}$ of the standard deviation prediction error ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).

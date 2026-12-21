@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 148 | Created: 2026-12-17 | Updated: 2026-12-21 07:29 CST<br>
-총 1154 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
+Version 149 | Created: 2026-12-17 | Updated: 2026-12-21 07:48 CST<br>
+총 1155 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -102,6 +102,10 @@ Table 1. Symbols
 | $\varepsilon_{\sigma^2}$     | 모든 wafer 에서 분산 상대예측오차 크기의 상한      | -      | $T$                          | NU 절대예측오차 $q$ 분위수의 목표 최대값          | %p   |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.2](#a2-symbol-pronunciation) 에 있다.
+
+- **$Q_q$**: $q$ 분위수 ($0 \le q \le 1$). $M$ 개 값을 오름차순 $x_{(1)} \le \cdots \le x_{(M)}$ 으로 놓고 $h = (M - 1)\, q + 1$ 일 때 $Q_q = x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \left( x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)} \right)$ 로 선형 보간한 값 (Hyndman–Fan type 7). 단 $h = M$ 이면 $Q_q = x_{(M)}$ 이다. $q = 0$ 은 최솟값, $q = 1$ 은 최댓값이다.
+- **%p**: percentage point. 두 백분율 (%) 의 값을 그대로 뺀 차이.
+- **P95**: $q = 0.95$ 인 $Q_q$.
 
 ## 4. Assumptions
 
@@ -537,7 +541,7 @@ Table 8. NU absolute prediction errors of the four cases (%p)
 | 5        | 0.1633     | 0.1818     | 0.0816     | 0.0606     |
 | $D_{uv}$ | 0.8059     | 0.7782     | 0.2473     | 0.2254     |
 
-- $Q_{0.95}$ 는 [Appendix A.1](#a1-glossary) 의 식에서 $h = (5 - 1) \times 0.95 + 1 = 4.8$ 이므로, 정렬한 넷째 값과 다섯째 값 사이를 0.8 로 보간한다. $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p 이다.
+- $Q_{0.95}$ 는 [꼭지 3](#3-notation) 의 식에서 $h = (5 - 1) \times 0.95 + 1 = 4.8$ 이므로, 정렬한 넷째 값과 다섯째 값 사이를 0.8 로 보간한다. $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p 이다.
 - $E_{00,1}$ 은 $3.0 \times \lvert 0.20 - 0.02 \rvert / 1.02 = 0.5294$ %p 이다.
 
 Table 8 의 마지막 행으로 꼭지 6.3 과 6.4 의 값을 구하면 아래 Table 9 이다.
@@ -600,13 +604,10 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 
 ### A.1 Glossary
 
-- **$Q_q$**: $q$ 분위수 ($0 \le q \le 1$). $M$ 개 값을 오름차순 $x_{(1)} \le \cdots \le x_{(M)}$ 으로 놓고 $h = (M - 1)\, q + 1$ 일 때 $Q_q = x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \left( x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)} \right)$ 로 선형 보간한 값 (Hyndman–Fan type 7). 단 $h = M$ 이면 $Q_q = x_{(M)}$ 이다. $q = 0$ 은 최솟값, $q = 1$ 은 최댓값이다.
-- **%p**: percentage point. 두 백분율 (%) 의 값을 그대로 뺀 차이.
 - **APC**: advanced process control. 측정값으로 다음 공정의 조건을 조정하는 공정 제어.
 - **Baseline Model**: 비교의 기준으로 고정한 예측 model. $m = b$.
 - **Between-Wafer**: wafer 사이의 변동. Wafer 마다 구한 평균 두께 $\mu_i$ 가 $i$ 에 따라 달라지는 성분.
 - **NU**: Non-Uniformity. 한 wafer 의 두께 표준편차를 평균 두께로 나눈 값. 백분율로 적을 때는 100 을 곱한다.
-- **P95**: $q = 0.95$ 인 $Q_q$.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model. $m = p$.
 - **sgn**: sign function. 양수에 1, 0 에 0, 음수에 -1 을 주는 함수.
 - **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서는 model 마다 NU 절대예측오차 $q$ 분위수 $D^{(m)}$ 를 평균 두께 예측오차 기여 $\phi_\mu^{(m)}$ 와 표준편차 예측오차 기여 $\phi_\sigma^{(m)}$ 로 나눈다 ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
