@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 146 | Created: 2026-12-17 | Updated: 2026-12-20 16:05 CST<br>
+Version 147 | Created: 2026-12-17 | Updated: 2026-12-20 21:32 CST<br>
 총 1153 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -1032,7 +1032,7 @@ Fig E2. $q$ quantile of the NU absolute prediction errors of the Proposed model 
 - 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (E14) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed 의 최소점이다.
 - $R_{\sigma,q}^{\ast}$ 는 $q$ 에 따라 바뀔 수 있다. $k_i$ 가 wafer 마다 달라, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀐다.
 - Fig E1 의 값과 Fig E2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
-- $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 같은 folder 의 [within-wafer-improvement.html](within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig E1, Fig E2 와 다르다.
+- $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig E1, Fig E2 와 다르다.
 
 ## Appendix F. Representative NU of Multiple Wafers
 
