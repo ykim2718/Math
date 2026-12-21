@@ -4,7 +4,7 @@
 The test dataset holds the 13-site measured thickness p1..p13 and the Proposed predicted thickness
 pred_p1..pred_p13 of 44 wafers. The wafer mean mu and standard deviation sigma are the mean and the sample
 standard deviation (ddof = 1) of the 13 sites, and NU = 100 sigma / mu (%). The Baseline predicts the constants
-BASELINE_MU and BASELINE_SIGMA for every wafer. The NU error of wafer i is E_i = |sigma_c / mu_a - NU_i| when mu is
+BASELINE_MU and BASELINE_SIGMA (BASELINE_SIGMA / BASELINE_MU = 1.412 %, the median of the per-wafer train NU) for every wafer. The NU error of wafer i is E_i = |sigma_c / mu_a - NU_i| when mu is
 taken from a and sigma from c (a, c in {true, Baseline, Proposed}), and D = Q_q of E_i uses the linear interpolation
 of numpy ('linear', Hyndman-Fan type 7).
 
@@ -21,7 +21,7 @@ Printed tables:
               of Eq. (T3) and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= eps_sigma
 """
 __author__ = 'yRocket'
-__version__ = "0.7.1+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.7.2+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -34,7 +34,7 @@ __all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loo
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
-BASELINE_SIGMA: float = 10.77
+BASELINE_SIGMA: float = 8.714   # 1.412 % (median of the per-wafer train NU) x BASELINE_MU
 QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
 EPS_MU_STEPS: tuple = (0.0, 0.01, 0.02, 0.03)
