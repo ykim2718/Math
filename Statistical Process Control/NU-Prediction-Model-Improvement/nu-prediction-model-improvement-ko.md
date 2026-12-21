@@ -1,25 +1,26 @@
 # NU Prediction Model Improvement
-Version 147 | Created: 2026-12-17 | Updated: 2026-12-20 21:32 CST<br>
-총 1153 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
+Version 148 | Created: 2026-12-17 | Updated: 2026-12-21 07:29 CST<br>
+총 1154 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
-- [3. Notations and Assumptions](#3-notations-and-assumptions)
-    - [3.1 Symbols](#31-symbols)
-    - [3.2 Assumptions](#32-assumptions)
-- [4. Taxonomy and its Hierarchy](#4-taxonomy-and-its-hierarchy)
-    - [4.1 Comparison](#41-comparison)
-- [5. Principle](#5-principle)
-    - [5.1 Thickness Decomposition](#51-thickness-decomposition)
-    - [5.2 Wafer-Level NU Prediction Error](#52-wafer-level-nu-prediction-error)
-    - [5.3 NU Absolute Prediction Error Quantile and Model Improvement](#53-nu-absolute-prediction-error-quantile-and-model-improvement)
-    - [5.4 Improvement Factor Decomposition](#54-improvement-factor-decomposition)
-    - [5.5 Sensitivity](#55-sensitivity)
-    - [5.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)
-- [6. Worked Example](#6-worked-example)
-- [7. Application](#7-application)
+- [3. Notation](#3-notation)
+- [4. Assumptions](#4-assumptions)
+- [5. Taxonomy and its Hierarchy](#5-taxonomy-and-its-hierarchy)
+    - [5.1 Comparison](#51-comparison)
+- [6. Principle](#6-principle)
+    - [6.1 Thickness Decomposition](#61-thickness-decomposition)
+    - [6.2 Wafer-Level NU Prediction Error](#62-wafer-level-nu-prediction-error)
+    - [6.3 NU Absolute Prediction Error Quantile and Model Improvement](#63-nu-absolute-prediction-error-quantile-and-model-improvement)
+    - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
+    - [6.5 Sensitivity](#65-sensitivity)
+    - [6.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)
+- [7. Worked Example](#7-worked-example)
+- [8. Application](#8-application)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
+    - [A.1 Glossary](#a1-glossary)
+    - [A.2 Symbol Pronunciation](#a2-symbol-pronunciation)
 - [Appendix B. Derivation](#appendix-b-derivation)
     - [B.1 NU Prediction Error in the Relative Errors](#b1-nu-prediction-error-in-the-relative-errors)
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
@@ -66,19 +67,17 @@ Version 147 | Created: 2026-12-17 | Updated: 2026-12-20 21:32 CST<br>
 
 ## 2. Summary
 
-1. Model 의 NU 예측 개선은 NU 절대예측오차 $q$ 분위수의 변화량과 감소율로 판정한다 ([5.3](#53-nu-absolute-prediction-error-quantile-and-model-improvement)).
-    - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측과 과소예측이 상쇄되므로 개선 판정에 쓰지 않는다 ([4.1](#41-comparison)).
-2. NU 예측오차는 평균 두께 상대예측오차와 표준편차 상대예측오차의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([5.4](#54-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
-    - 두 상대예측오차가 같은 wafer 에서는 NU 예측오차가 0 이 되어, 두 오차가 서로 상쇄된다 ([5.4](#54-improvement-factor-decomposition), [식 (23)](#eq-23)).
-    - 표준편차 상대예측오차에 대한 민감도의 크기를 평균 두께 상대예측오차에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([5.5](#55-sensitivity), [식 (28)](#eq-28)).
+1. Model 의 NU 예측 개선은 NU 절대예측오차 $q$ 분위수의 변화량과 감소율로 판정한다 ([6.3](#63-nu-absolute-prediction-error-quantile-and-model-improvement)).
+    - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측과 과소예측이 상쇄되므로 개선 판정에 쓰지 않는다 ([5.1](#51-comparison)).
+2. NU 예측오차는 평균 두께 상대예측오차와 표준편차 상대예측오차의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
+    - 두 상대예측오차가 같은 wafer 에서는 NU 예측오차가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (23)](#eq-23)).
+    - 표준편차 상대예측오차에 대한 민감도의 크기를 평균 두께 상대예측오차에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([6.5](#65-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 상대예측오차를 더 줄여도 NU 절대예측오차 $q$ 분위수가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 NU 절대예측오차 $q$ 분위수가 Baseline Model 보다 작은 후보 가운데 NU 절대예측오차 $q$ 분위수가 가장 작은 것으로 고른다 ([Appendix D.3](#d3-constrained-optimization)).
-4. 모든 wafer 의 평균 두께와 표준편차 상대예측오차를 각각 $\varepsilon_\mu$, $\varepsilon_\sigma$ 이내로 맞추면, NU 절대예측오차 $q$ 분위수는 $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 값을 넘지 않는다 ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (29)](#eq-29)).
-    - 그 결과 NU 절대예측오차 $q$ 분위수의 목표 최대값 $T$ 를 보장하는 표준편차 상대예측오차의 허용 범위는 실측 NU 의 $q$ 분위수 하나로 정해진다 ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (30)](#eq-30)).
+4. 모든 wafer 의 평균 두께와 표준편차 상대예측오차를 각각 $\varepsilon_\mu$, $\varepsilon_\sigma$ 이내로 맞추면, NU 절대예측오차 $q$ 분위수는 $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (29)](#eq-29)).
+    - 그 결과 NU 절대예측오차 $q$ 분위수의 목표 최대값 $T$ 를 보장하는 표준편차 상대예측오차의 허용 범위는 실측 NU 의 $q$ 분위수 하나로 정해진다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (30)](#eq-30)).
 
-## 3. Notations and Assumptions
-
-### 3.1 Symbols
+## 3. Notation
 
 Table 1. Symbols
 
@@ -102,9 +101,9 @@ Table 1. Symbols
 | $\varepsilon_\mu$            | 모든 wafer 에서 평균 두께 상대예측오차 크기의 상한 | -      | $\varepsilon_\sigma$         | 모든 wafer 에서 표준편차 상대예측오차 크기의 상한 | -    |
 | $\varepsilon_{\sigma^2}$     | 모든 wafer 에서 분산 상대예측오차 크기의 상한      | -      | $T$                          | NU 절대예측오차 $q$ 분위수의 목표 최대값          | %p   |
 
-$Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A](#appendix-a-terminology) 에 있다.
+$Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.2](#a2-symbol-pronunciation) 에 있다.
 
-### 3.2 Assumptions
+## 4. Assumptions
 
 - Baseline Model 과 Proposed Model 은 같은 sample wafer 의 같은 측정 위치에서 비교한다.
 - 실측과 예측 평균 두께는 양수이다. 그러므로 $`1 + e_{\mu,i}^{(m)} = \hat{\mu}_i^{(m)} / \mu_i \gt 0`$ 이다.
@@ -113,7 +112,7 @@ $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고
 - NU 절대예측오차 $q$ 분위수 감소율은 $D^{(b)} \gt 0$ 일 때 정의한다.
 - 요인 조합별 개선 효과는 두 model 의 상대예측오차를 섞어 만든 가상 조합으로 구한 이 문서의 자체 제안이며, model 을 요인 하나씩 실제로 개선했을 때의 효과를 보장하지 않는다.
 
-## 4. Taxonomy and its Hierarchy
+## 5. Taxonomy and its Hierarchy
 
 NU 예측오차는 오차 성분과 wafer 요약 방식의 두 축으로 나뉘고, 이 문서는 두 성분을 모두 쓰면서 wafer 를 짝지어 요약하는 NU 절대예측오차 $q$ 분위수를 쓴다. 첫 축의 범주는 둘이다. 증착두께는 wafer 평균과 그 평균에서 벗어난 공간 변동 성분의 합이고, NU 는 평균 두께와 공간 변동 성분의 표준편차 두 양으로 정해지므로, NU 예측오차를 결정하는 두 변수를 평균 두께의 오차 (Between-Wafer) 와 표준편차의 오차 (Within-Wafer) 로 구분한다. 둘째 축의 범주도 둘이다. 이 문서에서 비교하는 요약 방식은 두 model 을 견주기 전에 같은 wafer 끼리 짝짓는지에 따라 둘로 나뉜다.
 
@@ -147,9 +146,9 @@ Wafer-level NU absolute prediction error   E_i                          one valu
 Fig 2. Hierarchy from the wafer-level error to the factor decomposition
 
 - 앞 세 단계는 한 단계 내려갈 때마다 값의 수가 줄고 오른쪽 열의 정보를 잃는 요약 단계이다.
-- Factor decomposition 은 $D^{(m)}$ 와 $R$ 에서 구할 수 없고, wafer 별 상대예측오차로 만든 가상 조합 (Table 4) 의 $D_{uv}$ 에서 구한다. 그 효과는 가상 조합의 수학적 효과이며 인과적 효과가 아니다 ([3.2](#32-assumptions)).
+- Factor decomposition 은 $D^{(m)}$ 와 $R$ 에서 구할 수 없고, wafer 별 상대예측오차로 만든 가상 조합 (Table 4) 의 $D_{uv}$ 에서 구한다. 그 효과는 가상 조합의 수학적 효과이며 인과적 효과가 아니다 ([꼭지 4](#4-assumptions)).
 
-### 4.1 Comparison
+### 5.1 Comparison
 
 세 대표 지표를 견주면 아래 Table 2 이다.
 
@@ -166,9 +165,9 @@ Table 2. Representative metrics over multiple wafers
 - $NU_{\mathrm{rep}}$ 는 평균 두께로 가중한 NU 평균이며, wafer 별 NU 만으로는 구할 수 없고 평균 두께가 함께 필요하다. 정의는 [Appendix F](#appendix-f-representative-nu-of-multiple-wafers) 에 있다.
 - 그러므로 이 문서는 $D^{(m)}$ 로 model 개선을 판정한다.
 
-## 5. Principle
+## 6. Principle
 
-### 5.1 Thickness Decomposition
+### 6.1 Thickness Decomposition
 
 실측과 예측 증착두께를 wafer 평균과 공간 변동 성분으로 나눈다.
 
@@ -226,7 +225,7 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 
 표준편차는 $N$ 으로 나눈 모표준편차이다. $N - 1$ 로 나누면 실측과 예측 표준편차가 모두 $\sqrt{N / (N - 1)}$ 배가 되므로, $e_{\sigma,i}^{(m)}$ 와 $R$ 는 같지만 NU, $E_i^{(m)}$, $D^{(m)}$, $\Delta D$ 는 같은 배수로 커진다.
 
-### 5.2 Wafer-Level NU Prediction Error
+### 6.2 Wafer-Level NU Prediction Error
 
 > **Definition: NU**<br>
 > 실측 NU 와 model $m$ 의 예측 NU 는 wafer $i$ 의 두께 표준편차를 평균 두께로 나눈 값이다.
@@ -259,11 +258,11 @@ Wafer 별 NU 절대예측오차의 변화량은 아래이다.
 
 NU 를 백분율 (%) 로 적으면 $E_i^{(m)}$ 의 단위는 %p 이다.
 
-### 5.3 NU Absolute Prediction Error Quantile and Model Improvement
+### 6.3 NU Absolute Prediction Error Quantile and Model Improvement
 
 #### What
 
-$M$ 개 wafer 의 NU 절대예측오차를 하나의 수로 요약하고, 그 수가 Baseline Model 에서 Proposed Model 로 얼마나 줄었는지를 확인한다. 같은 wafer 의 두 NU 를 먼저 견주므로 wafer 사이의 상쇄가 없다 ([4.1](#41-comparison)).
+$M$ 개 wafer 의 NU 절대예측오차를 하나의 수로 요약하고, 그 수가 Baseline Model 에서 Proposed Model 로 얼마나 줄었는지를 확인한다. 같은 wafer 의 두 NU 를 먼저 견주므로 wafer 사이의 상쇄가 없다 ([5.1](#51-comparison)).
 
 #### How
 
@@ -304,7 +303,7 @@ Table 3. Model performance
 - $R$ 는 $q$ 에 따라 달라진다. Proposed Model 의 wafer 별 오차가 Baseline Model 의 오차에 모든 wafer 에서 같은 수를 곱한 값이면 $q$ 와 무관하다 ([Appendix E.4](#e4-common-error-ratio)).
 - $D^{(b)} = 0$ 이면 $R$ 를 구할 수 없으므로 $\Delta D$ 만 쓴다.
 
-### 5.4 Improvement Factor Decomposition
+### 6.4 Improvement Factor Decomposition
 
 #### What
 
@@ -412,7 +411,7 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 - 식 (23) 의 상쇄는 평균 두께와 표준편차를 모두 틀리게 예측해도 일어나므로, $D^{(m)}$ 가 작다고 두 성분의 예측이 정확한 것은 아니다. 두 성분의 예측 손실은 [Appendix D](#appendix-d-model-improvement-optimization) 의 제약으로 따로 확인한다.
 - 요인 분해의 이론적 한계는 [Appendix G.1](#g1-improvement-factor-decomposition) 에 있다.
 
-### 5.5 Sensitivity
+### 6.5 Sensitivity
 
 #### What
 
@@ -463,7 +462,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 - 민감도는 현재 오차 점에서의 국소 기울기이며, 실제로 줄일 수 있는 오차의 크기는 아니다.
 - 민감도의 이론적 한계는 [Appendix G.2](#g2-sensitivity) 에 있다.
 
-### 5.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile
+### 6.6 Allowed Ranges for the Target Maximum of the NU Absolute Prediction Error Quantile
 
 #### What
 
@@ -511,9 +510,9 @@ $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lver
 - 식 (32) 의 범위는 위아래 폭이 같다. $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 와 동치인 분산 상대예측오차의 범위는 위쪽 폭이 $2 \varepsilon_\sigma + \varepsilon_\sigma^2$ 로 더 넓다 ([Appendix B.4](#b4-error-bound)).
 - 식 (30) 에 필요한 데이터는 실측 NU 의 $q$ 분위수 하나이다. 따라서 model 을 만들기 전에 정확도 사양을 정할 수 있다.
 
-## 6. Worked Example
+## 7. Worked Example
 
-Wafer 다섯 개 ($M = 5$) 와 $q = 0.95$ 로 꼭지 5 의 계산을 따라간다. 상대예측오차는 계산을 보이려고 정한 값이며, 5 개 wafer 의 P95 는 계산 절차의 예로 통계적으로 안정된 model 평가가 아니다.
+Wafer 다섯 개 ($M = 5$) 와 $q = 0.95$ 로 꼭지 6 의 계산을 따라간다. 상대예측오차는 계산을 보이려고 정한 값이며, 5 개 wafer 의 P95 는 계산 절차의 예로 통계적으로 안정된 model 평가가 아니다.
 
 Table 7. Example wafers
 
@@ -538,10 +537,10 @@ Table 8. NU absolute prediction errors of the four cases (%p)
 | 5        | 0.1633     | 0.1818     | 0.0816     | 0.0606     |
 | $D_{uv}$ | 0.8059     | 0.7782     | 0.2473     | 0.2254     |
 
-- $Q_{0.95}$ 는 [Appendix A](#appendix-a-terminology) 의 식에서 $h = (5 - 1) \times 0.95 + 1 = 4.8$ 이므로, 정렬한 넷째 값과 다섯째 값 사이를 0.8 로 보간한다. $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p 이다.
+- $Q_{0.95}$ 는 [Appendix A.1](#a1-glossary) 의 식에서 $h = (5 - 1) \times 0.95 + 1 = 4.8$ 이므로, 정렬한 넷째 값과 다섯째 값 사이를 0.8 로 보간한다. $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p 이다.
 - $E_{00,1}$ 은 $3.0 \times \lvert 0.20 - 0.02 \rvert / 1.02 = 0.5294$ %p 이다.
 
-Table 8 의 마지막 행으로 꼭지 5.3 과 5.4 의 값을 구하면 아래 Table 9 이다.
+Table 8 의 마지막 행으로 꼭지 6.3 과 6.4 의 값을 구하면 아래 Table 9 이다.
 
 Table 9. Model improvement of the example (%p except $R$)
 
@@ -578,13 +577,13 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 - Proposed Model 은 두 상한 안에 있다. 식 (29) 로 $D^{(p)} \le 0.5$ %p 가 보장되고, 실제 $D^{(p)}$ 는 0.2254 %p 이다.
 - Baseline Model 은 표준편차 상대예측오차가 상한을 넘으며, $D^{(b)}$ 는 0.8059 %p 로 목표보다 크다.
 
-## 7. Application
+## 8. Application
 
-- 두 model 의 예측을 같은 sample wafer 의 같은 측정 위치에서 얻을 수 있을 때 쓴다 ([3.2](#32-assumptions)).
+- 두 model 의 예측을 같은 sample wafer 의 같은 측정 위치에서 얻을 수 있을 때 쓴다 ([꼭지 4](#4-assumptions)).
 - Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 $D^{(p)} \lt D^{(b)}$ 인 후보 가운데 $D^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix D](#appendix-d-model-improvement-optimization) 에 있다.
 - Within-Wafer 요인만 개선하는 경우, 표준편차 상대예측오차를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement) 에 있다.
-- 요인 조합의 효과는 가상 조합의 효과이므로 ([3.2](#32-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
-- 실측 NU 만 있고 model 이 아직 없을 때, NU 절대예측오차 $q$ 분위수의 목표 최대값을 보장하는 정확도 사양은 식 (30) 과 식 (32) 로 정한다 ([5.6](#56-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)).
+- 요인 조합의 효과는 가상 조합의 효과이므로 ([꼭지 4](#4-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
+- 실측 NU 만 있고 model 이 아직 없을 때, NU 절대예측오차 $q$ 분위수의 목표 최대값을 보장하는 정확도 사양은 식 (30) 과 식 (32) 로 정한다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)).
 - 반도체 웨이퍼의 증착 두께 모델 개발을 위해서 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
 
 ## References
@@ -599,6 +598,8 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 
 ## Appendix A. Terminology
 
+### A.1 Glossary
+
 - **$Q_q$**: $q$ 분위수 ($0 \le q \le 1$). $M$ 개 값을 오름차순 $x_{(1)} \le \cdots \le x_{(M)}$ 으로 놓고 $h = (M - 1)\, q + 1$ 일 때 $Q_q = x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \left( x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)} \right)$ 로 선형 보간한 값 (Hyndman–Fan type 7). 단 $h = M$ 이면 $Q_q = x_{(M)}$ 이다. $q = 0$ 은 최솟값, $q = 1$ 은 최댓값이다.
 - **%p**: percentage point. 두 백분율 (%) 의 값을 그대로 뺀 차이.
 - **APC**: advanced process control. 측정값으로 다음 공정의 조건을 조정하는 공정 제어.
@@ -611,7 +612,7 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 - **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서는 model 마다 NU 절대예측오차 $q$ 분위수 $D^{(m)}$ 를 평균 두께 예측오차 기여 $\phi_\mu^{(m)}$ 와 표준편차 예측오차 기여 $\phi_\sigma^{(m)}$ 로 나눈다 ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **Within-Wafer**: 한 wafer 안의 변동. 측정 위치 $j$ 에 따라 달라지는 공간 변동 성분 $s_{ij}$.
 
-특수 기호를 읽는 법은 아래이다.
+### A.2 Symbol Pronunciation
 
 - $\hat{y}$: 영어로 "y hat", 한국어로 "와이 햇" 이라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
@@ -667,7 +668,7 @@ I_{\mathrm{combined}} = D_{00} - D_{11} = D^{(b)} - D^{(p)} = -\Delta D
 
 ### B.3 Sensitivity
 
-$e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn}(x)$ 이므로, 식 (18) 의 절대값 안을 미분하고 $\mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})$ 를 곱한다. [3.2](#32-assumptions) 의 가정에서 $1 + e_{\mu,i} \gt 0$ 이므로 분모의 부호는 바뀌지 않는다. 절대값 안을 두 상대예측오차로 미분하면 아래이다.
+$e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn}(x)$ 이므로, 식 (18) 의 절대값 안을 미분하고 $\mathrm{sgn}(e_{\sigma,i} - e_{\mu,i})$ 를 곱한다. [꼭지 4](#4-assumptions) 의 가정에서 $1 + e_{\mu,i} \gt 0$ 이므로 분모의 부호는 바뀌지 않는다. 절대값 안을 두 상대예측오차로 미분하면 아래이다.
 
 <a id="eq-b4"></a>
 
@@ -1036,7 +1037,7 @@ Fig E2. $q$ quantile of the NU absolute prediction errors of the Proposed model 
 
 ## Appendix F. Representative NU of Multiple Wafers
 
-[4.1](#41-comparison) 의 $NU_{\mathrm{rep}}$ 는 평균 두께의 평균과 두께 표준편차의 평균을 먼저 구한 뒤 NU 를 구한 값이다.
+[5.1](#51-comparison) 의 $NU_{\mathrm{rep}}$ 는 평균 두께의 평균과 두께 표준편차의 평균을 먼저 구한 뒤 NU 를 구한 값이다.
 
 ### F.1 Definition
 
@@ -1113,13 +1114,13 @@ E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{re
 ```
 
 - 대표 NU 는 wafer 별 평균 두께의 평균과 표준편차의 평균 두 값만으로 NU 예측오차를 적는다.
-- 합산한 뒤 견주므로 식 (13) 의 $D^{(m)}$ 와 다른 지표이다 ([4.1](#41-comparison)).
+- 합산한 뒤 견주므로 식 (13) 의 $D^{(m)}$ 와 다른 지표이다 ([5.1](#51-comparison)).
 
 ## Appendix G. Theoretical Limitations
 
 ### G.1 Improvement Factor Decomposition
 
-[5.4](#54-improvement-factor-decomposition) 의 요인 분해가 갖는 이론적·수학적 한계는 아래이다.
+[6.4](#64-improvement-factor-decomposition) 의 요인 분해가 갖는 이론적·수학적 한계는 아래이다.
 
 Table G1. Theoretical limitations of the improvement factor decomposition
 
@@ -1128,7 +1129,7 @@ Table G1. Theoretical limitations of the improvement factor decomposition
 | 1 | 경로 의존성 | $`I_\mu = D_{00} - D_{10}`$ 은 단계적 분해의 한 경로이며, 다른 경로의 $`D_{01} - D_{11}`$ 과 일반적으로 다르다. 두 값은 $`Q_q \circ F`$ 가 두 인수에 대해 가법 분리 가능할 때만 같다. |
 | 2 | 상호작용의 비식별성 | $`I_{\mathrm{interaction}}`$ 은 잔여항으로 정의되므로 식 (21) 은 정의상 항등식이며 반증할 수 없다. 상호작용을 두 요인에 나누는 규칙 (Shapley 는 반씩) 은 공리의 선택이며 유일하지 않다. |
 | 3 | $`F`$ 의 비가법성 | $`F_i(a, c) = NU_{i,\mathrm{true}} \lvert c - a \rvert / (1 + a)`$ 는 절대값 때문에 $`a`$ 와 $`c`$ 에 대해 가법 분리되지 않고, $`a`$ 는 분모에도 있다. 그러므로 wafer 수준에서도 상호작용이 0 이 아니다. |
-| 4 | 비평활성 | $`c = a`$ 에서 $`F_i`$ 는 미분할 수 없고, 부호가 바뀌는 wafer 에서는 한 요인을 개선해도 오차가 커질 수 있다. 그러므로 $`I_\mu \lt 0`$ 또는 $`I_\sigma \lt 0`$ 일 수 있다 ([6](#6-worked-example) 의 Case 10). |
+| 4 | 비평활성 | $`c = a`$ 에서 $`F_i`$ 는 미분할 수 없고, 부호가 바뀌는 wafer 에서는 한 요인을 개선해도 오차가 커질 수 있다. 그러므로 $`I_\mu \lt 0`$ 또는 $`I_\sigma \lt 0`$ 일 수 있다 ([꼭지 7](#7-worked-example) 의 Case 10). |
 | 5 | $`Q_q`$ 의 비선형성 | 분위수는 합에 대해 가법적이지 않다: $`Q_q(X + Y) \ne Q_q(X) + Q_q(Y)`$. 조합마다 순서통계량을 정하는 wafer 가 바뀌므로, wafer 수준의 분해가 대표값 수준으로 옮겨지지 않는다. |
 | 6 | $`Q_q`$ 의 불연속적 민감도 | 순위가 바뀌는 점에서 $`D_{uv}`$ 는 입력에 대해 미분할 수 없으므로, 작은 오차 변화에도 $`I_\mu`$ 와 $`I_\sigma`$ 가 계단처럼 바뀔 수 있다. |
 | 7 | 반사실 조합의 정의역 | Case 10 과 01 의 $`(e_{\mu,i}^{(p)}, e_{\sigma,i}^{(b)})`$ 는 어떤 model 이 실제로 만든 점이 아니다. 두 상대예측오차가 서로 상관되면 이 점은 실현 가능한 집합 밖에 있을 수 있다. |
@@ -1139,7 +1140,7 @@ Table G1. Theoretical limitations of the improvement factor decomposition
 
 ### G.2 Sensitivity
 
-[5.5](#55-sensitivity) 의 민감도가 갖는 이론적·수학적 한계는 아래이다.
+[6.5](#65-sensitivity) 의 민감도가 갖는 이론적·수학적 한계는 아래이다.
 
 Table G2. Theoretical limitations of the sensitivity
 
