@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 47 | Created: 2026-12-19 | Updated: 2026-12-21 07:48 CST<br>
+Version 48 | Created: 2026-12-19 | Updated: 2026-12-21 07:51 CST<br>
 1155 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -605,10 +605,10 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 ### A.1 Glossary
 
 - **APC**: advanced process control. Process control that adjusts the conditions of the next process from measurements.
-- **Baseline Model**: the prediction model fixed as the reference of the comparison. $m = b$.
+- **Baseline Model**: the prediction model fixed as the reference of the comparison.
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
 - **NU**: Non-Uniformity. The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
-- **Proposed Model**: the prediction model compared with the Baseline Model. $m = p$.
+- **Proposed Model**: the prediction model compared with the Baseline Model.
 - **sgn**: sign function. The function that gives 1 for a positive number, 0 for 0 and -1 for a negative number.
 - **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits the $q$ quantile of the NU absolute prediction errors $D^{(m)}$ of each model into the contribution $\phi_\mu^{(m)}$ of the mean thickness prediction error and the contribution $\phi_\sigma^{(m)}$ of the standard deviation prediction error ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
