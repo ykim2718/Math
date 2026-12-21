@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
 Version 75 | Created: 2026-12-19 | Updated: 2026-12-21 07:41 CST<br>
-총 488 줄 | 읽기 약 80 분 | 이해 약 3.9 시간 (이공계 학부 4학년 기준)
+총 488 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
