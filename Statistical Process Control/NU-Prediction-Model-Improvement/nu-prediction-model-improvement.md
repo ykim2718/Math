@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 44 | Created: 2026-12-19 | Updated: 2026-12-20 16:05 CST<br>
+Version 45 | Created: 2026-12-19 | Updated: 2026-12-20 21:32 CST<br>
 1153 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -1032,7 +1032,7 @@ Fig E2. $q$ quantile of the NU absolute prediction errors of the Proposed model 
 - The dashed line is $D^{(b)}$, and the arrow head touches the Proposed minimum at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (E14).
 - $R_{\sigma,q}^{\ast}$ may change with $q$. The $k_i$ differ by wafer, so when $q$ changes, the wafer that sets $Q_q$ changes.
 - The values of Fig E1 and Fig E2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
-- The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement.html](within-wafer-improvement.html) in the same folder. It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
+- The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
 
 ## Appendix F. Representative NU of Multiple Wafers
 
