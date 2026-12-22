@@ -1,6 +1,6 @@
 # R2 in Excel and scikit-learn: Mean Square and Sum of Squares
-Version 1 | Created: 2026-12-22 | Updated: 2026-12-22 05:45 UTC<br>
-총 636 줄 | 읽기 약 50 분 | 이해 약 3 시간 (이공계 학부 4학년 기준)
+Version 2 | Created: 2026-12-22 | Updated: 2026-12-22 06:03 UTC<br>
+총 644 줄 | 읽기 약 50 분 | 이해 약 3 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -76,6 +76,7 @@ Table 1. Symbols
 | $`y`$, $`y_i`$             | target 과 그 $`i`$ 번째 실제 값                   | scalar  | nm    | -                       |
 | $`\hat{y}`$, $`\hat{y}_i`$ | model 이 구한 target 의 예측값과 그 $`i`$ 번째 값 | scalar  | nm    | -                       |
 | $`\bar{y}`$                | 실제 값 $`n`$ 개의 평균                           | scalar  | nm    | -                       |
+| $`\beta_0`$                | 회귀의 절편                                       | scalar  | nm    | -                       |
 | $`\mathrm{SST}`$           | 실제 값이 평균에서 벗어난 제곱합                  | scalar  | nm²   | $`\mathrm{SST} \gt 0`$  |
 | $`\mathrm{SSE}`$           | 실제 값과 예측값의 차이를 제곱해 더한 값          | scalar  | nm²   | $`\mathrm{SSE} \ge 0`$  |
 | $`\mathrm{SSR}`$           | SST 에서 SSE 를 뺀 값                             | scalar  | nm²   | -                       |
@@ -307,18 +308,23 @@ $`n = 5`$, $`p = 3`$ 이면 $`R^2_{\mathrm{adj}}`$ 는 음수이다. $`n = 1000`
 
 Table 5. When the values agree
 
-| Case                                     | R Square 와 `r2_score`  | Adjusted R Square 와 `r2_score` |
-| :--------------------------------------: | :---------------------: | :-----------------------------: |
-| 절편 있음, 적합한 data, SSE 가 0 이 아님 | 같다                    | Adjusted R Square 가 작다       |
-| 절편 있음, 적합한 data, SSE 가 0         | 1 로 같다               | 1 로 같다                       |
-| 절편 없음, 적합한 data                   | R Square 가 크거나 같다 | -                               |
-| 새 data                                  | 계산하는 data 가 다르다 | 계산하는 data 가 다르다         |
+| #     | Case                                                       | R Square vs `r2_score`                             | Adjusted R Square vs `r2_score`                     |
+| :---: | :--------------------------------------------------------: | :------------------------------------------------: | :-------------------------------------------------: |
+| 1     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} \gt 0`$         | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}}`$          | $`R^2_{\mathrm{adj}} \lt R^2_{\mathrm{sk}}`$        |
+| 2     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} = 0`$           | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}} = 1`$      | $`R^2_{\mathrm{adj}} = R^2_{\mathrm{sk}} = 1`$      |
+| 3     | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} \ne 0`$ | $`R^2_{\mathrm{xl},0} \gt R^2_{\mathrm{sk}}`$      | -                                                   |
+| 4     | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} = 0`$   | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}}`$        | -                                                   |
+| 5     | $`\beta_0 = 0`$, $`\mathrm{SSE} = 0`$                      | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}} = 1`$    | -                                                   |
+| 6     | 새 data                                                    | $`R^2_{\mathrm{xl}} \lesseqgtr R^2_{\mathrm{sk}}`$ | $`R^2_{\mathrm{adj}} \lesseqgtr R^2_{\mathrm{sk}}`$ |
 
-첫 두 행은 식 (10) 과 식 (13) 의 결과이다. 절편을 뺀 회귀와 새 data 는 아래 두 꼭지에 있다.
+- **1 에서 5**: 적합에 쓴 data 의 값이다. $`\beta_0 \in \mathbb{R}`$ 은 절편을 추정한 회귀, $`\beta_0 = 0`$ 은 절편을 뺀 회귀이다.
+- **1, 2**: 식 (10) 과 식 (13) 의 결과이다.
+- **3, 4, 5**: 절편을 뺀 회귀의 R Square 를 $`R^2_{\mathrm{xl},0}`$ 으로 적는다. 근거는 [7.1](#71-regression-without-intercept) 에 있다.
+- **6**: `r2_score` 만 새 data 로 구한 값이다. $`\lesseqgtr`$ 는 대소가 정해지지 않는다는 뜻이다. 설명은 [7.2](#72-new-data) 에 있다.
 
 ### 7.1 Regression without Intercept
 
-절편을 빼면 Excel 은 $`\bar{y}`$ 를 빼지 않은 제곱합을 전체 제곱합으로 쓴다 [[1](#ref-1)]. `r2_score` 는 이때도 식 (1) 의 SST 를 쓴다. 이때의 R Square 를 $`R^2_{\mathrm{xl},0}`$ 으로 적는다.
+절편을 빼면 Excel 은 $`\bar{y}`$ 를 빼지 않은 제곱합을 전체 제곱합으로 쓴다 [[1](#ref-1)]. `r2_score` 는 이때도 식 (1) 의 SST 를 쓴다.
 
 ```math
 R^2_{\mathrm{xl},0} := 1 - \frac{\mathrm{SSE}}{\sum_{i=1}^{n} y_i^2} \hspace{19em} (20)
@@ -329,7 +335,7 @@ R^2_{\mathrm{xl},0} := 1 - \frac{\mathrm{SSE}}{\sum_{i=1}^{n} y_i^2} \hspace{19e
 <a id="eq-21"></a>
 
 ```math
-1 - R^2_{\mathrm{xl},0} = (1 - R^2_{\mathrm{sk}}) \frac{\mathrm{SST}}{\mathrm{SST} + n \bar{y}^2} \hspace{16em} (21)
+1 - R^2_{\mathrm{xl},0} = (1 - R^2_{\mathrm{sk}}) \frac{\mathrm{SST}}{\mathrm{SST} + n \bar{y}^2} \hspace{16em} (21)\ \text{🌳}
 ```
 
 식 (21) 의 분수는 1 이하이다. 그래서 $`R^2_{\mathrm{xl},0}`$ 은 $`R^2_{\mathrm{sk}}`$ 보다 크거나 같다. 두 값은 $`\bar{y} = 0`$ 이거나 SSE 가 0 일 때만 같다.
@@ -454,6 +460,8 @@ Excel 의 ANOVA 표는 Fisher 가 1925 년 책에 실은 회귀의 ANOVA 와 같
 
 - $`\hat{y}`$: 영어로 "y hat", 한국어로 "와이 햇" 이라 읽는다.
 - $`\bar{y}`$: 영어로 "y bar", 한국어로 "와이 바" 라 읽는다.
+- $`\beta_0`$: 영어로 "beta zero", 한국어로 "베타 제로" 라 읽는다.
+- $`\lesseqgtr`$: 영어로 "less than, equal to, or greater than", 한국어로 "작거나 같거나 크다" 라 읽는다.
 - $`\sum`$: 영어로 "sum", 한국어로 "합" 이라 읽는다.
 - $`\mathbf{H}^\top`$: 영어로 "H transpose", 한국어로 "에이치 트랜스포즈" 라 읽는다.
 - $`\sqrt{\mathrm{MS}_E}`$: 영어로 "square root of MS E", 한국어로 "루트 엠에스 이" 라 읽는다.
@@ -562,7 +570,7 @@ R^2_{\mathrm{sk}} - R^2_{\mathrm{adj}} = (1 - R^2_{\mathrm{sk}}) \frac{p}{n - p 
 식 (8) 에서 $`\mathrm{SSE}/\mathrm{SST} = 1 - R^2_{\mathrm{sk}}`$ 이다. 따라서 식 (21) 이 성립한다.
 
 ```math
-1 - R^2_{\mathrm{xl},0} = (1 - R^2_{\mathrm{sk}}) \frac{\mathrm{SST}}{\mathrm{SST} + n \bar{y}^2} \hspace{16em} (21)
+1 - R^2_{\mathrm{xl},0} = (1 - R^2_{\mathrm{sk}}) \frac{\mathrm{SST}}{\mathrm{SST} + n \bar{y}^2} \hspace{16em} (21)\ \text{🌳}
 ```
 
 ## Appendix C. Computation in Excel and Python
