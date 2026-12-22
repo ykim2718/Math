@@ -1,6 +1,6 @@
 # R2 in Excel and scikit-learn: Mean Square and Sum of Squares
-Version 3 | Created: 2026-12-22 | Updated: 2026-12-22 06:09 UTC<br>
-총 644 줄 | 읽기 약 50 분 | 이해 약 3 시간 (이공계 학부 4학년 기준)
+Version 4 | Created: 2026-12-22 | Updated: 2026-12-22 06:13 UTC<br>
+총 606 줄 | 읽기 약 50 분 | 이해 약 3 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -19,8 +19,7 @@ Version 3 | Created: 2026-12-22 | Updated: 2026-12-22 06:09 UTC<br>
     - [6.3 Effect of n and p](#63-effect-of-n-and-p)
 - [7. Application](#7-application)
     - [7.1 Regression without Intercept](#71-regression-without-intercept)
-    - [7.2 New Data](#72-new-data)
-    - [7.3 Choice of R2](#73-choice-of-r2)
+    - [7.2 Choice of R2](#72-choice-of-r2)
 - [8. Historical Background](#8-historical-background)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
@@ -56,7 +55,7 @@ Version 3 | Created: 2026-12-22 | Updated: 2026-12-22 06:09 UTC<br>
 ## 2. Summary
 
 1. 절편이 있는 회귀에서 R Square 는 `r2_score` 와 같은 식이고, Adjusted R Square 는 `r2_score`, 표본 수, feature 수로 정해진다 ([식 (10)](#eq-10), [식 (12)](#eq-12)).
-2. 적합에 쓴 data 에서 R Square 와 `r2_score` 는 절편이 있으면 같고, 절편을 빼면 R Square 가 크거나 같다 ([꼭지 7](#7-application)).
+2. R Square 와 `r2_score` 는 절편이 있으면 같고, 절편을 빼면 R Square 가 크거나 같다 ([꼭지 7](#7-application)).
     - Adjusted R Square 는 SSE 가 0 이 아니면 `r2_score` 보다 작다 ([식 (13)](#eq-13)).
 3. Excel 이 출력하는 MSQ 는 오차분산의 비편향 추정, F 검정, Adjusted R Square 에 쓰인다 ([5.4](#54-why-excel-reports-msq)).
 4. R² 는 분산의 비율을 묻는 연구에서, SST 와 SSE 의 분해와 MSQ 는 Fisher 의 ANOVA 에서 나왔다 ([꼭지 8](#8-historical-background)).
@@ -308,19 +307,17 @@ $`n = 5`$, $`p = 3`$ 이면 $`R^2_{\mathrm{adj}}`$ 는 음수이다. $`n = 1000`
 
 Table 5. When the values agree
 
-| #     | Case                                                       | R Square vs `r2_score`                             | Adjusted R Square vs `r2_score`                     |
-| :---: | :--------------------------------------------------------: | :------------------------------------------------: | :-------------------------------------------------: |
-| 1     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} \gt 0`$         | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}}`$          | $`R^2_{\mathrm{adj}} \lt R^2_{\mathrm{sk}}`$        |
-| 2     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} = 0`$           | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}} = 1`$      | $`R^2_{\mathrm{adj}} = R^2_{\mathrm{sk}} = 1`$      |
-| 3 🌳  | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} \ne 0`$ | $`R^2_{\mathrm{xl},0} \gt R^2_{\mathrm{sk}}`$      | -                                                   |
-| 4     | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} = 0`$   | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}}`$        | -                                                   |
-| 5     | $`\beta_0 = 0`$, $`\mathrm{SSE} = 0`$                      | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}} = 1`$    | -                                                   |
-| 6     | 새 data                                                    | $`R^2_{\mathrm{xl}} \lesseqgtr R^2_{\mathrm{sk}}`$ | $`R^2_{\mathrm{adj}} \lesseqgtr R^2_{\mathrm{sk}}`$ |
+| #     | Case                                                       | R Square vs `r2_score`                          | Adjusted R Square vs `r2_score`                |
+| :---: | :--------------------------------------------------------: | :---------------------------------------------: | :--------------------------------------------: |
+| 1     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} \gt 0`$         | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}}`$       | $`R^2_{\mathrm{adj}} \lt R^2_{\mathrm{sk}}`$   |
+| 2     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} = 0`$           | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}} = 1`$   | $`R^2_{\mathrm{adj}} = R^2_{\mathrm{sk}} = 1`$ |
+| 3 🌳  | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} \ne 0`$ | $`R^2_{\mathrm{xl},0} \gt R^2_{\mathrm{sk}}`$   | -                                              |
+| 4     | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} = 0`$   | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}}`$     | -                                              |
+| 5     | $`\beta_0 = 0`$, $`\mathrm{SSE} = 0`$                      | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}} = 1`$ | -                                              |
 
-- **1 에서 5**: 적합에 쓴 data 의 값이다. $`\beta_0 \in \mathbb{R}`$ 은 절편을 추정한 회귀, $`\beta_0 = 0`$ 은 절편을 뺀 회귀이다.
+- **Case**: $`\beta_0 \in \mathbb{R}`$ 은 절편을 추정한 회귀, $`\beta_0 = 0`$ 은 절편을 뺀 회귀이다.
 - **1, 2**: 식 (10) 과 식 (13) 의 결과이다.
 - **3, 4, 5**: 절편을 뺀 회귀의 R Square 를 $`R^2_{\mathrm{xl},0}`$ 으로 적는다. 근거는 [7.1](#71-regression-without-intercept) 에 있다.
-- **6**: `r2_score` 만 새 data 로 구한 값이다. $`\lesseqgtr`$ 는 대소가 정해지지 않는다는 뜻이다. 설명은 [7.2](#72-new-data) 에 있다.
 
 ### 7.1 Regression without Intercept
 
@@ -356,60 +353,38 @@ R^2_{\mathrm{sk}} = 1 - \frac{6.8}{6.0} = -0.1333 \hspace{19em} (23)
 
 Kvålseth 는 이처럼 서로 다른 R² 의 정의를 견주었다 [[5](#ref-5)].
 
-### 7.2 New Data
+### 7.2 Choice of R2
 
-Excel 의 R Square 와 Adjusted R Square 는 적합에 쓴 data 로만 계산된다. `r2_score` 는 새 data 의 실제 값과 예측값도 받는다.
+목적별로 쓸 값은 아래 Table 6 이다.
 
-Excel 의 `RSQ` 는 새 data 에서 `r2_score` 를 대신하지 못한다. `RSQ` 는 두 열의 Pearson 상관계수를 제곱한 값이다 [[6](#ref-6)]. 상관계수는 예측값에 상수를 더하거나 양수를 곱해도 바뀌지 않는다.
-
-새 wafer 세 장의 두께가 예측값보다 모두 1 nm 작은 예는 아래 Table 6 이다.
-
-Table 6. New wafers with a constant offset
-
-| Wafer | Actual (nm) | Predicted (nm) | Error (nm) |
-| :---: | :---------: | :------------: | :--------: |
-| 6     | 1.8         | 2.8            | -1.0       |
-| 7     | 2.4         | 3.4            | -1.0       |
-| 8     | 3.0         | 4.0            | -1.0       |
-
-- `RSQ` 는 1 이다. 1 nm 의 offset 이 드러나지 않는다.
-- `r2_score` 는 $`1 - 3 / 0.72 = -3.1667`$ 이다. 새 data 의 평균으로 예측했을 때보다 SSE 가 크다.
-
-### 7.3 Choice of R2
-
-목적별로 쓸 값은 아래 Table 7 이다.
-
-Table 7. Which value to use
+Table 6. Which value to use
 
 | Purpose                       | Value  | Excel             | scikit-learn                  |
 | :---------------------------: | :----: | :---------------: | :---------------------------: |
 | 적합한 data 의 설명 비율      | 식 (8) | R Square          | `r2_score`                    |
 | Feature 수가 다른 OLS 의 비교 | 식 (9) | Adjusted R Square | `r2_score` 를 식 (12) 에 대입 |
-| 새 data 의 예측 채점          | 식 (8) | `1-SUMXMY2/DEVSQ` | `r2_score`                    |
-
-새 data 의 채점에 Adjusted R Square 를 쓰지 않는다. 식 (5) 의 $`n - p - 1`$ 은 같은 data 로 계수 $`p + 1`$ 개를 추정했을 때의 df 이다.
 
 ## 8. Historical Background
 
 R² 와 MSQ 는 서로 다른 질문에서 나와 회귀의 ANOVA 표에서 만났다.
 
-Table 8. Timeline
+Table 7. Timeline
 
-| Year  | Event                                                                         | Source                           |
-| :---: | :---------------------------------------------------------------------------: | :------------------------------: |
-| 1921  | Wright 의 논문. 결정계수가 처음 발표된 문헌으로 꼽힌다                        | [[7](#ref-7)]                    |
-| 1921  | Fisher 가 ANOVA 를 처음 자료 분석에 쓴다                                      | [[8](#ref-8)]                    |
-| 1923  | Fisher 와 Mackenzie 가 감자 품종과 비료의 수확량 차이를 ANOVA 로 분석한다     | [[9](#ref-9)]                    |
-| 1925  | Fisher 의 책이 MSQ 의 계산과 회귀의 ANOVA 표를 싣는다                         | [[10](#ref-10)], [[11](#ref-11)] |
-| 1930  | Ezekiel 의 책. 가장 널리 쓰이는 Adjusted R Square 의 제안으로 꼽힌다          | [[7](#ref-7)]                    |
-| 1934  | Wright 가 제곱한 path coefficient 를 coefficient of determination 이라 부른다 | [[12](#ref-12)]                  |
-| 1985  | Kvålseth 가 R² 의 여러 정의를 견준다                                          | [[5](#ref-5)]                    |
+| Year  | Event                                                                         | Source                         |
+| :---: | :---------------------------------------------------------------------------: | :----------------------------: |
+| 1921  | Wright 의 논문. 결정계수가 처음 발표된 문헌으로 꼽힌다                        | [[6](#ref-6)]                  |
+| 1921  | Fisher 가 ANOVA 를 처음 자료 분석에 쓴다                                      | [[7](#ref-7)]                  |
+| 1923  | Fisher 와 Mackenzie 가 감자 품종과 비료의 수확량 차이를 ANOVA 로 분석한다     | [[8](#ref-8)]                  |
+| 1925  | Fisher 의 책이 MSQ 의 계산과 회귀의 ANOVA 표를 싣는다                         | [[9](#ref-9)], [[10](#ref-10)] |
+| 1930  | Ezekiel 의 책. 가장 널리 쓰이는 Adjusted R Square 의 제안으로 꼽힌다          | [[6](#ref-6)]                  |
+| 1934  | Wright 가 제곱한 path coefficient 를 coefficient of determination 이라 부른다 | [[11](#ref-11)]                |
+| 1985  | Kvålseth 가 R² 의 여러 정의를 견준다                                          | [[5](#ref-5)]                  |
 
-- **R²**: Wright 는 제곱한 path coefficient 를 결과 변수의 분산 가운데 그 원인이 맡은 비율로 설명했다 [[12](#ref-12)].
-- **SST 와 SSE**: Fisher 는 1925 년 책에서 target 의 제곱합을 회귀에서 벗어난 제곱합과 회귀의 제곱합으로 나누고, df 를 각각 $`n - 1`$, $`n - p - 1`$, $`p`$ 로 적었다 [[11](#ref-11)]. 식 (3) 의 세 양과 같은 분해이다.
-- **MSQ**: Fisher 는 제곱합을 df 로 나누어 두 분산을 견주었다 [[10](#ref-10)]. 회귀와 target 이 무관하면 제곱합은 df 에 거의 비례해 나뉜다 [[11](#ref-11)]. 그래서 df 로 나눈 값끼리 견준다.
-- **R² 와 MSQ 의 만남**: Fisher 는 중상관계수의 유의성 검정이 회귀의 MSQ 가 오차의 MSQ 보다 큰지를 보는 검정과 똑같다고 적었다 [[11](#ref-11)]. 당시에는 두 MSQ 의 비에 자연로그를 취해 반으로 나눈 z 를 썼다 [[10](#ref-10)]. 지금의 F 분포는 Fisher 와 Snedecor 의 이름을 함께 쓴다 [[13](#ref-13)].
-- **Adjusted R Square**: 분모가 $`n`$ 인 두 분산 추정값을 비편향 추정값으로 바꾼 것이다 [[14](#ref-14)].
+- **R²**: Wright 는 제곱한 path coefficient 를 결과 변수의 분산 가운데 그 원인이 맡은 비율로 설명했다 [[11](#ref-11)].
+- **SST 와 SSE**: Fisher 는 1925 년 책에서 target 의 제곱합을 회귀에서 벗어난 제곱합과 회귀의 제곱합으로 나누고, df 를 각각 $`n - 1`$, $`n - p - 1`$, $`p`$ 로 적었다 [[10](#ref-10)]. 식 (3) 의 세 양과 같은 분해이다.
+- **MSQ**: Fisher 는 제곱합을 df 로 나누어 두 분산을 견주었다 [[9](#ref-9)]. 회귀와 target 이 무관하면 제곱합은 df 에 거의 비례해 나뉜다 [[10](#ref-10)]. 그래서 df 로 나눈 값끼리 견준다.
+- **R² 와 MSQ 의 만남**: Fisher 는 중상관계수의 유의성 검정이 회귀의 MSQ 가 오차의 MSQ 보다 큰지를 보는 검정과 똑같다고 적었다 [[10](#ref-10)]. 당시에는 두 MSQ 의 비에 자연로그를 취해 반으로 나눈 z 를 썼다 [[9](#ref-9)]. 지금의 F 분포는 Fisher 와 Snedecor 의 이름을 함께 쓴다 [[12](#ref-12)].
+- **Adjusted R Square**: 분모가 $`n`$ 인 두 분산 추정값을 비편향 추정값으로 바꾼 것이다 [[13](#ref-13)].
 
 Excel 의 ANOVA 표는 Fisher 가 1925 년 책에 실은 회귀의 ANOVA 와 같은 제곱합과 df 를 쓴다. Excel 이 그 책을 따랐다는 기록은 확인하지 못했다.
 
@@ -420,15 +395,14 @@ Excel 의 ANOVA 표는 Fisher 가 1925 년 책에 실은 회귀의 ANOVA 와 같
 <a id="ref-3"></a>[3] scikit-learn developers. [r2_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html). *scikit-learn documentation*.<br>
 <a id="ref-4"></a>[4] Cameron, A. C. (2009). [EXCEL 2007: Multiple Regression](https://cameron.econ.ucdavis.edu/excel/ex61multipleregression.html). University of California, Davis.<br>
 <a id="ref-5"></a>[5] Kvålseth, T. O. (1985). [Cautionary Note about R²](https://doi.org/10.1080/00031305.1985.10479448). *The American Statistician*, 39(4), 279–285.<br>
-<a id="ref-6"></a>[6] Microsoft. [RSQ function](https://support.microsoft.com/en-us/excel/functions/rsq-function). *Microsoft Support*.<br>
-<a id="ref-7"></a>[7] Wikipedia. [Coefficient of determination](https://en.wikipedia.org/wiki/Coefficient_of_determination).<br>
-<a id="ref-8"></a>[8] Wikipedia. [Analysis of variance](https://en.wikipedia.org/wiki/Analysis_of_variance).<br>
-<a id="ref-9"></a>[9] Fisher, R. A., & Mackenzie, W. A. (1923). [Studies in crop variation. II. The manurial response of different potato varieties](https://doi.org/10.1017/S0021859600003592). *The Journal of Agricultural Science*, 13, 311–320.<br>
-<a id="ref-10"></a>[10] Fisher, R. A. (1925). [Statistical Methods for Research Workers, Chapter VII](https://psychclassics.yorku.ca/Fisher/Methods/chap7.htm). *Classics in the History of Psychology*, York University.<br>
-<a id="ref-11"></a>[11] Fisher, R. A. (1925). [Statistical Methods for Research Workers, Chapter VIII](https://psychclassics.yorku.ca/Fisher/Methods/chap8.htm). *Classics in the History of Psychology*, York University.<br>
-<a id="ref-12"></a>[12] Wright, S. (1934). [The Method of Path Coefficients](https://doi.org/10.1214/aoms/1177732676). *The Annals of Mathematical Statistics*, 5(3), 161–215.<br>
-<a id="ref-13"></a>[13] Wikipedia. [F-distribution](https://en.wikipedia.org/wiki/F-distribution).<br>
-<a id="ref-14"></a>[14] Karch, J. (2020). [Improving on Adjusted R-Squared](https://doi.org/10.1525/collabra.343). *Collabra: Psychology*, 6(1), 45.
+<a id="ref-6"></a>[6] Wikipedia. [Coefficient of determination](https://en.wikipedia.org/wiki/Coefficient_of_determination).<br>
+<a id="ref-7"></a>[7] Wikipedia. [Analysis of variance](https://en.wikipedia.org/wiki/Analysis_of_variance).<br>
+<a id="ref-8"></a>[8] Fisher, R. A., & Mackenzie, W. A. (1923). [Studies in crop variation. II. The manurial response of different potato varieties](https://doi.org/10.1017/S0021859600003592). *The Journal of Agricultural Science*, 13, 311–320.<br>
+<a id="ref-9"></a>[9] Fisher, R. A. (1925). [Statistical Methods for Research Workers, Chapter VII](https://psychclassics.yorku.ca/Fisher/Methods/chap7.htm). *Classics in the History of Psychology*, York University.<br>
+<a id="ref-10"></a>[10] Fisher, R. A. (1925). [Statistical Methods for Research Workers, Chapter VIII](https://psychclassics.yorku.ca/Fisher/Methods/chap8.htm). *Classics in the History of Psychology*, York University.<br>
+<a id="ref-11"></a>[11] Wright, S. (1934). [The Method of Path Coefficients](https://doi.org/10.1214/aoms/1177732676). *The Annals of Mathematical Statistics*, 5(3), 161–215.<br>
+<a id="ref-12"></a>[12] Wikipedia. [F-distribution](https://en.wikipedia.org/wiki/F-distribution).<br>
+<a id="ref-13"></a>[13] Karch, J. (2020). [Improving on Adjusted R-Squared](https://doi.org/10.1525/collabra.343). *Collabra: Psychology*, 6(1), 45.
 
 ---
 
@@ -439,9 +413,8 @@ Excel 의 ANOVA 표는 Fisher 가 1925 년 책에 실은 회귀의 ANOVA 와 같
 - **df**: 제곱합을 이루는 항 가운데 서로 독립으로 정해지는 값의 개수. 절편이 있는 회귀에서 SST 는 $`n - 1`$, SSE 는 $`n - p - 1`$, SSR 은 $`p`$.
 - **F 분포**: 서로 독립인 두 카이제곱 변수를 각각의 df 로 나눈 뒤 그 둘을 나눈 값의 분포.
 - **path coefficient**: 표준화한 변수로 적은 회귀식에서 한 원인 변수의 계수.
-- **Pearson 상관계수**: 두 변수의 공분산을 두 표준편차의 곱으로 나눈 값.
 - **비편향 추정**: 추정값의 기댓값이 추정하려는 모수와 같은 추정.
-- **중상관계수**: 절편이 있는 OLS 에서 실제 값과 예측값의 Pearson 상관계수. 제곱하면 식 (8) 의 값이다.
+- **중상관계수**: 절편이 있는 OLS 에서 실제 값과 예측값의 공분산을 두 표준편차의 곱으로 나눈 값. 제곱하면 식 (8) 의 값이다.
 
 ### A.2 Abbreviations
 
@@ -461,7 +434,6 @@ Excel 의 ANOVA 표는 Fisher 가 1925 년 책에 실은 회귀의 ANOVA 와 같
 - $`\hat{y}`$: 영어로 "y hat", 한국어로 "와이 햇" 이라 읽는다.
 - $`\bar{y}`$: 영어로 "y bar", 한국어로 "와이 바" 라 읽는다.
 - $`\beta_0`$: 영어로 "beta zero", 한국어로 "베타 제로" 라 읽는다.
-- $`\lesseqgtr`$: 영어로 "less than, equal to, or greater than", 한국어로 "작거나 같거나 크다" 라 읽는다.
 - $`\sum`$: 영어로 "sum", 한국어로 "합" 이라 읽는다.
 - $`\mathbf{H}^\top`$: 영어로 "H transpose", 한국어로 "에이치 트랜스포즈" 라 읽는다.
 - $`\sqrt{\mathrm{MS}_E}`$: 영어로 "square root of MS E", 한국어로 "루트 엠에스 이" 라 읽는다.
@@ -575,19 +547,17 @@ R^2_{\mathrm{sk}} - R^2_{\mathrm{adj}} = (1 - R^2_{\mathrm{sk}}) \frac{p}{n - p 
 
 ## Appendix C. Computation in Excel and Python
 
-Table 2 의 $`x`$ 를 `A1:A5`, $`y`$ 를 `B1:B5` 에 두고 Table 6 의 실제 값을 `C1:C3`, 예측값을 `D1:D3` 에 둔다.
+Table 2 의 $`x`$ 를 `A1:A5`, $`y`$ 를 `B1:B5` 에 둔다.
 
-Table 9. Excel formulas
+Table 8. Excel formulas
 
-| Value                   | Formula                                                    | Result  |
-| :---------------------: | :--------------------------------------------------------: | :-----: |
-| R Square                | `=INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),3,1)`                | 0.6     |
-| Standard Error          | `=INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),3,2)`                | 0.8944  |
-| F                       | `=INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),4,1)`                | 4.5     |
-| Adjusted R Square       | `=1-INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),3,2)^2/VAR(B1:B5)` | 0.4667  |
-| R Square, no intercept  | `=INDEX(LINEST(B1:B5,A1:A5,FALSE,TRUE),3,1)`               | 0.9209  |
-| RSQ on new data         | `=RSQ(C1:C3,D1:D3)`                                        | 1       |
-| 1 - SSE/SST on new data | `=1-SUMXMY2(C1:C3,D1:D3)/DEVSQ(C1:C3)`                     | -3.1667 |
+| Value                  | Formula                                                    | Result |
+| :--------------------: | :--------------------------------------------------------: | :----: |
+| R Square               | `=INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),3,1)`                | 0.6    |
+| Standard Error         | `=INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),3,2)`                | 0.8944 |
+| F                      | `=INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),4,1)`                | 4.5    |
+| Adjusted R Square      | `=1-INDEX(LINEST(B1:B5,A1:A5,TRUE,TRUE),3,2)^2/VAR(B1:B5)` | 0.4667 |
+| R Square, no intercept | `=INDEX(LINEST(B1:B5,A1:A5,FALSE,TRUE),3,1)`               | 0.9209 |
 
 아래 code 는 같은 값을 Python 으로 구한다.
 
@@ -620,12 +590,6 @@ y_hat_0 = LinearRegression(fit_intercept=False).fit(X=X, y=y).predict(X=X)
 sse_0 = np.sum((y - y_hat_0) ** 2)
 print(f"R Square          {1 - sse_0 / np.sum(y ** 2):.4f}")
 print(f"r2_score          {r2_score(y_true=y, y_pred=y_hat_0):.4f}")
-
-# 3. New wafers with a constant offset of -1 nm
-y_new = np.array([1.8, 2.4, 3.0])
-y_new_hat = np.array([2.8, 3.4, 4.0])
-print(f"RSQ               {np.corrcoef(y_new, y_new_hat)[0, 1] ** 2:.4f}")
-print(f"r2_score          {r2_score(y_true=y_new, y_pred=y_new_hat):.4f}")
 ```
 
 출력은 아래이다.
@@ -639,6 +603,4 @@ MSE_n             0.4800
 F                 4.5000
 R Square          0.9209
 r2_score          -0.1333
-RSQ               1.0000
-r2_score          -3.1667
 ```
