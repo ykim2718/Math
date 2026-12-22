@@ -1,5 +1,5 @@
 # R2 in Excel and scikit-learn: Mean Square and Sum of Squares
-Version 2 | Created: 2026-12-22 | Updated: 2026-12-22 06:03 UTC<br>
+Version 3 | Created: 2026-12-22 | Updated: 2026-12-22 06:09 UTC<br>
 총 644 줄 | 읽기 약 50 분 | 이해 약 3 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -312,7 +312,7 @@ Table 5. When the values agree
 | :---: | :--------------------------------------------------------: | :------------------------------------------------: | :-------------------------------------------------: |
 | 1     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} \gt 0`$         | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}}`$          | $`R^2_{\mathrm{adj}} \lt R^2_{\mathrm{sk}}`$        |
 | 2     | $`\beta_0 \in \mathbb{R}`$, $`\mathrm{SSE} = 0`$           | $`R^2_{\mathrm{xl}} = R^2_{\mathrm{sk}} = 1`$      | $`R^2_{\mathrm{adj}} = R^2_{\mathrm{sk}} = 1`$      |
-| 3     | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} \ne 0`$ | $`R^2_{\mathrm{xl},0} \gt R^2_{\mathrm{sk}}`$      | -                                                   |
+| 3 🌳  | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} \ne 0`$ | $`R^2_{\mathrm{xl},0} \gt R^2_{\mathrm{sk}}`$      | -                                                   |
 | 4     | $`\beta_0 = 0`$, $`\mathrm{SSE} \gt 0`$, $`\bar{y} = 0`$   | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}}`$        | -                                                   |
 | 5     | $`\beta_0 = 0`$, $`\mathrm{SSE} = 0`$                      | $`R^2_{\mathrm{xl},0} = R^2_{\mathrm{sk}} = 1`$    | -                                                   |
 | 6     | 새 data                                                    | $`R^2_{\mathrm{xl}} \lesseqgtr R^2_{\mathrm{sk}}`$ | $`R^2_{\mathrm{adj}} \lesseqgtr R^2_{\mathrm{sk}}`$ |
