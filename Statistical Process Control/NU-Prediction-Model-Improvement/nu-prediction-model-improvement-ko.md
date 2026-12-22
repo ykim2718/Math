@@ -1,6 +1,7 @@
 # NU Prediction Model Improvement
-Version 150 | Created: 2026-12-17 | Updated: 2026-12-21 07:51 CST<br>
-총 1155 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)
+Version 151 | Created: 2026-12-17 | Updated: 2026-12-22 11:00 CST<br>
+총 1156 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)<br>
+Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
