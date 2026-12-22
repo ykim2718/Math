@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 151 | Created: 2026-12-17 | Updated: 2026-12-22 11:00 CST<br>
-총 1156 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)<br>
+Version 152 | Created: 2026-12-17 | Updated: 2026-12-22 11:54 CST<br>
+총 1143 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -123,15 +123,7 @@ NU 예측오차는 오차 성분과 wafer 요약 방식의 두 축으로 나뉘�
 
 두 축은 아래 Fig 1 이다.
 
-```text
-Axis 1. Error component
-  ├─ Between-Wafer : e_mu,i     relative prediction error of the wafer mean thickness
-  └─ Within-Wafer  : e_sigma,i  relative prediction error of the wafer thickness std. dev.
-
-Axis 2. Wafer aggregation
-  ├─ Paired   : compare the two NU values of each wafer, then summarize the M errors
-  └─ Unpaired : summarize the M values of each model, then compare the two summaries
-```
+<img src="nu-prediction-model-improvement_fig/fig1.svg" width="606" style="max-width: 100%;" alt="Fig 1">
 
 <a id="fig-1"></a>
 Fig 1. Two axes of the NU prediction error
@@ -140,17 +132,12 @@ Fig 1. Two axes of the NU prediction error
 
 NU 예측오차에서 개선 판정까지의 계층은 아래 Fig 2 이다.
 
-```text
-Wafer-level NU absolute prediction error   E_i                          one value per wafer
-  └─ NU absolute prediction error quantile D^(m) = Q_q({E_i})           drops which wafer gave the value
-       └─ Model improvement                Delta D, R                   drops the scale of D^(m) in R
-            └─ Factor decomposition        I_mu, I_sigma, I_interaction computed from e_mu,i and e_sigma,i, not from D^(m) or R
-```
+<img src="nu-prediction-model-improvement_fig/fig2.svg" width="606" style="max-width: 100%;" alt="Fig 2">
 
 <a id="fig-2"></a>
 Fig 2. Hierarchy from the wafer-level error to the factor decomposition
 
-- 앞 세 단계는 한 단계 내려갈 때마다 값의 수가 줄고 오른쪽 열의 정보를 잃는 요약 단계이다.
+- 앞 세 단계는 한 단계 내려갈 때마다 값의 수가 줄고 각 카드 맨 아래 줄의 정보를 잃는 요약 단계이다.
 - Factor decomposition 은 $D^{(m)}$ 와 $R$ 에서 구할 수 없고, wafer 별 상대예측오차로 만든 가상 조합 (Table 4) 의 $D_{uv}$ 에서 구한다. 그 효과는 가상 조합의 수학적 효과이며 인과적 효과가 아니다 ([꼭지 4](#4-assumptions)).
 
 ### 5.1 Comparison

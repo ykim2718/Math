@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="352" viewBox="0 0 606 352" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title id="t">Two axes of the NU prediction error</title>
+<desc id="d">Axis 1, error component: Between-Wafer is the relative prediction error of the wafer mean thickness, Within-Wafer is the relative prediction error of the wafer thickness standard deviation. Axis 2, wafer aggregation: Paired compares the two NU values of each wafer, then summarizes the M errors; Unpaired summarizes the M values of each model, then compares the two summaries.</desc>
+<rect width="606" height="352" fill="#ffffff"/>
+<text x="16" y="36" font-size="18" font-weight="600" fill="#0f172a">NU prediction error</text>
+<path d="M16 56H590M16 196H590M16 336H590" stroke="#e2e8f0" stroke-width="1"/>
+<g font-size="13" fill="#64748b"><text x="16" y="118">Axis 1</text><text x="16" y="258">Axis 2</text></g>
+<g font-size="16" font-weight="600" fill="#0f172a"><text x="16" y="140">Error component</text><text x="16" y="280">Wafer aggregation</text></g>
+<g fill="#eef2ff"><rect x="180" y="78" width="122" height="30" rx="15"/><rect x="180" y="144" width="122" height="30" rx="15"/><rect x="180" y="218" width="122" height="30" rx="15"/><rect x="180" y="284" width="122" height="30" rx="15"/></g>
+<g font-size="14" font-weight="600" fill="#3730a3" text-anchor="middle"><text x="241" y="98">Between-Wafer</text><text x="241" y="164">Within-Wafer</text><text x="241" y="238">Paired</text><text x="241" y="304">Unpaired</text></g>
+<g font-size="13" fill="#0f172a">
+<text x="318" y="88"><tspan font-style="italic">e<tspan dy="4" font-size="10">μ,i</tspan></tspan><tspan dy="-4" dx="4">: relative prediction error</tspan></text><text x="318" y="106">of the wafer mean thickness</text>
+<text x="318" y="154"><tspan font-style="italic">e<tspan dy="4" font-size="10">σ,i</tspan></tspan><tspan dy="-4" dx="4">: relative prediction error</tspan></text><text x="318" y="172">of the wafer thickness std. dev.</text>
+<text x="318" y="228">compare the two NU values of each wafer,</text><text x="318" y="246">then summarize the <tspan font-style="italic">M</tspan> errors</text>
+<text x="318" y="294">summarize the <tspan font-style="italic">M</tspan> values of each model,</text><text x="318" y="312">then compare the two summaries</text>
+</g>
+</svg>

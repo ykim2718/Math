@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 49 | Created: 2026-12-19 | Updated: 2026-12-22 11:00 CST<br>
-1156 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)<br>
+Version 50 | Created: 2026-12-19 | Updated: 2026-12-22 11:54 CST<br>
+1143 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -123,15 +123,7 @@ The NU prediction error divides along two axes, the error component and the way 
 
 The two axes are in Fig 1 below.
 
-```text
-Axis 1. Error component
-  ├─ Between-Wafer : e_mu,i     relative prediction error of the wafer mean thickness
-  └─ Within-Wafer  : e_sigma,i  relative prediction error of the wafer thickness std. dev.
-
-Axis 2. Wafer aggregation
-  ├─ Paired   : compare the two NU values of each wafer, then summarize the M errors
-  └─ Unpaired : summarize the M values of each model, then compare the two summaries
-```
+<img src="nu-prediction-model-improvement_fig/fig1.svg" width="606" style="max-width: 100%;" alt="Fig 1">
 
 <a id="fig-1"></a>
 Fig 1. Two axes of the NU prediction error
@@ -140,17 +132,12 @@ Fig 1. Two axes of the NU prediction error
 
 The hierarchy from the NU prediction error to the improvement judgment is in Fig 2 below.
 
-```text
-Wafer-level NU absolute prediction error   E_i                          one value per wafer
-  └─ NU absolute prediction error quantile D^(m) = Q_q({E_i})           drops which wafer gave the value
-       └─ Model improvement                Delta D, R                   drops the scale of D^(m) in R
-            └─ Factor decomposition        I_mu, I_sigma, I_interaction computed from e_mu,i and e_sigma,i, not from D^(m) or R
-```
+<img src="nu-prediction-model-improvement_fig/fig2.svg" width="606" style="max-width: 100%;" alt="Fig 2">
 
 <a id="fig-2"></a>
 Fig 2. Hierarchy from the wafer-level error to the factor decomposition
 
-- The first three steps are summary steps: each step down reduces the number of values and loses the information in the right column.
+- The first three steps are summary steps: each step down reduces the number of values and loses the information in the bottom line of its card.
 - The factor decomposition cannot be obtained from $D^{(m)}$ and $R$; it comes from $D_{uv}$ of the virtual combinations (Table 4) built from the wafer-level relative prediction errors. Its effects are mathematical effects of virtual combinations, not causal effects ([Section 4](#4-assumptions)).
 
 ### 5.1 Comparison
