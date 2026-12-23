@@ -16,7 +16,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.2.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.2.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -219,7 +219,7 @@ def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color='gray', linestyle='--', linewidth=1.5)
-    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label=r'Upper bound of $\Delta D$, Eq. (29)')
+    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label='NU Improvement Bound, Eq. (29)')
     ax.plot(c['r_grid'] * 100, c['delta'] * 100, color=COLORS[2], linewidth=2.5, label=r'Actual $\Delta D$')
     ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.1f} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.45),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
