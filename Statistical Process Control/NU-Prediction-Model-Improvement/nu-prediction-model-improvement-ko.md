@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 218 | Created: 2026-12-17 | Updated: 2026-12-23 18:22 UTC<br>
-총 1272 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 219 | Created: 2026-12-17 | Updated: 2026-12-23 18:28 UTC<br>
+총 1285 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -652,10 +652,23 @@ Table 11. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 | Baseline | 0.03                          | 0.25                             | No                 | 0.8059         |
 | Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
 
-- Proposed Model 은 두 상한 안에 있다. 식 (23) 으로 $D^{(p)} \le 0.5$ %p 가 보장되고, 실제 $D^{(p)}$ 는 0.2254 %p 이다. 분산 RPE 의 최대 크기도 0.1664 로 $B_{\sigma^2} = 0.2001$ 이내이므로, 식 (33) 으로 $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p 이고 실제 $\Delta D$ 는 -0.5805 %p 이다. $`I_{\mathrm{min}} = 0.3059`$ %p 가 양수이므로 개선이 보장되고, 식 (32) 로 $R \ge 0.3059 / 0.8059 = 38.0$ % 이며 실제 $R$ 는 72.0 % 이다.
+- Proposed Model 은 두 상한 안에 있다. 식 (23) 으로 $D^{(p)} \le 0.5$ %p 가 보장되고, 실제 $D^{(p)}$ 는 0.2254 %p 이다. 분산 RPE 의 최대 크기도 0.1664 로 $B_{\sigma^2} = 0.2001$ 이내이므로, 식 (33) 으로 $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p 이고 실제 $\Delta D$ 는 -0.5805 %p 이다.
 - 반올림 전의 $`B_{\sigma^2} = 0.200122\ldots`$ 를 식 (35) 에 바로 넣으면 $D^{(p)} \le 0.4804$ %p, $\Delta D \le 0.4804 - 0.8059 = -0.3255$ %p 이다. 식 (23) 의 0.5 %p 와 식 (33) 의 -0.3059 %p 보다 작은 상한이다.
 - 식 (37) 로 $T = 0.5$ %p 에서 직접 구하면 $t = 0.5 / 3.9 = 0.1282$ 이고, 과대예측의 값은 $0.98^2 \times 1.1282^2 - 1 = 0.2224$, 과소예측의 값은 $1 - 1.02^2 \times 0.8718^2 = 0.2093$ 이다. 작은 쪽인 $`B_{\sigma^2,\mathrm{max}} = 0.2093`$ 은 식 (28) 의 0.2001 보다 크다.
 - Baseline Model 은 두 상한을 모두 넘는다. 평균 두께 RPE 의 최대 크기 0.03 은 $B_\mu = 0.02$ 보다, 표준편차 RPE 의 최대 크기 0.25 는 $B_\sigma = 0.1056$ 보다 크다. $D^{(b)}$ 는 0.8059 %p 로 목표보다 크다.
+
+위의 두 NU Upper Bound 를 $A$ 로 두고, 식 (30) 으로 $`I_{\mathrm{min}}`$ 을, 식 (32) 로 $R$ 의 하한을 구하면 아래 Table 12 이다.
+
+Table 12. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
+
+| NU Upper Bound | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
+| :------------: | :------: | :---------------------: | :--------------------: |
+| Eq. (23)       | 0.5000   | 0.3059                  | 38.0                   |
+| Eq. (35)       | 0.4804   | 0.3255                  | 40.4                   |
+
+- 두 $`I_{\mathrm{min}}`$ 이 모두 양수이므로, Table 7 에서 Proposed Model 의 개선이 보장된다.
+- 실제 $`I_{\mathrm{combined}}`$ 는 0.5805 %p, 실제 $R$ 는 72.0 % 로 (Table 10) 두 하한보다 크다.
+- 식 (35) 의 $A$ 가 더 작으므로 $`I_{\mathrm{min}}`$ 은 0.0196 %p 더 크다.
 
 ## 8. Application
 
