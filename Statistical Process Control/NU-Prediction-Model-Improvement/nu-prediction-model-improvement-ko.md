@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 209 | Created: 2026-12-17 | Updated: 2026-12-23 17:34 UTC<br>
+Version 210 | Created: 2026-12-17 | Updated: 2026-12-23 17:37 UTC<br>
 총 1161 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -733,7 +733,7 @@ Model $m$ 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$, $
 
 - 식 (B9): 식 (B8) 의 두 한계 가운데 크기가 큰 값이 $B_\sigma$ 이며, 아래 세 경우로 나누면 식 (28) 이다. 따라서 분산 RPE 의 상한 $`B_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $B_\sigma$ 도 지켜져, 식 (B7) 을 쓸 수 있다.
     - $`B_{\sigma^2} \le 1`$: $`(\sqrt{1 + B_{\sigma^2}} + \sqrt{1 - B_{\sigma^2}})^2 = 2 + 2 \sqrt{1 - B_{\sigma^2}^2} \le 4`$ 에서 $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1 - \sqrt{1 - B_{\sigma^2}}`$ 이므로 $`1 - \sqrt{1 - B_{\sigma^2}}`$ 이다.
-    - $`1 \lt B_{\sigma^2} \le 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1`$ 이므로 1 이다.
+    - $`1 \lt B_{\sigma^2} \le 3`$: 식 (27) 에서 과소예측의 크기는 1 이다. 과대예측의 크기가 1 과 같아지는 값은 $`\sqrt{1 + B_{\sigma^2}} - 1 = 1`$ 에서 $`1 + B_{\sigma^2} = 4`$ 이므로 $`B_{\sigma^2} = 3`$ 이며, 이것이 경계값 3 의 근거이다. $`B_{\sigma^2} \le 3`$ 이면 $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1`$ 이므로 $B_\sigma$ 는 1 이다.
     - $`B_{\sigma^2} \gt 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1 \gt 1`$ 이므로 $`\sqrt{1 + B_{\sigma^2}} - 1`$ 이다.
 
 <a id="eq-b10"></a>

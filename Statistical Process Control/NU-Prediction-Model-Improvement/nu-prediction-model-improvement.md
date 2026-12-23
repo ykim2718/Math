@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 107 | Created: 2026-12-19 | Updated: 2026-12-23 17:34 UTC<br>
+Version 108 | Created: 2026-12-19 | Updated: 2026-12-23 17:37 UTC<br>
 1161 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -733,7 +733,7 @@ Let model $m$ keep $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\
 
 - Eq. (B9): $B_\sigma$ is the larger magnitude of the two limits in Eq. (B8), and the three cases below give Eq. (28). Keeping the variance RPE within $`B_{\sigma^2}`$ therefore also keeps the standard deviation RPE within $B_\sigma$, so Eq. (B7) applies.
     - $`B_{\sigma^2} \le 1`$: $`1 - \sqrt{1 - B_{\sigma^2}}`$, because $`(\sqrt{1 + B_{\sigma^2}} + \sqrt{1 - B_{\sigma^2}})^2 = 2 + 2 \sqrt{1 - B_{\sigma^2}^2} \le 4`$ gives $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1 - \sqrt{1 - B_{\sigma^2}}`$.
-    - $`1 \lt B_{\sigma^2} \le 3`$: 1, because $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1`$.
+    - $`1 \lt B_{\sigma^2} \le 3`$: the under-prediction size is 1 by Eq. (27). The over-prediction size equals 1 when $`\sqrt{1 + B_{\sigma^2}} - 1 = 1`$, which gives $`1 + B_{\sigma^2} = 4`$ and $`B_{\sigma^2} = 3`$; this is where the boundary value 3 comes from. For $`B_{\sigma^2} \le 3`$, $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1`$, so $B_\sigma$ is 1.
     - $`B_{\sigma^2} \gt 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1`$, because it is larger than 1.
 
 <a id="eq-b10"></a>
