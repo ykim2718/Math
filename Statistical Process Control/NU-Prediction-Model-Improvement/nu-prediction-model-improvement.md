@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 112 | Created: 2026-12-19 | Updated: 2026-12-23 18:03 UTC<br>
+Version 113 | Created: 2026-12-19 | Updated: 2026-12-23 18:04 UTC<br>
 1228 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -506,7 +506,7 @@ Plotting Eq. (28) gives Fig 3 below.
 
 <a id="fig-3"></a>
 
-<img src="nu-prediction-model-improvement_fig/b-sigma-vs-b-variance.svg" width="700" style="max-width: 100%;" alt="Fig 3">
+<img src="nu-prediction-model-improvement_fig/b-sigma-vs-b-variance.svg" width="600" style="max-width: 100%;" alt="Fig 3">
 
 Fig 3. $B_\sigma$ of Eq. (28) over $B_{\sigma^2}$
 
