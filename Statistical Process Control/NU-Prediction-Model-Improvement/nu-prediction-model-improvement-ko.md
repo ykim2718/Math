@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 152 | Created: 2026-12-17 | Updated: 2026-12-22 11:54 CST<br>
-총 1143 줄 | 읽기 약 100 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)<br>
+Version 153 | Created: 2026-12-17 | Updated: 2026-12-23 05:36 UTC<br>
+총 1143 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -715,7 +715,7 @@ D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q
 -\left( 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 \varepsilon_\sigma + \varepsilon_\sigma^2 \hspace{19em} (B9)
 ```
 
-- 식 (B9): $(1 \pm \varepsilon_\sigma)^2 - 1$ 이다. 두 끝의 크기 가운데 작은 쪽이 식 (32) 이다.
+- 식 (B9): 왼쪽 끝은 $(1 - \varepsilon_\sigma)^2 - 1$, 오른쪽 끝은 $(1 + \varepsilon_\sigma)^2 - 1$ 이다. 절대값은 왼쪽 끝이 더 작고, 그 값 $2 \varepsilon_\sigma - \varepsilon_\sigma^2$ 가 식 (32) 의 $`\varepsilon_{\sigma^2}`$ 이다.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
