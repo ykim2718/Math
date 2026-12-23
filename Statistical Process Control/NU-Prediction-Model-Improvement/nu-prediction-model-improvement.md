@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 81 | Created: 2026-12-19 | Updated: 2026-12-23 07:57 UTC<br>
+Version 82 | Created: 2026-12-19 | Updated: 2026-12-23 08:00 UTC<br>
 1207 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -58,8 +58,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 1. Judge the NU prediction improvement of the Proposed Model over the Baseline Model by a single $q$ quantile of the NU APEs that pairs each wafer with itself.
 2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, and compare the observed improvement effect of each factor.
 3. Set the improvement conditions under which neither the Between-Wafer nor the Within-Wafer prediction loss exceeds that of the Baseline Model and the $q$ quantile of the NU APEs decreases.
-4. Set, from the true NU, the allowed ranges of the mean thickness and standard deviation RPEs that keep the $q$ quantile of the NU APEs at or below a target maximum.
-    - From the upper bounds on the mean thickness and variance RPEs, obtain the upper bound on the change of the $q$ quantile of the NU APEs.
+4. From the upper bounds on the mean thickness and variance RPEs of the Proposed Model, obtain the upper bound on the change of the $q$ quantile of the NU APEs.
+    - When this bound is negative, judge that the improvement of the Proposed Model is guaranteed.
 
 **Non-Goal**:
 
@@ -581,7 +581,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit RPE)
 
 - Wafer 1 over-predicts NU, so its error is more sensitive to the mean thickness RPE.
 
-For Goal 4, the accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 7. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $U_\mu = 0.02$, Eq. (31) gives $U_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (33) gives $U_{\sigma^2} = 0.2001$.
+The accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 7. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $U_\mu = 0.02$, Eq. (31) gives $U_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (33) gives $U_{\sigma^2} = 0.2001$.
 
 Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0.1056$)
 

@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 183 | Created: 2026-12-17 | Updated: 2026-12-23 07:57 UTC<br>
-총 1207 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 184 | Created: 2026-12-17 | Updated: 2026-12-23 08:00 UTC<br>
+총 1207 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -58,8 +58,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 1. Baseline Model 대비 Proposed Model 의 NU 예측 개선을, 같은 wafer 끼리 짝지은 NU APE $q$ 분위수 하나로 판정한다.
 2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별로 관측된 개선 효과를 견준다.
 3. Between-Wafer 와 Within-Wafer 예측 손실이 Baseline Model 보다 커지지 않고 NU APE $q$ 분위수가 줄어드는 개선 조건을 정한다.
-4. NU APE 의 $q$ 분위수가 목표 최대값을 넘지 않게 하는 평균 두께와 표준편차 RPE 의 허용 범위를 실측 NU 로부터 정한다.
-    - 평균 두께와 분산 RPE 의 상한으로부터 NU APE $q$ 분위수 변화량의 상한을 구한다.
+4. Proposed Model 의 평균 두께와 분산 RPE 의 상한으로부터 NU APE $q$ 분위수 변화량의 상한을 구한다.
+    - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다고 판정한다.
 
 **Non-Goal**:
 
@@ -581,7 +581,7 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit RPE)
 
 - Wafer 1 은 NU 를 과대예측하므로 평균 두께 RPE 에 더 민감하다.
 
-Goal 4 의 계산으로, Table 7 의 실측 NU 에서 목표 $T = 0.5$ %p 를 보장하는 정확도 사양을 구한다. 실측 NU 의 $Q_{0.95}$ 는 정렬한 넷째 값 3.5 % 와 다섯째 값 4.0 % 사이를 0.8 로 보간한 3.9 % 이다. $U_\mu = 0.02$ 이면 식 (31) 로 $U_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$ 이고, 식 (33) 으로 $U_{\sigma^2} = 0.2001$ 이다.
+Table 7 의 실측 NU 에서 목표 $T = 0.5$ %p 를 보장하는 정확도 사양을 구한다. 실측 NU 의 $Q_{0.95}$ 는 정렬한 넷째 값 3.5 % 와 다섯째 값 4.0 % 사이를 0.8 로 보간한 3.9 % 이다. $U_\mu = 0.02$ 이면 식 (31) 로 $U_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$ 이고, 식 (33) 으로 $U_{\sigma^2} = 0.2001$ 이다.
 
 Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0.1056$)
 
