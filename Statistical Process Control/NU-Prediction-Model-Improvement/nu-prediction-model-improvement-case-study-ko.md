@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 94 | Created: 2026-12-19 | Updated: 2026-12-23 08:28 UTC<br>
-총 655 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 95 | Created: 2026-12-19 | Updated: 2026-12-23 08:41 UTC<br>
+총 657 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -242,7 +242,9 @@ Table 7. NU Improvement Bound at P95 (%p) by $`U_{\sigma^2}`$ and $`U_\mu`$ ([[1
 | 100 % | +1.412 | +1.500 | +1.590 | +1.682 |
 | Bound = 0 | 89.5 % | 88.4 % | 87.2 % | 86.0 % |
 
-- 마지막 행은 상한이 0 이 되는 $`U_{\sigma^2}`$ 이며, 이 값이 정확도 목표치이다. 모든 웨이퍼의 분산 RPE 크기를 이 값보다 작게 맞추면 상한이 음수이므로 개선이 보장된다.
+- 마지막 행의 Bound = 0 은 $\Delta D$ = 0 이 아니라, $\Delta D$ 의 상한인 NU Improvement Bound 가 0 이라는 뜻이다. 그러므로 $\Delta D \le 0$ 이다.
+- 마지막 행의 값은 다른 행과 달리 $\Delta D$ 의 상한 (%p) 이 아니라, 상한이 0 이 되는 $`U_{\sigma^2}`$ (%) 이다. 예를 들어 89.5 % 는 $`U_\mu`$ = 0 % 일 때 모든 웨이퍼에서 분산 RPE 크기의 상한이며, 식 (29) 에 넣으면 $(1 - \sqrt{1 - 0.895}) \times 4.36 - 2.948 \approx 0$ %p 이다.
+- 마지막 행의 $`U_{\sigma^2}`$ 가 정확도 목표치이다. 모든 웨이퍼의 분산 RPE 크기를 이 값보다 작게 맞추면 상한이 음수이므로 개선이 보장된다.
 - $`U_\mu`$ 를 0 % 에서 3 % 로 늘려도 이 경계는 3.5 %p 만 낮아진다. 개선의 보장은 주로 분산 RPE 의 최대값으로 정해진다.
 
 ### 7.2 Allowed RPE Ranges for a Target Maximum
