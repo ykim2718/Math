@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 79 | Created: 2026-12-19 | Updated: 2026-12-23 07:53 UTC<br>
+Version 80 | Created: 2026-12-19 | Updated: 2026-12-23 07:57 UTC<br>
 1207 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -78,7 +78,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - When only the Within-Wafer factor is improved, reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. The Proposed Model is the candidate with the smallest $q$ quantile of the NU APEs among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose $q$ quantile of the NU APEs is smaller than that of the Baseline Model ([Appendix D.3](#d3-constrained-optimization)).
 4. If the mean thickness and standard deviation RPEs of every wafer are kept within $U_\mu$ and $U_\sigma$, the $q$ quantile of the NU APEs does not exceed $(U_\sigma + U_\mu) / (1 - U_\mu)$ times the $q$ quantile of the true NU ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (30)](#eq-30)).
-    - As a result, the allowed range of the standard deviation RPE that guarantees a target maximum $T$ for the $q$ quantile of the NU APEs is set by the $q$ quantile of the true NU alone ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (31)](#eq-31)).
+    - Once the target maximum $T$ of the $q$ quantile of the NU APEs and $U_\mu$ are chosen, the $q$ quantile of the true NU sets the allowed range of the standard deviation RPE that guarantees $T$ ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (31)](#eq-31)).
     - If the mean thickness and variance RPEs of the Proposed Model are kept within $U_\mu$ and $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) on every wafer, the change of the $q$ quantile of the NU APEs does not exceed $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ times the $q$ quantile of the true NU minus the $q$ quantile of the NU APEs of the Baseline Model ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (29)](#eq-29)).
 
 ## 3. Notation
@@ -122,7 +122,7 @@ $Q_q$ is the quantile operator that maps $M$ values to one value, and every othe
 
 ## 5. Taxonomy and its Hierarchy
 
-The NU prediction error divides along two axes, the error component and the way the wafers are summarized, and this document uses the $q$ quantile of the NU APEs that keeps both components and summarizes paired wafers. The first axis has two categories. Deposition thickness is the sum of the wafer mean and the spatial variation component around it, and NU is set by two quantities, the mean thickness and the standard deviation of the spatial variation component, so the two variables that determine the NU prediction error are distinguished as the error of the mean thickness (Between-Wafer) and the error of the standard deviation (Within-Wafer). The second axis also has two categories. The summarizing methods compared in this document split in two by whether the wafers are paired with themselves before the two models are compared.
+The NU prediction error divides along two axes, the error component and the way the wafers are summarized, and this document uses the $q$ quantile of the NU APEs that keeps both components and summarizes paired wafers. The first axis has two categories. Deposition thickness is the sum of the wafer mean and the spatial variation component around it, and NU is set by two quantities, the mean thickness and the standard deviation of the spatial variation component, so the two variables that determine the NU prediction error are distinguished as the error of the mean thickness (Between-Wafer) and the error of the standard deviation (Within-Wafer). The second axis has two categories, by whether the true NU and the predicted NU of the same wafer are paired and compared before the wafers are summarized.
 
 The two axes are in Fig 1 below.
 
@@ -324,7 +324,7 @@ In the two RPEs, the NU APE is written as below.
 E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}}{1 + e_{\mu,i}^{(m)}} \right| \hspace{19em} (18)\ \text{📌}
 ```
 
-The fraction on the right-hand side, once rearranged, is the NU RPE whose denominator is the true NU, so multiplying it by the true NU gives the left-hand side of Eq. (18), the NU APE $E_i^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors). 📌
+The fraction on the right-hand side is the NU RPE, so multiplying its absolute value by the true NU gives the left-hand side of Eq. (18), the NU APE $E_i^{(m)} = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$. The derivation is in [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors). 📌
 
 #### How
 
@@ -444,7 +444,7 @@ At $e_{\sigma,i} = e_{\mu,i}$ the absolute value function is not differentiable,
 
 #### Interpretation
 
-The ratio of the magnitudes of the two sensitivities is the true NU divided by the predicted NU. It follows from dividing the magnitudes of Eqs. (26) and (27) and substituting $`1 + e_{\mu,i} = \hat{\mu}_i / \mu_i`$ and $`1 + e_{\sigma,i} = \hat{\sigma}_i / \sigma_i`$.
+When the predicted standard deviation is positive ($e_{\sigma,i} \gt -1$), the ratio of the magnitudes of the two sensitivities is the true NU divided by the predicted NU. It follows from dividing the magnitudes of Eqs. (26) and (27) and substituting $`1 + e_{\mu,i} = \hat{\mu}_i / \mu_i`$ and $`1 + e_{\sigma,i} = \hat{\sigma}_i / \sigma_i`$.
 
 <a id="eq-28"></a>
 
@@ -489,7 +489,7 @@ This bound is set equal to a target maximum $T$ and solved for $U_\sigma$.
 <a id="eq-31"></a>
 
 ```math
-U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{19em} (31)\ \text{📌}
+U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{19em} (31)
 ```
 
 The variance RPE is defined from the standard deviation RPE.
@@ -500,12 +500,12 @@ The variance RPE is defined from the standard deviation RPE.
 e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (32)
 ```
 
-For $0 \le U_\sigma \le 1$, the bounds on the variance and standard deviation RPEs are related as below.
+For $0 \le U_\sigma \le 1$, the bound on the variance RPE is set to the magnitude of Eq. (32) at $`e_{\sigma,i}^{(m)} = -U_\sigma`$.
 
 <a id="eq-33"></a>
 
 ```math
-U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (33)\ \text{📌}
+U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (33)
 ```
 
 The target condition $D^{(p)} \le T$ is written with $\Delta D$ of Eq. (14).
@@ -523,7 +523,7 @@ Solving Eq. (33) gives $`U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}`$. Putting it in
 - If the right-hand side of Eq. (29) is negative, $\Delta D \lt 0$ is guaranteed. Eq. (29) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive.
 - Reducing $U_\mu$ or $`U_{\sigma^2}`$ lowers the right-hand side. When both are 0, it equals $-D^{(b)}$.
 - To find the $`U_{\sigma^2}`$ at which the right-hand side is 0, put $D^{(b)}$ into $T$ of Eq. (31) to get $U_\sigma$ and convert it with Eq. (33). It exists only when that $U_\sigma$ is between 0 and 1. At the same $U_\mu$, any smaller $`U_{\sigma^2}`$ guarantees improvement.
-- The condition $`0 \le U_{\sigma^2} \le 1`$ is the same as $0 \le U_\sigma \le 1$, and it limits the predicted standard deviation to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured one. At $U_\sigma = 0$ the two must be equal, at $U_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $U_\sigma = 1$ it is 0 to 2 times.
+- The condition $`0 \le U_{\sigma^2} \le 1`$ is the same as $0 \le U_\sigma \le 1$. The bound $U_\sigma$ on the standard deviation RPE limits the predicted standard deviation to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured one. At $U_\sigma = 0$ the two must be equal, at $U_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $U_\sigma = 1$ it is 0 to 2 times.
 - For $U_\sigma \gt 1$, Eqs. (33) and (29) cannot be used. Putting $U_\sigma = 1.5$ into Eq. (33) gives 0.75, the same as $U_\sigma = 0.5$, so $`U_{\sigma^2}`$ does not determine a single $U_\sigma$.
 
 ## 7. Worked Example
@@ -573,7 +573,7 @@ Table 9. Model improvement of the example (%p except $R$)
 
 The sensitivities of wafer 1 for the Baseline Model follow from Eqs. (26), (27) and (28) below. Its predicted NU is $3.0 \times 1.20 / 1.02 = 3.529$ % by Eq. (B3).
 
-Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative error)
+Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit RPE)
 
 | $S_{\mu,1}$ | $S_{\sigma,1}$ | $\lvert S_{\sigma,1} \rvert / \lvert S_{\mu,1} \rvert$ | $NU_{1,\mathrm{true}} / NU_{1,\mathrm{pred}}^{(b)}$ |
 | :---------: | :------------: | :----------------------------------------------------: | :-------------------------------------------------: |
@@ -590,7 +590,7 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 | Baseline | 0.03                          | 0.25                             | No                 | 0.8059         |
 | Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
 
-- The Proposed Model is within both bounds. Eq. (30) guarantees $D^{(p)} \le 0.5$ %p, and the actual $D^{(p)}$ is 0.2254 %p.
+- The Proposed Model is within both bounds. Eq. (30) guarantees $D^{(p)} \le 0.5$ %p, and the actual $D^{(p)}$ is 0.2254 %p. The largest magnitude of its variance RPE, 0.1664, is also within $U_{\sigma^2} = 0.2001$, so Eq. (29) gives $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p, and the actual $\Delta D$ is -0.5805 %p.
 - The standard deviation RPE of the Baseline Model exceeds the bound, and $D^{(b)}$ is 0.8059 %p, above the target.
 
 ## 8. Application
@@ -608,7 +608,7 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 [1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.
 
 <a id="ref-2"></a>
-[2] Shapley Decomposition. [https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md)
+[2] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
 
 ---
 
@@ -624,7 +624,7 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 - **Proposed Model**: the prediction model compared with the Baseline Model.
 - **RPE**: the difference of the predicted value minus the measured value, divided by the measured value.
 - **sgn**: sign function. The function that gives 1 for a positive number, 0 for 0 and -1 for a negative number.
-- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. This note splits the $q$ quantile of the NU APEs $D^{(m)}$ of each model into the contribution $\phi_\mu^{(m)}$ of the mean thickness prediction error and the contribution $\phi_\sigma^{(m)}$ of the standard deviation prediction error ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
+- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. Its use in this document is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
 
 ### A.2 Abbreviations
@@ -830,7 +830,7 @@ R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ 
 ```
 
 - Each term is the decrease $\phi^{(b)} - \phi^{(p)}$ of the Shapley contribution of that factor, divided by the $q$ quantile of the NU APEs $D^{(b)}$ of the Baseline Model.
-- Splitting $\Delta D$ directly with the combinations of Table 4 passes through Case 10 and Case 01, which mix the two models, so those contributions differ from the two terms of Eq. (C6).
+- Splitting $\Delta D$ directly with the combinations of Table 4 passes through Case 10 and Case 01, which mix the two models, so those contributions generally differ from the two terms of Eq. (C6).
 - Because of error cancellation, $\phi_\mu^{(m)} \ge 0$ and $\phi_\sigma^{(m)} \ge 0$ are not guaranteed, so each term of Eq. (C6) can be negative or exceed 100 %.
 
 The three quantities below for the standard deviation factor generally differ. A large $\sigma$ contribution in Eq. (C6) alone does not establish that the better standard deviation prediction caused the performance gain.
@@ -929,10 +929,10 @@ Table E1. Symbols of Appendix E
 | $k_i$                 | error ratio $e_{\mu,i} / e_{\sigma,i}^{(b)}$ of wafer $i$                            |
 | $R_\sigma^{\ast}$     | $R_\sigma$ that minimizes $D^{(p)}$ under a common $k$                               |
 | $R_{\sigma,q}^{\ast}$ | $R_\sigma$ that minimizes $D^{(p)}$ under wafer-dependent $k_i$                      |
-| $m_\mu$               | mean of the distribution of $e_{\mu,i}$ of the Baseline model                        |
-| $s_\mu$               | standard deviation of the distribution of $e_{\mu,i}$ of the Baseline model          |
-| $m_\sigma$            | mean of the distribution of $e_{\sigma,i}^{(b)}$ of the Baseline model               |
-| $s_\sigma$            | standard deviation of the distribution of $e_{\sigma,i}^{(b)}$ of the Baseline model |
+| $m_\mu$               | mean of the distribution of $e_{\mu,i}$ of the Baseline Model                        |
+| $s_\mu$               | standard deviation of the distribution of $e_{\mu,i}$ of the Baseline Model          |
+| $m_\sigma$            | mean of the distribution of $e_{\sigma,i}^{(b)}$ of the Baseline Model               |
+| $s_\sigma$            | standard deviation of the distribution of $e_{\sigma,i}^{(b)}$ of the Baseline Model |
 
 - An improvement scenario with a fixed mean thickness RPE is assumed.
 
@@ -949,7 +949,7 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (E1)
 
 ### E.2 Standard Deviation Prediction Error Reduction
 
-$R_\sigma$ is the reduction rate below. It is undefined on a wafer with $e_{\sigma,i}^{(b)} = 0$, so the improvement scenario is defined by Eq. (E3), and Eq. (E2) is its reading on wafers with $e_{\sigma,i}^{(b)} \ne 0$.
+On a wafer with $e_{\sigma,i}^{(b)} \ne 0$, $R_\sigma$ is the reduction rate below.
 
 <a id="eq-e2"></a>
 
@@ -957,7 +957,7 @@ $R_\sigma$ is the reduction rate below. It is undefined on a wafer with $e_{\sig
 R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b)} \right|} \hspace{19em} (E2)
 ```
 
-The improvement scenario is below; when $e_{\sigma,i}^{(b)} \ne 0$ it equals Eq. (E2).
+The sign of the standard deviation RPE does not change ([E.1](#e1-notation-and-assumptions)), so solving Eq. (E2) for $e_{\sigma,i}^{(p)}$ gives the equation below. The improvement scenario uses it on wafers with $e_{\sigma,i}^{(b)} = 0$ as well.
 
 <a id="eq-e3"></a>
 
@@ -1070,20 +1070,20 @@ Reducing the standard deviation RPE further therefore does not always reduce the
 
 <img src="nu-prediction-model-improvement_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig E1">
 
-Fig E1. Numerical illustration of the Baseline and Proposed models on a simulated test dataset
+Fig E1. Numerical illustration of the Baseline Model and the Proposed Model on a simulated test dataset
 
-- The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from $NU_{i,\mathrm{true}} \sim U[2, 4]$ % (seed 1).
-- The Baseline model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. $X_i \sim$ distribution means that each wafer draws its own value from the same distribution.
+- The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from the uniform distribution from 2 % to 4 % (seed 1).
+- The Baseline Model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. $X_i \sim$ distribution means that each wafer draws its own value from the same distribution.
 - The normal distributions are assumptions for illustration, with no measured basis.
-- The Proposed model's RPEs follow Eqs. (E1) and (E3), so Fig E1 and Fig E2 are numerical results of the assumed improvement scenario, not a validation of an actual model.
+- The Proposed Model's RPEs follow Eqs. (E1) and (E3), so Fig E1 and Fig E2 are numerical results of the assumed improvement scenario, not a validation of an actual model.
 
 Plotting $D^{(p)}$ over $R_\sigma$ for the wafers of Fig E1 gives Fig E2 below.
 
 <img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig E2">
 
-Fig E2. $q$ quantile of the NU APEs of the Proposed model over the reduction rate $R_\sigma$
+Fig E2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
-- The dashed line is $D^{(b)}$, and the arrow head touches the Proposed minimum at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (E14).
+- The dashed line is $D^{(b)}$, and the arrow head touches the minimum of the Proposed Model at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (E14).
 - $R_{\sigma,q}^{\ast}$ may change with $q$. The $k_i$ differ by wafer, so when $q$ changes, the wafer that sets $Q_q$ changes.
 - The values of Fig E1 and Fig E2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
 - The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
@@ -1099,13 +1099,13 @@ The averages of the mean thickness $\mu_i$ and the thickness standard deviation 
 <a id="eq-f1"></a>
 
 ```math
-\bar{\mu} = \frac{1}{M} \sum_{i=1}^{M} \mu_i \hspace{19em} (F1)
+\bar{\mu} := \frac{1}{M} \sum_{i=1}^{M} \mu_i \hspace{19em} (F1)
 ```
 
 <a id="eq-f2"></a>
 
 ```math
-\bar{\sigma} = \frac{1}{M} \sum_{i=1}^{M} \sigma_i \hspace{19em} (F2)
+\bar{\sigma} := \frac{1}{M} \sum_{i=1}^{M} \sigma_i \hspace{19em} (F2)
 ```
 
 > **Definition: Representative NU**<br>
@@ -1123,10 +1123,10 @@ The arithmetic mean of the wafer NU values $NU_i = \sigma_i / \mu_i$ is below.
 <a id="eq-f4"></a>
 
 ```math
-NU_{\mathrm{avg}} = \frac{1}{M} \sum_{i=1}^{M} \frac{\sigma_i}{\mu_i} \hspace{19em} (F4)
+NU_{\mathrm{avg}} := \frac{1}{M} \sum_{i=1}^{M} \frac{\sigma_i}{\mu_i} \hspace{19em} (F4)
 ```
 
-Substituting $\sigma_i = \mu_i\, NU_i$ into Eq. (F3) shows that the representative NU is the NU average weighted by mean thickness, so $NU_{\mathrm{rep}}$ is read as a thickness-weighted mean NU.
+Substituting $\sigma_i = \mu_i\, NU_i$ into Eq. (F3) shows that the representative NU is the NU average weighted by mean thickness.
 
 <a id="eq-f5"></a>
 
@@ -1137,7 +1137,7 @@ NU_{\mathrm{rep}} = \sum_{i=1}^{M} w_i\, NU_i \hspace{19em} (F5)
 <a id="eq-f6"></a>
 
 ```math
-w_i = \frac{\mu_i}{\sum_{k=1}^{M} \mu_k} \hspace{19em} (F6)
+w_i := \frac{\mu_i}{\sum_{k=1}^{M} \mu_k} \hspace{19em} (F6)
 ```
 
 With the covariance defined with denominator $M$, Eqs. (F4) and (F5) give the following.
@@ -1157,16 +1157,16 @@ Applying the same equations to the Baseline Model and the Proposed Model gives t
 <a id="eq-f8"></a>
 
 ```math
-NU_{\mathrm{rep,pred}}^{(m)} = \frac{\overline{\hat{\sigma}}^{(m)}}{\overline{\hat{\mu}}^{(m)}} \hspace{19em} (F8)
+NU_{\mathrm{rep,pred}}^{(m)} := \frac{\overline{\hat{\sigma}}^{(m)}}{\overline{\hat{\mu}}^{(m)}} \hspace{19em} (F8)
 ```
 
 <a id="eq-f9"></a>
 
 ```math
-E_{\mathrm{NU,rep}}^{(m)} = \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{rep,true}} \right| \hspace{19em} (F9)
+E_{\mathrm{NU,rep}}^{(m)} := \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{rep,true}} \right| \hspace{19em} (F9)
 ```
 
-- The representative NU writes the NU prediction error with only two values, the mean of the wafer mean thicknesses and the mean of the wafer standard deviations.
+- $E_{\mathrm{NU,rep}}^{(m)}$ needs no wafer-level NU; it uses the mean of the wafer mean thicknesses and the mean of the wafer standard deviations.
 - It compares after summing, so it is a different metric from $D^{(m)}$ of Eq. (13) ([5.1](#51-comparison)).
 
 ## Appendix G. Theoretical Limitations
@@ -1179,17 +1179,17 @@ Table G1. Theoretical limitations of the improvement factor decomposition
 
 | No. | Limitation | Mathematical content |
 | :-: | :-- | :-- |
-| 1 | Path dependence | $`I_\mu = D_{00} - D_{10}`$ is one path of a sequential decomposition and generally differs from $`D_{01} - D_{11}`$ of the other path. The two are equal only when $`Q_q \circ F`$ is additively separable in its two arguments. |
+| 1 | Path dependence | $`I_\mu = D_{00} - D_{10}`$ is one path of a sequential decomposition and generally differs from $`D_{01} - D_{11}`$ of the other path. Their difference is $`I_{\mathrm{interaction}}`$, so they are equal only when the interaction effect is 0. |
 | 2 | Non-identifiability of the interaction | $`I_{\mathrm{interaction}}`$ is defined as a residual, so Eq. (21) is an identity by definition and cannot be falsified. The rule that splits the interaction between the two factors (half each for Shapley) is a choice of axioms and is not unique. |
-| 3 | Non-additivity of $`F`$ | $`F_i(a, c) = NU_{i,\mathrm{true}} \lvert c - a \rvert / (1 + a)`$ is not additively separable in $`a`$ and $`c`$ because of the absolute value, and $`a`$ also appears in the denominator. So the interaction is not 0 even at the wafer level. |
-| 4 | Non-smoothness | $`F_i`$ is not differentiable at $`c = a`$, and on a wafer where the sign flips, improving one factor can increase the error. So $`I_\mu \lt 0`$ or $`I_\sigma \lt 0`$ is possible (Case 10 of [Section 7](#7-worked-example)). |
-| 5 | Nonlinearity of $`Q_q`$ | A quantile is not additive over sums: $`Q_q(X + Y) \ne Q_q(X) + Q_q(Y)`$. The wafer that sets the order statistic changes with the case, so a wafer-level decomposition does not carry over to the representative value. |
-| 6 | Discontinuous sensitivity of $`Q_q`$ | Where the ranks change, $`D_{uv}`$ is not differentiable in its inputs, so $`I_\mu`$ and $`I_\sigma`$ can jump with a small change of the errors. |
+| 3 | Non-additivity of $`F`$ | $`F_i(a, c) = NU_{i,\mathrm{true}} \lvert c - a \rvert / (1 + a)`$ is not additively separable in $`a`$ and $`c`$ because of the absolute value, and $`a`$ also appears in the denominator. So the interaction can be nonzero even at the wafer level. |
+| 4 | Non-smoothness | $`F_i`$ is not differentiable at $`c = a`$, and on a wafer where improving one factor enlarges $`\lvert c - a \rvert`$, the error can increase (Case 10 of wafer 1 in [Section 7](#7-worked-example)). So $`I_\mu \lt 0`$ or $`I_\sigma \lt 0`$ is possible. |
+| 5 | Nonlinearity of $`Q_q`$ | A quantile is not additive over sums, so $`Q_q(X + Y)`$ and $`Q_q(X) + Q_q(Y)`$ generally differ. The wafer that sets the order statistic can change with the case, so a wafer-level decomposition does not carry over to the representative value. |
+| 6 | Discontinuous sensitivity of $`Q_q`$ | Where the ranks change, $`D_{uv}`$ is continuous but not differentiable in the errors, so the rate at which $`I_\mu`$ and $`I_\sigma`$ change with the errors can change abruptly there. |
 | 7 | Domain of the counterfactual cases | $`(e_{\mu,i}^{(p)}, e_{\sigma,i}^{(b)})`$ of Case 10 and 01 is not a point that any model actually produced. If the two RPEs are correlated, the point can lie outside the feasible set. |
-| 8 | Dependence on the parametrization | Parametrizing the same predictions differently, as relative errors $`(e_\mu, e_\sigma)`$, absolute errors $`(\hat{\mu} - \mu, \hat{\sigma} - \sigma)`$ or log ratios $`(\ln \hat{\mu}/\mu, \ln \hat{\sigma}/\sigma)`$, can change $`I_\mu`$ and $`I_\sigma`$. There is no theoretical basis for choosing the relative errors. |
+| 8 | Dependence on the choice of factors | $`I_\mu`$ and $`I_\sigma`$ come from choosing the mean thickness and the standard deviation as the two factors. Choosing another pair that determines NU, such as the standard deviation and NU, changes the counterfactual cases and so the effects. With the same two factors, writing the errors as RPEs, as differences $`(\hat{\mu} - \mu, \hat{\sigma} - \sigma)`$ or as log ratios $`(\ln (\hat{\mu} / \mu), \ln (\hat{\sigma} / \sigma))`$ does not change the two effects. |
 | 9 | Two-factor projection | NU is a function of $`\sigma`$ and $`\mu`$ only, so the information of the spatial profile is reduced to the single value $`\sigma`$. Different profile errors with the same $`\sigma`$ are not distinguished. |
 
-- With log ratios, $`\ln (NU_{i,\mathrm{pred}} / NU_{i,\mathrm{true}}) = \ln (1 + e_{\sigma,i}) - \ln (1 + e_{\mu,i})`$ is additively separable, so the interaction of items 1–3 vanishes before the absolute value is taken.
+- Defining the NU prediction error as the log ratio makes it additively separable, $`\ln (NU_{i,\mathrm{pred}} / NU_{i,\mathrm{true}}) = \ln (1 + e_{\sigma,i}) - \ln (1 + e_{\mu,i})`$, so the wafer-level value has no interaction before the absolute value is taken.
 
 ### G.2 Sensitivity
 
