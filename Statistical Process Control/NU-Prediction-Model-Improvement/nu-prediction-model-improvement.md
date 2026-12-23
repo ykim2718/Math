@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 72 | Created: 2026-12-19 | Updated: 2026-12-23 07:12 UTC<br>
-1183 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 73 | Created: 2026-12-19 | Updated: 2026-12-23 07:13 UTC<br>
+1218 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -28,6 +28,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Sensitivity](#b3-sensitivity)
     - [B.4 Error Bound](#b4-error-bound)
+    - [B.5 Upper Bound on the Change](#b5-upper-bound-on-the-change)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Model Improvement Optimization](#appendix-d-model-improvement-optimization)
     - [D.1 Objective Function](#d1-objective-function)
@@ -505,7 +506,7 @@ Subtracting $D^{(b)}$ from both sides of the target condition $D^{(p)} \le T$ an
 D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
 ```
 
-For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$. Putting this into Eq. (30), solving for $T$ and substituting $T$ into Eq. (33) writes the upper bound on $\Delta D$ with the variance bound $U_{\sigma^2}$.
+For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$. Putting this into Eq. (30), solving for $T$ and substituting $T$ into Eq. (33) writes the upper bound on $\Delta D$ with the variance bound $U_{\sigma^2}$ ([Appendix B.5](#b5-upper-bound-on-the-change)).
 
 <a id="eq-34"></a>
 
@@ -756,6 +757,40 @@ Setting the right-hand side of Eq. (29) equal to $T$ and solving for $U_\sigma$ 
 
 - Eq. (B9): The left end is $(1 - U_\sigma)^2 - 1$ and the right end is $(1 + U_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 U_\sigma - U_\sigma^2$, which is $`U_{\sigma^2}`$ in Eq. (32).
 - Both ends of Eq. (B9) are functions of $U_\sigma$, not of the standard deviation $\sigma_i$. Because $U_\sigma$ bounds the size of the standard deviation RPE on every wafer, fixing it gives every wafer the same two ends, whatever its $\sigma_i$. For $U_\sigma = 0.5$ the ends are $-0.75$ and $1.25$.
+
+### B.5 Upper Bound on the Change
+
+Writing $T$ in Eq. (33) with $U_\mu$ and $`U_{\sigma^2}`$ gives Eq. (34). Let the Proposed Model keep $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ on every wafer, with $0 \le U_\mu \lt 1$ and $0 \le U_\sigma \le 1$.
+
+<a id="eq-b10"></a>
+
+```math
+1 - U_{\sigma^2} = \left( 1 - U_\sigma \right)^2 \quad \Rightarrow \quad U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}} \hspace{19em} (B10)
+```
+
+- Eq. (B10): Both sides of Eq. (32) are subtracted from 1, and then the square root is taken. Because $U_\sigma \le 1$, $1 - U_\sigma \ge 0$.
+
+<a id="eq-b11"></a>
+
+```math
+-U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B11)
+```
+
+- Eq. (B11): Eq. (31) is solved as $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$, and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ is put in. The equality on the left is Eq. (B10), and the inequality on the right comes from $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$. Keeping the variance RPE within $`U_{\sigma^2}`$ therefore also keeps the standard deviation RPE within $U_\sigma$, so Eq. (29) applies.
+
+<a id="eq-b12"></a>
+
+```math
+T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
+```
+
+- Eq. (B12): Eq. (30) is solved for $T$, and Eq. (B10) is put in. This $T$ equals the right-hand side of Eq. (29), so $D^{(p)} \le T$.
+
+If $D^{(p)} \le T$, Eq. (33) gives $\Delta D \le T - D^{(b)}$. Putting in Eq. (B12) yields Eq. (34).
+
+```math
+\Delta D \le T - D^{(b)} = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)
+```
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
