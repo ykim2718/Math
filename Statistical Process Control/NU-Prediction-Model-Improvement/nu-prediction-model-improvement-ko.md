@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 180 | Created: 2026-12-17 | Updated: 2026-12-23 07:50 UTC<br>
+Version 181 | Created: 2026-12-17 | Updated: 2026-12-23 07:53 UTC<br>
 총 1207 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -711,7 +711,7 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 ### B.4 Error Bound
 
-식 (29) 는 $D^{(m)}$ 의 상한인 식 (30) 을 먼저 구하고, 그 상한을 식 (34) 의 $T$ 로 써서 얻는다.
+식 (29) 는 $D^{(m)}$ 의 상한인 식 (B9) 를 먼저 구하고, 그 상한을 식 (34) 의 $T$ 로 써서 얻는다.
 
 $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
 
@@ -763,7 +763,7 @@ Proposed Model 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu
 -U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B11)
 ```
 
-- 식 (B11): 식 (32) 를 $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$ 로 풀고 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 넣었다. 왼쪽 등호는 식 (B10) 이고, 오른쪽 부등호는 $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$ 에서 나온다. 따라서 분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $U_\sigma$ 도 지켜져, 식 (30) 을 쓸 수 있다.
+- 식 (B11): 식 (32) 를 $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$ 로 풀고 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 넣었다. 왼쪽 등호는 식 (B10) 이고, 오른쪽 부등호는 $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$ 에서 나온다. 따라서 분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $U_\sigma$ 도 지켜져, 식 (B9) 를 쓸 수 있다.
 
 <a id="eq-b12"></a>
 
@@ -771,7 +771,7 @@ Proposed Model 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu
 T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
 ```
 
-- 식 (B12): 식 (31) 을 $T$ 에 대해 풀고 식 (B10) 을 넣었다. 이 $T$ 는 식 (30) 의 우변과 같으므로 $D^{(p)} \le T$ 이다.
+- 식 (B12): 식 (31) 을 $T$ 에 대해 풀고 식 (B10) 을 넣었다. 이 $T$ 는 식 (B9) 의 우변과 같으므로 $D^{(p)} \le T$ 이다.
 
 $D^{(p)} \le T$ 이면 식 (34) 로 $\Delta D \le T - D^{(b)}$ 이다. 여기에 식 (B12) 를 넣으면 아래 식 (B13) 이며, 이 식이 식 (29) 이다.
 
