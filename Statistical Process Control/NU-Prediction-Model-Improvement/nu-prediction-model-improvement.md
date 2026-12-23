@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 126 | Created: 2026-12-19 | Updated: 2026-12-23 19:40 UTC<br>
-1316 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
+Version 127 | Created: 2026-12-19 | Updated: 2026-12-23 22:09 UTC<br>
+1291 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -42,8 +42,6 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [E.4 Common Error Ratio](#e4-common-error-ratio)
     - [E.5 Wafer-Dependent Error Ratio](#e5-wafer-dependent-error-ratio)
     - [E.6 Numerical Check of the Guaranteed Minimum Improvement](#e6-numerical-check-of-the-guaranteed-minimum-improvement)
-- [Appendix F. Theoretical Limitations](#appendix-f-theoretical-limitations)
-    - [F.1 Improvement Factor Decomposition](#f1-improvement-factor-decomposition)
 
 ## 1. Purpose
 
@@ -403,7 +401,6 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 ```
 
 - The cancellation of Eq. (22) also occurs when both the mean thickness and the standard deviation are predicted wrongly, so a small $D^{(m)}$ does not mean that the two components are predicted accurately.
-- The theoretical limitations of the factor decomposition are in [Appendix F.1](#f1-improvement-factor-decomposition).
 
 ### 6.5 NU Upper Bound
 
@@ -1292,25 +1289,3 @@ Table E4. Gap between the upper bound on $\Delta D$ and actual $\Delta D$ by rep
 - **Maximum over wafers**: Eq. (B7) sets the RPEs of every wafer to $B_\mu$ and $B_\sigma$ and multiplies by $Q_q$ of the true NU. It is 68.35 % of the gap at $R_\sigma = 0$.
 - As $R_\sigma$ grows, $B_\sigma$ shrinks and so does the gap. Applying the inequalities in another order changes the value of each step but not their sum. Because of rounding, the three values can differ from the Gap in the last digit.
 - Table E3, Fig E3, Table E4 and the check on the 1000 datasets come from running [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) of E.5 with the same command.
-
-## Appendix F. Theoretical Limitations
-
-### F.1 Improvement Factor Decomposition
-
-The theoretical and mathematical limitations of the factor decomposition of [6.4](#64-improvement-factor-decomposition) are below.
-
-Table F1. Theoretical limitations of the improvement factor decomposition
-
-| No. | Limitation | Mathematical content |
-| :-: | :-- | :-- |
-| 1 | Path dependence | $`I_\mu = D_{00} - D_{10}`$ is one path of a sequential decomposition and generally differs from $`D_{01} - D_{11}`$ of the other path. Their difference is $`I_{\mathrm{interaction}}`$, so they are equal only when the interaction effect is 0. |
-| 2 | Causal non-identifiability of the interaction and non-uniqueness of its allocation | $`I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}`$, so the values of the four cases determine the interaction effect uniquely. It comes from virtual combinations, however, so the causal interaction of the two factors is not identified. The rule that allocates this effect to the two factors (half each for Shapley) is a choice of axioms and is not unique. |
-| 3 | Non-additivity of $`F`$ | $`F_i(a, c) = NU_{i,\mathrm{true}} \lvert c - a \rvert / (1 + a)`$ is not additively separable in $`a`$ and $`c`$ because of the absolute value, and $`a`$ also appears in the denominator. So the interaction can be nonzero even at the wafer level. |
-| 4 | Non-smoothness | $`F_i`$ is not differentiable at $`c = a`$, and on a wafer where improving one factor enlarges $`\lvert c - a \rvert`$, the error can increase (Case 10 of wafer 1 in [Section 7](#7-worked-example)). So $`I_\mu \lt 0`$ or $`I_\sigma \lt 0`$ is possible. |
-| 5 | Nonlinearity of $`Q_q`$ | A quantile is not additive over sums, so $`Q_q(X + Y)`$ and $`Q_q(X) + Q_q(Y)`$ generally differ. The wafer that sets the order statistic can change with the case, so a wafer-level decomposition does not carry over to the representative value. |
-| 6 | Discontinuous sensitivity of $`Q_q`$ | Where the ranks change, $`D_{uv}`$ is continuous in the errors but may not be differentiable. At a point where it is not, the rate at which $`I_\mu`$ and $`I_\sigma`$ change with the errors can change abruptly. |
-| 7 | Domain of the counterfactual cases | $`(e_{\mu,i}^{(p)}, e_{\sigma,i}^{(b)})`$ of Case 10 and 01 is not a point that any model actually produced. If the two RPEs are correlated, the point can lie outside the feasible set. |
-| 8 | Dependence on the choice of factors | $`I_\mu`$ and $`I_\sigma`$ come from choosing the mean thickness and the standard deviation as the two factors. Choosing another pair that determines NU, such as the standard deviation and NU, changes the counterfactual cases and so the effects. With the same two factors, writing the errors as RPEs, as differences $`(\hat{\mu} - \mu, \hat{\sigma} - \sigma)`$ or as log ratios $`(\ln (\hat{\mu} / \mu), \ln (\hat{\sigma} / \sigma))`$ does not change the two effects. Log ratios apply only when $`\hat{\sigma}_i \gt 0`$. |
-| 9 | Two-factor projection | NU is a function of $`\sigma`$ and $`\mu`$ only, so the information of the spatial profile is reduced to the single value $`\sigma`$. Different profile errors with the same $`\sigma`$ are not distinguished. |
-
-- When $`\hat{\sigma}_i \gt 0`$, defining the NU prediction error as the log ratio makes it additively separable, $`\ln (NU_{i,\mathrm{pred}} / NU_{i,\mathrm{true}}) = \ln (1 + e_{\sigma,i}) - \ln (1 + e_{\mu,i})`$, so the wafer-level value has no interaction before the absolute value is taken.
