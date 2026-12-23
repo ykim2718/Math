@@ -10,23 +10,27 @@ of numpy ('linear', Hyndman-Fan type 7).
 
 Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
-    Table 5   relative prediction errors (RPE) e_mu, e_sigma of both models
-    Table 14  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
+    Table 5   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
+    Table 7   NU Improvement Bound (Eq. (29) of [1]) by U_(sigma^2) and U_mu, and the U_(sigma^2) at which it is 0
+    Table 8   sigma RPE bound U_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
+    Table 9   variance RPE bounds U_(sigma^2) and equivalent ranges for U_mu = 0, for the targets T and for the T
+              solved backward from a given U_sigma
+    Table 10  conditions of the bound checked on the Proposed
+    Table 11  gap between the bound and the actual Delta D by replacement step, Eqs. (B6), (B7), (B9), (B10) of [1]
+    Table 12  wafers with the largest abs(e_sigma^2) of the Proposed
+    Table 16  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
               and R split into the sigma and mu contributions (%p) of Eq. (C6) of [1]
-    Table 15  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
-    Table 22  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 10.1)
-    Table 23  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
-    Table 16  sigma RPE bound U_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
-    Table 17  variance RPE bounds U_(sigma^2) and equivalent ranges for U_mu = 0
-              of Eq. (T3), for the targets T and for the T solved backward from a given U_sigma, and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= U_sigma
-    Table 18  upper bound on Delta D by U_(sigma^2) and U_mu, Eq. (29) of [1], the U_(sigma^2) at which it is 0,
-              and the largest RPEs of the Proposed
+    Table 17  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
+    Table 21  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 9.1)
+    Table 22  conditions and bound of the Proposed before and after the recalibration (section 9.2)
+    Table D1  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
 
 Changelog:
+    0.11.0  Tables 10, 11, 12 and 22: conditions, gap and wafers of the NU Improvement Bound
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.10.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.11.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -35,8 +39,8 @@ import sys
 
 import numpy as np
 
-__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'self_referenced_curve', 'error_bound', 'target_from_bound',
-           'change_bound', 'break_even_variance', 'report']
+__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'error_bound', 'target_from_bound',
+           'change_bound', 'break_even_variance', 'bound_check', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
@@ -45,8 +49,9 @@ QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
 U_MU_STEPS: tuple = (0.0, 0.01, 0.02, 0.03)
 TARGETS: tuple = (1.5, 1.0, 0.5, 0.3)   # NU target T (%p)
-U_SIGMA_GIVEN: tuple = (0.50, 0.30)   # U_sigma from which T is solved backward (Table 17)
-U_VARIANCE_STEPS: tuple = (0.2, 0.4, 0.6, 0.8, 0.9, 1.0)   # variance RPE bound U_(sigma^2) (Table 18)
+U_SIGMA_GIVEN: tuple = (0.50, 0.30)   # U_sigma from which T is solved backward (Table 9)
+TOP_WAFERS: int = 6   # rows of Table 12
+U_VARIANCE_STEPS: tuple = (0.2, 0.4, 0.6, 0.8, 0.9, 1.0)   # variance RPE bound U_(sigma^2) (Table 7)
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
@@ -58,7 +63,8 @@ def load_dataset(path: pathlib.Path = None) -> dict:
     y = np.array([[float(row[f'p{k}']) for k in range(1, SITES + 1)] for row in rows])
     p = np.array([[float(row[f'pred_p{k}']) for k in range(1, SITES + 1)] for row in rows])
     mu, sigma = y.mean(axis=1), y.std(axis=1, ddof=1)
-    return {'t': (mu, sigma),
+    return {'wafer': [row['entity_key'] for row in rows],
+            't': (mu, sigma),
             'b': (np.full_like(mu, BASELINE_MU), np.full_like(mu, BASELINE_SIGMA)),
             'p': (p.mean(axis=1), p.std(axis=1, ddof=1)),
             'nu': 100.0 * sigma / mu}
@@ -87,7 +93,7 @@ def shapley_against_truth(data: dict = None, m: str = None, q=None) -> dict:
 
 
 def loocv_recalibration(data: dict = None) -> tuple:
-    """Return the LOOCV recalibrated sigma~ of the Proposed and the ranges of a and b (section 10.1)."""
+    """Return the LOOCV recalibrated sigma~ of the Proposed and the ranges of a and b (section 9.1)."""
     sigma_true, sigma_hat = data['t'][1], data['p'][1]
     recalibrated, coefficients = np.empty_like(sigma_hat), []
     for i in range(sigma_hat.size):
@@ -100,7 +106,7 @@ def loocv_recalibration(data: dict = None) -> tuple:
 
 
 def linearity_check(data: dict = None) -> dict:
-    """Return the checks of E[sigma | sigma^] = a + b sigma^ used by the linear recalibration (section 10.1)."""
+    """Return the checks of E[sigma | sigma^] = a + b sigma^ used by the linear recalibration (section 9.1)."""
     sigma_true, sigma_hat = data['t'][1], data['p'][1]
     b, a = np.polyfit(sigma_hat, sigma_true, 1)
     residual = sigma_true - (a + b * sigma_hat)
@@ -151,6 +157,35 @@ def break_even_variance(nu: np.ndarray = None, q: float = None, u_mu: float = No
     return bound['u_variance']
 
 
+def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) -> dict:
+    """Return the conditions, bounds and gap steps of the NU Improvement Bound for the Proposed; sigma overrides sigma^p.
+
+    U_mu, U_sigma and U_(sigma^2) are the largest abs(e_mu), abs(e_sigma) and abs(e_sigma^2) of the wafers.
+    bound_29 is None when U_(sigma^2) > 1, where Eq. (29) of [1] cannot be used; bound_30 uses U_sigma in Eqs. (30), (34).
+    """
+    if data is None or q is None:
+        raise ValueError('data and q are both required.')
+    nu, sigma_p = data['nu'], data['p'][1] if sigma is None else sigma
+    e_mu, e_sigma = data['p'][0] / data['t'][0] - 1.0, sigma_p / data['t'][1] - 1.0
+    e_variance = (1.0 + e_sigma) ** 2 - 1.0
+    u_mu, u_sigma, u_variance = (float(np.abs(e).max()) for e in (e_mu, e_sigma, e_variance))
+    if u_mu >= 1:
+        raise ValueError(f"Eqs. (29) and (30) need U_mu < 1: {u_mu=}")
+    d_b, d_p = representative_error(data, 'b', 'b', q), representative_error(data, 'p', 'p', q, sigma=sigma_p)
+    size = nu * (np.abs(e_sigma) + np.abs(e_mu))
+    steps = [d_p, summarize(size / (1.0 + e_mu), q), summarize(size / (1.0 - u_mu), q),
+             target_from_bound(nu=nu, q=q, u_sigma=u_sigma, u_mu=u_mu)]
+    bound_29 = change_bound(nu=nu, q=q, u_variance=u_variance, u_mu=u_mu, d_baseline=d_b) if u_variance <= 1 else None
+    if bound_29 is not None:
+        steps.append(bound_29 + d_b)
+    if np.any(np.diff(steps) < -1e-12):
+        raise ArithmeticError(f"a replacement step decreases the value: {steps=}")
+    return {'e_mu': e_mu, 'e_sigma': e_sigma, 'e_variance': e_variance, 'u_mu': u_mu, 'u_sigma': u_sigma,
+            'u_variance': u_variance, 'above': int(np.sum(np.abs(e_variance) > 1)), 'd_p': d_p, 'delta': d_p - d_b,
+            'bound_29': bound_29, 'bound_30': steps[3] - d_b, 'parts': np.diff(steps), 'gap': steps[-1] - steps[0],
+            'break_even': break_even_variance(nu=nu, q=q, u_mu=u_mu, d_baseline=d_b)}
+
+
 def bootstrap_rate(data: dict = None, q=None, resamples: int = 10000, seed: int = 20261220) -> tuple:
     """Return the 2.5 and 97.5 percentiles of R from a paired bootstrap that resamples wafers with replacement."""
     errors = {m: np.abs(100.0 * data[m][1] / data[m][0] - data['nu']) for m in 'bp'}
@@ -187,16 +222,20 @@ def report(data: dict = None) -> str:
     lines.append(f"| abs(e_mu) P95 | {np.percentile(abs(e['b'][0]), 95):.2f} | {np.percentile(abs(e['p'][0]), 95):.2f} |")
     lines.append(f"| e_sigma mean / sd | {e['b'][1].mean():+.2f} / {e['b'][1].std(ddof=0):.2f} | "
                  f"{e['p'][1].mean():+.2f} / {e['p'][1].std(ddof=0):.2f} |")
+    for name, k in (('e_mu', 0), ('e_sigma', 1)):
+        lines.append(f"| abs({name}) max | {abs(e['b'][k]).max():.2f} | {abs(e['p'][k]).max():.2f} |")
+    variance = {m: 100 * ((1 + e[m][1] / 100) ** 2 - 1) for m in 'bp'}
+    lines.append(f"| abs(e_sigma^2) max | {abs(variance['b']).max():.1f} | {abs(variance['p']).max():.1f} |")
     lines.append(f"| abs(e_sigma) mean | {abs(e['b'][1]).mean():.1f} | {abs(e['p'][1]).mean():.1f} |")
 
     recalibrated, a, b = loocv_recalibration(data)
     d_recal = {q: representative_error(data, 'p', 'p', q, sigma=recalibrated) for q in (0.95, 0.99)}
-    lines += ['', 'Table 22. LOOCV linear recalibration of sigma', '',
+    lines += ['', 'Table 21. LOOCV linear recalibration of sigma', '',
               f'a range {a.min():.2f}-{a.max():.2f}, b range {b.min():.3f}-{b.max():.3f}, '
               f'P95 D^(p) {d_recal[0.95]:.3f} %p, P99 D^(p) {d_recal[0.99]:.3f} %p']
 
     check = linearity_check(data)
-    lines += ['', 'Table 23. Linearity check of the recalibration', '',
+    lines += ['', 'Table D1. Linearity check of the recalibration', '',
               f"sigma^ range {check['range'][0]:.1f}-{check['range'][1]:.1f}",
               f"quadratic term t {check['t_quadratic']:.2f}, R^2 {check['r2_linear']:.3f} -> {check['r2_quadratic']:.3f}",
               f"LOOCV P95 / P99 D^(p): degree 1 {check['loocv'][1][0.95]:.3f} / {check['loocv'][1][0.99]:.3f}, "
@@ -204,7 +243,7 @@ def report(data: dict = None) -> str:
               'mean residual by sigma^ quartile: ' + ', '.join(f'{lo:.1f}-{hi:.1f}: {m:+.2f}' for lo, hi, m in check['bins']),
               f"corr(abs residual, sigma^) {check['corr_abs_residual']:.2f}"]
 
-    lines += ['', 'Table 14. Split of each model error and of R into sigma and mu contributions', '',
+    lines += ['', 'Table 16. Split of each model error and of R into sigma and mu contributions', '',
               '| q | D^(b) | phi_sigma^(b) | phi_mu^(b) | D^(p) | phi_sigma^(p) | phi_mu^(p) '
               '| sigma contribution | mu contribution | R |', '|---|---|---|---|---|---|---|---|---|---|']
     for q in SHAPLEY_QUANTILES:
@@ -218,15 +257,15 @@ def report(data: dict = None) -> str:
     q = 0.95
     cases = {'current': d_p[q], 'mu true': representative_error(data, 't', 'p', q),
              'sigma true': representative_error(data, 'p', 't', q), 'sigma recalibration (LOOCV)': d_recal[q]}
-    lines += ['', 'Table 15. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
+    lines += ['', 'Table 17. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
     nu = data['nu']
-    lines += ['', f'Table 16. U_sigma that guarantees P95 D <= T (Q95 NU {summarize(nu, q):.2f} %)', '',
+    lines += ['', f'Table 8. U_sigma that guarantees P95 D <= T (Q95 NU {summarize(nu, q):.2f} %)', '',
               '| T | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_STEPS) + ' |', '|---|' + '---|' * len(U_MU_STEPS)]
     for t in TARGETS:
         lines.append(f'| {t:.1f} | ' + ' | '.join(f"{100 * error_bound(nu, q, t, m)['u_sigma']:.1f} %" for m in U_MU_STEPS) + ' |')
-    lines += ['', 'Table 17. Variance RPE bounds for U_mu = 0', '',
+    lines += ['', 'Table 9. Variance RPE bounds for U_mu = 0', '',
               '| T | U_sigma | U_(sigma^2) | e_sigma^2 equivalent range |', '|---|---|---|---|']
     rows = [(t, f'{t:.1f}') for t in TARGETS]
     rows += [(t, f'{t:.2f}') for t in (target_from_bound(nu, q, u_sigma, 0.0) for u_sigma in U_SIGMA_GIVEN)]
@@ -234,7 +273,7 @@ def report(data: dict = None) -> str:
         e = error_bound(nu, q, t, 0.0)
         lines.append(f"| {text} | {100 * e['u_sigma']:.1f} % | {100 * e['u_variance']:.1f} % | "
                      f"{-100 * e['u_variance']:.1f} to +{100 * (2 * e['u_sigma'] + e['u_sigma'] ** 2):.1f} % |")
-    lines += ['', f'Table 18. Upper bound on P95 Delta D (%p), Eq. (29) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
+    lines += ['', f'Table 7. Upper bound on P95 Delta D (%p), Eq. (29) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
               '| U_(sigma^2) | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_STEPS) + ' |',
               '|---|' + '---|' * len(U_MU_STEPS)]
     for u in U_VARIANCE_STEPS:
@@ -242,14 +281,27 @@ def report(data: dict = None) -> str:
         lines.append(f'| {100 * u:.0f} % | ' + ' | '.join(f'{x:+.3f}' for x in bounds) + ' |')
     even = [break_even_variance(nu=nu, q=q, u_mu=m, d_baseline=d_b[q]) for m in U_MU_STEPS]
     lines.append('| U_(sigma^2) at bound 0 | ' + ' | '.join(f'{100 * x:.1f} %' for x in even) + ' |')
-    e_mu, e_sigma = (data['p'][k] / data['t'][k] - 1 for k in (0, 1))
-    e_variance = (1 + e_sigma) ** 2 - 1
-    u_mu, u_sigma = abs(e_mu).max(), abs(e_sigma).max()
-    from_sigma = target_from_bound(nu=nu, q=q, u_sigma=u_sigma, u_mu=u_mu) - d_b[q]
-    lines += ['', f'Proposed: max abs(e_mu) {100 * u_mu:.2f} %, max abs(e_sigma) {100 * u_sigma:.1f} %, '
-                  f'max abs(e_sigma^2) {100 * abs(e_variance).max():.1f} % '
-                  f'({(abs(e_variance) > 1).sum()} wafers above 100 %), '
-                  f'Delta D {d_p[q] - d_b[q]:+.3f} %p, bound from U_sigma by Eqs. (30) and (34) {from_sigma:+.3f} %p']
+    checks = {'Proposed': bound_check(data, q), 'recalibrated (LOOCV)': bound_check(data, q, sigma=recalibrated)}
+    lines += ['', 'Tables 10 and 22. Conditions of the NU Improvement Bound', '']
+    for name, c in checks.items():
+        bound = 'not usable' if c['bound_29'] is None else f"{c['bound_29']:+.3f} %p"
+        lines.append(f"{name}: U_mu {100 * c['u_mu']:.2f} %, max abs(e_sigma) {100 * c['u_sigma']:.1f} %, "
+                     f"max abs(e_sigma^2) {100 * c['u_variance']:.1f} % ({c['above']} wafers above 100 %), Eq. (29) {bound}, "
+                     f"Eqs. (30), (34) {c['bound_30']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
+                     f"break-even U_(sigma^2) {100 * c['break_even']:.1f} %")
+    lines += ['', 'Table 11. Gap by replacement step (%p): (B6), (B7), (B9), (B10)', '']
+    for name, c in checks.items():
+        lines.append(f"{name}: " + ', '.join(f'{x:.3f}' for x in c['parts']) + f", gap {c['gap']:.3f}")
+    lines += ['', 'Table 12. Wafers with the largest abs(e_sigma^2) of the Proposed', '',
+              '| wafer | e_sigma^2 | e_sigma | e_mu | NU | EPNU | e_sigma^2 recalibrated |', '|---|---|---|---|---|---|---|']
+    c, after = checks['Proposed'], checks['recalibrated (LOOCV)']
+    epnu = np.abs(100.0 * data['p'][1] / data['p'][0] - nu)
+    for i in np.argsort(-np.abs(c['e_variance']))[:TOP_WAFERS]:
+        lines.append(f"| {data['wafer'][i]} | {100 * c['e_variance'][i]:+.1f} % | {100 * c['e_sigma'][i]:+.1f} % | "
+                     f"{100 * c['e_mu'][i]:+.2f} % | {nu[i]:.2f} % | {epnu[i]:.3f} | {100 * after['e_variance'][i]:+.1f} % |")
+    top = np.argsort(-np.abs(after['e_variance']))[0]
+    lines.append(f"recalibrated maximum: {data['wafer'][top]} e_sigma^2 {100 * after['e_variance'][top]:+.1f} %, "
+                 f"e_sigma {100 * after['e_sigma'][top]:+.1f} %")
     return '\n'.join(lines)
 
 

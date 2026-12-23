@@ -3,13 +3,18 @@
 
 Figures:
     case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (13) of [1] (section 6.1)
+    case-study-bound-vs-u-variance.svg  NU Improvement Bound, Eq. (29) of [1], over U_(sigma^2) at the measured U_mu, with the
+                                 actual Delta D of the Proposed before and after the linear recalibration (section 7.3)
     case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
-                                 with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (section 6.4)
+                                 with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (Appendix C)
 
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
+
+Changelog:
+    0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.1.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.2.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -18,10 +23,10 @@ import sys
 import numpy as np
 from matplotlib import pyplot as plt
 
-from nu_case_study_analysis import load_dataset, representative_error
+from nu_case_study_analysis import bound_check, change_bound, load_dataset, loocv_recalibration, representative_error
 from within_wafer_improvement_figure import content_bbox
 
-__all__ = ['relative_errors', 'curve_over_r_sigma', 'draw_d_vs_q', 'draw_d_vs_r_sigma']
+__all__ = ['relative_errors', 'curve_over_r_sigma', 'draw_d_vs_q', 'draw_bound_vs_u_variance', 'draw_d_vs_r_sigma']
 
 FIGSIZE: tuple = (8.0, 5.0)
 FONT_SIZE: float = 12.0   # points
@@ -29,6 +34,7 @@ Q: float = 0.95
 Q_GRID: np.ndarray = np.linspace(0.0, 1.0, 201)
 R_GRID: np.ndarray = np.linspace(0.0, 1.0, 1001)
 BASELINE_COLOR, PROPOSED_COLOR, MEASURED_COLOR = 'gray', 'royalblue', 'darkorange'
+RECALIBRATED_COLOR: str = 'seagreen'
 
 
 def relative_errors(data: dict = None, m: str = None) -> tuple:
@@ -70,6 +76,35 @@ def draw_d_vs_q(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
     ax.legend(loc='upper left', fontsize=FONT_SIZE * 0.9)
     fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
     return save(fig, folder / 'case-study-d-vs-q.svg')
+
+
+def draw_bound_vs_u_variance(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
+    """Draw the NU Improvement Bound over U_(sigma^2) at the measured U_mu and the actual Delta D of the Proposed."""
+    before, after = bound_check(data, Q), bound_check(data, Q, sigma=loocv_recalibration(data)[0])
+    if after['bound_29'] is None or before['bound_29'] is not None:
+        raise ValueError('the figure assumes that only the recalibrated Proposed satisfies U_(sigma^2) <= 1.')
+    d_b, u_mu = representative_error(data, 'b', 'b', Q), before['u_mu']
+    u = np.linspace(0.0, 1.0, 501)
+    bound = [change_bound(nu=data['nu'], q=Q, u_variance=x, u_mu=u_mu, d_baseline=d_b) for x in u]
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    ax.axhline(0, color=BASELINE_COLOR, linestyle='--', linewidth=1.5)
+    ax.axvspan(100, 200, color=BASELINE_COLOR, alpha=0.15, linewidth=0)
+    ax.text(150, 1.0, 'Eq. (29) not usable\n$U_{\\sigma^2}$ > 100 %', ha='center', va='center', fontsize=FONT_SIZE * 0.9)
+    ax.plot(100 * u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"NU Improvement Bound, $U_\\mu$ = {100 * u_mu:.2f} %")
+    ax.plot(100 * before['break_even'], 0, 'o', color=PROPOSED_COLOR, markersize=8,
+            label=f"Bound = 0 at $U_{{\\sigma^2}}$ = {100 * before['break_even']:.1f} %")
+    ax.plot(100 * before['u_variance'], before['delta'], 's', color=MEASURED_COLOR, markersize=9,
+            label=f"Actual $\\Delta D$, Proposed ({before['delta']:+.3f} %p)")
+    ax.plot(100 * after['u_variance'], after['delta'], 'D', color=RECALIBRATED_COLOR, markersize=8,
+            label=f"Actual $\\Delta D$, recalibrated ({after['delta']:+.3f} %p)")
+    ax.set_xlim(0, 200)
+    ax.grid(alpha=0.3)
+    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.2f}", fontsize=FONT_SIZE)
+    ax.set_xlabel(r'Largest variance RPE $U_{\sigma^2}$ (%)')
+    ax.set_ylabel(r'$\Delta D$ (%p)')
+    ax.legend(loc='lower right', fontsize=FONT_SIZE * 0.8)
+    fig.subplots_adjust(left=0.11, right=0.96, bottom=0.13, top=0.92)
+    return save(fig, folder / 'case-study-bound-vs-u-variance.svg')
 
 
 def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
@@ -118,6 +153,7 @@ if __name__ == '__main__':
     plt.rcParams.update({'font.size': FONT_SIZE, 'svg.hashsalt': 'nu-case-study'})
     arguments.output_folder.mkdir(parents=True, exist_ok=True)
     dataset = load_dataset(arguments.data)
-    for saved in (draw_d_vs_q(dataset, arguments.output_folder), draw_d_vs_r_sigma(dataset, arguments.output_folder)):
+    for saved in (draw_d_vs_q(dataset, arguments.output_folder), draw_bound_vs_u_variance(dataset, arguments.output_folder),
+                  draw_d_vs_r_sigma(dataset, arguments.output_folder)):
         print(f"saved {saved}")
     sys.exit(0)
