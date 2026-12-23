@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 89 | Created: 2026-12-19 | Updated: 2026-12-23 08:06 UTC<br>
+Version 90 | Created: 2026-12-19 | Updated: 2026-12-23 08:10 UTC<br>
 총 532 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -11,8 +11,8 @@ Version 89 | Created: 2026-12-19 | Updated: 2026-12-23 08:06 UTC<br>
     - [6.1 $D^{(m)}$ vs $q$ (%p)](#61-dm-vs-q-p)
     - [6.2 RPE of $\mu$ and $\sigma$ (%)](#62-rpe-of-mu-and-sigma-)
     - [6.3 P90 / P95 Stdev and Variance Improvement Rates](#63-p90--p95-stdev-and-variance-improvement-rates)
-    - [6.4 Fig D2 \[1\] (P95, Measured Baseline Errors with Eq. (D1) and (D3))](#64-fig-d2-1-p95-measured-baseline-errors-with-eq-d1-and-d3)
-    - [6.5 Impact When the Proportional Assumption of Eq. (D3) Fails](#65-impact-when-the-proportional-assumption-of-eq-d3-fails)
+    - [6.4 Fig E2 \[1\] (P95, Measured Baseline Errors with Eq. (E1) and (E3))](#64-fig-e2-1-p95-measured-baseline-errors-with-eq-e1-and-e3)
+    - [6.5 Impact When the Proportional Assumption of Eq. (E3) Fails](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)
 - [7. Causes of the Small Tail Improvement](#7-causes-of-the-small-tail-improvement)
     - [7.1 Summary](#71-summary)
     - [7.2 Evidence of $\sigma$ Over-Prediction, Bias and Over-Dispersion](#72-evidence-of-sigma-over-prediction-bias-and-over-dispersion)
@@ -56,7 +56,7 @@ Version 89 | Created: 2026-12-19 | Updated: 2026-12-23 08:06 UTC<br>
 3. $q$ 를 0.01 간격으로 본 0.01–1.00 중 0.01–0.04 를 제외한 모든 $q$ 에서 Proposed 의 $D^{(p)}$ 가 Baseline 의 $D^{(b)}$ 보다 낮다 ([6.1](#61-dm-vs-q-p), [Fig 1](#fig-1)).
     - P95: 2.948 → 1.754 %p ($R$ 40.5 %, paired bootstrap 95 % CI −0.7 – 74.2 %), P90: 2.582 → 1.066 %p (58.7 %, CI 19.7 – 75.9 %) 이며, P95 와 P99 의 CI 는 0 을 포함한다 ([6.1](#61-dm-vs-q-p)).
     - 각 모델의 대표 NU APE 를 참값 기준 Shapley 분해로 나누면 $R$ 의 대부분이 $\sigma$ 기여이다 (P95: $R$ 40.5 % = $\sigma$ 38.0 %p + $\mu$ 2.4 %p, 평균: 53.7 % = 51.3 %p + 2.5 %p) ([꼭지 8](#8-effect-of-sigma-improvement-on-r), [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6)).
-    - 식 [(D3)](nu-prediction-model-improvement-ko.md#eq-d3) [[1](#ref-1)] 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않으며 ($`e_\sigma`$ 상관 −0.38), Fig D2 의 등가 $`R_\sigma`$ (40.0 %) 는 실측 $\sigma$ 개선율 (P95 25.4 %) 과 다르다 ([6.4](#64-fig-d2-1-p95-measured-baseline-errors-with-eq-d1-and-d3), [6.5](#65-impact-when-the-proportional-assumption-of-eq-d3-fails)).
+    - 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1](#ref-1)] 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않으며 ($`e_\sigma`$ 상관 −0.38), Fig E2 의 등가 $`R_\sigma`$ (40.0 %) 는 실측 $\sigma$ 개선율 (P95 25.4 %) 과 다르다 ([6.4](#64-fig-e2-1-p95-measured-baseline-errors-with-eq-e1-and-e3), [6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)).
 4. 이 데이터의 실측 NU 의 P95 (4.36 %) 를 [[1](#ref-1)] 식 (31) 에 넣으면, P95 NU APE 목표 $T$ = 1.0 %p 와 $\mu$ RPE 상한 1 % 에서 모든 웨이퍼의 $\sigma$ RPE 상한은 21.7 % 이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (31)](nu-prediction-model-improvement-ko.md#eq-31)).
     - $\mu$ RPE 상한 1 % 에서 P95 $\Delta D$ 의 상한은 분산 RPE 상한 80 % 이면 −0.469 %p, 90 % 이면 +0.108 %p 이고, 88.4 % 에서 0 이 된다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (29)](nu-prediction-model-improvement-ko.md#eq-29)).
     - 이 데이터의 Proposed 는 분산 RPE 크기의 최대값이 189.7 % 로 100 % 를 넘어 식 (29) 를 쓸 수 없다. 실측 $\Delta D$ 는 −1.193 %p 로 개선이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data)).
@@ -91,8 +91,8 @@ Table 1. Symbols
 | $`U_{\sigma^2}`$ | 모든 웨이퍼에서 두께 분산 RPE 크기의 상한, $`0 \le U_{\sigma^2} \le 1`$ | - |
 | $`D_\mu^{(m)}`$, $`D_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU APE, $`D_\mu^{(m)} \ge 0`$, $`D_\sigma^{(m)} \ge 0`$ | %p |
 | $`\phi_\mu^{(m)}`$, $`\phi_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C3)](nu-prediction-model-improvement-ko.md#eq-c3), [(C4)](nu-prediction-model-improvement-ko.md#eq-c4) 의 모델 $m$ 의 $D^{(m)}$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
-| $`R_\sigma`$ | [[1](#ref-1)] 식 [(D2)](nu-prediction-model-improvement-ko.md#eq-d2) 의 표준편차 RPE 감소율, $`0 \le R_\sigma \le 100`$ % | % |
-| $`R^{\ast}_\sigma`$ | [[1](#ref-1)] 식 [(D11)](nu-prediction-model-improvement-ko.md#eq-d11) 의 $D^{(p)}$ 최소화 $`R_\sigma`$, $`0 \le R^{\ast}_\sigma \le 100`$ % | % |
+| $`R_\sigma`$ | [[1](#ref-1)] 식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2) 의 표준편차 RPE 감소율, $`0 \le R_\sigma \le 100`$ % | % |
+| $`R^{\ast}_\sigma`$ | [[1](#ref-1)] 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $D^{(p)}$ 최소화 $`R_\sigma`$, $`0 \le R^{\ast}_\sigma \le 100`$ % | % |
 | $`\beta_0`$, $`\beta_1`$, $\varepsilon$ | $`e^{(p)}_\sigma`$ 를 $`e^{(b)}_\sigma`$ 로 회귀한 절편, 기울기, 잔차 | - |
 | $a$, $b$ | $\sigma$ 선형 재보정의 절편, 기울기 | 두께, - |
 | $`\tilde\sigma_i`$, $`\widetilde{NU}_i`$ | 재보정한 예측 두께 표준편차, 예측 NU | 두께, % |
@@ -190,15 +190,15 @@ Table 6. P90 and P95 improvement rates of stdev and variance errors
 </tbody>
 </table>
 
-### 6.4 Fig D2 [[1](#ref-1)] (P95, Measured Baseline Errors with Eq. [(D1)](nu-prediction-model-improvement-ko.md#eq-d1) and [(D3)](nu-prediction-model-improvement-ko.md#eq-d3))
+### 6.4 Fig E2 [[1](#ref-1)] (P95, Measured Baseline Errors with Eq. [(E1)](nu-prediction-model-improvement-ko.md#eq-e1) and [(E3)](nu-prediction-model-improvement-ko.md#eq-e3))
 
-Table 7. Fig D2 values at P95
+Table 7. Fig E2 values at P95
 
 | 항목 | 값 |
 | :-- | :-- |
 | $D^{(b)}$ | 2.948 %p |
 | $`D^{(p)}(R_\sigma = 100\,\%)`$ | 0.296 %p |
-| $`R^{\ast}_\sigma`$ [(D11)](nu-prediction-model-improvement-ko.md#eq-d11) | 91.7 %, $D^{(p)}$ = 0.146 %p |
+| $`R^{\ast}_\sigma`$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) | 91.7 %, $D^{(p)}$ = 0.146 %p |
 | 실측 Proposed 의 등가 $`R_\sigma`$ | 40.0 % ($D^{(p)}$ = 1.754) |
 | 실측 $\sigma$ 개선율 (P95, RPE) | 25.4 % |
 
@@ -206,32 +206,32 @@ Table 7. Fig D2 values at P95
 
 ![P95 D^(p) vs R_sigma](nu-prediction-model-improvement-case-study_fig/case-study-d-vs-r-sigma.svg)
 
-Fig 2. P95 $`D^{(p)}(R_\sigma)`$. Baseline 실측 오차에 [[1](#ref-1)] 식 [(D1)](nu-prediction-model-improvement-ko.md#eq-d1), [(D3)](nu-prediction-model-improvement-ko.md#eq-d3) 를 적용한 곡선, 실측 $D^{(p)}$ 의 등가 $`R_\sigma`$ (◆), 식 [(D11)](nu-prediction-model-improvement-ko.md#eq-d11) 의 $`R^{\ast}_\sigma`$ (●).
+Fig 2. P95 $`D^{(p)}(R_\sigma)`$. Baseline 실측 오차에 [[1](#ref-1)] 식 [(E1)](nu-prediction-model-improvement-ko.md#eq-e1), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 를 적용한 곡선, 실측 $D^{(p)}$ 의 등가 $`R_\sigma`$ (◆), 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $`R^{\ast}_\sigma`$ (●).
 
 - 등가 $`R_\sigma`$ 는 실측 $D^{(p)}$ 에서 역산한 값이므로, Proposed 의 개선 원인을 보이는 독립 근거가 아니다 (6.5).
 
-### 6.5 Impact When the Proportional Assumption of Eq. [(D3)](nu-prediction-model-improvement-ko.md#eq-d3) Fails
+### 6.5 Impact When the Proportional Assumption of Eq. [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) Fails
 
-식 [(D3)](nu-prediction-model-improvement-ko.md#eq-d3) [[1](#ref-1)] $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $`(1-R_\sigma)`$ 만큼 축소된다고 가정한다.
+식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1](#ref-1)] $`e^{(p)}_{\sigma,i} = (1-R_\sigma)\,e^{(b)}_{\sigma,i}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $`(1-R_\sigma)`$ 만큼 축소된다고 가정한다.
 
-Table 8. Measured departures from Eq. [(D1)](nu-prediction-model-improvement-ko.md#eq-d1) and [(D3)](nu-prediction-model-improvement-ko.md#eq-d3)
+Table 8. Measured departures from Eq. [(E1)](nu-prediction-model-improvement-ko.md#eq-e1) and [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)
 
 | 실측 | 값 |
 | :-- | :-- |
 | corr($`e^{(b)}_\sigma`$, $`e^{(p)}_\sigma`$) | −0.38 (가정: +1) |
 | $`e_\sigma`$ 평균 (편향) | Baseline −37.57 %, Proposed +9.64 % (부호 반전) |
-| 식 [(D1)](nu-prediction-model-improvement-ko.md#eq-d1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($`\lvert e_\mu\rvert`$ P95: 8.43 vs 1.63 %) |
+| 식 [(E1)](nu-prediction-model-improvement-ko.md#eq-e1) $`e^{(p)}_\mu = e^{(b)}_\mu`$ | 불성립 ($`\lvert e_\mu\rvert`$ P95: 8.43 vs 1.63 %) |
 
 Table 9. Impact of the failed proportional assumption
 
 | 영향 | 내용 |
 | :-- | :-- |
 | $`R_\sigma`$ 의 비유일성 | 웨이퍼별 비 $`e^{(p)}_{\sigma,i}/e^{(b)}_{\sigma,i}`$ 가 일정하지 않고 부호도 바뀌어, 단일 $`R_\sigma`$ 로 Proposed 를 표현할 수 없다. |
-| Fig D2 곡선의 의미 축소 | $`D^{(p)}(R_\sigma)`$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
+| Fig E2 곡선의 의미 축소 | $`D^{(p)}(R_\sigma)`$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
 | 등가 $`R_\sigma`$ ≠ 실측 개선율 | 곡선에서 $D^{(p)}$ = 1.754 를 주는 $`R_\sigma`$ = 40.0 % 이나, 실측 $\sigma$ 개선율은 P95 25.4 % (RPE), 47.9 % (APE) 로 서로 다르다. |
-| $`R^{\ast}_\sigma`$ [(D11)](nu-prediction-model-improvement-ko.md#eq-d11) 해석 불가 | 91.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
+| $`R^{\ast}_\sigma`$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 해석 불가 | 91.7 % 는 비례 축소 시의 최적점일 뿐, 실제 모델 개선 목표치로 사용할 수 없다. |
 | variance 환산 불가 | $`1-(1-R_\sigma)^2`$ 는 표준편차 자체와 분산 자체의 감소율 관계이며, 예측오차 감소율의 관계가 아니다. 분산 RPE 는 $`e_{\sigma^2} = 2e_\sigma + e_\sigma^2`$ 이므로, 비례 가정 아래에서도 $`R_{\sigma^2} = 1 - \lvert 2(1-R_\sigma)e_\sigma^{(b)} + (1-R_\sigma)^2 (e_\sigma^{(b)})^2\rvert / \lvert 2e_\sigma^{(b)} + (e_\sigma^{(b)})^2\rvert`$ 로 웨이퍼마다 다르다. 분산 예측오차는 실측으로 직접 계산한다 (6.3). |
-| 편향 성분 누락 | 부호 반전된 편향 (+9.64 %) 이 꼬리 악화의 주원인인데, 식 [(D3)](nu-prediction-model-improvement-ko.md#eq-d3) 는 편향을 표현하지 못한다. |
+| 편향 성분 누락 | 부호 반전된 편향 (+9.64 %) 이 꼬리 악화의 주원인인데, 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 는 편향을 표현하지 못한다. |
 | 대안 | 실측 $`e_\sigma`$ 의 percentile 비로 직접 평가 (6.3), Shapley 분해 (8), 또는 일반화 모형 $`e^{(p)}_\sigma = \beta_0 + \beta_1 e^{(b)}_\sigma + \varepsilon`$ 로 편향·축소·잔차를 분리. |
 
 ## 7. Causes of the Small Tail Improvement
@@ -472,8 +472,8 @@ Table 24. Cautions for the recalibration
 - **꼬리 (tail)**: 웨이퍼별 NU APE 분포의 상위 percentile (P95, P99) 영역.
 - **대오차 웨이퍼 (large-error sample)**: 오차가 큰 웨이퍼. 이상치 판정 기준은 적용하지 않았다.
 - **데이터 누설 (data leakage)**: 평가에 쓸 데이터가 model 이나 보정 계수의 추정에 들어가 성능이 낙관적으로 나오는 현상.
-- **등가 $`R_\sigma`$**: [[1](#ref-1)] 의 Fig D2 곡선에서 실측 Proposed 의 $D^{(p)}$ 를 주는 $`R_\sigma`$.
-- **비례 가정**: Proposed 의 $\sigma$ RPE 가 모든 웨이퍼에서 Baseline 오차의 $`(1-R_\sigma)`$ 배라는 [[1](#ref-1)] 식 [(D3)](nu-prediction-model-improvement-ko.md#eq-d3) 의 가정.
+- **등가 $`R_\sigma`$**: [[1](#ref-1)] 의 Fig E2 곡선에서 실측 Proposed 의 $D^{(p)}$ 를 주는 $`R_\sigma`$.
+- **비례 가정**: Proposed 의 $\sigma$ RPE 가 모든 웨이퍼에서 Baseline 오차의 $`(1-R_\sigma)`$ 배라는 [[1](#ref-1)] 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 의 가정.
 - **사후 보정 (post-hoc calibration)**: model 을 바꾸지 않고 출력값만 실측에 맞게 변환하는 보정.
 - **선형 재보정**: 실측 $\sigma$ 를 예측 $\hat\sigma$ 에 OLS 로 회귀한 직선으로 $\hat\sigma$ 를 바꾸는 사후 보정.
 - **외삽 (extrapolation)**: 학습 데이터의 범위 (split 10–50) 밖 조건 (split 70–90) 에서 예측하는 것.
