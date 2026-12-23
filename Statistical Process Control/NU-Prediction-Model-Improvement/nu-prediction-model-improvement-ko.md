@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 222 | Created: 2026-12-17 | Updated: 2026-12-23 18:36 UTC<br>
-총 1284 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 223 | Created: 2026-12-17 | Updated: 2026-12-23 18:40 UTC<br>
+총 1292 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -582,17 +582,25 @@ B_{\sigma^2,\mathrm{max}} =
 
 #### Interpretation
 
+Proposed Model 의 개선이 보장되는 조건은 아래이다. 식 (30) 에서 $`I_{\mathrm{min}} \gt 0`$ 과 같은 조건이다.
+
+<a id="eq-38"></a>
+
+```math
+A \lt D^{(b)} \hspace{19em} (38)
+```
+
 Table 7. Guaranteed Minimum Improvement
 
-| Condition                | Meaning                    |
-| :----------------------: | :------------------------: |
-| $I_{\mathrm{min}} \gt 0$ | 개선 보장                  |
-| $I_{\mathrm{min}} = 0$   | 악화되지 않음 보장         |
-| $I_{\mathrm{min}} \lt 0$ | 개선 여부를 보장할 수 없음 |
+| $A$ and $D^{(b)}$ | Condition                | Meaning                    |
+| :---------------: | :----------------------: | :------------------------: |
+| $A \lt D^{(b)}$   | $I_{\mathrm{min}} \gt 0$ | 개선 보장                  |
+| $A = D^{(b)}$     | $I_{\mathrm{min}} = 0$   | 악화되지 않음 보장         |
+| $A \gt D^{(b)}$   | $I_{\mathrm{min}} \lt 0$ | 개선 여부를 보장할 수 없음 |
 
 - 식 (33) 의 우변이 음수라는 조건 ($`I_{\mathrm{min}} \gt 0`$) 은 개선의 충분조건이다. 식 (33) 의 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다. Simulated test dataset 으로 확인한 결과는 [Appendix E.6](#e6-numerical-check-of-the-guaranteed-minimum-improvement) 에 있다.
 - $B_\mu$ 를 그대로 두고 $`B_{\sigma^2}`$ 를 줄이면 식 (33) 의 우변은 증가하지 않는다. 식 (26) 의 $B_\sigma$ 가 $`1 \le B_{\sigma^2} \le 3`$ 에서 1 로 일정하므로, 이 구간에서는 식 (33) 의 우변도 일정하다. $B_\mu$ 와 $`B_{\sigma^2}`$ 가 모두 0 이면 식 (33) 의 우변은 $-D^{(b)}$ 이다.
-- 식 (33) 의 우변이 0 이하가 되는 최대 $`B_{\sigma^2}`$ 는 식 (27) 의 $T$ 에 $D^{(b)}$ 를 넣어 구한 $B_\sigma$ 의 최댓값을 식 (28) 로 바꾼 $`B_{\sigma^2,\mathrm{max}}`$ 이다. $A$ 로 식 (35) 의 우변을 쓰면 식 (37) 의 $T$ 에 $D^{(b)}$ 를 넣은 값이다. $B_\mu$ 를 그대로 두고 $`B_{\sigma^2}`$ 를 이보다 작게 하면 개선이 보장된다. 단 식 (27) 의 $B_\sigma$ 최댓값이 1 이거나 식 (37) 의 $t$ 가 1 이면, $`B_{\sigma^2} \lt 1`$ 이어야 개선이 보장된다.
+- 식 (38) 은 $A$ 를 식 (23) 으로 구할 때와 식 (35) 로 구할 때 모두 같다. $A \le D^{(b)}$ 인 최대 $`B_{\sigma^2}`$ 는 $T$ 에 $D^{(b)}$ 를 넣어 구하며, 식 (23) 이면 식 (27) 과 식 (28) 로, 식 (35) 이면 식 (37) 로 구한다.
 - 식 (35) 는 주어진 조건이 $B_\mu$, $`B_{\sigma^2}`$, $A_q$ 뿐일 때 가장 작은 상한 (Sharp Upper Bound) 이다. Sharp Upper Bound 의 일반 정의와 예는 [Sharp Upper Bound Quick Start](../../Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md) 에 있다.
 - $`B_{\sigma^2} \ge 1`$ 이면 식 (23) 과 식 (35) 가운데 어느 쪽으로 구한 $A$ 도 $A_q$ 이상이다. 그러므로 $A_q$ 가 $D^{(b)}$ 이상이면 $`I_{\mathrm{min}}`$ 이 양수가 되지 않아 개선을 보장할 수 없다.
 
