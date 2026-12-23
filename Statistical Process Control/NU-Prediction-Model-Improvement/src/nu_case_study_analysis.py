@@ -15,11 +15,11 @@ Printed tables:
     Table 8   wafers with the largest abs(e_sigma^2) of the Proposed
     Tables 9, 10, 11  over-prediction of sigma: dispersion, by sigma^ range, by split
     Table 12  P95 and P99 D^(p) of the recalibration methods (LOOCV)
-    Tables 14, 15  coefficients, P95 D^(p) and R of the linear recalibration sigma~ = a + b sigma^, LOOCV and in-sample (section 7.2)
+    Tables 14, 15  coefficients, P95 D^(p), improvement rates, bias and dispersion of the linear recalibration sigma~ = a + b sigma^, LOOCV and in-sample (section 7.2)
     Table 16  B_sigma and B_(sigma^2) that guarantee D^(m) <= T, by T and B_mu, Eqs. (27), (37) of [1]
     Table 17  upper bound on Delta D (Eq. (35) of [1] minus D^(b)) by B_(sigma^2), its two limits of e_sigma, and B_mu,
               and the B_(sigma^2) at which it is 0
-    Table 18  conditions of the bound checked on the Proposed, and its bound
+    Table 18  target specification (B_mu, break-even B_(sigma^2)) checked on the Proposed, and its observed bound
     Table 19  gap between the bound and the actual Delta D by replacement step, Eqs. (B4), (B5), (B7), (35) of [1]
     Table 20  conditions and bounds of the Proposed before and after the recalibration (section 8.5)
     Table 21  D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
@@ -30,6 +30,7 @@ Printed tables:
     Table D1  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
 
 Changelog:
+    0.20.0  Table 15: bias, dispersion and improvement by the recalibration; Table 18: target specification check; bound_check allows Eq. (35) below Eq. (23)
     0.19.0  Tables 23-26: four-case calculation of the improvement and error bound check (section 9.4)
     0.18.0  Tables 15-19: bounds from the variance RPE by Eq. (33) of [1] instead of Eqs. (28), (30), (31)
     0.17.0  Table 15: RPE bounds that guarantee a target T; tables renumbered in the order of the Goal of the document
@@ -42,7 +43,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.19.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.20.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -63,7 +64,7 @@ B_MU_BOUND_STEPS: tuple = (0.0, 0.01, 0.02, 0.03, 0.04, 0.05)   # B_mu of Table 
 B_MU_TARGET_STEPS: tuple = (0.01, 0.03, 0.05)   # B_mu of Table 16
 TARGET_STEPS: tuple = (3.0, 2.5, 2.0, 1.5, 1.0, 0.5)   # target T (%p) of Table 16
 CHECK_TARGET: float = 2.0   # target T (%p) of Table 27
-CHECK_B_MU: float = 0.03   # B_mu of Table 27
+CHECK_B_MU: float = 0.03   # B_mu of Tables 18 and 27
 SPLITS: dict = {70: 15, 80: 22, 90: 7}   # wafers of each split, in the order of the dataset
 SIGMA_EDGES: tuple = (0.0, 12.0, 20.0, np.inf)   # sigma^ ranges of Table 10
 HIGH_NU_WAFERS: int = 11   # wafers of the highest measured NU (section 9.3)
@@ -215,7 +216,8 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
              target_from_bound(nu=nu, q=q, b_sigma=b_sigma, b_mu=b_mu)]
     bound = change_bound(nu=nu, q=q, b_variance=b_variance, b_mu=b_mu, d_baseline=d_b)
     steps.append(bound + d_b)
-    if np.any(np.diff(steps) < -1e-12):
+    # Eq. (23) with B_sigma and Eq. (35) with B_(sigma^2) have no general order, so the last step may decrease.
+    if np.any(np.diff(steps[:-1]) < -1e-12):
         raise ArithmeticError(f"a replacement step decreases the value: {steps=}")
     return {'e_mu': e_mu, 'e_sigma': e_sigma, 'e_variance': e_variance, 'b_mu': b_mu, 'b_sigma': b_sigma,
             'b_variance': b_variance, 'above': int(np.sum(np.abs(e_variance) > 1)), 'd_p': d_p, 'delta': d_p - d_b,
@@ -392,10 +394,12 @@ def report(data: dict = None) -> str:
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.4g} | {100 * (1 - value / d_b[q]):.4g} % |')
     sigma_hat, sigma_true = data['p'][1], data['t'][1]
-    in_sample = representative_error(data, 'p', 'p', q, sigma=np.polyval(np.polyfit(sigma_hat, sigma_true, 1), sigma_hat))
-    lines += ['', 'Table 15. P95 D^(p) and R before and after the recalibration', '', '| Evaluation | P95 D^(p) | P95 R |', '|---|---|---|']
-    for name, value in {'before': d_p[q], 'LOOCV': d_recal[q], 'in-sample': in_sample}.items():
-        lines.append(f'| {name} | {value:.4g} | {100 * (1 - value / d_b[q]):.4g} % |')
+    fitted = np.polyval(np.polyfit(sigma_hat, sigma_true, 1), sigma_hat)
+    lines += ['', 'Table 15. P95 D^(p), bias and dispersion before and after the recalibration', '', '| Evaluation | P95 D^(p) | R | Improvement by the recalibration | Mean e_sigma | SD ratio |', '|---|---|---|---|---|---|']
+    for name, sigma in {'before': sigma_hat, 'LOOCV': recalibrated, 'in-sample': fitted}.items():
+        value = representative_error(data, 'p', 'p', q, sigma=sigma)
+        lines.append(f'| {name} | {value:.4g} | {100 * (1 - value / d_b[q]):.4g} % | {100 * (1 - value / d_p[q]):.4g} % | '
+                     f'{100 * (sigma / sigma_true - 1.0).mean():+.4g} % | {sigma.std(ddof=1) / sigma_true.std(ddof=1):.4g} |')
     nu = data['nu']
     lines += ['', f'Table 16. B_sigma and B_(sigma^2) that guarantee P95 D^(m) <= T, Eqs. (27), (37) of [1] (P95 NU {summarize(nu, q):.4g} %)', '',
               '| T (%p) | ' + ' | '.join(f'{name}, B_mu = {100 * m:.0f} %' for name in ('B_sigma', 'B_(sigma^2)') for m in B_MU_TARGET_STEPS) + ' |',
@@ -416,8 +420,12 @@ def report(data: dict = None) -> str:
     even = [break_even_variance(nu=nu, q=q, b_mu=m, d_baseline=d_b[q]) for m in B_MU_BOUND_STEPS]
     lines.append('| B_(sigma^2) at bound 0 | | | ' + ' | '.join(f'{100 * x:.4g} %' for x in even) + ' |')
     checks = {'Proposed': bound_check(data, q), 'recalibrated (LOOCV)': bound_check(data, q, sigma=recalibrated)}
-    lines += ['', 'Tables 18 and 20. Conditions of the Guaranteed Minimum Improvement', '']
+    lines += ['', 'Tables 18 and 20. Target specification check and observed bounds', '']
+    limit = break_even_variance(nu=nu, q=q, b_mu=CHECK_B_MU, d_baseline=d_b[q])
     for name, c in checks.items():
+        lines.append(f"{name}: max abs(e_mu) <= {100 * CHECK_B_MU:.4g} % {c['b_mu'] <= CHECK_B_MU}, "
+                     f"max abs(e_sigma^2) < {100 * limit:.4g} % {c['b_variance'] < limit} "
+                     f"({int(np.sum(np.abs(c['e_variance']) < limit))} wafers below)")
         lines.append(f"{name}: B_mu {100 * c['b_mu']:.4g} %, max abs(e_sigma) {100 * c['b_sigma']:.4g} %, "
                      f"max abs(e_sigma^2) {100 * c['b_variance']:.4g} % ({c['above']} wafers above 100 %), "
                      f"NU Upper Bound by Eq. (35) {c['nu_bound']:.4g} %p, by Eq. (23) {c['nu_bound_sigma']:.4g} %p, upper bound on Delta D {c['bound']:+.4g} %p, Guaranteed Minimum Improvement {-c['bound']:+.4g} %p, "
