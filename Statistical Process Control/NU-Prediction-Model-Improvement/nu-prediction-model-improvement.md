@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 53 | Created: 2026-12-19 | Updated: 2026-12-23 05:42 UTC<br>
-1143 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 54 | Created: 2026-12-19 | Updated: 2026-12-23 05:43 UTC<br>
+1144 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -716,6 +716,7 @@ Setting the right-hand side of Eq. (29) equal to $T$ and solving for $\varepsilo
 ```
 
 - Eq. (B9): The left end is $(1 - \varepsilon_\sigma)^2 - 1$ and the right end is $(1 + \varepsilon_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 \varepsilon_\sigma - \varepsilon_\sigma^2$, which is $`\varepsilon_{\sigma^2}`$ in Eq. (32).
+- Both ends of Eq. (B9) are functions of $\varepsilon_\sigma$, not of the standard deviation $\sigma_i$. Because $\varepsilon_\sigma$ bounds the size of the standard deviation relative prediction error on every wafer, fixing it gives every wafer the same two ends, whatever its $\sigma_i$. For $\varepsilon_\sigma = 0.5$ the ends are $-0.75$ and $1.25$.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 

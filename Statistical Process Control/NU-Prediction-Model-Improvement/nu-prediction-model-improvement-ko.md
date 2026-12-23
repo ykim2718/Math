@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 155 | Created: 2026-12-17 | Updated: 2026-12-23 05:42 UTC<br>
-총 1143 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 156 | Created: 2026-12-17 | Updated: 2026-12-23 05:43 UTC<br>
+총 1144 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -716,6 +716,7 @@ D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q
 ```
 
 - 식 (B9): 왼쪽 끝은 $(1 - \varepsilon_\sigma)^2 - 1$, 오른쪽 끝은 $(1 + \varepsilon_\sigma)^2 - 1$ 이다. 절대값은 왼쪽 끝이 더 작고, 그 값 $2 \varepsilon_\sigma - \varepsilon_\sigma^2$ 가 식 (32) 의 $`\varepsilon_{\sigma^2}`$ 이다.
+- 식 (B9) 의 두 끝은 표준편차 $\sigma_i$ 가 아니라 $\varepsilon_\sigma$ 의 함수이다. $\varepsilon_\sigma$ 는 모든 wafer 에서 표준편차 상대예측오차 크기의 상한이므로, $\varepsilon_\sigma$ 를 정하면 두 끝은 $\sigma_i$ 의 값과 무관하게 모든 wafer 에서 같다. $\varepsilon_\sigma = 0.5$ 이면 두 끝은 $-0.75$ 와 $1.25$ 이다.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
