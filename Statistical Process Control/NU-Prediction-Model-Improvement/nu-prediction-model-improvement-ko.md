@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 153 | Created: 2026-12-17 | Updated: 2026-12-23 05:36 UTC<br>
+Version 154 | Created: 2026-12-17 | Updated: 2026-12-23 05:37 UTC<br>
 총 1143 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -598,7 +598,7 @@ Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\v
 - **NU**: Non-Uniformity. 한 wafer 의 두께 표준편차를 평균 두께로 나눈 값. 백분율로 적을 때는 100 을 곱한다.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model.
 - **sgn**: sign function. 양수에 1, 0 에 0, 음수에 -1 을 주는 함수.
-- **Shapley 분해**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서는 model 마다 NU 절대예측오차 $q$ 분위수 $D^{(m)}$ 를 평균 두께 예측오차 기여 $\phi_\mu^{(m)}$ 와 표준편차 예측오차 기여 $\phi_\sigma^{(m)}$ 로 나눈다 ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
+- **Shapley decomposition**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서는 model 마다 NU 절대예측오차 $q$ 분위수 $D^{(m)}$ 를 평균 두께 예측오차 기여 $\phi_\mu^{(m)}$ 와 표준편차 예측오차 기여 $\phi_\sigma^{(m)}$ 로 나눈다 ([Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors)).
 - **Within-Wafer**: 한 wafer 안의 변동. 측정 위치 $j$ 에 따라 달라지는 공간 변동 성분 $s_{ij}$.
 
 ### A.2 Symbol Pronunciation
@@ -735,7 +735,7 @@ D_\mu^{(m)} := Q_q \left( {\lbrace F_i(e_{\mu,i}^{(m)}, 0) \rbrace}_{i=1}^{M} \r
 D_\sigma^{(m)} := Q_q \left( {\lbrace F_i(0, e_{\sigma,i}^{(m)}) \rbrace}_{i=1}^{M} \right) \hspace{19em} (C2)
 ```
 
-Shapley 분해 [[2](#ref-2)] 로 참값에서 model $m$ 까지의 변화 $D^{(m)}$ 를 두 요인에 나눈다. 각 기여는 두 투입 순서에서의 한계 기여의 평균이다.
+Shapley decomposition [[2](#ref-2)] 으로 참값에서 model $m$ 까지의 변화 $D^{(m)}$ 를 두 요인에 나눈다. 각 기여는 두 투입 순서에서의 한계 기여의 평균이다.
 
 <a id="eq-c3"></a>
 

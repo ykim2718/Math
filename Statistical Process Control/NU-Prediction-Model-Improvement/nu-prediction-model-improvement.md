@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 51 | Created: 2026-12-19 | Updated: 2026-12-23 05:36 UTC<br>
+Version 52 | Created: 2026-12-19 | Updated: 2026-12-23 05:37 UTC<br>
 1143 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
