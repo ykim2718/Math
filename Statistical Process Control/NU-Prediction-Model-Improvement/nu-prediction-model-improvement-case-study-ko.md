@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 103 | Created: 2026-12-19 | Updated: 2026-12-23 09:04 UTC<br>
-총 664 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 104 | Created: 2026-12-19 | Updated: 2026-12-23 09:05 UTC<br>
+총 669 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -229,7 +229,12 @@ Table 6. P90 and P95 improvement rates of stdev and variance errors
 \Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{6em} \text{[1] (29)}
 ```
 
-입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다. Baseline 은 모든 웨이퍼에 train 웨이퍼별 실측 NU 의 중앙값 1.412 % 를 예측하므로 (Table 3), $D^{(b)}$ 도 실측 NU 만으로 정해진다. Proposed 의 예측값은 쓰지 않으므로, 모델을 개발하기 전에 목표치를 정할 수 있다.
+입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다. 두 입력 모두 실측 NU 만으로 구한다.
+
+- Baseline 은 모든 웨이퍼의 NU 를 train 웨이퍼별 실측 NU 의 중앙값인 1.412 % 로 예측한다 (Table 3). 그러므로 $D^{(b)}$ 는 test 웨이퍼 44 장의 $`\lvert 1.412 - NU_{i,\mathrm{true}}\rvert`$ 에서 P95 이며, 2.948 %p 이다.
+- 1.412 % 도 실측 NU 에서 나온 값이므로, 정확도 목표치는 실측 NU 만으로 정해진다.
+
+Proposed 의 예측값은 쓰지 않으므로, 모델을 개발하기 전에 목표치를 정할 수 있다.
 
 Table 7. NU Improvement Bound at P95 (%p) by $`U_{\sigma^2}`$ and $`U_\mu`$ ([[1](#ref-1)] Eq. [(29)](nu-prediction-model-improvement-ko.md#eq-29))
 
