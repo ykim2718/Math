@@ -38,7 +38,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.17.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.17.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -141,9 +141,10 @@ def linearity_check(data: dict = None) -> dict:
 
 
 def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, b_mu: float = None) -> dict:
-    """Return the B_sigma, B_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (24), (29) and (30) of [1])."""
+    """Return the largest B_sigma, B_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (24), (29) and (30) of [1])."""
     b_sigma = target * (1.0 - b_mu) / summarize(nu, q) - b_mu
-    return {'b_sigma': b_sigma, 'b_variance': 2.0 * b_sigma - b_sigma ** 2}
+    b_variance = 2.0 * b_sigma - b_sigma ** 2 if b_sigma < 1.0 else (1.0 + b_sigma) ** 2 - 1.0
+    return {'b_sigma': b_sigma, 'b_variance': b_variance}
 
 
 def target_from_bound(nu: np.ndarray = None, q: float = None, b_sigma: float = None, b_mu: float = None) -> float:
@@ -174,11 +175,11 @@ def change_bound(nu: np.ndarray = None, q: float = None, b_variance: float = Non
 
 
 def break_even_variance(nu: np.ndarray = None, q: float = None, b_mu: float = None, d_baseline: float = None) -> float:
-    """Return the B_(sigma^2) at which the NU Improvement Upper Bound (Eq. (31) of [1]) is 0, that is, T = D^(b) in Eq. (29)."""
+    """Return the largest B_(sigma^2) at which the NU Improvement Upper Bound (Eq. (31) of [1]) is 0, that is, T = D^(b) in Eq. (29)."""
     bound = error_bound(nu=nu, q=q, target=d_baseline, b_mu=b_mu)
     if bound['b_sigma'] < 0.0:
         raise ValueError(f"no B_(sigma^2) >= 0 makes the bound 0: {bound['b_sigma']=}")
-    return bound['b_variance'] if bound['b_sigma'] <= 1.0 else (1.0 + bound['b_sigma']) ** 2 - 1.0
+    return bound['b_variance']
 
 
 def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) -> dict:
@@ -353,8 +354,8 @@ def report(data: dict = None) -> str:
               '|---|' + '---|' * (2 * len(B_MU_TARGET_STEPS))]
     for target in TARGET_STEPS:
         limits = [error_bound(nu=nu, q=q, target=target, b_mu=m) for m in B_MU_TARGET_STEPS]
-        if not all(0.0 <= x['b_sigma'] <= 1.0 for x in limits):
-            raise ValueError(f"Eq. (30) needs 0 <= B_sigma <= 1: {target=}")
+        if not all(x['b_sigma'] >= 0.0 for x in limits):
+            raise ValueError(f"Eq. (30) needs B_sigma >= 0: {target=}")
         lines.append(f'| {target:.1f} | ' + ' | '.join(f'{100 * x[k]:.1f} %' for k in ('b_sigma', 'b_variance') for x in limits) + ' |')
     lines += ['', f'Table 16. Upper bound on P95 Delta D (%p), Eq. (31) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
               '| B_(sigma^2) | Under-prediction limit of e_sigma | Over-prediction limit of e_sigma | ' + ' | '.join(f'B_mu = {100 * m:.0f} %' for m in B_MU_BOUND_STEPS) + ' |',

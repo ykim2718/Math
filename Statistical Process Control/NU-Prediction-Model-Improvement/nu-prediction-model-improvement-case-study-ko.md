@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 120 | Created: 2026-12-19 | Updated: 2026-12-23 17:42 UTC<br>
+Version 121 | Created: 2026-12-19 | Updated: 2026-12-23 17:51 UTC<br>
 총 704 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -339,7 +339,7 @@ Table 14. P95 $D^{(p)}$ and $R$ before and after the recalibration
 D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{6em} \text{[1] (24)}
 ```
 
-입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 뿐이다. 목표 최대값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 는 [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 로, 이에 해당하는 $`B_{\sigma^2}`$ 는 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 으로 구한다. 이 값이 아래 Table 15 이다.
+입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 뿐이다. 목표 최대값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 로, 이에 해당하는 $`B_{\sigma^2}`$ 의 최댓값은 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 으로 구한다. 이 값이 아래 Table 15 이다.
 
 Table 15. Allowed $`B_\sigma`$ and $`B_{\sigma^2}`$ that guarantee P95 $D^{(m)} \le T$ ([[1](#ref-1)] Eqs. [(29)](nu-prediction-model-improvement-ko.md#eq-29), [(30)](nu-prediction-model-improvement-ko.md#eq-30))
 
