@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 68 | Created: 2026-12-19 | Updated: 2026-12-23 06:49 UTC<br>
+Version 69 | Created: 2026-12-19 | Updated: 2026-12-23 06:54 UTC<br>
 1175 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -500,7 +500,7 @@ Subtracting $D^{(b)}$ from both sides of the target condition $D^{(p)} \le T$ an
 <a id="eq-33"></a>
 
 ```math
-D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)\ \text{🌳}
+D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
 ```
 
 For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$. Putting this into Eq. (30), solving for $T$ and substituting $T$ into Eq. (33) writes the upper bound on $\Delta D$ with the variance bound $U_{\sigma^2}$.
@@ -508,7 +508,7 @@ For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 
 <a id="eq-34"></a>
 
 ```math
-\Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)
+\Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)\ \text{🌳}
 ```
 
 #### Interpretation

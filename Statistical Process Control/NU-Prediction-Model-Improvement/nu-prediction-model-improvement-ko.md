@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 170 | Created: 2026-12-17 | Updated: 2026-12-23 06:49 UTC<br>
+Version 171 | Created: 2026-12-17 | Updated: 2026-12-23 06:54 UTC<br>
 총 1175 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -500,7 +500,7 @@ U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 <a id="eq-33"></a>
 
 ```math
-D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)\ \text{🌳}
+D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
 ```
 
 $0 \le U_\sigma \le 1$ 일 때 식 (32) 를 $U_\sigma$ 에 대해 풀면 $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$ 이다. 이를 식 (30) 에 넣고 $T$ 에 대해 푼 다음 식 (33) 에 넣으면, $\Delta D$ 의 상한은 분산의 상한 $U_{\sigma^2}$ 로 적힌다.
@@ -508,7 +508,7 @@ $0 \le U_\sigma \le 1$ 일 때 식 (32) 를 $U_\sigma$ 에 대해 풀면 $U_\sig
 <a id="eq-34"></a>
 
 ```math
-\Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)
+\Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)\ \text{🌳}
 ```
 
 #### Interpretation
