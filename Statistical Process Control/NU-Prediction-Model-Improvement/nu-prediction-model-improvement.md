@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 70 | Created: 2026-12-19 | Updated: 2026-12-23 07:02 UTC<br>
-1181 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 71 | Created: 2026-12-19 | Updated: 2026-12-23 07:05 UTC<br>
+1182 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -59,6 +59,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, and compare the observed improvement effect of each factor.
 3. Set the improvement conditions under which neither the Between-Wafer nor the Within-Wafer prediction loss exceeds that of the Baseline Model and the $q$ quantile of the NU APEs decreases.
 4. Set, from the true NU, the allowed ranges of the mean thickness and standard deviation RPEs that keep the $q$ quantile of the NU APEs at or below a target maximum.
+    - From the upper bounds on the mean thickness and variance RPEs, obtain the upper bound on the change of the $q$ quantile of the NU APEs.
 
 **Non-Goal**:
 

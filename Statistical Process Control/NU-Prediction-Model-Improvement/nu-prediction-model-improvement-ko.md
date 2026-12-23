@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 172 | Created: 2026-12-17 | Updated: 2026-12-23 07:02 UTC<br>
-총 1181 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 173 | Created: 2026-12-17 | Updated: 2026-12-23 07:05 UTC<br>
+총 1182 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -59,6 +59,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별로 관측된 개선 효과를 견준다.
 3. Between-Wafer 와 Within-Wafer 예측 손실이 Baseline Model 보다 커지지 않고 NU APE $q$ 분위수가 줄어드는 개선 조건을 정한다.
 4. NU APE 의 $q$ 분위수가 목표 최대값을 넘지 않게 하는 평균 두께와 표준편차 RPE 의 허용 범위를 실측 NU 로부터 정한다.
+    - 평균 두께와 분산 RPE 의 상한으로부터 NU APE $q$ 분위수 변화량의 상한을 구한다.
 
 **Non-Goal**:
 
