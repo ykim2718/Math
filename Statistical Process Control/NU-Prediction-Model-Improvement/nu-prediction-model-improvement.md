@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 101 | Created: 2026-12-19 | Updated: 2026-12-23 17:17 UTC<br>
-1253 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 102 | Created: 2026-12-19 | Updated: 2026-12-23 17:21 UTC<br>
+1254 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -133,10 +133,11 @@ The hierarchy from the NU prediction error to the improvement judgment is in Fig
 <img src="nu-prediction-model-improvement_fig/fig2.svg" width="606" style="max-width: 100%;" alt="Fig 2">
 
 <a id="fig-2"></a>
-Fig 2. Hierarchy from the wafer-level error to the factor decomposition
+Fig 2. Hierarchy from the wafer-level error to the factor decomposition and the upper bounds
 
 - The first three steps are summary steps: each step down reduces the number of values and loses the information in the bottom line of its card.
 - The factor decomposition cannot be obtained from $D^{(m)}$ and $R$; it comes from $D_{uv}$ of the virtual combinations (Table 4) built from the wafer-level RPEs. Its effects are mathematical effects of virtual combinations, not causal effects ([Section 4](#4-assumptions)).
+- The NU Upper Bound ([6.6](#66-nu-upper-bound)) is the upper bound on $D^{(m)}$, and the NU Improvement Upper Bound ([6.7](#67-nu-improvement-upper-bound)) is the upper bound on $\Delta D$. Neither is a summary step. Both come from the bounds $B_\mu$ and $B_\sigma$ on the RPE sizes and the $q$ quantile of the true NU, and the NU Improvement Upper Bound also needs $D^{(b)}$.
 
 ### 5.1 Comparison
 
