@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 162 | Created: 2026-12-17 | Updated: 2026-12-23 06:11 UTC<br>
-총 1144 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 163 | Created: 2026-12-17 | Updated: 2026-12-23 06:16 UTC<br>
+총 1147 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -604,6 +604,9 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 ### A.2 Symbol Pronunciation
 
 - $\hat{y}$: 영어로 "y hat", 한국어로 "와이 햇" 이라 읽는다.
+- $U_\mu$: 영어로 "U mu", 한국어로 "유 뮤" 라 읽는다.
+- $U_\sigma$: 영어로 "U sigma", 한국어로 "유 시그마" 라 읽는다.
+- $U_{\sigma^2}$: 영어로 "U sigma squared", 한국어로 "유 시그마 제곱" 이라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
 - $\partial$: 영어로 "partial", 한국어로 "편미분" 이라 읽는다.
 - $\phi$: 영어로 "phi", 한국어로 "파이" 라 읽는다.
