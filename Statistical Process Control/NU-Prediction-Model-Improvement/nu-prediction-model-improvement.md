@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 109 | Created: 2026-12-19 | Updated: 2026-12-23 17:50 UTC<br>
-1213 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 110 | Created: 2026-12-19 | Updated: 2026-12-23 17:53 UTC<br>
+1226 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -15,7 +15,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.3 NU APE Quantile and Model Improvement](#63-nu-ape-quantile-and-model-improvement)
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
-    - [6.6 NU Improvement Upper Bound](#66-nu-improvement-upper-bound)
+    - [6.6 Guaranteed Minimum Improvement](#66-guaranteed-minimum-improvement)
 - [7. Worked Example](#7-worked-example)
 - [8. Application](#8-application)
 - [References](#references)
@@ -32,13 +32,13 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.1 Definition](#d1-definition)
     - [D.2 Relationship with the NU Arithmetic Mean](#d2-relationship-with-the-nu-arithmetic-mean)
     - [D.3 Application to Model Evaluation](#d3-application-to-model-evaluation)
-- [Appendix E. Within-Wafer Improvement: NU APE Quantile and NU Improvement Upper Bound](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-upper-bound)
+- [Appendix E. Within-Wafer Improvement: NU APE Quantile and Guaranteed Minimum Improvement](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-guaranteed-minimum-improvement)
     - [E.1 Notation and Assumptions](#e1-notation-and-assumptions)
     - [E.2 Standard Deviation Prediction Error Reduction](#e2-standard-deviation-prediction-error-reduction)
     - [E.3 Wafer-Level NU APE and Its Quantile](#e3-wafer-level-nu-ape-and-its-quantile)
     - [E.4 Common Error Ratio](#e4-common-error-ratio)
     - [E.5 Wafer-Dependent Error Ratio](#e5-wafer-dependent-error-ratio)
-    - [E.6 Numerical Check of the NU Improvement Upper Bound](#e6-numerical-check-of-the-nu-improvement-upper-bound)
+    - [E.6 Numerical Check of the Guaranteed Minimum Improvement](#e6-numerical-check-of-the-guaranteed-minimum-improvement)
 - [Appendix F. Theoretical Limitations](#appendix-f-theoretical-limitations)
     - [F.1 Improvement Factor Decomposition](#f1-improvement-factor-decomposition)
 
@@ -52,9 +52,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 1. Judge the NU prediction improvement of the Proposed Model over the Baseline Model by a single $q$ quantile of the NU APEs that pairs each wafer with itself.
 2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, and compare the improvement effect of each factor.
-3. From the upper bound on the mean thickness RPE and the upper bound on the standard deviation or variance RPE, obtain the NU Upper Bound, which limits the $q$ quantile of the NU APEs, and the NU Improvement Upper Bound, which limits its change.
+3. From the upper bound on the mean thickness RPE and the upper bound on the standard deviation or variance RPE, obtain the NU Upper Bound, which limits the $q$ quantile of the NU APEs, and the Guaranteed Minimum Improvement, the smallest improvement that the Proposed Model guarantees.
     - With the NU Upper Bound, set the allowed RPE range that guarantees a target maximum for the $q$ quantile of the NU APEs.
-    - When the NU Improvement Upper Bound is negative, judge that the improvement of the Proposed Model is guaranteed.
+    - When the Guaranteed Minimum Improvement is positive, judge that the improvement is guaranteed for a Proposed Model that satisfies the specified RPE bounds.
 
 **Non-Goal**:
 
@@ -66,14 +66,14 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 ## 2. Summary
 
 1. The NU prediction improvement of a model is judged by the change and the reduction rate of the $q$ quantile of the NU APEs computed wafer by wafer ([6.3](#63-nu-ape-quantile-and-model-improvement)).
-    - The two metrics that summarize the wafers without pairing them let over-prediction on one wafer cancel under-prediction on another, so they are not used to judge an improvement ([5.1](#51-comparison)).
+    - The two metrics that summarize the wafers without pairing them can let over-prediction on one wafer cancel under-prediction on another, so they are not used to judge an improvement ([5.1](#51-comparison)).
 2. The NU APE is a joint function of the RPEs of the mean thickness and of the standard deviation, and because the interaction effect is defined as the residual term, the improvement splits exactly into a Between-Wafer effect, a Within-Wafer effect and an interaction effect ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
     - On a wafer where the two RPEs are equal, the NU APE is 0 and the two errors cancel each other ([6.4](#64-improvement-factor-decomposition), [Eq. (23)](#eq-23)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. If the sizes of the mean thickness and standard deviation RPEs are within $B_\mu$ and $B_\sigma$ on every wafer, the $q$ quantile of the NU APEs does not exceed the NU Upper Bound, $(B_\sigma + B_\mu) / (1 - B_\mu)$ times the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (24)](#eq-24)).
     - The allowed range of $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (29)](#eq-29)).
-    - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (28)](#eq-28)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal ([6.6](#66-nu-improvement-upper-bound), [Eq. (33)](#eq-33)).
-    - The improvement of the Proposed Model is guaranteed when the NU Improvement Upper Bound, its NU Upper Bound minus the $q$ quantile of the NU APEs of the Baseline Model, is negative ([6.6](#66-nu-improvement-upper-bound), [Eq. (31)](#eq-31)).
+    - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (28)](#eq-28)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal ([6.6](#66-guaranteed-minimum-improvement), [Eq. (33)](#eq-33)).
+    - The improvement of a Proposed Model that satisfies the specified RPE bounds is guaranteed when the Guaranteed Minimum Improvement, the $q$ quantile of the NU APEs of the Baseline Model minus the NU Upper Bound of the Proposed Model, is positive ([6.6](#66-guaranteed-minimum-improvement), [Eq. (31)](#eq-31)).
 
 ## 3. Notation
 
@@ -137,7 +137,7 @@ Fig 2. Hierarchy from the wafer-level error to the factor decomposition and the 
 
 - The first three steps are summary steps: each step down reduces the number of values and loses the information in the bottom line of its card.
 - The factor decomposition cannot be obtained from $D^{(m)}$ and $R$; it comes from $D_{uv}$ of the virtual combinations (Table 4) built from the wafer-level RPEs. Its effects are mathematical effects of virtual combinations, not causal effects ([Section 4](#4-assumptions)).
-- The NU Upper Bound ([6.5](#65-nu-upper-bound)) is the upper bound on $D^{(m)}$, and the NU Improvement Upper Bound ([6.6](#66-nu-improvement-upper-bound)) is the upper bound on $\Delta D$. Neither is a summary step. Both come from the bounds $B_\mu$ and $B_\sigma$ on the RPE sizes and the $q$ quantile of the true NU, and the NU Improvement Upper Bound also needs $D^{(b)}$.
+- The NU Upper Bound ([6.5](#65-nu-upper-bound)) is the upper bound on $D^{(m)}$, and the Guaranteed Minimum Improvement ([6.6](#66-guaranteed-minimum-improvement)) is the upper bound on $\Delta D$ with its sign reversed. Neither is a summary step. Both come from the bounds $B_\mu$ and $B_\sigma$ on the RPE sizes and the $q$ quantile of the true NU, and the Guaranteed Minimum Improvement also needs $D^{(b)}$.
 
 ### 5.1 Comparison
 
@@ -148,8 +148,8 @@ Table 2. Representative metrics over multiple wafers
 | Metric                                                    | Wafer pairing | Over/under cancellation | Error                                                                                             | Required data                              |
 | :-------------------------------------------------------: | :-----------: | :---------------------: | :-----------------------------------------------------------------------------------------------: | :----------------------------------------: |
 | $`D^{(m)} = Q_q\lbrace E_i^{(m)}\rbrace`$ | yes           | none                    | $`Q_q\lbrace \lvert NU_{i,\mathrm{pred}} - NU_{i,\mathrm{true}} \rvert\rbrace`$                   | true and predicted NU of each wafer        |
-| $`Q_q\lbrace NU_i\rbrace`$                                | no            | occurs                  | $`\lvert Q_q\lbrace NU_{i,\mathrm{pred}}\rbrace - Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \rvert`$ | true and predicted NU of each wafer        |
-| $NU_{\mathrm{rep}} = \bar\sigma / \bar\mu$                | no            | occurs                  | $\lvert NU_{\mathrm{rep,pred}} - NU_{\mathrm{rep,true}} \rvert$                                   | mean thickness and std. dev. of each wafer |
+| $`Q_q\lbrace NU_i\rbrace`$                                | no            | can occur               | $`\lvert Q_q\lbrace NU_{i,\mathrm{pred}}\rbrace - Q_q\lbrace NU_{i,\mathrm{true}}\rbrace \rvert`$ | true and predicted NU of each wafer        |
+| $NU_{\mathrm{rep}} = \bar\sigma / \bar\mu$                | no            | can occur               | $\lvert NU_{\mathrm{rep,pred}} - NU_{\mathrm{rep,true}} \rvert$                                   | mean thickness and std. dev. of each wafer |
 
 - Only $D^{(m)}$ compares the true and predicted NU of the same wafer before summarizing, so over-prediction on one wafer does not cancel under-prediction on another.
 - The two quantiles of $Q_q\lbrace NU_i\rbrace$ can come from different wafers, so its error can be 0 even when the NU of every wafer is predicted wrongly.
@@ -423,7 +423,8 @@ D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q \hspace{19em} (24)\ \text{ð
 ```
 
 - Eq. (24) holds when $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\sigma,i}^{(m)} \rvert \le B_\sigma`$ on every wafer. The two bounds lie in $0 \le B_\mu \lt 1$ and $B_\sigma \ge 0$.
-- It needs only $U_q$, the $q$ quantile of the true NU ([Section 3](#3-notation)). The upper bound on $D^{(m)}$ is therefore available before a model is built.
+- It needs only $U_q$, the $q$ quantile of the true NU ([Section 3](#3-notation)). With $B_\mu$ and $B_\sigma$ specified in advance, the upper bound on $D^{(m)}$ is therefore available before a model is built. It holds only if the model, once built, satisfies the two specified bounds.
+- Every wafer means the $M$ evaluated wafers from which $U_q$ and $D^{(m)}$ are computed, not wafers produced in the future. For new wafers, Eq. (24) can be used only after checking that they satisfy the two bounds and recomputing $U_q$ from their true NU.
 
 #### How
 
@@ -496,16 +497,27 @@ B_{\sigma^2,\mathrm{max}} =
 #### Interpretation
 
 - Reducing $B_\mu$ or $B_\sigma$ lowers the NU Upper Bound. When both are 0, the NU Upper Bound is 0.
-- For $B_\sigma \ge 1$, the NU Upper Bound is at least the $q$ quantile of the true NU.
+- For $B_\sigma \ge 1$, the NU Upper Bound is at least $U_q$.
 - A $B_\sigma$ that satisfies Eq. (29) exists only when $B_\mu \le T / (U_q + T)$. Above this $B_\mu$, $D^{(m)} \le T$ cannot be guaranteed even with a perfect standard deviation prediction ($B_\sigma = 0$).
 - $B_\sigma$ limits the predicted standard deviation, which is at least 0, to between $(1 - B_\sigma)$ and $(1 + B_\sigma)$ times the measured one. At $B_\sigma = 0$ the two must be equal, at $B_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $B_\sigma = 1$ it is 0 to 2 times.
 - $0 \le B_\sigma \le 1$ and $`0 \le B_{\sigma^2} \le 1`$ are not equivalent. By Eq. (28), $B_\sigma = 1$ is equivalent to $`1 \le B_{\sigma^2} \le 3`$, so $0 \le B_\sigma \le 1$ is equivalent to $`0 \le B_{\sigma^2} \le 3`$.
 
-### 6.6 NU Improvement Upper Bound
+Plotting Eq. (28) gives Fig 3 below.
+
+<a id="fig-3"></a>
+
+<img src="nu-prediction-model-improvement_fig/b-sigma-vs-b-variance.svg" width="700" style="max-width: 100%;" alt="Fig 3">
+
+Fig 3. $B_\sigma$ of Eq. (28) over $B_{\sigma^2}$
+
+- In the orange range $`1 \le B_{\sigma^2} \le 3`$, $B_\sigma$ stays at 1, so $B_\sigma = 1$ does not determine a single $`B_{\sigma^2}`$. $`B_{\sigma^2,\mathrm{max}}`$ of Eq. (30) is the right end of this range, 3.
+- The figure is drawn by [src/b_sigma_figure.py](src/b_sigma_figure.py). Run it as `python3 src/b_sigma_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib.
+
+### 6.6 Guaranteed Minimum Improvement
 
 #### What
 
-**With upper bounds $B_\mu$ and $`B_{\sigma^2}`$ on the size of the mean thickness and variance RPEs of the Proposed Model, the right-hand side of Eq. (31) is the upper bound on $\Delta D$, the change of the $q$ quantile of the NU APEs.** This bound is the NU Upper Bound of the Proposed Model minus $D^{(b)}$. This document calls it the NU Improvement Upper Bound. If it is negative, the improvement of the Proposed Model is guaranteed. $B_\sigma$ in Eq. (31) comes from $`B_{\sigma^2}`$ by Eq. (28).
+**With upper bounds $B_\mu$ and $`B_{\sigma^2}`$ on the size of the mean thickness and variance RPEs of the Proposed Model, the right-hand side of Eq. (31) is the upper bound on $\Delta D$, the change of the $q$ quantile of the NU APEs.** This bound is the NU Upper Bound of the Proposed Model minus $D^{(b)}$. The improvement is $-\Delta D$, so this bound with its sign reversed, $`D^{(b)} - \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q`$, is the smallest improvement that is guaranteed, and this document calls it the Guaranteed Minimum Improvement. If it is positive and the Proposed Model satisfies the two specified RPE bounds, the improvement is guaranteed. Nothing is guaranteed for a Proposed Model that does not satisfy them. $B_\sigma$ in Eq. (31) comes from $`B_{\sigma^2}`$ by Eq. (28).
 
 <a id="eq-31"></a>
 
@@ -514,7 +526,8 @@ B_{\sigma^2,\mathrm{max}} =
 ```
 
 - Eq. (31) holds when $`\lvert e_{\mu,i}^{(p)} \rvert \le B_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le B_{\sigma^2}`$ on every wafer. The two bounds lie in $0 \le B_\mu \lt 1$ and $`B_{\sigma^2} \ge 0`$.
-- It needs only the $q$ quantile of the true NU and $D^{(b)}$ of the Baseline Model. The upper bound on $\Delta D$ is therefore available before the Proposed Model is built.
+- It needs only $U_q$ of the $M$ evaluated wafers and $D^{(b)}$ of the Baseline Model. With $B_\mu$ and $`B_{\sigma^2}`$ specified in advance, the upper bound on $\Delta D$ is therefore available before the Proposed Model is built.
+- As in [6.5](#65-nu-upper-bound), every wafer means the $M$ evaluated wafers. The improvement on wafers produced in the future is not guaranteed.
 
 #### How
 
@@ -540,12 +553,12 @@ Eq. (33) holds when $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{
 
 #### Interpretation
 
-- Eq. (31) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive. The numerical check is in [Appendix E.6](#e6-numerical-check-of-the-nu-improvement-upper-bound).
+- Eq. (31) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive. The numerical check is in [Appendix E.6](#e6-numerical-check-of-the-guaranteed-minimum-improvement).
 - Reducing $B_\mu$ or $`B_{\sigma^2}`$ lowers the right-hand side. When both are 0, it equals $-D^{(b)}$.
 - When the right-hand side is 0, only $\Delta D \le 0$ is guaranteed: the model does not get worse, but improvement is not guaranteed. Improvement ($\Delta D \lt 0$) is guaranteed when the right-hand side is negative.
 - The largest $`B_{\sigma^2}`$ that keeps the right-hand side at or below 0 is $`B_{\sigma^2,\mathrm{max}}`$, converted by Eq. (30) from the largest $B_\sigma$ that Eq. (29) allows for $T = D^{(b)}$. It does not exist when the right-hand side of Eq. (29) is negative. At the same $B_\mu$, a smaller $`B_{\sigma^2}`$ makes the right-hand side negative and guarantees improvement. If the largest $B_\sigma$ is 1, however, the right-hand side stays 0 for $`1 \le B_{\sigma^2} \le 3`$, so $`B_{\sigma^2} \lt 1`$ is needed.
 - Eq. (33) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $U_q$ are all that is given. It keeps the over- and under-prediction sizes apart, so it is smaller than or equal to the bound from Eqs. (24) and (28).
-- For $`B_{\sigma^2} \gt 1`$, $B_\sigma \ge 1$, so the right-hand side is at least the $q$ quantile of the true NU minus $D^{(b)}$. When that quantile is not below $D^{(b)}$, the right-hand side cannot be negative, and improvement cannot be guaranteed.
+- For $`B_{\sigma^2} \gt 1`$, $B_\sigma \ge 1$, so the right-hand side is at least $U_q - D^{(b)}$. When $U_q$ is not below $D^{(b)}$, the right-hand side cannot be negative, and improvement cannot be guaranteed.
 
 ## 7. Worked Example
 
@@ -608,7 +621,7 @@ Table 10. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 ## 8. Application
 
 - Use this method when the predictions of both models are available at the same measurement sites of the same sample wafers ([Section 4](#4-assumptions)).
-- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-upper-bound).
+- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-guaranteed-minimum-improvement).
 - The effects of the factor combinations are effects of virtual combinations ([Section 4](#4-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
 - When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target maximum for the $q$ quantile of the NU APEs with Eq. (29) and Eq. (30) ([6.5](#65-nu-upper-bound)).
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
@@ -631,8 +644,8 @@ Table 10. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 - **APE**: the absolute difference between the predicted value and the measured value.
 - **Baseline Model**: the prediction model fixed as the reference of the comparison.
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
+- **Guaranteed Minimum Improvement**: the right-hand side of Eq. (31) with its sign reversed. It is the smallest improvement $-\Delta D$ guaranteed by a Proposed Model that satisfies the specified RPE bounds, and the name is given by this document.
 - **NU**: The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
-- **NU Improvement Upper Bound**: the right-hand side of Eq. (31). It is the upper bound of the change $\Delta D$ of the $q$ quantile of the NU APEs, and the name is given by this document.
 - **NU Upper Bound**: the right-hand side of Eq. (24). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (33).
 - **Proposed Model**: the prediction model compared with the Baseline Model.
 - **RPE**: the difference of the predicted value minus the measured value, divided by the measured value.
@@ -947,7 +960,7 @@ E_{\mathrm{NU,rep}}^{(m)} := \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{r
 - $E_{\mathrm{NU,rep}}^{(m)}$ needs no wafer-level NU; it uses the mean of the wafer mean thicknesses and the mean of the wafer standard deviations.
 - It compares after summing, so it is a different metric from $D^{(m)}$ of Eq. (13) ([5.1](#51-comparison)).
 
-## Appendix E. Within-Wafer Improvement: NU APE Quantile and NU Improvement Upper Bound
+## Appendix E. Within-Wafer Improvement: NU APE Quantile and Guaranteed Minimum Improvement
 
 In a virtual scenario where only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation RPE and the improvement of the $q$ quantile of the NU APEs $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$, and checks Eq. (31) numerically on a test dataset of the same scenario.
 
@@ -1109,7 +1122,7 @@ Fig E1. Numerical illustration of the Baseline Model and the Proposed Model on a
 
 - The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from the uniform distribution from 2 % to 4 % (seed 1).
 - The Baseline Model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. $X_i \sim$ distribution means that each wafer draws its own value from the same distribution.
-- The normal distributions are assumptions for illustration, with no measured basis.
+- The normal distributions are assumptions for illustration, with no measured basis. A normal distribution can give values of -1 or less, so an RPE of -1 or less is redrawn until it is greater than -1. This keeps the predicted mean thickness and the predicted standard deviation positive.
 - The Proposed Model's RPEs follow Eqs. (E1) and (E3), so Fig E1 and Fig E2 are numerical results of the assumed improvement scenario, not a validation of an actual model.
 
 Plotting $D^{(p)}$ over $R_\sigma$ for the wafers of Fig E1 gives Fig E2 below.
@@ -1122,9 +1135,9 @@ Fig E2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - The values of Fig E1 and Fig E2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
 - The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
 
-### E.6 Numerical Check of the NU Improvement Upper Bound
+### E.6 Numerical Check of the Guaranteed Minimum Improvement
 
-On the test dataset of E.5, the actual $\Delta D$ is below the upper bound of Eq. (31) at every $R_\sigma$. Eq. (31) is derived in [Appendix B.3](#b3-error-bound), and this section confirms it numerically.
+On the test dataset of E.5, the actual $\Delta D$ is below the upper bound of Eq. (31) at every $R_\sigma$. Eq. (31) is derived in [Appendix B.3](#b3-error-bound), and that derivation is the basis for its general validity. This section checks the numerical implementation on simulated test datasets and is not empirical evidence of general validity.
 
 The two limits $B_\mu$ and $B_{\sigma^2}$ are set to the largest RPE magnitudes of the Proposed Model, the smallest values that satisfy the condition of Eq. (31). Eq. (E1) fixes the RPE of the mean thickness, so $B_\mu$ does not depend on $R_\sigma$, and $B_{\sigma^2}$ comes from substituting Eq. (E3) into Eq. (25).
 
@@ -1148,7 +1161,7 @@ This test dataset satisfies every condition of Eq. (31).
 
 For the wafers of Fig E1, $Q_{0.95}$ of the true NU is 3.897 % and $D^{(b)}$ is 0.792 %p. The right-hand side of Eq. (31) and the actual $\Delta D$ computed from them are in Table E3 below.
 
-Table E3. NU Improvement Upper Bound and actual $\Delta D$ at $q = 0.95$ ($B_\mu = 0.1113$)
+Table E3. Upper bound on $\Delta D$ and actual $\Delta D$ at $q = 0.95$ ($B_\mu = 0.1113$)
 
 | $R_\sigma$ (%) | $B_{\sigma^2}$ | Upper bound (%p) | Actual $\Delta D$ (%p) |
 | :------------: | :------------: | :--------------: | :--------------------: |
@@ -1165,15 +1178,15 @@ Plotting the two values over $R_\sigma$ gives Fig E3 below.
 
 <img src="nu-prediction-model-improvement_fig/delta-d-upper-bound.svg" width="700" style="max-width: 100%;" alt="Fig E3">
 
-Fig E3. NU Improvement Upper Bound and actual $\Delta D$ over the reduction rate $R_\sigma$
+Fig E3. Upper bound on $\Delta D$ and actual $\Delta D$ over the reduction rate $R_\sigma$
 
-- The bound is negative when $R_\sigma$ is 80.0 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$.
-- Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because Eq. (31) is a sufficient condition ([6.6](#66-nu-improvement-upper-bound)).
-- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, Eq. (31) holds at all 101,000 points, and the smallest gap between the bound and the actual $\Delta D$ is 0.056 %p. Across these datasets $B_\mu$ is at most 0.178 and $`B_{\sigma^2}`$ at most 0.816, within the conditions of Eq. (31).
+- The bound is negative when $R_\sigma$ is 80.0 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$. The Guaranteed Minimum Improvement is the bound with its sign reversed, so it is 0.304 %p at $R_\sigma = 100$ %.
+- Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because Eq. (31) is a sufficient condition ([6.6](#66-guaranteed-minimum-improvement)).
+- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, the computed values satisfy Eq. (31) at all 101,000 points, which checks the numerical implementation. The smallest gap between the bound and the actual $\Delta D$ is 0.056 %p. Across these datasets $B_\mu$ is at most 0.178 and $`B_{\sigma^2}`$ at most 0.816, within the conditions of Eq. (31).
 
 The bound is larger than the actual $\Delta D$ because it is the value when the RPEs of every wafer are as large as $B_\mu$ and $B_\sigma$ at once without cancelling. Table E4 below gives the increase from applying the inequalities of Eq. (B4), Eq. (B5) and Eq. (B7) in turn to the actual $D^{(p)}$.
 
-Table E4. Gap between the NU Improvement Upper Bound and actual $\Delta D$ by replacement step (%p)
+Table E4. Gap between the upper bound on $\Delta D$ and actual $\Delta D$ by replacement step (%p)
 
 | $R_\sigma$ (%) | Sign cancellation, Eq. (B4) | Denominator, Eq. (B5) | Maximum over wafers, Eq. (B7) | Gap   |
 | :------------: | :-------------------------: | :-------------------: | :---------------------------: | :---: |
