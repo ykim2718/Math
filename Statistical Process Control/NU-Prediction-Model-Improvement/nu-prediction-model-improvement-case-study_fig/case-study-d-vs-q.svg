@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-23T19:38:06.627324</dc:date>
+    <dc:date>2026-12-23T22:10:49.750113</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -486,8 +486,8 @@ z
      </g>
     </g>
     <g id="text_14">
-     <!-- $D^{(m)} = Q_q\{E_i^{(m)}\}$ (%p) -->
-     <g transform="translate(25.40875 233.64) rotate(-90) scale(0.12 -0.12)">
+     <!-- $D^{(m)} = Q_q(\{E_i^{(m)}\}_{i=1}^{M})$ (%p) -->
+     <g transform="translate(25.40875 247.56) rotate(-90) scale(0.12 -0.12)">
       <defs>
        <path id="DejaVuSans-Oblique-27" d="M 1081 4666 
 L 2438 4666 
@@ -709,6 +709,36 @@ L 800 -1044
 L 800 -594 
 z
 " transform="scale(0.015625)"/>
+       <path id="DejaVuSans-Oblique-30" d="M 1081 4666 
+L 2028 4666 
+L 2572 1522 
+L 4378 4666 
+L 5350 4666 
+L 4441 0 
+L 3828 0 
+L 4622 4091 
+L 2791 897 
+L 2175 897 
+L 1581 4103 
+L 788 0 
+L 172 0 
+L 1081 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-14" d="M 794 531 
+L 1825 531 
+L 1825 4091 
+L 703 3866 
+L 703 4441 
+L 1819 4666 
+L 2450 4666 
+L 2450 531 
+L 3481 531 
+L 3481 0 
+L 794 0 
+L 794 531 
+z
+" transform="scale(0.015625)"/>
        <path id="Inter-Regular-6eb" transform="scale(0.015625)"/>
        <path id="Inter-Regular-59f" d="M 681 1897 
 C 681 984 956 31 1488 -872 
@@ -795,18 +825,24 @@ z
       <use xlink:href="#DejaVuSans-20" transform="translate(229.043138 0.90625)"/>
       <use xlink:href="#DejaVuSans-Oblique-34" transform="translate(332.314622 0.90625)"/>
       <use xlink:href="#DejaVuSans-Oblique-54" transform="translate(411.02556 -14.093701) scale(0.7)"/>
-      <use xlink:href="#DejaVuSans-5e" transform="translate(458.193529 0.90625)"/>
-      <use xlink:href="#DejaVuSans-Oblique-28" transform="translate(521.816576 0.90625)"/>
-      <use xlink:href="#DejaVuSans-b" transform="translate(592.01694 53.8875) scale(0.7)"/>
-      <use xlink:href="#DejaVuSans-Oblique-50" transform="translate(619.32651 53.8875) scale(0.7)"/>
-      <use xlink:href="#DejaVuSans-c" transform="translate(687.514987 53.8875) scale(0.7)"/>
-      <use xlink:href="#DejaVuSans-Oblique-4c" transform="translate(585.000169 -33.532813) scale(0.7)"/>
-      <use xlink:href="#DejaVuSans-60" transform="translate(717.558932 0.90625)"/>
-      <use xlink:href="#Inter-Regular-6eb" transform="translate(781.181979 0.90625)"/>
-      <use xlink:href="#Inter-Regular-59f" transform="translate(809.306979 0.90625)"/>
-      <use xlink:href="#Inter-Regular-6ca" transform="translate(845.781589 0.90625)"/>
-      <use xlink:href="#Inter-Regular-34d" transform="translate(943.974948 0.90625)"/>
-      <use xlink:href="#Inter-Regular-5a0" transform="translate(1005.205417 0.90625)"/>
+      <use xlink:href="#DejaVuSans-b" transform="translate(458.193529 0.90625)"/>
+      <use xlink:href="#DejaVuSans-5e" transform="translate(497.207201 0.90625)"/>
+      <use xlink:href="#DejaVuSans-Oblique-28" transform="translate(560.830247 0.90625)"/>
+      <use xlink:href="#DejaVuSans-b" transform="translate(631.030612 53.8875) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-Oblique-50" transform="translate(658.340182 53.8875) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-c" transform="translate(726.528659 53.8875) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-Oblique-4c" transform="translate(624.013841 -33.532813) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-60" transform="translate(756.572604 0.90625)"/>
+      <use xlink:href="#DejaVuSans-Oblique-30" transform="translate(821.152682 44.65625) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-Oblique-4c" transform="translate(821.152682 -33.532813) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-20" transform="translate(854.23862 -33.532813) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-14" transform="translate(926.528659 -33.532813) scale(0.7)"/>
+      <use xlink:href="#DejaVuSans-c" transform="translate(973.799167 0.90625)"/>
+      <use xlink:href="#Inter-Regular-6eb" transform="translate(1012.812839 0.90625)"/>
+      <use xlink:href="#Inter-Regular-59f" transform="translate(1040.937839 0.90625)"/>
+      <use xlink:href="#Inter-Regular-6ca" transform="translate(1077.412448 0.90625)"/>
+      <use xlink:href="#Inter-Regular-34d" transform="translate(1175.605807 0.90625)"/>
+      <use xlink:href="#Inter-Regular-5a0" transform="translate(1236.836276 0.90625)"/>
      </g>
     </g>
    </g>
