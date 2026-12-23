@@ -25,9 +25,12 @@ Printed tables:
     Table 20  D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 21  P90 and P95 improvement rates of the stdev and variance errors
     Table 22  R split into the sigma and mu contributions (%p), Eq. (C6) of [1]
+    Tables 23, 24, 25  four cases of Eqs. (19), (20) of [1]: wafers that determine D_00 and D_11, NU APEs, improvement effects (Table 5 of [1])
+    Table 26  largest abs(e_mu), abs(e_sigma) of the models against the B_mu, B_sigma that guarantee T
     Table D1  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
 
 Changelog:
+    0.19.0  Tables 23-26: four-case calculation of the improvement and error bound check (section 9.4)
     0.18.0  Tables 15-19: bounds from the variance RPE by Eq. (33) of [1] instead of Eqs. (28), (30), (31)
     0.17.0  Table 15: RPE bounds that guarantee a target T; tables renumbered in the order of the Goal of the document
     0.16.0  Table 7 prints the under- and over-prediction limits of e_sigma and marks the one used as U_sigma
@@ -39,7 +42,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.18.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.19.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -49,7 +52,7 @@ import sys
 import numpy as np
 
 __all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'error_bound', 'target_from_bound',
-           'largest_b_variance', 'variance_bound_values', 'change_bound', 'break_even_variance', 'bound_check', 'over_prediction_tables', 'report']
+           'largest_b_variance', 'variance_bound_values', 'change_bound', 'break_even_variance', 'bound_check', 'over_prediction_tables', 'four_case_tables', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
@@ -59,6 +62,8 @@ SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
 B_MU_BOUND_STEPS: tuple = (0.0, 0.01, 0.02, 0.03, 0.04, 0.05)   # B_mu of Table 16
 B_MU_TARGET_STEPS: tuple = (0.01, 0.03, 0.05)   # B_mu of Table 15
 TARGET_STEPS: tuple = (3.0, 2.5, 2.0, 1.5, 1.0, 0.5)   # target T (%p) of Table 15
+CHECK_TARGET: float = 2.0   # target T (%p) of Table 26
+CHECK_B_MU: float = 0.03   # B_mu of Table 26
 SPLITS: dict = {70: 15, 80: 22, 90: 7}   # wafers of each split, in the order of the dataset
 SIGMA_EDGES: tuple = (0.0, 12.0, 20.0, np.inf)   # sigma^ ranges of Table 9
 HIGH_NU_WAFERS: int = 11   # wafers of the highest measured NU (section 9.3)
@@ -290,6 +295,42 @@ def over_prediction_tables(data: dict = None) -> list:
     return lines
 
 
+def four_case_tables(data: dict = None, q: float = None, recalibrated: np.ndarray = None) -> list:
+    """Return the lines of Tables 23 to 26 at q; recalibrated is sigma~ of the Proposed."""
+    if data is None or q is None or recalibrated is None:
+        raise ValueError('data, q and recalibrated are all required.')
+    nu, true = data['nu'], data['t']
+    e = {m: (data[m][0] / true[0] - 1.0, data[m][1] / true[1] - 1.0) for m in 'bp'}
+    cases = {'00': 'bb', '10': 'pb', '01': 'bp', '11': 'pp'}   # models of mu and sigma
+    errors = {k: nu * np.abs((e[c][1] - e[a][0]) / (1.0 + e[a][0])) for k, (a, c) in cases.items()}   # Eq. (19) of [1]
+    d = {k: summarize(x, q) for k, x in errors.items()}   # Eq. (20) of [1]
+    for k, (a, c) in cases.items():
+        if not np.isclose(d[k], representative_error(data, a, c, q)):
+            raise ArithmeticError(f"Eq. (20) disagrees with representative_error: {k=}")
+    rank = int((nu.size - 1) * q)   # 0-based rank of the lower value of the interpolation
+    wafers = sorted({i for k in ('00', '11') for i in np.argsort(errors[k])[rank:rank + 2]}, key=lambda i: -nu[i])
+    lines = ['', 'Table 23. Wafers that determine D_00 and D_11', '',
+             '| wafer | NU | e_mu^(b) | e_sigma^(b) | e_mu^(p) | e_sigma^(p) |', '|---|---|---|---|---|---|']
+    lines += [f"| {data['wafer'][i]} | {nu[i]:.3f} | " + ' | '.join(f'{100 * e[m][j][i]:+.2f}' for m in 'bp' for j in (0, 1)) + ' |' for i in wafers]
+    lines += ['', 'Table 24. NU APEs of the four cases (%p)', '', '| wafer | E_00 | E_10 | E_01 | E_11 |', '|---|---|---|---|---|']
+    lines += [f"| {data['wafer'][i]} | " + ' | '.join(f'{x[i]:.3f}' for x in errors.values()) + ' |' for i in wafers]
+    lines.append('| D_uv | ' + ' | '.join(f'{x:.3f}' for x in d.values()) + ' |')
+    i_mu, i_sigma, combined = d['00'] - d['10'], d['00'] - d['01'], d['00'] - d['11']
+    lines += ['', 'Table 25. Model improvement (%p)', '',
+              f'I_mu {i_mu:+.3f}, I_sigma {i_sigma:+.3f}, I_combined {combined:+.3f}, I_interaction {combined - i_mu - i_sigma:+.3f}, '
+              f"R {100 * combined / d['00']:.1f} %"]
+    limit = error_bound(nu=nu, q=q, target=CHECK_TARGET, b_mu=CHECK_B_MU)['b_sigma']
+    lines += ['', f'Table 26. Error bound check (T {CHECK_TARGET:.1f} %p, B_mu {100 * CHECK_B_MU:.0f} %, B_sigma {100 * limit:.1f} %)', '',
+              '| model | max abs(e_mu) | max abs(e_sigma) | within both | D^(m) |', '|---|---|---|---|---|']
+    models = {'Baseline': (*e['b'], d['00']), 'Proposed': (*e['p'], d['11']),
+              'recalibrated (LOOCV)': (e['p'][0], recalibrated / true[1] - 1.0, representative_error(data, 'p', 'p', q, sigma=recalibrated))}
+    for name, (e_mu, e_sigma, value) in models.items():
+        largest = np.abs(e_mu).max(), np.abs(e_sigma).max()
+        inside = 'yes' if largest[0] <= CHECK_B_MU and largest[1] <= limit else 'no'
+        lines.append(f'| {name} | {100 * largest[0]:.2f} % | {100 * largest[1]:.2f} % | {inside} | {value:.3f} |')
+    return lines
+
+
 def report(data: dict = None) -> str:
     """Return the tables as markdown text."""
     lines = []
@@ -396,6 +437,7 @@ def report(data: dict = None) -> str:
     lines.append(f"recalibrated maximum: {data['wafer'][top]} e_sigma^2 {100 * after['e_variance'][top]:+.1f} %, "
                  f"e_sigma {100 * after['e_sigma'][top]:+.1f} %")
     lines += over_prediction_tables(data)
+    lines += four_case_tables(data, q, recalibrated)
     return '\n'.join(lines)
 
 

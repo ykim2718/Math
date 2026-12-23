@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 124 | Created: 2026-12-19 | Updated: 2026-12-23 18:01 UTC<br>
-총 709 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 125 | Created: 2026-12-19 | Updated: 2026-12-23 18:19 UTC<br>
+총 767 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -25,6 +25,7 @@ Version 124 | Created: 2026-12-19 | Updated: 2026-12-23 18:01 UTC<br>
     - [9.1 $D^{(m)}$ vs $q$ (%p)](#91-dm-vs-q-p)
     - [9.2 P90 / P95 Stdev and Variance Improvement Rates](#92-p90--p95-stdev-and-variance-improvement-rates)
     - [9.3 $\sigma$ and $\mu$ Contributions to $R$](#93-sigma-and-mu-contributions-to-r)
+    - [9.4 Four-Case Calculation of the Improvement](#94-four-case-calculation-of-the-improvement)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
     - [A.1 Glossary](#a1-glossary)
@@ -72,6 +73,7 @@ Version 124 | Created: 2026-12-19 | Updated: 2026-12-23 18:01 UTC<br>
 4. Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
     - P95 NU APE 는 2.948 → 1.754 %p ($\Delta D$ = −1.193 %p, $R$ = 40.5 %) 이다. $R$ 의 95 % CI (−0.7 – 74.2 %) 는 0 을 포함한다 ([9.1](#91-dm-vs-q-p)).
     - P95 $R$ 40.5 % 는 $\sigma$ 기여 38.0 %p 와 $\mu$ 기여 2.4 %p 로 나뉜다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
+    - Baseline 에서 $\sigma$ 예측만 Proposed 로 바꾸면 P95 NU APE 는 1.369 %p 줄고, $\mu$ 예측만 바꾸면 0.066 %p 늘어난다 ([9.4](#94-four-case-calculation-of-the-improvement)).
 
 ## 3. Notation
 
@@ -106,6 +108,9 @@ Table 1. Symbols
 | $`B_{\sigma^2}`$ | 모든 웨이퍼에서 두께 분산 RPE 크기의 상한, $`B_{\sigma^2} \ge 0`$ | - |
 | $`D_\mu^{(m)}`$, $`D_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU APE, $`D_\mu^{(m)} \ge 0`$, $`D_\sigma^{(m)} \ge 0`$ | %p |
 | $`\phi_\mu^{(m)}`$, $`\phi_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C3)](nu-prediction-model-improvement-ko.md#eq-c3), [(C4)](nu-prediction-model-improvement-ko.md#eq-c4) 의 모델 $m$ 의 $D^{(m)}$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
+| $`E_{uv,i}`$, $`D_{uv}`$ | [[1](#ref-1)] 식 [(19)](nu-prediction-model-improvement-ko.md#eq-19), [(20)](nu-prediction-model-improvement-ko.md#eq-20) 의 네 조합의 NU APE 와 그 $`Q_q`$. $u$ 는 $\mu$ 예측, $v$ 는 $\sigma$ 예측의 모델이며 0 은 Baseline, 1 은 Proposed 이다. $`E_{uv,i} \ge 0`$, $`D_{uv} \ge 0`$ | %p |
+| $`I_\mu`$, $`I_\sigma`$ | $\mu$ 예측만, $\sigma$ 예측만 Proposed 로 바꾼 개선 효과, $`D_{00} - D_{10}`$, $`D_{00} - D_{01}`$, $`I_\mu \le D^{(b)}`$, $`I_\sigma \le D^{(b)}`$ | %p |
+| $`I_{\mathrm{combined}}`$, $`I_{\mathrm{interaction}}`$ | 전체 개선 효과 $`D_{00} - D_{11} = -\Delta D`$, 상호작용 효과 $`I_{\mathrm{combined}} - I_\mu - I_\sigma`$, $`I_{\mathrm{combined}} \le D^{(b)}`$ | %p |
 | $`R_\sigma`$ | [[1](#ref-1)] 식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2) 의 표준편차 RPE 감소율, $`0 \le R_\sigma \le 100`$ % | % |
 | $`R^{\ast}_\sigma`$ | [[1](#ref-1)] 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $D^{(p)}$ 최소화 $`R_\sigma`$, $`0 \le R^{\ast}_\sigma \le 100`$ % | % |
 | $`\beta_0`$, $`\beta_1`$ | $`e^{(p)}_\sigma`$ 를 $`e^{(b)}_\sigma`$ 로 회귀한 절편, 기울기 | - |
@@ -552,6 +557,59 @@ Table 22. Split of $R$ into $\sigma$ and $\mu$ contributions
 
 - $R$ 의 대부분은 $\sigma$ 기여이다. $\sigma$ 기여는 꼬리로 갈수록 줄어든다 (P50 56.5, P90 53.5, P95 38.0, P99 33.0 %p). P95 에서 $R$ 중 $\sigma$ 의 비중은 94.0 % 이다. 꼬리를 차지하는 고 NU 웨이퍼에서 $\sigma$ 를 더 크게 과대예측하기 때문이다. $`e^{(p)}_\sigma`$ 평균은 실측 NU 상위 11 장에서 +25.6 %, 나머지 33 장에서 +4.3 % 이다.
 - $\mu$ 기여는 Table 22 의 $q$ 에서 모두 양수이지만 작다 (2.3–5.2 %p). $`\lvert e_\mu\rvert`$ P95 는 8.43 → 1.63 % 로 크게 줄었으나 (Table 4), 두 모델 모두 $`\phi_\mu^{(m)}`$ 가 작기 때문이다 (Table 5).
+
+### 9.4 Four-Case Calculation of the Improvement
+
+두 모델의 $\mu$ RPE 와 $\sigma$ RPE 를 섞은 네 조합으로 P95 개선을 나누면, 개선은 모두 $\sigma$ 예측의 효과이고 $\mu$ 예측의 효과는 음수이다. 계산은 [[1](#ref-1)] [꼭지 7](nu-prediction-model-improvement-ko.md#7-worked-example) 의 차례를 따르며, 웨이퍼 44 장과 $q$ = 0.95 를 쓴다.
+
+Table 23. Wafers that determine $`D_{00}`$ and $`D_{11}`$
+
+| Wafer | NU (%) | $`e_\mu^{(b)}`$ (%) | $`e_\sigma^{(b)}`$ (%) | $`e_\mu^{(p)}`$ (%) | $`e_\sigma^{(p)}`$ (%) |
+| :--: | :--: | :--: | :--: | :--: | :--: |
+| 20260127_0017 | 4.373 | −5.06 | −69.34 | −0.39 | +29.28 |
+| 20260123_0007 | 4.286 | −3.93 | −68.35 | +0.70 | +9.76 |
+| 20260127_0022 | 3.212 | +4.87 | −53.90 | −0.84 | +55.77 |
+
+[[1](#ref-1)] 식 [(19)](nu-prediction-model-improvement-ko.md#eq-19) 로 네 조합의 NU APE 를 구하면 아래 Table 24 이다. 마지막 행은 44 장으로 구한 식 [(20)](nu-prediction-model-improvement-ko.md#eq-20) 의 $`D_{uv}`$ 이다.
+
+Table 24. NU APEs of the four cases (%p)
+
+| Wafer | $`E_{00,i}`$ | $`E_{10,i}`$ | $`E_{01,i}`$ | $`E_{11,i}`$ |
+| :--: | :--: | :--: | :--: | :--: |
+| 20260127_0017 | 2.961 | 3.027 | 1.582 | 1.302 |
+| 20260123_0007 | 2.874 | 2.939 | 0.611 | 0.386 |
+| 20260127_0022 | 1.800 | 1.719 | 1.559 | 1.834 |
+| $`D_{uv}`$ (44 장) | 2.948 | 3.014 | 1.578 | 1.754 |
+
+- 첨자의 첫 자리는 $\mu$ 예측, 둘째 자리는 $\sigma$ 예측의 모델이며, 0 은 Baseline, 1 은 Proposed 이다. $`D_{00} = D^{(b)}`$, $`D_{11} = D^{(p)}`$ 이다.
+- 44 장의 P95 에 해당하는 순위는 $(44 - 1) \times 0.95 + 1 = 41.85$ 이므로, 정렬한 41 번째 값과 42 번째 값 사이를 0.85 로 보간한다. $`D_{00} = 2.874 + 0.85 \times (2.961 - 2.874) = 2.948`$ %p 이다.
+
+Table 24 의 마지막 행으로 [[1](#ref-1)] Table 5 의 개선 효과를 구하면 아래 Table 25 이다.
+
+Table 25. Model improvement at P95 (%p except $R$)
+
+| Quantity | Value | Quantity | Value |
+| :--: | :--: | :--: | :--: |
+| $D^{(b)}$ | 2.948 | $`I_\mu`$ | −0.066 |
+| $D^{(p)}$ | 1.754 | $`I_\sigma`$ | 1.369 |
+| $\Delta D$ | −1.193 | $`I_{\mathrm{combined}}`$ | 1.193 |
+| $R$ (%) | 40.5 | $`I_{\mathrm{interaction}}`$ | −0.110 |
+
+- $\sigma$ 예측만 Proposed 로 바꾸면 P95 NU APE 는 1.369 %p 줄고, $\mu$ 예측만 바꾸면 0.066 %p 늘어난다.
+- $`I_\mu`$ 가 음수인 것은 Baseline 에서 두 RPE 가 일부 상쇄되기 때문이다. 웨이퍼 20260127_0017 의 $`\lvert e_\sigma - e_\mu\rvert`$ 는 $\mu$ 예측만 바꾸면 64.28 에서 68.95 % 로 커진다.
+- [9.3](#93-sigma-and-mu-contributions-to-r) 의 $\mu$ 기여 +2.4 %p 와 $`I_\mu`$ 의 부호가 다른 것은 기준이 다르기 때문이다. $\mu$ 기여는 참값을, $`I_\mu`$ 는 Baseline 을 기준으로 한다.
+
+목표 $T$ = 2.0 %p 를 보장하는 RPE 상한은 Table 15 에서 $`B_\mu`$ = 3 %, $`B_\sigma`$ = 41.5 % 이다. 세 모델을 이 상한과 견주면 아래 Table 26 이다.
+
+Table 26. Error bound check ($T$ = 2.0 %p, $`B_\mu`$ = 3 %, $`B_\sigma`$ = 41.5 %)
+
+| Model | Max $`\lvert e_\mu\rvert`$ | Max $`\lvert e_\sigma\rvert`$ | Within both bounds | P95 NU APE (%p) |
+| :--: | :--: | :--: | :--: | :--: |
+| Baseline | 9.16 % | 78.93 % | 아니오 | 2.948 |
+| Proposed | 2.07 % | 70.22 % | 아니오 | 1.754 |
+| Proposed, 재보정 뒤 (LOOCV) | 2.07 % | 39.0 % | 예 | 0.777 |
+
+- Proposed 의 실측 $D^{(p)}$ 는 2.0 %p 보다 작지만 $\sigma$ RPE 가 $`B_\sigma`$ 를 넘으므로 보장된 값은 아니다. 재보정 뒤에는 두 상한 안에 있어 2.0 %p 이하가 보장된다.
 
 ## References
 
