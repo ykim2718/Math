@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 227 | Created: 2026-12-17 | Updated: 2026-12-23 19:36 UTC<br>
-총 1315 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
+Version 228 | Created: 2026-12-17 | Updated: 2026-12-23 19:40 UTC<br>
+총 1316 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -683,6 +683,7 @@ Table 12. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 | Baseline | 0.03                          | 0.25                             | No                 | 0.8059         |
 | Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
 
+- $D^{(m)}$ 열은 wafer 별 NU APE $\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$ 의 $q$ 분위수 ([식 (12)](#eq-12), $q = 0.95$) 이다.
 - Proposed Model 은 두 상한 안에 있다. 식 (23) 으로 $D^{(p)} \le 0.5$ %p 가 보장되고, 실제 $D^{(p)}$ 는 0.2254 %p 이다. 분산 RPE 의 최대 크기도 0.1664 로 $B_{\sigma^2} = 0.2001$ 이내이므로, 식 (33) 으로 $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p 이고 실제 $\Delta D$ 는 -0.5805 %p 이다.
 - 반올림 전의 $`B_{\sigma^2}`$ 를 식 (35) 에 바로 넣으면 $D^{(p)} \le 0.4804$ %p, $\Delta D \le 0.4804 - 0.8059 = -0.3255$ %p 이다. 식 (23) 의 0.5 %p 와 식 (33) 의 -0.3059 %p 보다 작은 상한이다.
 - 식 (37) 로 $T = 0.5$ %p 에서 직접 구하면 $t = 0.5 / 3.9 = 0.1282$ 이고, 과대예측의 값은 $0.98^2 \times (1 + t)^2 - 1 = 0.2224$, 과소예측의 값은 $1 - 1.02^2 \times (1 - t)^2 = 0.2093$ 이다. 작은 쪽인 $`B_{\sigma^2,\mathrm{max}} = 0.2093`$ 은 식 (28) 의 0.2001 보다 크다.
