@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 187 | Created: 2026-12-17 | Updated: 2026-12-23 08:06 UTC<br>
-총 1130 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 188 | Created: 2026-12-17 | Updated: 2026-12-23 08:09 UTC<br>
+총 1129 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -52,7 +52,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 **Goal**:
 
 1. Baseline Model 대비 Proposed Model 의 NU 예측 개선을, 같은 wafer 끼리 짝지은 NU APE $q$ 분위수 하나로 판정한다.
-2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별로 관측된 개선 효과를 견준다.
+2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별 개선 효과를 견준다.
 3. Proposed Model 의 평균 두께와 분산 RPE 의 상한으로부터 NU APE $q$ 분위수 변화량의 상한을 구한다.
     - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다고 판정한다.
 
@@ -67,8 +67,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 1. Model 의 NU 예측 개선은 NU APE $q$ 분위수의 변화량과 감소율로 판정한다 ([6.3](#63-nu-ape-quantile-and-model-improvement)).
     - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측과 과소예측이 상쇄되므로 개선 판정에 쓰지 않는다 ([5.1](#51-comparison)).
-2. NU 예측오차는 평균 두께 RPE 와 표준편차 RPE 의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
-    - 두 RPE 가 같은 wafer 에서는 NU 예측오차가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (23)](#eq-23)).
+2. NU APE 는 평균 두께 RPE 와 표준편차 RPE 의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
+    - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (23)](#eq-23)).
     - 표준편차 RPE 에 대한 민감도의 크기를 평균 두께 RPE 에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([6.5](#65-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix D.4](#d4-common-error-ratio), [D.5](#d5-wafer-dependent-error-ratio)).
 3. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $U_\mu$, $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) 이내로 맞추면, NU APE $q$ 분위수 변화량은 $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [식 (29)](#eq-29)).
@@ -333,7 +333,7 @@ F_i(a, c) := NU_{i,\mathrm{true}} \left| \frac{c - a}{1 + a} \right| \hspace{19e
 
 Table 4. Improvement factor combinations
 
-| Case | Between-Wafer factor | Within-Wafer factor | NU prediction error                                   |
+| Case | Between-Wafer factor | Within-Wafer factor | NU APE                                                |
 | :--: | :------------------: | :-----------------: | :---------------------------------------------------: |
 | 00   | Baseline             | Baseline            | $E_{00,i} = F_i(e_{\mu,i}^{(b)}, e_{\sigma,i}^{(b)})$ |
 | 10   | Proposed             | Baseline            | $E_{10,i} = F_i(e_{\mu,i}^{(p)}, e_{\sigma,i}^{(b)})$ |
@@ -367,7 +367,7 @@ $I_{\mathrm{interaction}}$ 을 Table 5 처럼 정의하였으므로, 전체 개�
 I_{\mathrm{combined}} = I_\mu + I_\sigma + I_{\mathrm{interaction}} \hspace{19em} (21)
 ```
 
-Case 00 과 Case 11 은 각각 Baseline Model 과 Proposed Model 의 NU 예측오차를 재현하므로, 전체 개선 효과는 NU APE $q$ 분위수 변화량의 부호를 바꾼 값이다. 근거는 [Appendix B.2](#b2-combined-effect-and-model-improvement) 에 있다.
+Case 00 과 Case 11 은 각각 Baseline Model 과 Proposed Model 의 NU APE 를 재현하므로, 전체 개선 효과는 NU APE $q$ 분위수 변화량의 부호를 바꾼 값이다. 근거는 [Appendix B.2](#b2-combined-effect-and-model-improvement) 에 있다.
 
 <a id="eq-22"></a>
 
@@ -387,7 +387,7 @@ Table 6. Interaction effect
 | $I_{\mathrm{interaction}} = 0$   | 전체 개선 효과가 두 요인 효과의 합과 같음   |
 | $I_{\mathrm{interaction}} \lt 0$ | 전체 개선 효과가 두 요인 효과의 합보다 작음 |
 
-- $I_\mu$ 와 $I_\sigma$ 는 이 data 에서 관측된 요인별 개선 효과이며, 향후 개선 가능량과 난이도는 반영하지 않으므로 그 자체로 개선 우선순위가 아니다.
+- $I_\mu$ 와 $I_\sigma$ 는 가상 조합에서 구한 요인별 개선 효과이며, 향후 개선 가능량과 난이도는 반영하지 않으므로 그 자체로 개선 우선순위가 아니다.
 - 식 (18) 의 분자가 두 RPE 의 차이이므로, 두 값이 같은 wafer 에서는 NU APE 가 0 이다.
 
 <a id="eq-23"></a>
@@ -397,7 +397,7 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 ```
 
 - 식 (23) 의 상쇄는 평균 두께와 표준편차를 모두 틀리게 예측해도 일어나므로, $D^{(m)}$ 가 작다고 두 성분의 예측이 정확한 것은 아니다.
-- 요인 분해의 이론적 한계는 [Appendix E.1](#f1-improvement-factor-decomposition) 에 있다.
+- 요인 분해의 이론적 한계는 [Appendix F.1](#f1-improvement-factor-decomposition) 에 있다.
 
 ### 6.5 Sensitivity
 
@@ -448,7 +448,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 - NU 를 과대예측한 wafer ($NU_{i,\mathrm{pred}} \gt NU_{i,\mathrm{true}}$) 에서는 평균 두께 RPE 에 더 민감하다.
 - NU 를 과소예측한 wafer 에서는 표준편차 RPE 에 더 민감하다.
 - 민감도는 현재 오차 점에서의 국소 기울기이며, 실제로 줄일 수 있는 오차의 크기는 아니다.
-- 민감도의 이론적 한계는 [Appendix E.2](#f2-sensitivity) 에 있다.
+- 민감도의 이론적 한계는 [Appendix F.2](#f2-sensitivity) 에 있다.
 
 ### 6.6 Allowed Ranges for the Target Maximum of the NU APE Quantile
 
@@ -513,7 +513,7 @@ D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (34)
 
 #### Interpretation
 
-- 식 (29) 의 우변이 음수이면 $\Delta D \lt 0$ 이 보장된다. 식 (29) 는 충분조건이므로, 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다.
+- 식 (29) 는 충분조건이므로, 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다.
 - $U_\mu$ 나 $`U_{\sigma^2}`$ 를 줄이면 우변이 작아진다. 둘 다 0 이면 우변은 $-D^{(b)}$ 이다.
 - 우변이 0 이 되는 $`U_{\sigma^2}`$ 는 식 (31) 의 $T$ 에 $D^{(b)}$ 를 넣어 $U_\sigma$ 를 구하고, 식 (33) 으로 바꾼 값이며, 구한 $U_\sigma$ 가 0 이상 1 이하일 때만 있다. $U_\mu$ 를 그대로 두고 $`U_{\sigma^2}`$ 를 이보다 작게 하면 개선이 보장된다.
 - 조건 $`0 \le U_{\sigma^2} \le 1`$ 은 $0 \le U_\sigma \le 1$ 과 같다. 표준편차 RPE 의 상한 $U_\sigma$ 는 예측 표준편차를 실측 표준편차의 $(1 - U_\sigma)$ 배와 $(1 + U_\sigma)$ 배 사이로 제한한다. $U_\sigma = 0$ 이면 예측 표준편차가 실측 표준편차와 같아야 하고, $U_\sigma = 0.5$ 이면 0.5 배에서 1.5 배, $U_\sigma = 1$ 이면 0 에서 2 배까지 허용된다.
@@ -981,7 +981,7 @@ R = R_\sigma \hspace{19em} (D13)
 
 ### D.5 Wafer-Dependent Error Ratio
 
-$k_i$ 가 wafer 마다 다르면, 식 (D4) 에서 wafer $i$ 의 오차는 $R_\sigma = 1 - k_i$ 에서 0 이 되므로 wafer 마다 최소점이 다를 수 있다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않을 수 있고, $R$ 는 일반적으로 $R_\sigma$ 와 일치하지 않으며, $R$ 와 최소점이 $q$ 에 따라 달라질 수 있다. 일반적인 단일 닫힌 식을 쓰기 어려우므로, 최소점은 아래로 정의하고 $R_\sigma$ 의 격자 탐색으로 근사한다.
+$k_i$ 가 wafer 마다 다르면, 식 (D4) 에서 wafer $i$ 의 오차는 $R_\sigma = 1 - k_i$ 에서 0 이 되므로 wafer 마다 최소점이 다를 수 있다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않을 수 있고, $R$ 는 일반적으로 $R_\sigma$ 와 일치하지 않으며, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀌어 $R$ 와 최소점도 달라질 수 있다. 일반적인 단일 닫힌 식을 쓰기 어려우므로, 최소점은 아래로 정의하고 $R_\sigma$ 의 격자 탐색으로 근사한다.
 
 <a id="eq-d14"></a>
 
@@ -1007,13 +1007,12 @@ Fig D1 의 wafer 에 대해 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래
 Fig D2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
 - 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D14) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed Model 의 최소점이다.
-- $R_{\sigma,q}^{\ast}$ 는 $q$ 에 따라 바뀔 수 있다. $k_i$ 가 wafer 마다 달라, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀐다.
 - Fig D1 의 값과 Fig D2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig D1, Fig D2 와 다르다.
 
 ## Appendix E. Representative NU of Multiple Wafers
 
-[5.1](#51-comparison) 의 $NU_{\mathrm{rep}}$ 는 평균 두께의 평균과 두께 표준편차의 평균을 먼저 구한 뒤 NU 를 구한 값이다.
+[5.1](#51-comparison) 의 $NU_{\mathrm{rep}}$ 를 정의하고, wafer 별 NU 의 산술평균과 견준다.
 
 ### E.1 Definition
 
