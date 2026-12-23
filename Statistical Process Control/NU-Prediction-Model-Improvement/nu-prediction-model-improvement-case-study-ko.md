@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 78 | Created: 2026-12-19 | Updated: 2026-12-23 05:34 UTC<br>
+Version 79 | Created: 2026-12-19 | Updated: 2026-12-23 06:11 UTC<br>
 총 493 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -317,24 +317,24 @@ Table 15. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
 [[1](#ref-1)] 6.6 절의 방법 ([6.6](nu-prediction-model-improvement-ko.md#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile)) 을 이 데이터에 적용한다. 식과 해석은 [[1](#ref-1)] 에 있고, 여기서는 이 데이터의 값만 구한다. 입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 하나이다.
 
-모든 웨이퍼의 $\mu$ 상대오차를 $`\varepsilon_\mu`$ 이내로 맞출 때, P95 NU 오차 $D \le T$ 를 보장하는 $\sigma$ 상대오차 상한은 [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 이다.
+모든 웨이퍼의 $\mu$ 상대오차를 $`U_\mu`$ 이내로 맞출 때, P95 NU 오차 $D \le T$ 를 보장하는 $\sigma$ 상대오차 상한은 [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 이다.
 
 ```math
-\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{6em} \text{[1] (30)}
+U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{6em} \text{[1] (30)}
 ```
 
-Table 16. $\sigma$ relative error bound $`\varepsilon_\sigma`$ on every wafer that guarantees P95 $D \le T$, by $T$ and the $\mu$ relative error bound $`\varepsilon_\mu`$ ([[1](#ref-1)] Eq. [(30)](nu-prediction-model-improvement-ko.md#eq-30))
+Table 16. $\sigma$ relative error bound $`U_\sigma`$ on every wafer that guarantees P95 $D \le T$, by $T$ and the $\mu$ relative error bound $`U_\mu`$ ([[1](#ref-1)] Eq. [(30)](nu-prediction-model-improvement-ko.md#eq-30))
 
-| $T$ (%p) | $`\varepsilon_\mu`$ = 0 % | 1 % | 2 % | 3 % |
+| $T$ (%p) | $`U_\mu`$ = 0 % | 1 % | 2 % | 3 % |
 | :--: | :--: | :--: | :--: | :--: |
 | 1.5 | 34.4 % | 33.1 % | 31.7 % | 30.4 % |
 | 1.0 | 22.9 % | 21.7 % | 20.5 % | 19.2 % |
 | 0.5 | 11.5 % | 10.4 % | 9.2 % | 8.1 % |
 | 0.3 | 6.9 % | 5.8 % | 4.7 % | 3.7 % |
 
-Table 17. Variance relative error bounds for $`\varepsilon_\mu`$ = 0 % ([[1](#ref-1)] Eq. [(32)](nu-prediction-model-improvement-ko.md#eq-32) and [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-error-bound))
+Table 17. Variance relative error bounds for $`U_\mu`$ = 0 % ([[1](#ref-1)] Eq. [(32)](nu-prediction-model-improvement-ko.md#eq-32) and [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-error-bound))
 
-| $T$ (%p) | $`\varepsilon_\sigma`$ | $`\varepsilon_{\sigma^2}`$ | $`e_{\sigma^2}`$ 동치 범위 |
+| $T$ (%p) | $`U_\sigma`$ | $`U_{\sigma^2}`$ | $`e_{\sigma^2}`$ 동치 범위 |
 | :--: | :--: | :--: | :--: |
 | 2.18 | 50.0 % | 75.0 % | −75.0 – +125.0 % |
 | 1.5 | 34.4 % | 57.0 % | −57.0 – +80.6 % |
@@ -343,8 +343,8 @@ Table 17. Variance relative error bounds for $`\varepsilon_\mu`$ = 0 % ([[1](#re
 | 0.5 | 11.5 % | 21.6 % | −21.6 – +24.3 % |
 | 0.3 | 6.9 % | 13.3 % | −13.3 – +14.2 % |
 
-- $T$ = 2.18, 1.31 %p 의 두 행은 $`\varepsilon_\sigma`$ = 50 %, 30 % 를 먼저 정하고 $T$ 를 거꾸로 구한 값이다. [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 의 우변에 $`\varepsilon_\mu`$ = 0 을 넣으면 $`T = \varepsilon_\sigma\, Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ 이므로, 0.50 × 4.36 = 2.18 %p, 0.30 × 4.36 = 1.31 %p 이다.
-- $`e_{\sigma^2}`$ 동치 범위는 $`\lvert e_\sigma\rvert \le \varepsilon_\sigma`$ 를 $`e_{\sigma^2}`$ 로 바꾸어 적은 범위이다. $`e_\sigma`$ 가 이 상한 안에 있는 웨이퍼와 $`e_{\sigma^2}`$ 가 동치 범위 안에 있는 웨이퍼는 같다. 두 끝은 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 에 $`e_\sigma = \pm\varepsilon_\sigma`$ 를 넣은 값이다 ([[1](#ref-1)] 식 [(B9)](nu-prediction-model-improvement-ko.md#eq-b9)). $`\varepsilon_\sigma`$ = 50 % 이면 $0.5^2 - 1$ = −75 % 와 $1.5^2 - 1$ = +125 % 이다.
+- $T$ = 2.18, 1.31 %p 의 두 행은 $`U_\sigma`$ = 50 %, 30 % 를 먼저 정하고 $T$ 를 거꾸로 구한 값이다. [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 의 우변에 $`U_\mu`$ = 0 을 넣으면 $`T = U_\sigma\, Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ 이므로, 0.50 × 4.36 = 2.18 %p, 0.30 × 4.36 = 1.31 %p 이다.
+- $`e_{\sigma^2}`$ 동치 범위는 $`\lvert e_\sigma\rvert \le U_\sigma`$ 를 $`e_{\sigma^2}`$ 로 바꾸어 적은 범위이다. $`e_\sigma`$ 가 이 상한 안에 있는 웨이퍼와 $`e_{\sigma^2}`$ 가 동치 범위 안에 있는 웨이퍼는 같다. 두 끝은 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 에 $`e_\sigma = \pm U_\sigma`$ 를 넣은 값이다 ([[1](#ref-1)] 식 [(B9)](nu-prediction-model-improvement-ko.md#eq-b9)). $`U_\sigma`$ = 50 % 이면 $0.5^2 - 1$ = −75 % 와 $1.5^2 - 1$ = +125 % 이다.
 
 ## 10. Improvement Methods
 
@@ -457,7 +457,7 @@ Table 23. Cautions for the recalibration
 - $\hat\sigma$: 영어로 "sigma hat", 한국어로 "시그마 햇" 이라 읽는다.
 - $\tilde\sigma$: 영어로 "sigma tilde", 한국어로 "시그마 틸드" 라 읽는다.
 - $`R^{\ast}_\sigma`$: 영어로 "R sigma star", 한국어로 "알 시그마 스타" 라 읽는다.
-- $`\varepsilon_\sigma`$: 영어로 "epsilon sigma", 한국어로 "엡실론 시그마" 라 읽는다.
+- $`U_\sigma`$: 영어로 "U sigma", 한국어로 "유 시그마" 라 읽는다.
 - $\Delta D$: 영어로 "delta D", 한국어로 "델타 디" 라 읽는다.
 - $\phi$: 영어로 "phi", 한국어로 "파이" 라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
