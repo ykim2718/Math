@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 138 | Created: 2026-12-19 | Updated: 2026-12-23 23:23 UTC<br>
-총 688 줄 | 읽기 약 40 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 139 | Created: 2026-12-19 | Updated: 2026-12-23 23:26 UTC<br>
+총 705 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -178,18 +178,35 @@ NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다. 
 
 ### 6.1 RPE of $\mu$ and $\sigma$
 
-Table 6. RPE of $\mu$ and $\sigma$
+test 웨이퍼 44 장의 데이터셋은 아래 Table 6 이다.
 
-| Quantity | Baseline | Proposed |
-| :-- | :--: | :--: |
-| $`e_{\mu,i}^{(m)}`$ 평균 / 표준편차 | −0.02616 / 0.03623 | +0.003722 / 0.007778 |
-| $`\lvert e_{\mu,i}^{(m)}\rvert`$ P95 | 0.08433 | 0.01631 |
-| $`e_{\sigma,i}^{(m)}`$ 평균 / 표준편차 | −0.3757 / 0.2068 | +0.09643 / 0.2257 |
-| $`\lvert e_{\sigma,i}^{(m)}\rvert`$ 평균 | 0.3813 | 0.1922 |
-| $`\lvert e_{\mu,i}^{(m)}\rvert`$ 최대 | 0.09159 | 0.02069 |
-| $`\lvert e_{\sigma,i}^{(m)}\rvert`$ 최대 | 0.7893 | 0.7022 |
-| $`\lvert e_{\sigma^2,i}^{(m)}\rvert`$ 최대 | 0.9556 | 1.897 |
+Table 6. Data sets of the 44 test wafers and their statistics
 
+| Data set | Model | Unit | Mean | Stdev | Mean magnitude | P95 magnitude | Max magnitude |
+| :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
+| $`{\lbrace \mu_i \rbrace}_{i=1}^{44}`$ | 실측 | length | 634.6 | 23.54 | 634.6 | 673.1 | 679.4 |
+| $`{\lbrace \sigma_i \rbrace}_{i=1}^{44}`$ | 실측 | length | 15.87 | 6.537 | 15.87 | 28.29 | 41.36 |
+| $`{\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{44}`$ | 실측 | % | 2.496 | 1.009 | 2.496 | 4.36 | 6.317 |
+| $`{\lbrace \hat{\mu}_i^{(b)} \rbrace}_{i=1}^{44}`$ | Baseline | length | 617.1 | 0 | 617.1 | 617.1 | 617.1 |
+| $`{\lbrace \hat{\mu}_i^{(p)} \rbrace}_{i=1}^{44}`$ | Proposed | length | 636.9 | 24.41 | 636.9 | 673.3 | 684.3 |
+| $`{\lbrace \hat{\sigma}_i^{(b)} \rbrace}_{i=1}^{44}`$ | Baseline | length | 8.714 | 0 | 8.714 | 8.714 | 8.714 |
+| $`{\lbrace \hat{\sigma}_i^{(p)} \rbrace}_{i=1}^{44}`$ | Proposed | length | 17.95 | 9.809 | 17.95 | 36.02 | 55.71 |
+| $`{\lbrace NU_{i,\mathrm{pred}}^{(b)} \rbrace}_{i=1}^{44}`$ | Baseline | % | 1.412 | 0 | 1.412 | 1.412 | 1.412 |
+| $`{\lbrace NU_{i,\mathrm{pred}}^{(p)} \rbrace}_{i=1}^{44}`$ | Proposed | % | 2.823 | 1.562 | 2.823 | 5.581 | 8.52 |
+| $`{\lbrace E_i^{(b)} \rbrace}_{i=1}^{44}`$ | Baseline | %p | 1.092 | 1 | 1.092 | 2.948 | 4.905 |
+| $`{\lbrace E_i^{(p)} \rbrace}_{i=1}^{44}`$ | Proposed | %p | 0.505 | 0.5913 | 0.505 | 1.754 | 3.001 |
+| $`{\lbrace e_{\mu,i}^{(b)} \rbrace}_{i=1}^{44}`$ | Baseline | - | −0.02616 | 0.03665 | 0.036 | 0.08433 | 0.09159 |
+| $`{\lbrace e_{\mu,i}^{(p)} \rbrace}_{i=1}^{44}`$ | Proposed | - | +0.003722 | 0.007867 | 0.006881 | 0.01631 | 0.02069 |
+| $`{\lbrace e_{\sigma,i}^{(b)} \rbrace}_{i=1}^{44}`$ | Baseline | - | −0.3757 | 0.2092 | 0.3813 | 0.6919 | 0.7893 |
+| $`{\lbrace e_{\sigma,i}^{(p)} \rbrace}_{i=1}^{44}`$ | Proposed | - | +0.09643 | 0.2283 | 0.1922 | 0.5168 | 0.7022 |
+| $`{\lbrace e_{\sigma^2,i}^{(b)} \rbrace}_{i=1}^{44}`$ | Baseline | - | −0.5675 | 0.2786 | 0.5792 | 0.9051 | 0.9556 |
+| $`{\lbrace e_{\sigma^2,i}^{(p)} \rbrace}_{i=1}^{44}`$ | Proposed | - | +0.2531 | 0.4997 | 0.4153 | 1.039 | 1.897 |
+
+- $i$ = 1, …, 44 는 test 웨이퍼의 번호이고, 웨이퍼는 데이터 파일 (Table 5) 의 차례로 있다. 데이터셋 하나는 값 44 개이다.
+- 기본 데이터셋은 $`\mu_i`$, $`\sigma_i`$, $`\hat{\mu}_i^{(m)}`$, $`\hat{\sigma}_i^{(m)}`$ 이고, NU, NU APE, RPE 의 데이터셋은 이 값으로 웨이퍼마다 계산한다 (Table 3, 4).
+- Magnitude 는 절대값이다. Stdev 는 값 44 개의 표본 표준편차 (ddof = 1) 이며, Baseline 의 예측은 상수이므로 0 이다.
+- NU Upper Bound 와 Guaranteed Minimum Improvement (Table 1) 에 쓰는 값은 $`NU_{i,\mathrm{true}}`$ 의 P95 $`A_q`$ = 4.36 %, $`E_i^{(b)}`$ 의 P95 $D^{(b)}$ = 2.948 %p, Proposed 의 $`e_{\mu,i}^{(p)}`$, $`e_{\sigma^2,i}^{(p)}`$ 크기의 최댓값 0.02069, 1.897 이다.
+- $\sigma$, $\mu$ 기여 (Table 2) 는 통계값이 아니라 기본 데이터셋의 웨이퍼별 값으로 계산한다.
 - 평균 두께 RPE 는 평균, 산포, 최댓값이 모두 크게 줄었다.
 - 표준편차 RPE 는 크기의 평균이 절반으로 줄었으나 최댓값은 0.7893 → 0.7022 로 0.08714 줄어드는 데 그쳤고, 평균은 과소예측에서 과대예측으로 바뀌었다. 분산 RPE 의 최댓값은 0.9556 → 1.897 로 커졌다.
 
