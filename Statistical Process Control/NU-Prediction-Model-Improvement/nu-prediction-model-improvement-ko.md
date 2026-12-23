@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 207 | Created: 2026-12-17 | Updated: 2026-12-23 17:34 UTC<br>
+Version 208 | Created: 2026-12-17 | Updated: 2026-12-23 17:34 UTC<br>
 총 1161 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -457,7 +457,7 @@ B_\sigma =
 1 & 1 \lt B_{\sigma^2} \le 3 \\
 \sqrt{1 + B_{\sigma^2}} - 1 & B_{\sigma^2} \gt 3
 \end{cases}
-\hspace{19em} (28)
+\hspace{19em} (28)\ \text{📌}
 ```
 
 식 (26), (27), (28) 의 유도는 [Appendix B.3](#b3-error-bound) 에 있다.
@@ -467,7 +467,7 @@ B_\sigma =
 <a id="eq-29"></a>
 
 ```math
-B_\sigma = \frac{T\, (1 - B_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - B_\mu \hspace{19em} (29)
+B_\sigma = \frac{T\, (1 - B_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - B_\mu \hspace{19em} (29)\ \text{📌}
 ```
 
 $0 \le B_\sigma \le 1$ 일 때, 식 (25) 에 $`e_{\sigma,i}^{(m)} = -B_\sigma`$ 를 넣은 값의 크기를 분산 RPE 의 상한으로 둔다.

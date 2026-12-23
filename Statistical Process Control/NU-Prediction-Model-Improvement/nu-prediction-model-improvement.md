@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 105 | Created: 2026-12-19 | Updated: 2026-12-23 17:34 UTC<br>
+Version 106 | Created: 2026-12-19 | Updated: 2026-12-23 17:34 UTC<br>
 1161 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -457,7 +457,7 @@ B_\sigma =
 1 & 1 \lt B_{\sigma^2} \le 3 \\
 \sqrt{1 + B_{\sigma^2}} - 1 & B_{\sigma^2} \gt 3
 \end{cases}
-\hspace{19em} (28)
+\hspace{19em} (28)\ \text{📌}
 ```
 
 Eqs. (26), (27) and (28) are derived in [Appendix B.3](#b3-error-bound).
@@ -467,7 +467,7 @@ When a target maximum $T$ is fixed first, the NU Upper Bound is set equal to $T$
 <a id="eq-29"></a>
 
 ```math
-B_\sigma = \frac{T\, (1 - B_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - B_\mu \hspace{19em} (29)
+B_\sigma = \frac{T\, (1 - B_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - B_\mu \hspace{19em} (29)\ \text{📌}
 ```
 
 For $0 \le B_\sigma \le 1$, the bound on the variance RPE is set to the magnitude of Eq. (25) at $`e_{\sigma,i}^{(m)} = -B_\sigma`$.
