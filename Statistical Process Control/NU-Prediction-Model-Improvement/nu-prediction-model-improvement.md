@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 95 | Created: 2026-12-19 | Updated: 2026-12-23 09:59 UTC<br>
+Version 96 | Created: 2026-12-19 | Updated: 2026-12-23 10:04 UTC<br>
 1237 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -461,7 +461,7 @@ When the predicted standard deviation is positive ($e_{\sigma,i} \gt -1$), the r
 <a id="eq-29"></a>
 
 ```math
-D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)\ \text{🌳}
 ```
 
 - Eq. (29) holds when $`\lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ and $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ on every wafer. The two bounds lie in $0 \le U_\mu \lt 1$ and $U_\sigma \ge 0$.
