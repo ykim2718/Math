@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 171 | Created: 2026-12-17 | Updated: 2026-12-23 06:54 UTC<br>
-총 1175 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 172 | Created: 2026-12-17 | Updated: 2026-12-23 07:02 UTC<br>
+총 1181 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -510,6 +510,12 @@ $0 \le U_\sigma \le 1$ 일 때 식 (32) 를 $U_\sigma$ 에 대해 풀면 $U_\sig
 ```math
 \Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)\ \text{🌳}
 ```
+
+식 (32) 와 식 (34) 의 조건 $0 \le U_\sigma \le 1$ 은 표준편차 RPE 크기의 상한이 0 % 이상 100 % 이하라는 뜻이다.
+
+- $U_\sigma = 0$ 이면 모든 wafer 에서 예측 표준편차가 실측 표준편차와 같아야 한다. $U_\sigma = 1$ 이면 예측 표준편차가 0 에서 실측 표준편차의 2 배까지 허용된다.
+- $U_\sigma \lt 1$ 이면 예측 표준편차는 실측 표준편차의 $(1 - U_\sigma)$ 배와 $(1 + U_\sigma)$ 배 사이로 제한된다. $U_\sigma$ 가 작을수록 이 범위가 좁아진다. $U_\sigma = 0.5$ 이면 0.5 배에서 1.5 배 사이이고, 식 (32) 로 $U_{\sigma^2} = 0.75$ 이다.
+- $U_\sigma \gt 1$ 이면 식 (32) 를 쓸 수 없다. $U_\sigma = 1.5$ 를 넣어도 $U_\sigma = 0.5$ 와 같은 0.75 가 나와, $U_{\sigma^2}$ 에서 $U_\sigma$ 를 하나로 정할 수 없다.
 
 #### Interpretation
 
