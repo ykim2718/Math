@@ -4,7 +4,7 @@
 Figures:
     case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (13) of [1] (section 6.1)
     case-study-e-sigma-by-wafer.svg  e_sigma^(b) and e_sigma^(p) of every wafer, Eq. (17) of [1] (section 6.2)
-    case-study-bound-vs-u-variance.svg  NU Improvement Bound, Eq. (30) of [1], over U_(sigma^2) at the measured U_mu, with its
+    case-study-bound-vs-u-variance.svg  NU Improvement Bound, Eq. (34) of [1], over U_(sigma^2) at the measured U_mu, with its
                                  value for the Proposed and the actual Delta D of the Proposed before and after the linear recalibration (section 7.2)
     case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
                                  with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (Appendix C)
@@ -18,7 +18,7 @@ Changelog:
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.5.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
