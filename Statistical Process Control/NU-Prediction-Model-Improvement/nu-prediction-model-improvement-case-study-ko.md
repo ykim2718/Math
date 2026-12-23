@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 81 | Created: 2026-12-19 | Updated: 2026-12-23 06:15 UTC<br>
-총 497 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 82 | Created: 2026-12-19 | Updated: 2026-12-23 06:15 UTC<br>
+총 499 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -461,7 +461,9 @@ Table 23. Cautions for the recalibration
 - $\hat\sigma$: 영어로 "sigma hat", 한국어로 "시그마 햇" 이라 읽는다.
 - $\tilde\sigma$: 영어로 "sigma tilde", 한국어로 "시그마 틸드" 라 읽는다.
 - $`R^{\ast}_\sigma`$: 영어로 "R sigma star", 한국어로 "알 시그마 스타" 라 읽는다.
+- $`U_\mu`$: 영어로 "U mu", 한국어로 "유 뮤" 라 읽는다.
 - $`U_\sigma`$: 영어로 "U sigma", 한국어로 "유 시그마" 라 읽는다.
+- $`U_{\sigma^2}`$: 영어로 "U sigma squared", 한국어로 "유 시그마 제곱" 이라 읽는다.
 - $\Delta D$: 영어로 "delta D", 한국어로 "델타 디" 라 읽는다.
 - $\phi$: 영어로 "phi", 한국어로 "파이" 라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
