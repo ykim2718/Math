@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 133 | Created: 2026-12-19 | Updated: 2026-12-23 22:54 UTC<br>
-총 806 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 134 | Created: 2026-12-19 | Updated: 2026-12-23 23:02 UTC<br>
+총 807 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -80,7 +80,7 @@ Version 133 | Created: 2026-12-19 | Updated: 2026-12-23 22:54 UTC<br>
     - Proposed 는 웨이퍼 3 장의 분산 RPE 가 100 % 를 넘어 개선을 보장하는 범위를 만족하지 못하고, $\sigma$ 선형 재보정 뒤에는 이 44 장에서 만족한다. 44 장에서 사후에 계산한 상한은 새 웨이퍼의 성능을 보장하지 않는다 ([8.3](#83-condition-check-of-the-proposed-model), [8.5](#85-bounds-after-the-recalibration)).
 4. Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
     - P95 NU APE 는 2.948 → 1.754 %p ($\Delta D$ = −1.193 %p, $R$ = 40.48 %) 이다. $R$ 의 95 % CI (−0.723 – 74.18 %) 는 0 을 포함한다 ([9.1](#91-dm-vs-q-p)).
-    - P95 $R$ 40.48 % 가운데 38.04 %p 가 $\sigma$ 기여이다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
+    - P95 $R$ 중 $\sigma$ 기여는 93.96 % 이다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
 
 ## 3. Notation
 
@@ -573,27 +573,28 @@ Table 22. P90 and P95 improvement rates of stdev and variance errors
 
 ### 9.3 $\sigma$ and $\mu$ Contributions to $R$
 
-$R$ 는 [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6) 으로 두 모델의 $\sigma$ 기여의 차이와 $\mu$ 기여의 차이로 나뉜다. 각 모델의 기여는 Table 6 의 값이다.
+$R$ 는 [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6) 으로 $\sigma$ 항과 $\mu$ 항으로 나뉜다. $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ 는 Table 6 의 값이다.
 
 ```math
-R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{contribution}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{contribution}} \hspace{10em} \text{[1] (C6)}
+R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{term}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{term}} \hspace{10em} \text{[1] (C6)}
 ```
 
-두 기여의 합이 $R$ 이므로 기여는 %p 로 쓴다.
+$\sigma$ 기여와 $\mu$ 기여는 각 항을 $R$ 로 나눈 값, 즉 $R$ 중 그 항의 비중으로 적는다. 두 기여의 합은 100 % 이며, $R \ne 0$ 일 때만 정의된다.
 
-Table 23. Split of $R$ into $\sigma$ and $\mu$ contributions
+Table 23. $\sigma$ and $\mu$ contributions as shares of $R$
 
-| $q$ | $\sigma$ contribution (%p) | $\mu$ contribution (%p) | $R$ |
+| $q$ | $\sigma$ contribution | $\mu$ contribution | $R$ |
 | :--: | :--: | :--: | :--: |
-| 0.5 | 56.48 | 4.116 | 60.6 % |
-| 0.9 | 53.52 | 5.213 | 58.73 % |
-| 0.95 | 38.04 | 2.447 | 40.48 % |
-| 0.99 | 32.96 | 2.338 | 35.3 % |
-| 평균 | 51.26 | 2.472 | 53.73 % |
+| 0.5 | 93.21 % | 6.793 % | 60.6 % |
+| 0.9 | 91.12 % | 8.875 % | 58.73 % |
+| 0.95 | 93.96 % | 6.043 % | 40.48 % |
+| 0.99 | 93.38 % | 6.625 % | 35.3 % |
+| 평균 | 95.4 % | 4.601 % | 53.73 % |
 
-- $R$ 의 대부분은 $\sigma$ 기여이다. $\sigma$ 기여는 꼬리로 갈수록 줄어든다 (P50 56.48, P90 53.52, P95 38.04, P99 32.96 %p). P95 에서 $R$ 중 $\sigma$ 의 비중은 93.96 % 이다.
-- 고 NU 웨이퍼에서 $\sigma$ 를 더 크게 과대예측하는 경향도 함께 관측된다. $`e_{\sigma,i}^{(p)}`$ 평균은 실측 NU 상위 11 장에서 +25.59 %, 나머지 33 장에서 +4.328 % 이다. 이 경향이 $\sigma$ 기여가 줄어드는 원인인지는 확인하지 않았다.
-- $\mu$ 기여는 Table 23 의 $q$ 에서 모두 양수이지만 작다 (2.338–5.213 %p). $`\lvert e_{\mu,i}^{(m)}\rvert`$ P95 는 8.433 → 1.631 % 로 크게 줄었으나 (Table 5), 두 모델 모두 $`\phi_\mu^{(m)}`$ 가 작기 때문이다 (Table 6).
+- $R$ 의 대부분은 $\sigma$ 기여이다. P95 에서 $\sigma$ 기여는 93.96 % 이다.
+- $R$ 는 꼬리로 갈수록 줄어들지만 (P50 60.6, P99 35.3 %), $\sigma$ 기여는 Table 23 의 모든 행에서 91.12–95.4 % 이다.
+- 고 NU 웨이퍼에서 $\sigma$ 를 더 크게 과대예측하는 경향도 함께 관측된다. $`e_{\sigma,i}^{(p)}`$ 평균은 실측 NU 상위 11 장에서 +25.59 %, 나머지 33 장에서 +4.328 % 이다. 이 경향이 꼬리에서 $R$ 가 줄어드는 원인인지는 확인하지 않았다.
+- $\mu$ 기여는 Table 23 의 $q$ 에서 모두 양수이지만 작다 (4.601–8.875 %). $`\lvert e_{\mu,i}^{(m)}\rvert`$ P95 는 8.433 → 1.631 % 로 크게 줄었으나 (Table 5), 두 모델 모두 $`\phi_\mu^{(m)}`$ 가 작기 때문이다 (Table 6).
 
 ### 9.4 Four-Case Calculation of the Improvement
 
@@ -634,7 +635,7 @@ Table 26. Model improvement at P95 (%p except $R$)
 
 - $\sigma$ 예측만 Proposed 로 바꾸면 P95 NU APE 는 1.369 %p 줄고, $\mu$ 예측만 바꾸면 0.06605 %p 늘어난다.
 - $`I_\mu`$ 가 음수인 것은 Baseline 에서 두 RPE 가 일부 상쇄되기 때문이다. 웨이퍼 20260127_0017 의 $`\lvert e_{\sigma,i}^{(b)} - e_{\mu,i}^{(b)}\rvert`$ 는 64.28 % 이고, $\mu$ 예측만 바꾼 $`\lvert e_{\sigma,i}^{(b)} - e_{\mu,i}^{(p)}\rvert`$ 는 68.96 % 로 더 크다.
-- [9.3](#93-sigma-and-mu-contributions-to-r) 의 $\mu$ 기여 +2.447 %p 와 $`I_\mu`$ 의 부호가 다른 것은 기준이 다르기 때문이다. $\mu$ 기여는 참값을, $`I_\mu`$ 는 Baseline 을 기준으로 한다.
+- [9.3](#93-sigma-and-mu-contributions-to-r) 의 $\mu$ 기여 +6.043 % 와 $`I_\mu`$ 의 부호가 다른 것은 기준이 다르기 때문이다. $\mu$ 기여는 참값을, $`I_\mu`$ 는 Baseline 을 기준으로 한다.
 
 목표 $T$ = 2 %p 를 보장하는 RPE 상한은 Table 16 에서 $`B_\mu`$ = 3 %, $`B_\sigma`$ = 41.5 % 이다. 세 모델을 이 상한과 견주면 아래 Table 27 이다.
 

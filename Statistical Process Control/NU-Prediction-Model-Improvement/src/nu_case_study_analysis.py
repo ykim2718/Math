@@ -24,12 +24,13 @@ Printed tables:
     Table 20  conditions and bounds of the Proposed before and after the recalibration (section 8.5)
     Table 21  D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 22  P90 and P95 improvement rates of the stdev and variance errors
-    Table 23  R split into the sigma and mu contributions (%p), Eq. (C6) of [1]
+    Table 23  sigma and mu contributions as shares of R (%), the two terms of Eq. (C6) of [1] divided by R
     Tables 24, 25, 26  four cases of Eqs. (18), (19) of [1]: wafers that determine D_00 and D_11, NU APEs, improvement effects (Table 5 of [1])
     Table 27  largest abs(e_mu), abs(e_sigma) of the models against the B_mu, B_sigma that guarantee T
     Table D1  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
 
 Changelog:
+    0.21.0  Table 23: contributions as shares of R instead of %p
     0.20.0  Table 15: bias, dispersion and improvement by the recalibration; Table 18: target specification check; bound_check allows Eq. (35) below Eq. (23)
     0.19.0  Tables 23-26: four-case calculation of the improvement and error bound check (section 9.4)
     0.18.0  Tables 15-19: bounds from the variance RPE by Eq. (33) of [1] instead of Eqs. (28), (30), (31)
@@ -43,7 +44,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.20.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.21.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -380,12 +381,12 @@ def report(data: dict = None) -> str:
     for q, (sb, sp) in splits.items():
         lines.append(f"| {label(q)} | {sb['D']:.4g} | {sb['phi_sigma']:.4g} | {sb['phi_mu']:.4g} | "
                      f"{sp['D']:.4g} | {sp['phi_sigma']:.4g} | {sp['phi_mu']:.4g} |")
-    lines += ['', 'Table 23. Split of R into sigma and mu contributions', '',
+    lines += ['', 'Table 23. Sigma and mu contributions as shares of R', '',
               '| q | sigma contribution | mu contribution | R |', '|---|---|---|---|']
     for q, (sb, sp) in splits.items():
-        sigma_part = 100 * (sb['phi_sigma'] - sp['phi_sigma']) / sb['D']
-        mu_part = 100 * (sb['phi_mu'] - sp['phi_mu']) / sb['D']
-        lines.append(f"| {label(q)} | {sigma_part:.4g} %p | {mu_part:.4g} %p | {100 * (1 - sp['D'] / sb['D']):.4g} % |")
+        sigma_part = 100 * (sb['phi_sigma'] - sp['phi_sigma']) / (sb['D'] - sp['D'])
+        mu_part = 100 * (sb['phi_mu'] - sp['phi_mu']) / (sb['D'] - sp['D'])
+        lines.append(f"| {label(q)} | {sigma_part:.4g} % | {mu_part:.4g} % | {100 * (1 - sp['D'] / sb['D']):.4g} % |")
 
     q = 0.95
     cases = {'current': d_p[q], 'mu true': representative_error(data, 't', 'p', q),
