@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 111 | Created: 2026-12-19 | Updated: 2026-12-23 18:01 UTC<br>
-1226 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 112 | Created: 2026-12-19 | Updated: 2026-12-23 18:03 UTC<br>
+1228 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -561,6 +561,8 @@ Eq. (33) holds when $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{
 - For $`B_{\sigma^2} \gt 1`$, $B_\sigma \ge 1$, so the right-hand side is at least $A_q - D^{(b)}$. When $A_q$ is not below $D^{(b)}$, the right-hand side cannot be negative, and improvement cannot be guaranteed.
 
 ## 7. Worked Example
+
+The purpose of this example is to carry out the three Goals of [Section 1](#1-purpose) from start to finish on a small data set. It judges the improvement of the Proposed Model by the NU APE $q$ quantile, splits that improvement into the effects of the factors, and then checks with the NU Upper Bound and the Guaranteed Minimum Improvement whether the target and the improvement are guaranteed.
 
 Five wafers ($M = 5$) and $q = 0.95$ follow the calculation of Section 6. The RPEs are values chosen to show the calculation, and the P95 of five wafers illustrates the procedure; it is not a statistically stable model evaluation.
 
