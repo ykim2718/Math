@@ -11,7 +11,8 @@ of numpy ('linear', Hyndman-Fan type 7).
 Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 5   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
-    Table 7   NU Improvement Bound (Eq. (29) of [1]) by U_(sigma^2) and U_mu, and the U_(sigma^2) at which it is 0
+    Table 7   NU Improvement Bound (Eq. (29) of [1]) by U_(sigma^2), its U_sigma by Eq. (33), and U_mu,
+              and the U_(sigma^2) at which it is 0
     Table 8   sigma RPE bound U_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
     Table 9   variance RPE bounds U_(sigma^2) and equivalent ranges for U_mu = 0, for the targets T and for the T
               solved backward from a given U_sigma
@@ -30,7 +31,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.11.2+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.11.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -275,13 +276,13 @@ def report(data: dict = None) -> str:
         lines.append(f"| {text} | {100 * e['u_sigma']:.1f} % | {100 * e['u_variance']:.1f} % | "
                      f"{-100 * e['u_variance']:.1f} to +{100 * (2 * e['u_sigma'] + e['u_sigma'] ** 2):.1f} % |")
     lines += ['', f'Table 7. Upper bound on P95 Delta D (%p), Eq. (29) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
-              '| U_(sigma^2) | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_BOUND_STEPS) + ' |',
-              '|---|' + '---|' * len(U_MU_BOUND_STEPS)]
+              '| U_(sigma^2) | U_sigma | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_BOUND_STEPS) + ' |',
+              '|---|---|' + '---|' * len(U_MU_BOUND_STEPS)]
     for u in U_VARIANCE_STEPS:
         bounds = [change_bound(nu=nu, q=q, u_variance=u, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
-        lines.append(f'| {100 * u:.0f} % | ' + ' | '.join(f'{x:+.3f}' for x in bounds) + ' |')
+        lines.append(f'| {100 * u:.0f} % | {100 * (1 - np.sqrt(1 - u)):.1f} % | ' + ' | '.join(f'{x:+.3f}' for x in bounds) + ' |')
     even = [break_even_variance(nu=nu, q=q, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
-    lines.append('| U_(sigma^2) at bound 0 | ' + ' | '.join(f'{100 * x:.1f} %' for x in even) + ' |')
+    lines.append('| U_(sigma^2) at bound 0 | | ' + ' | '.join(f'{100 * x:.1f} %' for x in even) + ' |')
     checks = {'Proposed': bound_check(data, q), 'recalibrated (LOOCV)': bound_check(data, q, sigma=recalibrated)}
     lines += ['', 'Tables 10 and 22. Conditions of the NU Improvement Bound', '']
     for name, c in checks.items():
