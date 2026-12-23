@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-23T08:11:01.283690</dc:date>
+    <dc:date>2026-12-23T19:38:07.075027</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1536,7 +1536,7 @@ z
      </g>
     </g>
     <g id="text_20">
-     <!-- Equivalent $R_\sigma$ = 40.0 % -->
+     <!-- Equivalent $R_\sigma$ = 40 % -->
      <g transform="translate(93.3 285.594398) scale(0.102 -0.102)">
       <use xlink:href="#Inter-Regular-5f" transform="translate(0 0.859375)"/>
       <use xlink:href="#Inter-Regular-353" transform="translate(60.107422 0.859375)"/>
@@ -1556,10 +1556,8 @@ z
       <use xlink:href="#Inter-Regular-6eb" transform="translate(730.351562 0.859375)"/>
       <use xlink:href="#Inter-Regular-544" transform="translate(758.476562 0.859375)"/>
       <use xlink:href="#Inter-Regular-53f" transform="translate(823.076172 0.859375)"/>
-      <use xlink:href="#Inter-Regular-5e0" transform="translate(886.162109 0.859375)"/>
-      <use xlink:href="#Inter-Regular-53f" transform="translate(914.970703 0.859375)"/>
-      <use xlink:href="#Inter-Regular-6eb" transform="translate(978.056641 0.859375)"/>
-      <use xlink:href="#Inter-Regular-6ca" transform="translate(1006.181641 0.859375)"/>
+      <use xlink:href="#Inter-Regular-6eb" transform="translate(886.162109 0.859375)"/>
+      <use xlink:href="#Inter-Regular-6ca" transform="translate(914.287109 0.859375)"/>
      </g>
     </g>
     <g id="line2d_36">
@@ -1568,7 +1566,7 @@ z
      </g>
     </g>
     <g id="text_21">
-     <!-- $R^*_\sigma$ = 91.7 %, $D^{(p)}$ = 0.146 %p (E11) -->
+     <!-- $R^*_\sigma$ = 91.7 %, $D^{(p)}$ = 0.1455 %p (E11) -->
      <g transform="translate(93.3 303.036) scale(0.102 -0.102)">
       <defs>
        <path id="DejaVuSans-d" d="M 3009 3897 
@@ -1618,16 +1616,17 @@ z
       <use xlink:href="#Inter-Regular-5e0" transform="translate(1006.562839 0.5875)"/>
       <use xlink:href="#Inter-Regular-540" transform="translate(1035.371432 0.5875)"/>
       <use xlink:href="#Inter-Regular-544" transform="translate(1076.04526 0.5875)"/>
-      <use xlink:href="#Inter-Regular-547" transform="translate(1140.64487 0.5875)"/>
-      <use xlink:href="#Inter-Regular-6eb" transform="translate(1202.656589 0.5875)"/>
-      <use xlink:href="#Inter-Regular-6ca" transform="translate(1230.781589 0.5875)"/>
-      <use xlink:href="#Inter-Regular-34d" transform="translate(1328.974948 0.5875)"/>
-      <use xlink:href="#Inter-Regular-6eb" transform="translate(1390.205417 0.5875)"/>
-      <use xlink:href="#Inter-Regular-59f" transform="translate(1418.330417 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5f" transform="translate(1454.805026 0.5875)"/>
-      <use xlink:href="#Inter-Regular-540" transform="translate(1514.912448 0.5875)"/>
-      <use xlink:href="#Inter-Regular-540" transform="translate(1555.586276 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5a0" transform="translate(1596.260104 0.5875)"/>
+      <use xlink:href="#Inter-Regular-545" transform="translate(1140.64487 0.5875)"/>
+      <use xlink:href="#Inter-Regular-545" transform="translate(1201.435885 0.5875)"/>
+      <use xlink:href="#Inter-Regular-6eb" transform="translate(1262.226901 0.5875)"/>
+      <use xlink:href="#Inter-Regular-6ca" transform="translate(1290.351901 0.5875)"/>
+      <use xlink:href="#Inter-Regular-34d" transform="translate(1388.54526 0.5875)"/>
+      <use xlink:href="#Inter-Regular-6eb" transform="translate(1449.775729 0.5875)"/>
+      <use xlink:href="#Inter-Regular-59f" transform="translate(1477.900729 0.5875)"/>
+      <use xlink:href="#Inter-Regular-5f" transform="translate(1514.375339 0.5875)"/>
+      <use xlink:href="#Inter-Regular-540" transform="translate(1574.48276 0.5875)"/>
+      <use xlink:href="#Inter-Regular-540" transform="translate(1615.156589 0.5875)"/>
+      <use xlink:href="#Inter-Regular-5a0" transform="translate(1655.830417 0.5875)"/>
      </g>
     </g>
    </g>
