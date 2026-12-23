@@ -3,13 +3,13 @@
 
 Figures:
     case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (13) of [1] (section 6.1)
-    case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (D1), (D3) of [1],
-                                 with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (D11) (section 6.4)
+    case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
+                                 with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (section 6.4)
 
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
 """
 __author__ = 'yRocket'
-__version__ = "0.1.2+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.1.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -81,11 +81,11 @@ def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(d_b, color=BASELINE_COLOR, linestyle='--', linewidth=1.5, label=f"Baseline $D^{{(b)}}$ = {d_b:.3f} %p")
     ax.axhline(d_p, color=MEASURED_COLOR, linestyle=':', linewidth=2, label=f"Proposed measured $D^{{(p)}}$ = {d_p:.3f} %p")
-    ax.plot(R_GRID * 100, curve, color=PROPOSED_COLOR, linewidth=2, label=r'$D^{(p)}(R_\sigma)$ by (D1), (D3)')
+    ax.plot(R_GRID * 100, curve, color=PROPOSED_COLOR, linewidth=2, label=r'$D^{(p)}(R_\sigma)$ by (E1), (E3)')
     ax.plot(R_GRID[k_eq] * 100, curve[k_eq], 'D', color=MEASURED_COLOR, markersize=8,
             label=f"Equivalent $R_\\sigma$ = {R_GRID[k_eq] * 100:.1f} %")
     ax.plot(R_GRID[k_opt] * 100, curve[k_opt], 'o', color=PROPOSED_COLOR, markersize=9,
-            label=f"$R^*_\\sigma$ = {R_GRID[k_opt] * 100:.1f} %, $D^{{(p)}}$ = {curve[k_opt]:.3f} %p (D11)")
+            label=f"$R^*_\\sigma$ = {R_GRID[k_opt] * 100:.1f} %, $D^{{(p)}}$ = {curve[k_opt]:.3f} %p (E11)")
     ax.set_xlim(0, 100)
     ax.set_ylim(0, d_b * 1.15)
     ax.grid(alpha=0.3)
