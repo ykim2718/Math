@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the standard deviation
-relative prediction error reduction rate R_sigma, when only the within-wafer prediction is improved (Appendix E).
+"""Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the reduction rate
+R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved (Appendix E).
 
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (E1)),
 e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD). Each wafer follows eq. (E5), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
@@ -9,7 +9,7 @@ D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigm
 and marked by an arrow whose head touches the minimum of the Proposed line.
 """
 __author__ = 'yRocket'
-__version__ = "0.1.2+20261219"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.1.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -127,8 +127,8 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     ax.set_ylim(0, d_b * 1.15)
     ax.grid(alpha=0.3)
     ax.set_title(f"M = {M} simulated wafers, q = {Q:.2f}", fontsize=FONT_SIZES['text'] * scale)
-    ax.set_xlabel(r'Std. dev. relative prediction error reduction rate $R_\sigma$ (%)')
-    ax.set_ylabel(r'$D^{(p)} = Q_q$ of NU absolute prediction error (%p)')
+    ax.set_xlabel(r'Std. dev. RPE reduction rate $R_\sigma$ (%)')
+    ax.set_ylabel(r'$D^{(p)} = Q_q$ of NU APE (%p)')
     ax.legend(loc='upper right', fontsize=FONT_SIZES['text'] * scale * 0.9)
 
     fig.subplots_adjust(left=0.12, right=0.96, bottom=0.14, top=0.92)
