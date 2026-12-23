@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 102 | Created: 2026-12-19 | Updated: 2026-12-23 17:21 UTC<br>
-1254 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 103 | Created: 2026-12-19 | Updated: 2026-12-23 17:22 UTC<br>
+1257 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -55,8 +55,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 1. Judge the NU prediction improvement of the Proposed Model over the Baseline Model by a single $q$ quantile of the NU APEs that pairs each wafer with itself.
 2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, and compare the improvement effect of each factor.
-3. From the upper bounds on the mean thickness and variance RPEs of the Proposed Model, obtain the upper bound on the change of the $q$ quantile of the NU APEs.
-    - When this bound is negative, judge that the improvement of the Proposed Model is guaranteed.
+3. From the upper bound on the mean thickness RPE and the upper bound on the standard deviation or variance RPE, obtain the NU Upper Bound, which limits the $q$ quantile of the NU APEs, and the NU Improvement Upper Bound, which limits its change.
+    - With the NU Upper Bound, set the allowed RPE range that guarantees a target maximum for the $q$ quantile of the NU APEs.
+    - When the NU Improvement Upper Bound is negative, judge that the improvement of the Proposed Model is guaranteed.
 
 **Non-Goal**:
 
@@ -73,8 +74,10 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - On a wafer where the two RPEs are equal, the NU APE is 0 and the two errors cancel each other ([6.4](#64-improvement-factor-decomposition), [Eq. (23)](#eq-23)).
     - The magnitude of the sensitivity to the standard deviation RPE divided by that of the sensitivity to the mean thickness RPE equals the true NU divided by the predicted NU ([6.5](#65-sensitivity), [Eq. (28)](#eq-28)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
-3. If the mean thickness and variance RPEs of the Proposed Model are kept within $B_\mu$ and $B_{\sigma^2}$ on every wafer, the change of the $q$ quantile of the NU APEs does not exceed $(B_\sigma + B_\mu) / (1 - B_\mu)$ times the $q$ quantile of the true NU minus the $q$ quantile of the NU APEs of the Baseline Model. $B_\sigma$ is the upper bound on the size of the standard deviation RPE, set by $B_{\sigma^2}$ ([6.7](#67-nu-improvement-upper-bound), [Eq. (33)](#eq-33), [Eq. (36)](#eq-36)).
-    - When this bound is negative, the improvement of the Proposed Model is guaranteed ([6.7](#67-nu-improvement-upper-bound)).
+3. If the sizes of the mean thickness and standard deviation RPEs are within $B_\mu$ and $B_\sigma$ on every wafer, the $q$ quantile of the NU APEs does not exceed the NU Upper Bound, $(B_\sigma + B_\mu) / (1 - B_\mu)$ times the $q$ quantile of the true NU ([6.6](#66-nu-upper-bound), [Eq. (29)](#eq-29)).
+    - The $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.6](#66-nu-upper-bound), [Eq. (34)](#eq-34)).
+    - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.6](#66-nu-upper-bound), [Eq. (33)](#eq-33)).
+    - The improvement of the Proposed Model is guaranteed when the NU Improvement Upper Bound, its NU Upper Bound minus the $q$ quantile of the NU APEs of the Baseline Model, is negative ([6.7](#67-nu-improvement-upper-bound), [Eq. (36)](#eq-36)).
 
 ## 3. Notation
 
