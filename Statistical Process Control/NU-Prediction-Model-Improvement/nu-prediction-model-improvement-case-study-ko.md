@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 136 | Created: 2026-12-19 | Updated: 2026-12-23 23:08 UTC<br>
+Version 137 | Created: 2026-12-19 | Updated: 2026-12-23 23:23 UTC<br>
 총 689 줄 | 읽기 약 40 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -182,9 +182,9 @@ Table 6. RPE of $\mu$ and $\sigma$
 
 | Quantity | Baseline | Proposed |
 | :-- | :--: | :--: |
-| $`e_{\mu,i}^{(m)}`$ 평균 / SD | −0.02616 / 0.03623 | +0.003722 / 0.007778 |
+| $`e_{\mu,i}^{(m)}`$ 평균 / 표준편차 | −0.02616 / 0.03623 | +0.003722 / 0.007778 |
 | $`\lvert e_{\mu,i}^{(m)}\rvert`$ P95 | 0.08433 | 0.01631 |
-| $`e_{\sigma,i}^{(m)}`$ 평균 / SD | −0.3757 / 0.2068 | +0.09643 / 0.2257 |
+| $`e_{\sigma,i}^{(m)}`$ 평균 / 표준편차 | −0.3757 / 0.2068 | +0.09643 / 0.2257 |
 | $`\lvert e_{\sigma,i}^{(m)}\rvert`$ 평균 | 0.3813 | 0.1922 |
 | $`\lvert e_{\mu,i}^{(m)}\rvert`$ 최대 | 0.09159 | 0.02069 |
 | $`\lvert e_{\sigma,i}^{(m)}\rvert`$ 최대 | 0.7893 | 0.7022 |
