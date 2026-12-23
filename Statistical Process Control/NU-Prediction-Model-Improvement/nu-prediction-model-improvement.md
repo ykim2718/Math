@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 91 | Created: 2026-12-19 | Updated: 2026-12-23 08:23 UTC<br>
-1199 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 92 | Created: 2026-12-19 | Updated: 2026-12-23 09:25 UTC<br>
+1229 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -97,7 +97,7 @@ Table 1. Symbols
 | $NU_{i,\mathrm{true}}$       | true NU, $NU_{i,\mathrm{true}} \gt 0$                                                   | %      | $I_{\mathrm{combined}}$      | combined improvement effect, $I_{\mathrm{combined}} \le D^{(b)}$                        | %p   |
 | $e_{\sigma^2,i}^{(m)}$       | variance RPE, $e_{\sigma^2,i}^{(m)} \ge -1$                                             | -      | $I_{\mathrm{interaction}}$   | interaction effect                                                                      | %p   |
 | $U_\mu$                      | upper bound on the size of the mean thickness RPE over all wafers, $0 \le U_\mu \lt 1$  | -      | $U_\sigma$                   | upper bound on the size of the standard deviation RPE over all wafers, $U_\sigma \ge 0$ | -    |
-| $U_{\sigma^2}$               | upper bound on the size of the variance RPE over all wafers, $0 \le U_{\sigma^2} \le 1$ | -      | $T$                          | target maximum of the $q$ quantile of the NU APEs, $T \ge 0$                            | %p   |
+| $U_{\sigma^2}$               | upper bound on the size of the variance RPE over all wafers, $U_{\sigma^2} \ge 0$       | -      | $T$                          | target maximum of the $q$ quantile of the NU APEs, $T \ge 0$                            | %p   |
 
 $Q_q$ is the quantile operator that maps $M$ values to one value, and every other symbol is a scalar. NU and its errors are computed as ratios in the equations and written in % and %p, multiplied by 100, in the tables and numbers. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A.3](#a3-symbol-pronunciation).
 
@@ -512,13 +512,43 @@ D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (34)
 
 Solving Eq. (33) gives $`U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}`$. Putting it into Eq. (31) yields $T$, and putting that $T$ into Eq. (34) yields Eq. (29).
 
+The bound without the condition $`U_{\sigma^2} \le 1`$ uses a different $U_\sigma$. Eq. (32) gives $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$, whose size is limited by one of two values, depending on its sign.
+
+- Over-prediction ($`e_{\sigma,i}^{(p)} \gt 0`$): $`\sqrt{1 + U_{\sigma^2}} - 1`$
+- Under-prediction ($`e_{\sigma,i}^{(p)} \lt 0`$): $`1 - \sqrt{1 - U_{\sigma^2}}`$ for $`U_{\sigma^2} \le 1`$, and 1 for $`U_{\sigma^2} \gt 1`$ ($`e_{\sigma,i}^{(p)} \ge -1`$)
+
+$U_\sigma$ is the larger of the two. It is the under-prediction value for $`U_{\sigma^2} \le 3`$ and the over-prediction value for $`U_{\sigma^2} \gt 3`$, and both are 1 at $`U_{\sigma^2} = 3`$.
+
+<a id="eq-35"></a>
+
+```math
+U_\sigma =
+\begin{cases}
+1 - \sqrt{1 - U_{\sigma^2}} & 0 \le U_{\sigma^2} \le 1 \\
+1 & 1 \lt U_{\sigma^2} \le 3 \\
+\sqrt{1 + U_{\sigma^2}} - 1 & U_{\sigma^2} \gt 3
+\end{cases}
+\hspace{19em} (35)
+```
+
+Putting this $U_\sigma$ into Eq. (30) and subtracting $D^{(b)}$ gives the upper bound on $\Delta D$.
+
+<a id="eq-36"></a>
+
+```math
+\Delta D \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (36)
+```
+
+- Eq. (36) holds for $0 \le U_\mu \lt 1$ and $`U_{\sigma^2} \ge 0`$. For $`U_{\sigma^2} \le 1`$ it is the same as Eq. (29).
+- For $`U_{\sigma^2} \gt 1`$, $U_\sigma \ge 1$, so the right-hand side of Eq. (36) is at least the $q$ quantile of the true NU minus $D^{(b)}$. When that quantile is not below $D^{(b)}$, the right-hand side cannot be negative, and Eq. (36) cannot guarantee improvement.
+
 #### Interpretation
 
 - Eq. (29) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive. The numerical check is in [Appendix E.6](#e6-numerical-check-of-the-nu-improvement-bound).
 - Reducing $U_\mu$ or $`U_{\sigma^2}`$ lowers the right-hand side. When both are 0, it equals $-D^{(b)}$.
 - To find the $`U_{\sigma^2}`$ at which the right-hand side is 0, put $D^{(b)}$ into $T$ of Eq. (31) to get $U_\sigma$ and convert it with Eq. (33). It exists only when that $U_\sigma$ is between 0 and 1. At the same $U_\mu$, any smaller $`U_{\sigma^2}`$ guarantees improvement.
-- The condition $`0 \le U_{\sigma^2} \le 1`$ is the same as $0 \le U_\sigma \le 1$. The bound $U_\sigma$ on the standard deviation RPE limits the predicted standard deviation to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured one. At $U_\sigma = 0$ the two must be equal, at $U_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $U_\sigma = 1$ it is 0 to 2 times.
-- For $U_\sigma \gt 1$, Eqs. (33) and (29) cannot be used. Putting $U_\sigma = 1.5$ into Eq. (33) gives 0.75, the same as $U_\sigma = 0.5$, so $`U_{\sigma^2}`$ does not determine a single $U_\sigma$.
+- In Eq. (33), the condition $`0 \le U_{\sigma^2} \le 1`$ is the same as $0 \le U_\sigma \le 1$. The bound $U_\sigma$ on the standard deviation RPE limits the predicted standard deviation to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured one. At $U_\sigma = 0$ the two must be equal, at $U_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $U_\sigma = 1$ it is 0 to 2 times.
+- For $U_\sigma \gt 1$, Eqs. (33) and (29) cannot be used. Putting $U_\sigma = 1.5$ into Eq. (33) gives 0.75, the same as $U_\sigma = 0.5$, so Eq. (33) does not determine a single $U_\sigma$ from $`U_{\sigma^2}`$. For $`U_{\sigma^2} \gt 1`$, use Eqs. (35) and (36).
 
 ## 7. Worked Example
 
