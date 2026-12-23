@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 219 | Created: 2026-12-17 | Updated: 2026-12-23 18:28 UTC<br>
-총 1285 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 220 | Created: 2026-12-17 | Updated: 2026-12-23 18:31 UTC<br>
+총 1334 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -27,6 +27,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.1 NU Prediction Error in the Relative Errors](#b1-nu-prediction-error-in-the-relative-errors)
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Error Bound](#b3-error-bound)
+    - [B.4 Sharp Upper Bound](#b4-sharp-upper-bound)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Representative NU of Multiple Wafers](#appendix-d-representative-nu-of-multiple-wafers)
     - [D.1 Definition](#d1-definition)
@@ -593,7 +594,7 @@ Table 7. Guaranteed Minimum Improvement
 - 식 (33) 의 우변이 음수라는 조건 ($`I_{\mathrm{min}} \gt 0`$) 은 개선의 충분조건이다. 식 (33) 의 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다. Simulated test dataset 으로 확인한 결과는 [Appendix E.6](#e6-numerical-check-of-the-guaranteed-minimum-improvement) 에 있다.
 - $B_\mu$ 를 그대로 두고 $`B_{\sigma^2}`$ 를 줄이면 식 (33) 의 우변은 증가하지 않는다. 식 (26) 의 $B_\sigma$ 가 $`1 \le B_{\sigma^2} \le 3`$ 에서 1 로 일정하므로, 이 구간에서는 식 (33) 의 우변도 일정하다. $B_\mu$ 와 $`B_{\sigma^2}`$ 가 모두 0 이면 식 (33) 의 우변은 $-D^{(b)}$ 이다.
 - 식 (33) 의 우변이 0 이하가 되는 최대 $`B_{\sigma^2}`$ 는 식 (27) 의 $T$ 에 $D^{(b)}$ 를 넣어 구한 $B_\sigma$ 의 최댓값을 식 (28) 로 바꾼 $`B_{\sigma^2,\mathrm{max}}`$ 이다. $A$ 로 식 (35) 의 우변을 쓰면 식 (37) 의 $T$ 에 $D^{(b)}$ 를 넣은 값이다. $B_\mu$ 를 그대로 두고 $`B_{\sigma^2}`$ 를 이보다 작게 하면 개선이 보장된다. 단 식 (27) 의 $B_\sigma$ 최댓값이 1 이거나 식 (37) 의 $t$ 가 1 이면, $`B_{\sigma^2} \lt 1`$ 이어야 개선이 보장된다.
-- 식 (35) 는 주어진 조건이 $B_\mu$, $`B_{\sigma^2}`$, $A_q$ 뿐일 때 가장 작은 상한 (Sharp Upper Bound) 이다.
+- 식 (35) 는 주어진 조건이 $B_\mu$, $`B_{\sigma^2}`$, $A_q$ 뿐일 때 가장 작은 상한 (Sharp Upper Bound) 이다. 일반 정의와 예는 [Appendix B.4](#b4-sharp-upper-bound) 에 있다.
 - $`B_{\sigma^2} \ge 1`$ 이면 식 (23) 과 식 (35) 가운데 어느 쪽으로 구한 $A$ 도 $A_q$ 이상이다. 그러므로 $A_q$ 가 $D^{(b)}$ 이상이면 $`I_{\mathrm{min}}`$ 이 양수가 되지 않아 개선을 보장할 수 없다.
 
 ## 7. Worked Example
@@ -681,10 +682,11 @@ Table 12. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 ## References
 
 <a id="ref-1"></a>
-[1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.
-
+[1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.<br>
 <a id="ref-2"></a>
-[2] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
+[2] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.<br>
+<a id="ref-3"></a>
+[3] Wikipedia. [Upper and lower bounds](https://en.wikipedia.org/wiki/Upper_and_lower_bounds).
 
 ---
 
@@ -868,6 +870,53 @@ E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{NU_{i,\mathrm{pred}}^{(m)}}{NU_{i,
 
 - $0 \le t \lt 1$ 이면 두 조건을 모두 만족해야 하므로, 두 우변 가운데 작은 쪽이 $`B_{\sigma^2,\mathrm{max}}`$ 이다. $t \ge 1$ 이면 식 (B14) 의 좌변은 1 을 넘지 않아 언제나 $t$ 이하이므로, 식 (B13) 만 남는다.
 - $`B_{\sigma^2} \ge 0`$ 이려면 식 (B13) 에서 $(1 - B_\mu)(1 + t) \ge 1$, 곧 $B_\mu \le t / (1 + t) = T / (A_q + T)$ 이어야 한다. 이때 $B_\mu \le t / (1 - t)$ 이므로 식 (B14) 의 우변도 0 이상이다.
+
+### B.4 Sharp Upper Bound
+
+> **Definition: Sharp Upper Bound**<br>
+> 집합 $S$ 의 모든 $x$ 에서 함수 $g(x)$ 가 실수 $C$ 이하이고, 등호가 성립하는 $x^{\ast}$ 가 $S$ 안에 하나 이상 있으면, $C$ 를 $S$ 에서 $g$ 의 Sharp Upper Bound 라 한다. $S$ 는 주어진 조건을 만족하는 $x$ 의 집합이다.
+>
+> <a id="eq-b15"></a>
+>
+> ```math
+> g(x) \le C \quad \mathrm{for\ all}\ x \in S \hspace{19em} (B15)
+> ```
+>
+> <a id="eq-b16"></a>
+>
+> ```math
+> g(x^{\ast}) = C \quad \mathrm{for\ some}\ x^{\ast} \in S \hspace{19em} (B16)
+> ```
+
+이 정의는 함수의 상한에 대한 일반 정의이다 [[3](#ref-3)]. 식 (B15) 는 $C$ 가 상한이라는 조건이고, 식 (B16) 은 그 상한을 더 줄일 수 없게 하는 조건이다. $C$ 보다 작은 값은 $`g(x^{\ast}) = C`$ 보다 작아 $`x^{\ast}`$ 에서 식 (B15) 를 어기므로 상한이 아니다.
+
+일반 함수의 예는 아래 Table B1 이다.
+
+Table B1. Upper bounds of two functions
+
+| $g(x)$        | $S$             | $C$ | Eq. (B15)           | Eq. (B16)           | Sharp |
+| :-----------: | :-------------: | :-: | :-----------------: | :-----------------: | :---: |
+| $x^2$         | $0 \le x \le 2$ | 5   | Yes                 | No                  | No    |
+| $x^2$         | $0 \le x \le 2$ | 4   | Yes                 | Yes, $x^{\ast} = 2$ | Yes   |
+| $x^2$         | $0 \le x \le 2$ | 3   | No, $2^2 = 4 \gt 3$ | -                   | -     |
+| $x / (1 + x)$ | $x \ge 0$       | 1   | Yes                 | No                  | No    |
+
+- $x^2$: 5 는 상한이지만 4 로 줄일 수 있고, 4 는 $x = 2$ 에서 등호가 성립하므로 더 줄일 수 없다. 3 은 상한이 아니다.
+- $x / (1 + x)$: $x$ 가 커지면 1 에 가까워지므로 1 보다 작은 상한은 없지만, 1 이 되는 $x$ 는 없다. 그러므로 1 은 가장 작은 상한 (least upper bound) 이면서 식 (B16) 을 만족하지 않는다. Sharp Upper Bound 는 언제나 가장 작은 상한이지만, 그 역은 성립하지 않는다.
+
+이 문서에서 $x$ 는 모든 wafer 의 두 RPE, $S$ 는 두 RPE 의 상한을 지키는 경우의 집합, $g$ 는 $D^{(m)}$ 이다. [꼭지 7](#7-worked-example) 의 값 ($A_q = 3.9$ %, $q = 0.95$) 을 넣으면 아래 Table B2 이다.
+
+Table B2. Sharpness of the two NU Upper Bounds in the example
+
+| NU Upper Bound | Given bounds                            | Value (%p) | RPEs that reach it                                         | Sharp |
+| :------------: | :-------------------------------------: | :--------: | :--------------------------------------------------------: | :---: |
+| Eq. (23)       | $B_\mu = 0.02$, $B_\sigma = 0.1056$     | 0.5000     | $e_{\mu,i}^{(m)} = -0.02$, $e_{\sigma,i}^{(m)} = 0.1056$   | Yes   |
+| Eq. (23)       | $B_\mu = 0.02$, $B_{\sigma^2} = 0.2001$ | 0.5000     | None                                                       | No    |
+| Eq. (35)       | $B_\mu = 0.02$, $B_{\sigma^2} = 0.2001$ | 0.4804     | $e_{\mu,i}^{(m)} = 0.02$, $e_{\sigma^2,i}^{(m)} = -0.2001$ | Yes   |
+
+- **Given conditions**: 같은 식 (23) 도 $B_\sigma$ 가 주어지면 Sharp Upper Bound 이고, $`B_{\sigma^2}`$ 가 주어지면 아니다. $`B_{\sigma^2} = 0.2001`$ 이면 식 (B8) 에서 $`e_{\sigma,i}^{(m)}`$ 의 최댓값은 0.0955 이므로, 등호에 필요한 0.1056 이 될 수 없다.
+- **Equality**: 식 (35) 의 값 0.4804 %p 는 모든 wafer 가 Table B2 의 두 RPE 를 가질 때의 $D^{(m)}$ 이다. $`e_{\sigma^2,i}^{(m)} = -0.2001`$ 은 $`e_{\sigma,i}^{(m)} = -0.1056`$ 이므로 $3.9 \times \lvert -0.1056 - 0.02 \rvert / 1.02 = 0.4804$ %p 이다. 일반식의 등호 조건은 [Appendix B.3](#b3-error-bound) 에 있다.
+- **Gap to the actual value**: Sharp Upper Bound 는 조건을 만족하는 경우 가운데 가장 큰 값이며, 한 model 의 실제 값이 그 근처라는 뜻은 아니다. Table 11 의 Proposed Model 은 두 상한을 지키지만 $D^{(p)}$ 는 0.2254 %p 이다.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
