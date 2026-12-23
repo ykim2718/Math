@@ -3,20 +3,20 @@
 
 Figures:
     case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (13) of [1] (section 6.1)
-    case-study-bound-vs-u-variance.svg  NU Improvement Bound, Eq. (29) of [1], over U_(sigma^2) at the measured U_mu, continued
-                                 by Eq. (31) of [1] over U_(sigma^2) > 1, with the
-                                 actual Delta D of the Proposed before and after the linear recalibration (section 7.2)
+    case-study-bound-vs-u-variance.svg  NU Improvement Bound, Eq. (30) of [1], over U_(sigma^2) at the measured U_mu, with its
+                                 value for the Proposed and the actual Delta D of the Proposed before and after the linear recalibration (section 7.2)
     case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
                                  with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (Appendix C)
 
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
 
 Changelog:
+    0.4.0  one curve of the NU Improvement Bound, Eq. (30) of the renumbered [1], with its value for the Proposed
     0.3.0  bound of Eq. (31) of [1] over U_(sigma^2) > 1 in the figure of the NU Improvement Bound
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.3.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.4.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -25,7 +25,7 @@ import sys
 import numpy as np
 from matplotlib import pyplot as plt
 
-from nu_case_study_analysis import bound_check, change_bound, general_bound, load_dataset, loocv_recalibration, representative_error
+from nu_case_study_analysis import bound_check, change_bound, load_dataset, loocv_recalibration, representative_error
 from within_wafer_improvement_figure import content_bbox
 
 __all__ = ['relative_errors', 'curve_over_r_sigma', 'draw_d_vs_q', 'draw_bound_vs_u_variance', 'draw_d_vs_r_sigma']
@@ -33,6 +33,7 @@ __all__ = ['relative_errors', 'curve_over_r_sigma', 'draw_d_vs_q', 'draw_bound_v
 FIGSIZE: tuple = (8.0, 5.0)
 FONT_SIZE: float = 12.0   # points
 Q: float = 0.95
+U_VARIANCE_MAX: float = 2.0   # right end of the U_(sigma^2) axis
 Q_GRID: np.ndarray = np.linspace(0.0, 1.0, 201)
 R_GRID: np.ndarray = np.linspace(0.0, 1.0, 1001)
 BASELINE_COLOR, PROPOSED_COLOR, MEASURED_COLOR = 'gray', 'royalblue', 'darkorange'
@@ -83,26 +84,23 @@ def draw_d_vs_q(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
 def draw_bound_vs_u_variance(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
     """Draw the NU Improvement Bound over U_(sigma^2) at the measured U_mu and the actual Delta D of the Proposed."""
     before, after = bound_check(data, Q), bound_check(data, Q, sigma=loocv_recalibration(data)[0])
-    if after['bound_29'] is None or before['bound_29'] is not None:
-        raise ValueError('the figure assumes that only the recalibrated Proposed satisfies U_(sigma^2) <= 1.')
+    if max(before['u_variance'], after['u_variance']) > U_VARIANCE_MAX:
+        raise ValueError(f"a variance RPE is outside the figure: {before['u_variance']=}, {after['u_variance']=}")
     d_b, u_mu = representative_error(data, 'b', 'b', Q), before['u_mu']
-    u = np.linspace(0.0, 1.0, 501)
+    u = np.linspace(0.0, U_VARIANCE_MAX, 1001)
     bound = [change_bound(nu=data['nu'], q=Q, u_variance=x, u_mu=u_mu, d_baseline=d_b) for x in u]
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color=BASELINE_COLOR, linestyle='--', linewidth=1.5)
-    ax.axvspan(100, 200, color=BASELINE_COLOR, alpha=0.15, linewidth=0)
-    ax.text(150, 0.8, 'Eq. (29) not usable\n$U_{\\sigma^2}$ > 100 %', ha='center', va='center', fontsize=FONT_SIZE * 0.9)
     ax.plot(100 * u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"NU Improvement Bound, $U_\\mu$ = {100 * u_mu:.2f} %")
-    beyond = np.linspace(1.0, 2.0, 501)
-    ax.plot(100 * beyond, [general_bound(nu=data['nu'], q=Q, u_variance=x, u_mu=u_mu, d_baseline=d_b) for x in beyond],
-            color=PROPOSED_COLOR, linestyle=':', linewidth=2, label=f"Bound of Eq. (31), Proposed ({before['bound_31']:+.3f} %p)")
     ax.plot(100 * before['break_even'], 0, 'o', color=PROPOSED_COLOR, markersize=8,
             label=f"Bound = 0 at $U_{{\\sigma^2}}$ = {100 * before['break_even']:.1f} %")
+    ax.plot(100 * before['u_variance'], before['bound'], 's', color=PROPOSED_COLOR, markersize=9,
+            label=f"Bound, Proposed ({before['bound']:+.3f} %p)")
     ax.plot(100 * before['u_variance'], before['delta'], 's', color=MEASURED_COLOR, markersize=9,
             label=f"Actual $\\Delta D$, Proposed ({before['delta']:+.3f} %p)")
     ax.plot(100 * after['u_variance'], after['delta'], 'D', color=RECALIBRATED_COLOR, markersize=8,
             label=f"Actual $\\Delta D$, recalibrated ({after['delta']:+.3f} %p)")
-    ax.set_xlim(0, 200)
+    ax.set_xlim(0, 100 * U_VARIANCE_MAX)
     ax.grid(alpha=0.3)
     ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.2f}", fontsize=FONT_SIZE)
     ax.set_xlabel(r'Largest variance RPE $U_{\sigma^2}$ (%)')
