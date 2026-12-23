@@ -43,7 +43,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.26.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.26.2+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -254,11 +254,11 @@ def report(data: dict = None) -> str:
 
     lines += ['', 'Table 8. RPE of mu and sigma', '', '| item | Baseline | Proposed |', '|---|---|---|']
     e = {m: (data[m][0] / data['t'][0] - 1, data[m][1] / data['t'][1] - 1) for m in 'bp'}
-    lines.append(f"| e_mu mean / sd | {e['b'][0].mean():+.4g} / {e['b'][0].std(ddof=0):.4g} | "
-                 f"{e['p'][0].mean():+.4g} / {e['p'][0].std(ddof=0):.4g} |")
+    lines.append(f"| e_mu mean / stdev | {e['b'][0].mean():+.4g} / {e['b'][0].std(ddof=1):.4g} | "
+                 f"{e['p'][0].mean():+.4g} / {e['p'][0].std(ddof=1):.4g} |")
     lines.append(f"| abs(e_mu) P95 | {np.percentile(abs(e['b'][0]), 95):.4g} | {np.percentile(abs(e['p'][0]), 95):.4g} |")
-    lines.append(f"| e_sigma mean / sd | {e['b'][1].mean():+.4g} / {e['b'][1].std(ddof=0):.4g} | "
-                 f"{e['p'][1].mean():+.4g} / {e['p'][1].std(ddof=0):.4g} |")
+    lines.append(f"| e_sigma mean / stdev | {e['b'][1].mean():+.4g} / {e['b'][1].std(ddof=1):.4g} | "
+                 f"{e['p'][1].mean():+.4g} / {e['p'][1].std(ddof=1):.4g} |")
     for name, k in (('e_mu', 0), ('e_sigma', 1)):
         lines.append(f"| abs({name}) max | {abs(e['b'][k]).max():.4g} | {abs(e['p'][k]).max():.4g} |")
     variance = {m: (1 + e[m][1]) ** 2 - 1 for m in 'bp'}
