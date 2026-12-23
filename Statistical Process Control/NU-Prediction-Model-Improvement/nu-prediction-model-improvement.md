@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 54 | Created: 2026-12-19 | Updated: 2026-12-23 05:43 UTC<br>
+Version 55 | Created: 2026-12-19 | Updated: 2026-12-23 05:44 UTC<br>
 1144 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -712,7 +712,7 @@ Setting the right-hand side of Eq. (29) equal to $T$ and solving for $\varepsilo
 <a id="eq-b9"></a>
 
 ```math
--\left( 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 \varepsilon_\sigma + \varepsilon_\sigma^2 \hspace{19em} (B9)
+-\left( 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 \varepsilon_\sigma + \varepsilon_\sigma^2 \hspace{19em} (B9)\ \text{📌}
 ```
 
 - Eq. (B9): The left end is $(1 - \varepsilon_\sigma)^2 - 1$ and the right end is $(1 + \varepsilon_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 \varepsilon_\sigma - \varepsilon_\sigma^2$, which is $`\varepsilon_{\sigma^2}`$ in Eq. (32).
