@@ -12,7 +12,7 @@ Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 5   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
     Table 6   P90 and P95 improvement rates of the stdev and variance errors
-    Table 7   NU Improvement Bound (Eq. (36) of [1]) by U_(sigma^2), its two limits of e_sigma (the larger size is U_sigma), and U_mu,
+    Table 7   NU Improvement Upper Bound (Eq. (36) of [1]) by U_(sigma^2), its two limits of e_sigma (the larger size is U_sigma), and U_mu,
               and the U_(sigma^2) at which it is 0
     Table 8   conditions of the bound checked on the Proposed, and its bound
     Table 9   gap between the bound and the actual Delta D by replacement step, Eqs. (B6), (B7), (B9), (33) of [1]
@@ -36,7 +36,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.16.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.16.2+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -165,12 +165,12 @@ def sigma_limits(u_variance: float = None) -> tuple:
 
 def change_bound(nu: np.ndarray = None, q: float = None, u_variance: float = None, u_mu: float = None,
                  d_baseline: float = None) -> float:
-    """Return the NU Improvement Bound (%p), the upper bound on Delta D that U_(sigma^2) and U_mu guarantee (Eq. (36) of [1])."""
+    """Return the NU Improvement Upper Bound (%p), the upper bound on Delta D that U_(sigma^2) and U_mu guarantee (Eq. (36) of [1])."""
     return target_from_bound(nu=nu, q=q, u_sigma=sigma_bound(u_variance), u_mu=u_mu) - d_baseline
 
 
 def break_even_variance(nu: np.ndarray = None, q: float = None, u_mu: float = None, d_baseline: float = None) -> float:
-    """Return the U_(sigma^2) at which the NU Improvement Bound (Eq. (36) of [1]) is 0, that is, T = D^(b) in Eq. (34)."""
+    """Return the U_(sigma^2) at which the NU Improvement Upper Bound (Eq. (36) of [1]) is 0, that is, T = D^(b) in Eq. (34)."""
     bound = error_bound(nu=nu, q=q, target=d_baseline, u_mu=u_mu)
     if bound['u_sigma'] < 0.0:
         raise ValueError(f"no U_(sigma^2) >= 0 makes the bound 0: {bound['u_sigma']=}")
@@ -178,11 +178,11 @@ def break_even_variance(nu: np.ndarray = None, q: float = None, u_mu: float = No
 
 
 def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) -> dict:
-    """Return the conditions, bounds and gap steps of the NU Improvement Bound for the Proposed; sigma overrides sigma^p.
+    """Return the conditions, bounds and gap steps of the NU Improvement Upper Bound for the Proposed; sigma overrides sigma^p.
 
     U_mu, U_sigma and U_(sigma^2) are the largest abs(e_mu), abs(e_sigma) and abs(e_sigma^2) of the wafers.
-    nu_bound is the NU Bound, Eq. (29) of [1], with U_sigma by Eq. (33); nu_bound_sigma uses the largest abs(e_sigma).
-    bound is the NU Improvement Bound, Eq. (36) of [1]; bound_sigma uses the largest abs(e_sigma) in Eqs. (29), (37).
+    nu_bound is the NU Upper Bound, Eq. (29) of [1], with U_sigma by Eq. (33); nu_bound_sigma uses the largest abs(e_sigma).
+    bound is the NU Improvement Upper Bound, Eq. (36) of [1]; bound_sigma uses the largest abs(e_sigma) in Eqs. (29), (37).
     """
     if data is None or q is None:
         raise ValueError('data and q are both required.')
@@ -351,11 +351,11 @@ def report(data: dict = None) -> str:
     even = [break_even_variance(nu=nu, q=q, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
     lines.append('| U_(sigma^2) at bound 0 | | | ' + ' | '.join(f'{100 * x:.1f} %' for x in even) + ' |')
     checks = {'Proposed': bound_check(data, q), 'recalibrated (LOOCV)': bound_check(data, q, sigma=recalibrated)}
-    lines += ['', 'Tables 8 and 20. Conditions of the NU Improvement Bound', '']
+    lines += ['', 'Tables 8 and 20. Conditions of the NU Improvement Upper Bound', '']
     for name, c in checks.items():
         lines.append(f"{name}: U_mu {100 * c['u_mu']:.2f} %, max abs(e_sigma) {100 * c['u_sigma']:.1f} %, "
                      f"max abs(e_sigma^2) {100 * c['u_variance']:.1f} % ({c['above']} wafers above 100 %), U_sigma by Eq. (33) {100 * sigma_bound(c['u_variance']):.1f} %, "
-                     f"NU Bound by Eqs. (29), (33) {c['nu_bound']:.3f} %p, by Eq. (29) {c['nu_bound_sigma']:.3f} %p, Eq. (36) {c['bound']:+.3f} %p, "
+                     f"NU Upper Bound by Eqs. (29), (33) {c['nu_bound']:.3f} %p, by Eq. (29) {c['nu_bound_sigma']:.3f} %p, Eq. (36) {c['bound']:+.3f} %p, "
                      f"Eqs. (29), (37) {c['bound_sigma']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
                      f"break-even U_(sigma^2) {100 * c['break_even']:.1f} %")
     lines += ['', 'Table 9. Gap by replacement step (%p): (B6), (B7), (B9), (33)', '']
