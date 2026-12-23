@@ -13,10 +13,11 @@ largest |e_mu,i| and |e_sigma^2,i| of the wafers at each R_sigma, eqs. (E15) and
 CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
+    0.3.0  split of the gap between the bound and Delta D into three replacements (Table E4)
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.2.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.3.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -28,7 +29,7 @@ from matplotlib.colors import TABLEAU_COLORS
 from matplotlib.transforms import Bbox
 
 __all__ = ['sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'content_bbox', 'save_smaller', 'draw_figure',
-           'bound_curve', 'check_bound', 'draw_bound_figure']
+           'bound_curve', 'gap_parts', 'check_bound', 'draw_bound_figure']
 
 FIGSIZE: tuple = (8.0, 5.5)
 REFERENCE_WIDTH: float = 8.0     # the width FONT_SIZES were chosen for
@@ -46,7 +47,7 @@ COLORS: list = list(TABLEAU_COLORS.values())
 FORMATS: tuple = ('svg', 'png')
 FILE_STEM: str = 'within-wafer-improvement'
 BOUND_FILE_STEM: str = 'delta-d-upper-bound'
-R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # rows of Table E3
+R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # rows of Tables E3 and E4
 CHECK_SEEDS: int = 1000
 CHECK_GRID: int = 101
 TOLERANCE: float = 1e-12              # floating-point tolerance of the inequality, fraction
@@ -188,20 +189,36 @@ def bound_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None
     return {'r_grid': r_grid, 'delta': delta, 'bound': bound, 'u_mu': u_mu, 'u_variance': u_variance, 'd_b': d_b, 'q_nu': q_nu}
 
 
+def gap_parts(wafers: tuple = None, q: float = None, r_sigma: float = None) -> dict:
+    """Split bound - Delta D at r_sigma by replacing the terms of E_i^(p) in the order (B6), (B7), maxima; all in fractions."""
+    if wafers is None or q is None or r_sigma is None:
+        raise ValueError('wafers, q and r_sigma are all required.')
+    nu_true, e_mu, e_sigma_b = wafers
+    c = bound_curve(wafers=wafers, q=q, r_grid=np.array([r_sigma]))
+    size = np.abs((1.0 - r_sigma) * e_sigma_b) + np.abs(e_mu)
+    steps = [float(np.quantile(values, q, method='linear')) for values in
+             (nu_error(*wafers, r_sigma=r_sigma), nu_true * size / (1.0 + e_mu), nu_true * size / (1.0 - c['u_mu']))]
+    steps.append(float(c['bound'][0]) + c['d_b'])                               # T of eq. (B12)
+    parts = np.diff(steps)
+    return {'cancellation': parts[0], 'denominator': parts[1], 'maximum': parts[2], 'gap': steps[-1] - steps[0]}
+
+
 def check_bound(seeds: range = None, m: int = None, q: float = None) -> dict:
     """Check Delta D <= bound on one simulated test dataset per seed; raise if any point violates it."""
     if seeds is None or m is None or q is None:
         raise ValueError('seeds, m and q are all required.')
     r_grid = np.linspace(0.0, 1.0, CHECK_GRID)
-    gaps, violations = [], 0
+    gaps, violations, u_mu, u_variance = [], 0, 0.0, 0.0
     for seed in seeds:
         c = bound_curve(wafers=sample_wafers(m=m, seed=seed), q=q, r_grid=r_grid)
         gap = c['bound'] - c['delta']
         violations += int(np.sum(gap < -TOLERANCE))
         gaps.append(float(gap.min()))
+        u_mu, u_variance = max(u_mu, c['u_mu']), max(u_variance, float(c['u_variance'].max()))
     if violations:
         raise ArithmeticError(f"eq. (29) is violated at {violations} points.")
-    return {'datasets': len(gaps), 'points': len(gaps) * CHECK_GRID, 'violations': violations, 'min_gap': min(gaps)}
+    return {'datasets': len(gaps), 'points': len(gaps) * CHECK_GRID, 'violations': violations, 'min_gap': min(gaps),
+            'u_mu': u_mu, 'u_variance': u_variance}
 
 
 def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
@@ -261,8 +278,15 @@ if __name__ == '__main__':
     print(f"U_mu {table['u_mu']:.4f}, Q_q of NU_true {table['q_nu'] * 100:.3f} %, D^(b) {table['d_b'] * 100:.3f} %p")
     for row in zip(table['r_grid'], table['u_variance'], table['bound'] * 100, table['delta'] * 100):
         print('R_sigma {:.2f}  U_(sigma^2) {:.4f}  bound {:+.3f} %p  Delta D {:+.3f} %p'.format(*row))
+    sample = sample_wafers(m=M, seed=SEED)
+    print(f"e_mu and e_sigma_b of the same sign: {np.mean(sample[1] * sample[2] > 0) * 100:.0f} % of the wafers")
+    for r in R_TABLE:
+        p = {name: value * 100 for name, value in gap_parts(wafers=sample, q=Q, r_sigma=r).items()}
+        print(f"R_sigma {r:.2f}  cancellation {p['cancellation']:.3f}  denominator {p['denominator']:.3f}  "
+              f"maximum {p['maximum']:.3f}  gap {p['gap']:.3f} %p")
     saved, r_negative = draw_bound_figure(output_folder=arguments.output_folder)
     print(f"bound < 0 from R_sigma = {r_negative * 100:.1f} %\nsaved {saved}")
     check = check_bound(seeds=range(1, CHECK_SEEDS + 1), m=M, q=Q)
     print(f"check: {check['datasets']} datasets, {check['points']} points, {check['violations']} violations, "
-          f"min gap {check['min_gap'] * 100:.3f} %p")
+          f"min gap {check['min_gap'] * 100:.3f} %p, "
+          f"max U_mu {check['u_mu']:.3f}, max U_(sigma^2) {check['u_variance']:.3f}")
