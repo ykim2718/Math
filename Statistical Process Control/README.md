@@ -1,5 +1,5 @@
 # SPC (Statistical Process Control)
-Version 36 | Created: 2026-09-04 | Updated: 2026-12-23 17:14 UTC
+Version 37 | Created: 2026-09-04 | Updated: 2026-12-23 17:43 UTC
 
 > This folder covers the statistics that decide whether a running process is behaving, and whether
 > its behaviour is good enough for the product.
