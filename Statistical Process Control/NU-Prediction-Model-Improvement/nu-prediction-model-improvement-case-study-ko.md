@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 129 | Created: 2026-12-19 | Updated: 2026-12-23 22:11 UTC<br>
-총 776 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 130 | Created: 2026-12-19 | Updated: 2026-12-23 22:15 UTC<br>
+총 790 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -331,6 +331,20 @@ Table 13. Recalibration coefficients
 | $b$ (< 1) | 과대 산포 축소 | 0.6274 (LOOCV 범위 0.6014–0.668) |
 | $a$ | 편향 보정 | 4.605 (LOOCV 범위 4.043–5.006) |
 
+보정 과정을 그리면 아래 Fig 2 이다.
+
+<a id="fig-2"></a>
+
+<img src="nu-prediction-model-improvement-case-study_fig/case-study-recalibration.svg" width="900" style="max-width: 100%;" alt="Fig 2">
+
+Fig 2. Linear recalibration of $`\hat{\sigma}_i^{(p)}`$: (a) fit of the OLS line, (b) $`\hat{\sigma}_i^{(p)}`$ before and $`\tilde{\sigma}_i`$ after the recalibration
+
+- (a) 는 Table 12 의 2단계이다. 점은 웨이퍼 44 장이고, 점선보다 오른쪽 아래에 있는 점은 과대예측이다. 초록 직선은 $a$ = 4.605, $b$ = 0.6274 인 OLS 직선이며, ◆ 는 이 직선이 점선과 만나는 12.36 이다.
+- (b) 는 Table 12 의 3단계이다. 가로선은 웨이퍼마다 $`\hat{\sigma}_i^{(p)}`$ 가 $`\tilde{\sigma}_i`$ 로 옮겨 간 양이다. 12.36 보다 큰 31 장은 왼쪽으로, 작은 13 장은 오른쪽으로 옮겨진다.
+- $`\hat{\sigma}_i^{(p)}`$ 가 가장 큰 웨이퍼 20260127_0016 은 55.71 에서 39.56 으로 줄어 실측 41.36 에 가까워진다.
+- 평균은 17.95 에서 실측과 같은 15.87 로, 웨이퍼 사이의 표준편차는 9.809 에서 6.154 로 줄어든다. 실측의 표준편차는 6.537 이다.
+- 그림은 44 장 모두로 구한 계수 (in-sample) 를 쓴다. LOOCV 에서는 웨이퍼마다 계수가 Table 13 의 범위에서 조금씩 다르다.
+
 Table 14. P95 $D^{(p)}$ and $R$ before and after the recalibration
 
 | Evaluation | P95 $D^{(p)}$ (%p) | P95 $R$ |
@@ -432,13 +446,13 @@ Table 17. Conditions of the Guaranteed Minimum Improvement for the Proposed
 - 분산 RPE 의 크기가 100 % 를 넘은 웨이퍼는 3 장이다. $`e_{\sigma^2,i}^{(m)} \ge -1`$ 이므로 과소예측으로는 100 % 를 넘을 수 없고, $\sigma$ 를 41.42 % ($`\sqrt{2} - 1`$) 보다 크게 과대예측한 웨이퍼만 100 % 를 넘는다.
 - $`B_\mu`$ = 2.069 % 에서 상한이 0 이 되는 $`B_{\sigma^2,\mathrm{max}}`$ 는 89.07 % 이다. 44 장 중 41 장은 이미 이 값보다 작으므로, 나머지 3 장이 개선의 보장을 막는다.
 
-상한과 실측 $\Delta D$ 를 함께 그리면 아래 Fig 2 이다.
+상한과 실측 $\Delta D$ 를 함께 그리면 아래 Fig 3 이다.
 
-<a id="fig-2"></a>
+<a id="fig-3"></a>
 
-<img src="nu-prediction-model-improvement-case-study_fig/case-study-bound-vs-b-variance.svg" width="700" style="max-width: 100%;" alt="Fig 2">
+<img src="nu-prediction-model-improvement-case-study_fig/case-study-bound-vs-b-variance.svg" width="700" style="max-width: 100%;" alt="Fig 3">
 
-Fig 2. Upper bound on $\Delta D$ over $`B_{\sigma^2}`$ and actual $\Delta D$ of the Proposed before and after the recalibration
+Fig 3. Upper bound on $\Delta D$ over $`B_{\sigma^2}`$ and actual $\Delta D$ of the Proposed before and after the recalibration
 
 - 곡선은 $`B_\mu`$ = 2.069 % 에서 구한 $\Delta D$ 의 상한이다. $`B_{\sigma^2}`$ 가 100 % 이상이고 과대예측의 값이 1 이하인 구간에서는 상한이 1.412 %p 로 일정하다. 이 구간은 $`(2 \times 0.9793)^2 - 1 \approx`$ 283.6 % 까지이다.
 - 파란 ■ 는 Proposed 의 상한 +1.412 %p, 주황 ■ 는 실측 $\Delta D$ = −1.193 %p 이다. 실측으로는 개선이지만 상한이 양수이므로 이를 보장할 수 없다.
@@ -509,13 +523,13 @@ Table 20. $D^{(m)}$ by $q$ (%p) and the 95 % CI of $R$ (paired bootstrap)
 - CI 는 웨이퍼 44 장을 복원추출하여 두 모델의 $`E_i^{(m)}`$ 를 짝지어 다시 계산한 $R$ 의 2.5 % 분위수와 97.5 % 분위수이다 (10,000 회).
 - 44 웨이퍼에서 P90, P95, P99 는 각각 상위 약 4.4, 2.2, 0.44 장으로 정해지므로 소수 웨이퍼에 민감하다. P95 와 P99 의 CI 는 0 을 포함하므로, 꼬리의 개선은 이 데이터만으로 확정할 수 없다. P99 는 보조 지표로 본다.
 
-두 모델의 $D^{(m)}$ 를 $q$ 에 대해 그리면 아래 Fig 3 이다.
+두 모델의 $D^{(m)}$ 를 $q$ 에 대해 그리면 아래 Fig 4 이다.
 
-<a id="fig-3"></a>
+<a id="fig-4"></a>
 
 ![D^(m) vs q](nu-prediction-model-improvement-case-study_fig/case-study-d-vs-q.svg)
 
-Fig 3. $D^{(m)}$ vs $q$ ([[1](#ref-1)] Eq. [(12)](nu-prediction-model-improvement-ko.md#eq-12))
+Fig 4. $D^{(m)}$ vs $q$ ([[1](#ref-1)] Eq. [(12)](nu-prediction-model-improvement-ko.md#eq-12))
 
 - 점은 $q$ = 0.95 의 $D^{(b)}$, $D^{(p)}$ 이다.
 - $q$ 를 0.01 에서 1 까지 0.01 간격으로 보면, 0.01–0.04 를 제외한 모든 $q$ 에서 $D^{(p)}$ 가 $D^{(b)}$ 보다 작다.
