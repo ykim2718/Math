@@ -7,7 +7,7 @@ Figures:
     case-study-bound-vs-b-variance.svg  upper bound on Delta D, Eq. (35) of [1] minus D^(b), over B_(sigma^2) at the measured B_mu, with its
                                  value for the Proposed and the actual Delta D of the Proposed before and after the linear recalibration (section 8.3)
     case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
-                                 with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (Appendix C)
+                                 with the measured D^(p), its equivalent R_sigma and R_sigma* of Eq. (E11) (Appendix C)
 
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
 
@@ -18,7 +18,7 @@ Changelog:
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.5.10+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.11+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -77,7 +77,7 @@ def draw_d_vs_q(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
     ax.grid(alpha=0.3)
     ax.set_title(f"Test dataset, {data['nu'].size} wafers", fontsize=FONT_SIZE)
     ax.set_xlabel('$q$')
-    ax.set_ylabel(r'$D^{(m)} = Q_q\{E_i^{(m)}\}$ (%p)')
+    ax.set_ylabel(r'$D^{(m)} = Q_q(\{E_i^{(m)}\}_{i=1}^{M})$ (%p)')
     ax.legend(loc='upper left', fontsize=FONT_SIZE * 0.9)
     fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
     return save(fig, folder / 'case-study-d-vs-q.svg')
@@ -88,24 +88,24 @@ def draw_e_sigma_by_wafer(data: dict = None, folder: pathlib.Path = None) -> pat
     e_b, e_p = 100 * relative_errors(data, 'b')[1], 100 * relative_errors(data, 'p')[1]
     order, rank = np.argsort(e_p), np.arange(1, e_p.size + 1)
 
-    def legend_label(name: str, e: np.ndarray) -> str:
-        return f"{name} (mean {e.mean():+.4g} %, max $|e_\\sigma|$ {np.abs(e).max():.4g} %)".replace('-', '−')
+    def legend_label(name: str, m: str, e: np.ndarray) -> str:
+        return f"{name} (mean {e.mean():+.4g} %, max $|e_{{\\sigma,i}}^{{({m})}}|$ {np.abs(e).max():.4g} %)".replace('-', '−')
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color='black', linewidth=1)
-    ax.plot(rank, e_b[order], 's', color=BASELINE_COLOR, markersize=6, label=legend_label('Baseline', e_b))
+    ax.plot(rank, e_b[order], 's', color=BASELINE_COLOR, markersize=6, label=legend_label('Baseline', 'b', e_b))
     ax.vlines(rank, 0, e_p[order], color=PROPOSED_COLOR, linewidth=1.5, alpha=0.5)
-    ax.plot(rank, e_p[order], 'o', color=PROPOSED_COLOR, markersize=7, label=legend_label('Proposed', e_p))
+    ax.plot(rank, e_p[order], 'o', color=PROPOSED_COLOR, markersize=7, label=legend_label('Proposed', 'p', e_p))
     ax.set_xlim(0, e_p.size + 1)
     ax.set_ylim(-90, 90)
     if max(np.abs(e_b).max(), np.abs(e_p).max()) > 90:
         raise ValueError(f"an e_sigma is outside the figure: {np.abs(e_b).max()=}, {np.abs(e_p).max()=}")
     ax.grid(alpha=0.3)
     ax.set_title(f"Test dataset, {e_p.size} wafers", fontsize=FONT_SIZE)
-    ax.set_xlabel(r'Wafer, sorted by $e_\sigma$ of the Proposed')
-    ax.set_ylabel(r'Std. dev. RPE $e_\sigma$ (%)')
+    ax.set_xlabel(r'Wafer, sorted by $e_{\sigma,i}^{(p)}$')
+    ax.set_ylabel(r'Std. dev. RPE $e_{\sigma,i}^{(m)}$ (%)')
     ax.legend(loc='upper left', fontsize=FONT_SIZE * 0.9)
-    fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
+    fig.subplots_adjust(left=0.12, right=0.97, bottom=0.15, top=0.92)
     return save(fig, folder / 'case-study-e-sigma-by-wafer.svg')
 
 
@@ -139,7 +139,7 @@ def draw_bound_vs_b_variance(data: dict = None, folder: pathlib.Path = None) -> 
 
 
 def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw P95 D^(p)(R_sigma), the measured D^(b), D^(p), the equivalent R_sigma and R*_sigma."""
+    """Draw P95 D^(p)(R_sigma), the measured D^(b), D^(p), the equivalent R_sigma and R_sigma*."""
     curve = curve_over_r_sigma(data, Q)
     d_b, d_p = representative_error(data, 'b', 'b', Q), representative_error(data, 'p', 'p', Q)
     k_opt = int(np.argmin(curve))
@@ -151,7 +151,7 @@ def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib
     ax.plot(R_GRID[k_eq] * 100, curve[k_eq], 'D', color=MEASURED_COLOR, markersize=8,
             label=f"Equivalent $R_\\sigma$ = {R_GRID[k_eq] * 100:.4g} %")
     ax.plot(R_GRID[k_opt] * 100, curve[k_opt], 'o', color=PROPOSED_COLOR, markersize=9,
-            label=f"$R^*_\\sigma$ = {R_GRID[k_opt] * 100:.4g} %, $D^{{(p)}}$ = {curve[k_opt]:.4g} %p (E11)")
+            label=f"$R_\\sigma^*$ = {R_GRID[k_opt] * 100:.4g} %, $D^{{(p)}}$ = {curve[k_opt]:.4g} %p (E11)")
     ax.set_xlim(0, 100)
     ax.set_ylim(0, d_b * 1.15)
     ax.grid(alpha=0.3)
@@ -161,7 +161,7 @@ def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib
     ax.legend(loc='lower left', fontsize=FONT_SIZE * 0.85)
     fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
     print(f"D^(b) {d_b:.4g}, D^(p) {d_p:.4g}, D^(p)(100 %) {curve[-1]:.4g}, equivalent R_sigma {R_GRID[k_eq] * 100:.4g} %, "
-          f"R*_sigma {R_GRID[k_opt] * 100:.4g} % with D^(p) {curve[k_opt]:.4g}")
+          f"R_sigma* {R_GRID[k_opt] * 100:.4g} % with D^(p) {curve[k_opt]:.4g}")
     return save(fig, folder / 'case-study-d-vs-r-sigma.svg')
 
 
