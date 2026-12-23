@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 79 | Created: 2026-12-19 | Updated: 2026-12-23 06:11 UTC<br>
+Version 80 | Created: 2026-12-19 | Updated: 2026-12-23 06:14 UTC<br>
 총 493 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -67,30 +67,30 @@ Table 1. Symbols
 | $i$ | test 웨이퍼 index, $1 \le i \le 44$ | - |
 | $m$ | model 첨자, $m \in \lbrace b, p\rbrace$. 위첨자 $(m)$ 으로 쓴다 (예: $D^{(m)}$) | - |
 | $(b)$, $(p)$ | 위첨자. Baseline, Proposed model 의 값 | - |
-| $\mu$, $`\mu_i`$ | 실측 평균 두께 | 두께 |
-| $\hat\mu$, $`\hat\mu_i`$ | 예측 평균 두께 | 두께 |
-| $\sigma$, $`\sigma_i`$ | 실측 두께 표준편차 | 두께 |
-| $\hat\sigma$, $`\hat\sigma_i`$ | 예측 두께 표준편차 | 두께 |
-| $NU$, $`NU_{i,\mathrm{true}}`$ | 실측 NU, $`\sigma_i/\mu_i`$ (비율, 표와 그림에서는 백분율로 표시) | % |
-| $`NU_{\mathrm{pred}}`$ | 예측 NU, $`\hat\sigma_i/\hat\mu_i`$ (백분율로 표시) | % |
-| BNU, PNU | Baseline, Proposed 의 예측 NU | % |
-| EBNU, EPNU | Baseline, Proposed 의 NU 오차, $\lvert BNU - NU\rvert$, $\lvert PNU - NU\rvert$ | %p |
-| $`e_\mu`$, $`e_\sigma`$ | 평균 두께, 두께 표준편차의 상대오차 | - |
-| $`E_i`$ | 웨이퍼 $i$ 의 NU 오차 | %p |
+| $\mu$, $`\mu_i`$ | 실측 평균 두께, $`\mu_i \gt 0`$ | 두께 |
+| $\hat\mu$, $`\hat\mu_i`$ | 예측 평균 두께, $`\hat\mu_i \gt 0`$ | 두께 |
+| $\sigma$, $`\sigma_i`$ | 실측 두께 표준편차, $`\sigma_i \gt 0`$ | 두께 |
+| $\hat\sigma$, $`\hat\sigma_i`$ | 예측 두께 표준편차, $`\hat\sigma_i \ge 0`$ | 두께 |
+| $NU$, $`NU_{i,\mathrm{true}}`$ | 실측 NU, $`\sigma_i/\mu_i`$ (비율, 표와 그림에서는 백분율로 표시), $`NU_{i,\mathrm{true}} \gt 0`$ | % |
+| $`NU_{\mathrm{pred}}`$ | 예측 NU, $`\hat\sigma_i/\hat\mu_i`$ (백분율로 표시), $`NU_{\mathrm{pred}} \ge 0`$ | % |
+| BNU, PNU | Baseline, Proposed 의 예측 NU, $BNU \ge 0$, $PNU \ge 0$ | % |
+| EBNU, EPNU | Baseline, Proposed 의 NU 오차, $\lvert BNU - NU\rvert$, $\lvert PNU - NU\rvert$, $EBNU \ge 0$, $EPNU \ge 0$ | %p |
+| $`e_\mu`$, $`e_\sigma`$ | 평균 두께, 두께 표준편차의 상대오차, $`e_\mu \gt -1`$, $`e_\sigma \ge -1`$ | - |
+| $`E_i`$ | 웨이퍼 $i$ 의 NU 오차, $`E_i \ge 0`$ | %p |
 | $q$ | percentile 의 확률, $0 \le q \le 1$ | - |
 | $`Q_q`$ | $q$ percentile | - |
-| $D^{(m)}$, $D^{(b)}$, $D^{(p)}$ | model $m$ 의 대표 NU 오차 (Table 2) | %p |
-| $\Delta D$ | $D^{(p)} - D^{(b)}$ | %p |
-| $R$ | 대표 NU 오차 감소율 (Table 2) | % |
-| $`D_\mu^{(m)}`$, $`D_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU 오차 | %p |
+| $D^{(m)}$, $D^{(b)}$, $D^{(p)}$ | model $m$ 의 대표 NU 오차 (Table 2), $D^{(m)} \ge 0$ | %p |
+| $\Delta D$ | $D^{(p)} - D^{(b)}$, $\Delta D \ge -D^{(b)}$ | %p |
+| $R$ | 대표 NU 오차 감소율 (Table 2), $R \le 100$ % | % |
+| $`D_\mu^{(m)}`$, $`D_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU 오차, $`D_\mu^{(m)} \ge 0`$, $`D_\sigma^{(m)} \ge 0`$ | %p |
 | $`\phi_\mu^{(m)}`$, $`\phi_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C3)](nu-prediction-model-improvement-ko.md#eq-c3), [(C4)](nu-prediction-model-improvement-ko.md#eq-c4) 의 모델 $m$ 의 $D^{(m)}$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
-| $`R_\sigma`$ | [[1](#ref-1)] 식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2) 의 표준편차 상대오차 감소율 | % |
-| $`R^{\ast}_\sigma`$ | [[1](#ref-1)] 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $D^{(p)}$ 최소화 $`R_\sigma`$ | % |
+| $`R_\sigma`$ | [[1](#ref-1)] 식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2) 의 표준편차 상대오차 감소율, $`0 \le R_\sigma \le 100`$ % | % |
+| $`R^{\ast}_\sigma`$ | [[1](#ref-1)] 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $D^{(p)}$ 최소화 $`R_\sigma`$, $`0 \le R^{\ast}_\sigma \le 100`$ % | % |
 | $`\beta_0`$, $`\beta_1`$, $\varepsilon$ | $`e^{(p)}_\sigma`$ 를 $`e^{(b)}_\sigma`$ 로 회귀한 절편, 기울기, 잔차 | - |
 | $a$, $b$ | $\sigma$ 선형 재보정의 절편, 기울기 | 두께, - |
 | $`\tilde\sigma_i`$, $`\widetilde{NU}_i`$ | 재보정한 예측 두께 표준편차, 예측 NU | 두께, % |
 | $k$ | 비율 보정 $k\hat\sigma$ 의 계수 | - |
-| $n$ | 구간 또는 split 의 웨이퍼 수 | - |
+| $n$ | 구간 또는 split 의 웨이퍼 수, $n \ge 1$ | - |
 
 Table 2. Definitions
 
