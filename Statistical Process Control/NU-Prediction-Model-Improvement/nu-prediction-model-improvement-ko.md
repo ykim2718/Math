@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 214 | Created: 2026-12-17 | Updated: 2026-12-23 18:03 UTC<br>
+Version 215 | Created: 2026-12-17 | Updated: 2026-12-23 18:04 UTC<br>
 총 1228 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -506,7 +506,7 @@ B_{\sigma^2,\mathrm{max}} =
 
 <a id="fig-3"></a>
 
-<img src="nu-prediction-model-improvement_fig/b-sigma-vs-b-variance.svg" width="700" style="max-width: 100%;" alt="Fig 3">
+<img src="nu-prediction-model-improvement_fig/b-sigma-vs-b-variance.svg" width="600" style="max-width: 100%;" alt="Fig 3">
 
 Fig 3. $B_\sigma$ of Eq. (28) over $B_{\sigma^2}$
 
