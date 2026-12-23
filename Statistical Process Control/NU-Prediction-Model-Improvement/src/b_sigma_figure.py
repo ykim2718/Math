@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Draw B_sigma over B_(sigma^2), eq. (28) of nu-prediction-model-improvement.md (Fig 3).
+"""Draw B_sigma over B_(sigma^2), eq. (26) of nu-prediction-model-improvement.md (Fig 3).
 
-B_sigma is 1 for every B_(sigma^2) from 1 to 3, so the inverse of eq. (28) is not unique there, and the largest
-B_(sigma^2) at B_sigma = 1 is 3, eq. (30).
+B_sigma is 1 for every B_(sigma^2) from 1 to 3, so the inverse of eq. (26) is not unique there, and the largest
+B_(sigma^2) at B_sigma = 1 is 3, eq. (28).
 """
 __author__ = 'yRocket'
-__version__ = "0.0.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -22,7 +22,7 @@ FILE_STEM: str = 'b-sigma-vs-b-variance'
 
 
 def sigma_bound(b_variance: np.ndarray = None) -> np.ndarray:
-    """Return B_sigma for every B_(sigma^2) >= 0, eq. (28)."""
+    """Return B_sigma for every B_(sigma^2) >= 0, eq. (26)."""
     if b_variance is None or np.any(np.asarray(b_variance) < 0):
         raise ValueError('b_variance is required and must not be negative.')
     b_variance = np.asarray(b_variance, dtype=float)
@@ -30,7 +30,7 @@ def sigma_bound(b_variance: np.ndarray = None) -> np.ndarray:
 
 
 def draw_sigma_bound(output_folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw eq. (28) with the range where B_sigma = 1, save the smaller of SVG and PNG, and return its path."""
+    """Draw eq. (26) with the range where B_sigma = 1, save the smaller of SVG and PNG, and return its path."""
     if output_folder is None:
         raise ValueError('output_folder is required.')
     output_folder.mkdir(parents=True, exist_ok=True)

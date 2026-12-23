@@ -5,11 +5,11 @@ R_sigma of the standard deviation relative prediction error (RPE), when only the
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (E1)),
 e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (E4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
 and the wafers are summarized by Q_q of eq. (E5) with the linear interpolation of Appendix A (numpy 'linear').
-D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (E14) is found on a grid
+D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (E15) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 
-The second figure checks the numerical implementation of the upper bound of Delta D, eq. (31), on the same wafers (Appendix E.6). B_mu and B_(sigma^2) are the
-largest |e_mu,i| and |e_sigma^2,i| of the wafers at each R_sigma, eqs. (E15) and (E16). The check is repeated on
+The second figure checks the numerical implementation of the upper bound of Delta D, eq. (33), on the same wafers (Appendix E.6). B_mu and B_(sigma^2) are the
+largest |e_mu,i| and |e_sigma^2,i| of the wafers at each R_sigma, eqs. (E16) and (E17). The check is repeated on
 CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
@@ -19,7 +19,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.5.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -182,7 +182,7 @@ def save_smaller(fig: plt.Figure = None, output_folder: pathlib.Path = None, ste
 
 
 def bound_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> dict:
-    """Return Delta D and its upper bound of eq. (31) over r_grid, with B_mu (E15) and B_(sigma^2) (E16), all in fractions."""
+    """Return Delta D and its upper bound of eq. (33) over r_grid, with B_mu (E16) and B_(sigma^2) (E17), all in fractions."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
     nu_true, e_mu, e_sigma_b = wafers
@@ -196,9 +196,9 @@ def bound_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None
     b_mu = float(np.max(np.abs(e_mu)))
     b_variance = np.max(np.abs(ratio ** 2 - 1.0), axis=1)
     if b_mu >= 1:
-        raise ValueError(f"eq. (31) needs B_mu < 1: {b_mu=}")
+        raise ValueError(f"eq. (33) needs B_mu < 1: {b_mu=}")
     q_nu = float(np.quantile(nu_true, q, method='linear'))
-    b_sigma = np.maximum(1.0 - np.sqrt(np.maximum(1.0 - b_variance, 0.0)), np.sqrt(1.0 + b_variance) - 1.0)   # eq. (28)
+    b_sigma = np.maximum(1.0 - np.sqrt(np.maximum(1.0 - b_variance, 0.0)), np.sqrt(1.0 + b_variance) - 1.0)   # eq. (26)
     bound = (b_sigma + b_mu) / (1.0 - b_mu) * q_nu - d_b
     return {'r_grid': r_grid, 'delta': delta, 'bound': bound, 'b_mu': b_mu, 'b_variance': b_variance, 'd_b': d_b, 'q_nu': q_nu}
 
@@ -212,7 +212,7 @@ def gap_parts(wafers: tuple = None, q: float = None, r_sigma: float = None) -> d
     size = np.abs((1.0 - r_sigma) * e_sigma_b) + np.abs(e_mu)
     steps = [float(np.quantile(values, q, method='linear')) for values in
              (nu_error(*wafers, r_sigma=r_sigma), nu_true * size / (1.0 + e_mu), nu_true * size / (1.0 - c['b_mu']))]
-    steps.append(float(c['bound'][0]) + c['d_b'])                               # T of eq. (B10)
+    steps.append(float(c['bound'][0]) + c['d_b'])                               # NU Upper Bound, eq. (B7)
     parts = np.diff(steps)
     return {'cancellation': parts[0], 'denominator': parts[1], 'maximum': parts[2], 'gap': steps[-1] - steps[0]}
 
@@ -230,13 +230,13 @@ def check_bound(seeds: range = None, m: int = None, q: float = None) -> dict:
         gaps.append(float(gap.min()))
         b_mu, b_variance = max(b_mu, c['b_mu']), max(b_variance, float(c['b_variance'].max()))
     if violations:
-        raise ArithmeticError(f"eq. (31) is violated at {violations} points.")
+        raise ArithmeticError(f"eq. (33) is violated at {violations} points.")
     return {'datasets': len(gaps), 'points': len(gaps) * CHECK_GRID, 'violations': violations, 'min_gap': min(gaps),
             'b_mu': b_mu, 'b_variance': b_variance}
 
 
 def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
-    """Draw Delta D and its upper bound of eq. (31) over R_sigma; return the figure path and the R_sigma from which the bound is negative."""
+    """Draw Delta D and its upper bound of eq. (33) over R_sigma; return the figure path and the R_sigma from which the bound is negative."""
     if output_folder is None:
         raise ValueError('output_folder is required.')
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -250,7 +250,7 @@ def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color='gray', linestyle='--', linewidth=1.5)
-    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label=r'Upper bound on $\Delta D$, Eq. (31)')
+    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label=r'Upper bound on $\Delta D$, Eq. (33)')
     ax.plot(c['r_grid'] * 100, c['delta'] * 100, color=COLORS[2], linewidth=2.5, label=r'Actual $\Delta D$')
     ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.1f} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.45),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
@@ -269,7 +269,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=f"{pathlib.Path(__file__).name} {__version__}\n"
                     'Draw the representative NU prediction error Q_q over the std. dev. error reduction rate,\n'
-                    'and check the upper bound of Delta D, eq. (31).',
+                    'and check the upper bound of Delta D, eq. (33).',
         formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('-v', '--version', action='version', version=__version__)
     parser.add_argument('--output-folder', type=pathlib.Path, help='folder that receives the figures')
