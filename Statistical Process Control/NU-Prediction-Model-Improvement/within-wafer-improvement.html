@@ -27,18 +27,18 @@
 <body>
 <div class="card">
   <h2>Within-Wafer Prediction Model Improvement Effect</h2>
-  <a class="doc" href="https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-ko.md#appendix-e-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
+  <a class="doc" href="https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-ko.md#appendix-d-within-wafer-improvement-and-nu-improvement" target="_blank" rel="noopener">Open the markdown document</a>
   <p class="note">Test dataset: M wafers with true values <code>NU_i,true ~ U[2, 4] %</code>.
      Baseline model: its prediction errors on the test dataset are <code>e_mu,i ~ N(m_mu, s_mu^2)</code> and <code>e_sigma,i^(b) ~ N(m_sigma, s_sigma^2)</code>.
-     Proposed model: only the within-wafer prediction is improved, so it keeps each wafer's <code>e_mu,i</code> (eq. (E1))
-     and reduces the std. dev. error by the same rate <code>R_sigma</code> on every wafer, <code>e_sigma,i^(p) = (1 - R_sigma) e_sigma,i^(b)</code> (eq. (E3)).
-     Both models are validated on the same test dataset: each wafer error follows eq. (E4) for the Baseline and eq. (E5) for the Proposed,
+     Proposed model: only the within-wafer prediction is improved, so it keeps each wafer's <code>e_mu,i</code> (eq. (D1))
+     and reduces the std. dev. error by the same rate <code>R_sigma</code> on every wafer, <code>e_sigma,i^(p) = (1 - R_sigma) e_sigma,i^(b)</code> (eq. (D3)).
+     Both models are validated on the same test dataset: each wafer error follows eq. (D4),
      <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
-     and the chart shows <code>D^(p) = Q_q</code> of the M wafer errors (eqs. (E6) and (E7), linear interpolation of Appendix A).
+     and the chart shows <code>D^(p) = Q_q</code> of the M wafer errors (eq. (D5), linear interpolation of Appendix A).
      Substituting <code>R_sigma = 0</code> gives the baseline <code>D^(b)</code>.
-     The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D^(p)</code> (eq. (E14)),
+     The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D^(p)</code> (eq. (D14)),
      found on a grid because the wafers differ.
-     This page uses its own random test dataset and baseline errors, so its numbers differ from Fig E1 and Fig E2 for the same settings.</p>
+     This page uses its own random test dataset and baseline errors, so its numbers differ from Fig D1 and Fig D2 for the same settings.</p>
 
   <div id="chart"></div>
 
@@ -63,17 +63,17 @@
   <button id="resample">New test dataset and baseline errors</button>
 
   <div class="stats">
-    <div>Baseline on test dataset: D^(b) (E6)<span id="baseText"></span></div>
-    <div>Proposed on test dataset at R_sigma: D^(p) (E7)<span id="modelText"></span></div>
+    <div>Baseline on test dataset: D^(b) (D6)<span id="baseText"></span></div>
+    <div>Proposed on test dataset at R_sigma: D^(p) (D6)<span id="modelText"></span></div>
     <div>Proposed &minus; Baseline: &Delta;D (14)<span id="deltaText"></span></div>
     <div>1 &minus; Proposed / Baseline: R (15)<span id="ratioText"></span></div>
-    <div>R_sigma,q* (E14)<span id="optText"></span></div>
-    <div>Proposed at R_sigma,q*: D^(p) (E7)<span id="optDText"></span></div>
+    <div>R_sigma,q* (D14)<span id="optText"></span></div>
+    <div>Proposed at R_sigma,q*: D^(p) (D6)<span id="optDText"></span></div>
   </div>
-  <button id="reset">Reset to the Fig E1 settings: q 0.95, M 100, m_mu -3 %, s_mu 3 %, m_sigma -10 %, s_sigma 10 %, R_sigma 50 %</button>
+  <button id="reset">Reset to the Fig D1 settings: q 0.95, M 100, m_mu -3 %, s_mu 3 %, m_sigma -10 %, s_sigma 10 %, R_sigma 50 %</button>
 </div>
 <script>
-// settings of Fig E1 of nu-prediction-model-improvement-ko.md (percentages except q and M)
+// settings of Fig D1 of nu-prediction-model-improvement-ko.md (percentages except q and M)
 const DEFAULT = { q: 0.95, m: 100, muM: -3, muS: 3, sgM: -10, sgS: 10, r: 50 };
 const GRID = 201;
 
@@ -99,7 +99,7 @@ function quantile(v, q) {                      // linear interpolation of Append
   const s = [...v].sort((a, b) => a - b), h = (s.length - 1) * q, k = Math.floor(h);
   return k + 1 < s.length ? s[k] + (h - k) * (s[k + 1] - s[k]) : s[k];
 }
-function waferErrors(w, r) {                   // eq. (E5) for every wafer, in %p
+function waferErrors(w, r) {                   // eq. (D4) for every wafer, in %p
   return w.nu.map((nu, i) => nu * Math.abs((1 - r) * w.esg[i] - w.emu[i]) / (1 + w.emu[i]));
 }
 
@@ -108,7 +108,7 @@ function draw() {
   const w = sampleWafers(m, +$('muMSlider').value / 100, +$('muSSlider').value / 100,
                          +$('sgMSlider').value / 100, +$('sgSSlider').value / 100);
   const grid = Array.from({ length: GRID }, (_, k) => k / (GRID - 1));
-  const curve = grid.map(x => quantile(waferErrors(w, x), q));            // eq. (E7)
+  const curve = grid.map(x => quantile(waferErrors(w, x), q));            // eq. (D5)
   const Db = curve[0], Dp = quantile(waferErrors(w, r), q);
   let kOpt = 0; curve.forEach((d, k) => { if (d < curve[kOpt]) kOpt = k; });
   const rOpt = grid[kOpt], Dopt = curve[kOpt];

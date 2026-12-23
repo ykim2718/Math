@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the reduction rate
-R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved (Appendix E).
+R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved (Appendix D).
 
-M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (E1)),
-e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD). Each wafer follows eq. (E5), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
-and the wafers are summarized by Q_q of eq. (E7) with the linear interpolation of Appendix A (numpy 'linear').
-D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (E14) is found on a grid
+M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (D1)),
+e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD). Each wafer follows eq. (D4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
+and the wafers are summarized by Q_q of eq. (D5) with the linear interpolation of Appendix A (numpy 'linear').
+D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (D14) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 """
 __author__ = 'yRocket'
-__version__ = "0.1.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.1.4+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -54,14 +54,14 @@ def sample_wafers(m: int = None, seed: int = None) -> tuple:
 
 def nu_error(nu_true: np.ndarray = None, e_mu: np.ndarray = None, e_sigma_b: np.ndarray = None,
              r_sigma: float = None) -> np.ndarray:
-    """Return E_i^(p) of every wafer at r_sigma, eq. (E5)."""
+    """Return E_i^(p) of every wafer at r_sigma, eq. (D4)."""
     if any(value is None for value in (nu_true, e_mu, e_sigma_b, r_sigma)):
         raise ValueError('nu_true, e_mu, e_sigma_b and r_sigma are all required.')
     return nu_true * np.abs((1.0 - r_sigma) * e_sigma_b - e_mu) / (1.0 + e_mu)
 
 
 def quantile_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> np.ndarray:
-    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (E7)."""
+    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (D5)."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
     if not 0.0 <= q <= 1.0:

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-23T06:24:24.732003</dc:date>
+    <dc:date>2026-12-23T08:06:57.689388</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1465,7 +1465,7 @@ L 85.14 264.582797
 " style="fill: none; stroke: #4169e1; stroke-width: 2; stroke-linecap: square"/>
     </g>
     <g id="text_19">
-     <!-- $D^{(p)}(R_\sigma)$ by (E1), (E3) -->
+     <!-- $D^{(p)}(R_\sigma)$ by (D1), (D3) -->
      <g transform="translate(93.3 268.152797) scale(0.102 -0.102)">
       <defs>
        <path id="Inter-Regular-243" d="M 2116 -75 
@@ -1505,6 +1505,21 @@ L 581 -778
 L 438 -1266 
 z
 " transform="scale(0.015625)"/>
+       <path id="Inter-Regular-54" d="M 2016 0 
+C 3434 0 4238 881 4238 2338 
+C 4238 3781 3434 4656 2075 4656 
+L 563 4656 
+L 563 0 
+L 2016 0 
+z
+M 1156 525 
+L 1156 4131 
+L 2034 4131 
+C 3113 4131 3663 3456 3663 2338 
+C 3663 1206 3113 525 1978 525 
+L 1156 525 
+z
+" transform="scale(0.015625)"/>
       </defs>
       <use xlink:href="#DejaVuSans-Oblique-27" transform="translate(0 0.5875)"/>
       <use xlink:href="#DejaVuSans-b" transform="translate(84.018724 41.8875) scale(0.7)"/>
@@ -1519,15 +1534,15 @@ z
       <use xlink:href="#Inter-Regular-3e8" transform="translate(469.770677 0.5875)"/>
       <use xlink:href="#Inter-Regular-6eb" transform="translate(525.971849 0.5875)"/>
       <use xlink:href="#Inter-Regular-59f" transform="translate(554.096849 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5f" transform="translate(590.571458 0.5875)"/>
-      <use xlink:href="#Inter-Regular-540" transform="translate(650.67888 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5a0" transform="translate(691.352708 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5df" transform="translate(727.827318 0.5875)"/>
-      <use xlink:href="#Inter-Regular-6eb" transform="translate(756.635911 0.5875)"/>
-      <use xlink:href="#Inter-Regular-59f" transform="translate(784.760911 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5f" transform="translate(821.235521 0.5875)"/>
-      <use xlink:href="#Inter-Regular-543" transform="translate(881.342943 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5a0" transform="translate(943.110521 0.5875)"/>
+      <use xlink:href="#Inter-Regular-54" transform="translate(590.571458 0.5875)"/>
+      <use xlink:href="#Inter-Regular-540" transform="translate(662.739427 0.5875)"/>
+      <use xlink:href="#Inter-Regular-5a0" transform="translate(703.413255 0.5875)"/>
+      <use xlink:href="#Inter-Regular-5df" transform="translate(739.887865 0.5875)"/>
+      <use xlink:href="#Inter-Regular-6eb" transform="translate(768.696458 0.5875)"/>
+      <use xlink:href="#Inter-Regular-59f" transform="translate(796.821458 0.5875)"/>
+      <use xlink:href="#Inter-Regular-54" transform="translate(833.296068 0.5875)"/>
+      <use xlink:href="#Inter-Regular-543" transform="translate(905.464036 0.5875)"/>
+      <use xlink:href="#Inter-Regular-5a0" transform="translate(967.231615 0.5875)"/>
      </g>
     </g>
     <g id="line2d_35">
@@ -1568,7 +1583,7 @@ z
      </g>
     </g>
     <g id="text_21">
-     <!-- $R^*_\sigma$ = 91.7 %, $D^{(p)}$ = 0.146 %p (E11) -->
+     <!-- $R^*_\sigma$ = 91.7 %, $D^{(p)}$ = 0.146 %p (D11) -->
      <g transform="translate(93.3 303.036) scale(0.102 -0.102)">
       <defs>
        <path id="DejaVuSans-d" d="M 3009 3897 
@@ -1624,10 +1639,10 @@ z
       <use xlink:href="#Inter-Regular-34d" transform="translate(1328.974948 0.5875)"/>
       <use xlink:href="#Inter-Regular-6eb" transform="translate(1390.205417 0.5875)"/>
       <use xlink:href="#Inter-Regular-59f" transform="translate(1418.330417 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5f" transform="translate(1454.805026 0.5875)"/>
-      <use xlink:href="#Inter-Regular-540" transform="translate(1514.912448 0.5875)"/>
-      <use xlink:href="#Inter-Regular-540" transform="translate(1555.586276 0.5875)"/>
-      <use xlink:href="#Inter-Regular-5a0" transform="translate(1596.260104 0.5875)"/>
+      <use xlink:href="#Inter-Regular-54" transform="translate(1454.805026 0.5875)"/>
+      <use xlink:href="#Inter-Regular-540" transform="translate(1526.972995 0.5875)"/>
+      <use xlink:href="#Inter-Regular-540" transform="translate(1567.646823 0.5875)"/>
+      <use xlink:href="#Inter-Regular-5a0" transform="translate(1608.320651 0.5875)"/>
      </g>
     </g>
    </g>
