@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 76 | Created: 2026-12-19 | Updated: 2026-12-21 07:51 CST<br>
-총 487 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)
+Version 77 | Created: 2026-12-19 | Updated: 2026-12-23 05:31 UTC<br>
+총 491 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -336,10 +336,14 @@ Table 17. Variance relative error bounds for $`\varepsilon_\mu`$ = 0 % ([[1](#re
 
 | $T$ (%p) | $`\varepsilon_\sigma`$ | $`\varepsilon_{\sigma^2}`$ | $`e_{\sigma^2}`$ 동치 범위 |
 | :--: | :--: | :--: | :--: |
+| 2.18 | 50.0 % | 75.0 % | −75.0 – +125.0 % |
 | 1.5 | 34.4 % | 57.0 % | −57.0 – +80.6 % |
+| 1.31 | 30.0 % | 51.0 % | −51.0 – +69.0 % |
 | 1.0 | 22.9 % | 40.6 % | −40.6 – +51.1 % |
 | 0.5 | 11.5 % | 21.6 % | −21.6 – +24.3 % |
 | 0.3 | 6.9 % | 13.3 % | −13.3 – +14.2 % |
+
+- $T$ = 2.18, 1.31 %p 의 두 행은 $`\varepsilon_\sigma`$ = 50 %, 30 % 를 먼저 정하고 $T$ 를 거꾸로 구한 값이다. [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 의 우변에 $`\varepsilon_\mu`$ = 0 을 넣으면 $`T = \varepsilon_\sigma\, Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ 이므로, 0.50 × 4.36 = 2.18 %p, 0.30 × 4.36 = 1.31 %p 이다.
 
 ## 10. Improvement Methods
 

@@ -18,10 +18,10 @@ Printed tables:
     Table 22  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
     Table 16  sigma error bound eps_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
     Table 17  variance error bounds eps_sigma^2 and equivalent ranges for eps_mu = 0
-              of Eq. (T3) and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= eps_sigma
+              of Eq. (T3), for the targets T and for the T solved backward from a given eps_sigma, and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= eps_sigma
 """
 __author__ = 'yRocket'
-__version__ = "0.7.2+20261221"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.8.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -30,7 +30,7 @@ import sys
 
 import numpy as np
 
-__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'self_referenced_curve', 'error_bound', 'report']
+__all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'self_referenced_curve', 'error_bound', 'target_from_bound', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
@@ -39,6 +39,7 @@ QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
 EPS_MU_STEPS: tuple = (0.0, 0.01, 0.02, 0.03)
 TARGETS: tuple = (1.5, 1.0, 0.5, 0.3)   # NU target T (%p)
+EPS_SIGMA_GIVEN: tuple = (0.50, 0.30)   # eps_sigma from which T is solved backward (Table 17)
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
@@ -121,6 +122,11 @@ def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, ep
     return {'eps_sigma': eps_sigma, 'eps_variance': 2.0 * eps_sigma - eps_sigma ** 2}
 
 
+def target_from_bound(nu: np.ndarray = None, q: float = None, eps_sigma: float = None, eps_mu: float = None) -> float:
+    """Return the target T (%p) that eps_sigma and eps_mu on every wafer guarantee (right side of Eq. (29) of [1])."""
+    return (eps_sigma + eps_mu) / (1.0 - eps_mu) * summarize(nu, q)
+
+
 def bootstrap_rate(data: dict = None, q=None, resamples: int = 10000, seed: int = 20261220) -> tuple:
     """Return the 2.5 and 97.5 percentiles of R from a paired bootstrap that resamples wafers with replacement."""
     errors = {m: np.abs(100.0 * data[m][1] / data[m][0] - data['nu']) for m in 'bp'}
@@ -198,9 +204,11 @@ def report(data: dict = None) -> str:
         lines.append(f'| {t:.1f} | ' + ' | '.join(f"{100 * error_bound(nu, q, t, m)['eps_sigma']:.1f} %" for m in EPS_MU_STEPS) + ' |')
     lines += ['', 'Table 17. Variance error bounds for eps_mu = 0', '',
               '| T | eps_sigma | eps_sigma^2 | e_sigma^2 equivalent range |', '|---|---|---|---|']
-    for t in TARGETS:
+    rows = [(t, f'{t:.1f}') for t in TARGETS]
+    rows += [(t, f'{t:.2f}') for t in (target_from_bound(nu, q, eps, 0.0) for eps in EPS_SIGMA_GIVEN)]
+    for t, text in sorted(rows, reverse=True):
         e = error_bound(nu, q, t, 0.0)
-        lines.append(f"| {t:.1f} | {100 * e['eps_sigma']:.1f} % | {100 * e['eps_variance']:.1f} % | "
+        lines.append(f"| {text} | {100 * e['eps_sigma']:.1f} % | {100 * e['eps_variance']:.1f} % | "
                      f"{-100 * e['eps_variance']:.1f} to +{100 * (2 * e['eps_sigma'] + e['eps_sigma'] ** 2):.1f} % |")
     return '\n'.join(lines)
 
