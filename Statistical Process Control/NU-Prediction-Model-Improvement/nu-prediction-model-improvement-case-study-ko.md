@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 80 | Created: 2026-12-19 | Updated: 2026-12-23 06:14 UTC<br>
-총 493 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 81 | Created: 2026-12-19 | Updated: 2026-12-23 06:15 UTC<br>
+총 497 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -82,6 +82,10 @@ Table 1. Symbols
 | $D^{(m)}$, $D^{(b)}$, $D^{(p)}$ | model $m$ 의 대표 NU 오차 (Table 2), $D^{(m)} \ge 0$ | %p |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$, $\Delta D \ge -D^{(b)}$ | %p |
 | $R$ | 대표 NU 오차 감소율 (Table 2), $R \le 100$ % | % |
+| $T$ | 대표 NU 오차 $D^{(m)}$ 의 목표 최대값, $T \ge 0$ | %p |
+| $`U_\mu`$ | 모든 웨이퍼에서 평균 두께 상대오차 크기의 상한, $`0 \le U_\mu \lt 1`$ | - |
+| $`U_\sigma`$ | 모든 웨이퍼에서 두께 표준편차 상대오차 크기의 상한, $`U_\sigma \ge 0`$ | - |
+| $`U_{\sigma^2}`$ | 모든 웨이퍼에서 두께 분산 상대오차 크기의 상한, $`0 \le U_{\sigma^2} \le 1`$ | - |
 | $`D_\mu^{(m)}`$, $`D_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2) 의 모델 $m$ 의 $\mu$ 만, $\sigma$ 만 틀린 경우의 대표 NU 오차, $`D_\mu^{(m)} \ge 0`$, $`D_\sigma^{(m)} \ge 0`$ | %p |
 | $`\phi_\mu^{(m)}`$, $`\phi_\sigma^{(m)}`$ | [[1](#ref-1)] 식 [(C3)](nu-prediction-model-improvement-ko.md#eq-c3), [(C4)](nu-prediction-model-improvement-ko.md#eq-c4) 의 모델 $m$ 의 $D^{(m)}$ 의 $\mu$, $\sigma$ Shapley 기여 | %p |
 | $`R_\sigma`$ | [[1](#ref-1)] 식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2) 의 표준편차 상대오차 감소율, $`0 \le R_\sigma \le 100`$ % | % |
