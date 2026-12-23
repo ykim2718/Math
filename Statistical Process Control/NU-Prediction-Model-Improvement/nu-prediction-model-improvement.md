@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 75 | Created: 2026-12-19 | Updated: 2026-12-23 07:44 UTC<br>
-1220 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 76 | Created: 2026-12-19 | Updated: 2026-12-23 07:45 UTC<br>
+1217 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -28,7 +28,6 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Sensitivity](#b3-sensitivity)
     - [B.4 Error Bound](#b4-error-bound)
-    - [B.5 Upper Bound on the Change](#b5-upper-bound-on-the-change)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Model Improvement Optimization](#appendix-d-model-improvement-optimization)
     - [D.1 Objective Function](#d1-objective-function)
@@ -475,7 +474,7 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 
 #### How
 
-Eq. (29) follows from the five equations below. The derivations are in [Appendix B.4](#b4-error-bound) and [Appendix B.5](#b5-upper-bound-on-the-change).
+Eq. (29) follows from the five equations below. The derivation is in [Appendix B.4](#b4-error-bound).
 
 If the sizes of the mean thickness and standard deviation RPEs stay within $U_\mu$ and $U_\sigma$ on every wafer, the upper bound on $D^{(m)}$ is below.
 
@@ -749,7 +748,7 @@ Setting the right-hand side of Eq. (30) equal to $T$ and solving for $U_\sigma$ 
 <a id="eq-b9"></a>
 
 ```math
--\left( 2 U_\sigma - U_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 U_\sigma + U_\sigma^2 \hspace{19em} (B9)\ \text{📌}
+-\left( 2 U_\sigma - U_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 U_\sigma + U_\sigma^2 \hspace{19em} (B9)
 ```
 
 - Eq. (B9): The left end is $(1 - U_\sigma)^2 - 1$ and the right end is $(1 + U_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 U_\sigma - U_\sigma^2$, which is $`U_{\sigma^2}`$ in Eq. (33).
@@ -757,8 +756,6 @@ Setting the right-hand side of Eq. (30) equal to $T$ and solving for $U_\sigma$ 
 - If $U_\sigma$ of Eq. (31) is negative, that $U_\mu$ cannot guarantee the target maximum $T$ through Eq. (30).
 - A 0.01 increase of $U_\mu$ reduces $U_\sigma$ of Eq. (31) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
 - Eq. (31) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
-
-### B.5 Upper Bound on the Change
 
 Writing $T$ in Eq. (34) with $U_\mu$ and $`U_{\sigma^2}`$ gives Eq. (29). Let the Proposed Model keep $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ on every wafer, with $0 \le U_\mu \lt 1$ and $0 \le U_\sigma \le 1$.
 

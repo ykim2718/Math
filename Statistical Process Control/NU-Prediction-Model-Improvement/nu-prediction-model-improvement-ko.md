@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 177 | Created: 2026-12-17 | Updated: 2026-12-23 07:44 UTC<br>
-총 1220 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 178 | Created: 2026-12-17 | Updated: 2026-12-23 07:45 UTC<br>
+총 1217 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -28,7 +28,6 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Sensitivity](#b3-sensitivity)
     - [B.4 Error Bound](#b4-error-bound)
-    - [B.5 Upper Bound on the Change](#b5-upper-bound-on-the-change)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Model Improvement Optimization](#appendix-d-model-improvement-optimization)
     - [D.1 Objective Function](#d1-objective-function)
@@ -475,7 +474,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 
 #### How
 
-식 (29) 는 아래 다섯 식에서 나온다. 유도는 [Appendix B.4](#b4-error-bound) 와 [Appendix B.5](#b5-upper-bound-on-the-change) 에 있다.
+식 (29) 는 아래 다섯 식에서 나온다. 유도는 [Appendix B.4](#b4-error-bound) 에 있다.
 
 모든 wafer 에서 평균 두께와 표준편차 RPE 의 크기가 각각 $U_\mu$, $U_\sigma$ 이내이면, $D^{(m)}$ 의 상한은 아래이다.
 
@@ -749,7 +748,7 @@ D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\math
 <a id="eq-b9"></a>
 
 ```math
--\left( 2 U_\sigma - U_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 U_\sigma + U_\sigma^2 \hspace{19em} (B9)\ \text{📌}
+-\left( 2 U_\sigma - U_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 U_\sigma + U_\sigma^2 \hspace{19em} (B9)
 ```
 
 - 식 (B9): 왼쪽 끝은 $(1 - U_\sigma)^2 - 1$, 오른쪽 끝은 $(1 + U_\sigma)^2 - 1$ 이다. 절대값은 왼쪽 끝이 더 작고, 그 값 $2 U_\sigma - U_\sigma^2$ 가 식 (33) 의 $`U_{\sigma^2}`$ 이다.
@@ -757,8 +756,6 @@ D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\math
 - 식 (31) 의 $U_\sigma$ 가 음수이면, 그 $U_\mu$ 로는 목표 최대값 $T$ 를 식 (30) 으로 보장할 수 없다.
 - $U_\mu$ 가 0.01 커지면 식 (31) 의 $U_\sigma$ 는 $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$ 만큼 줄어든다.
 - 식 (31) 에 필요한 데이터는 실측 NU 의 $q$ 분위수 하나이다. 따라서 model 을 만들기 전에 정확도 사양을 정할 수 있다.
-
-### B.5 Upper Bound on the Change
 
 식 (34) 의 $T$ 를 $U_\mu$ 와 $`U_{\sigma^2}`$ 로 적으면 식 (29) 가 된다. Proposed Model 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$, $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 지키고 $0 \le U_\mu \lt 1$, $0 \le U_\sigma \le 1$ 이라고 둔다.
 
