@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 92 | Created: 2026-12-19 | Updated: 2026-12-23 08:27 UTC<br>
-총 653 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 93 | Created: 2026-12-19 | Updated: 2026-12-23 08:27 UTC<br>
+총 655 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -502,6 +502,8 @@ Table 23. Cautions for the recalibration
 ## References
 
 <a id="ref-1"></a>[1] yRocket. [NU Prediction Model Improvement](https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-ko.md). GitHub.
+
+---
 
 ## Appendix A. Terminology
 
