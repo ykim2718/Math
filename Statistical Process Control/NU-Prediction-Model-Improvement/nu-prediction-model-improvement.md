@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 108 | Created: 2026-12-19 | Updated: 2026-12-23 17:37 UTC<br>
-1161 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 109 | Created: 2026-12-19 | Updated: 2026-12-23 17:50 UTC<br>
+1213 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -71,8 +71,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - On a wafer where the two RPEs are equal, the NU APE is 0 and the two errors cancel each other ([6.4](#64-improvement-factor-decomposition), [Eq. (23)](#eq-23)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. If the sizes of the mean thickness and standard deviation RPEs are within $B_\mu$ and $B_\sigma$ on every wafer, the $q$ quantile of the NU APEs does not exceed the NU Upper Bound, $(B_\sigma + B_\mu) / (1 - B_\mu)$ times the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (24)](#eq-24)).
-    - The $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (29)](#eq-29)).
-    - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (28)](#eq-28)).
+    - The allowed range of $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (29)](#eq-29)).
+    - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (28)](#eq-28)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal ([6.6](#66-nu-improvement-upper-bound), [Eq. (33)](#eq-33)).
     - The improvement of the Proposed Model is guaranteed when the NU Improvement Upper Bound, its NU Upper Bound minus the $q$ quantile of the NU APEs of the Baseline Model, is negative ([6.6](#66-nu-improvement-upper-bound), [Eq. (31)](#eq-31)).
 
 ## 3. Notation
@@ -97,10 +97,12 @@ Table 1. Symbols
 | $NU_{i,\mathrm{true}}$       | true NU, $NU_{i,\mathrm{true}} \gt 0$                                                   | %      | $B_\sigma$                   | upper bound on the size of the standard deviation RPE over all wafers, $B_\sigma \ge 0$ | -    |
 | $e_{\sigma^2,i}^{(m)}$       | variance RPE, $e_{\sigma^2,i}^{(m)} \ge -1$                                             | -      | $B_{\sigma^2}$               | upper bound on the size of the variance RPE over all wafers, $B_{\sigma^2} \ge 0$       | -    |
 | $B_\mu$                      | upper bound on the size of the mean thickness RPE over all wafers, $0 \le B_\mu \lt 1$  | -      | $T$                          | target maximum of the $q$ quantile of the NU APEs, $T \ge 0$                            | %p   |
+| $U_q$                        | $q$ quantile of the true NU, $U_q \gt 0$                                                | %      | $B_{\sigma^2,\mathrm{max}}$  | largest $B_{\sigma^2}$ that keeps $B_\sigma$ of Eq. (28) within a given value           | -    |
 
 $Q_q$ is the quantile operator that maps $M$ values to one value, and every other symbol is a scalar. NU and its errors are computed as ratios in the equations and written in % and %p, multiplied by 100, in the tables and numbers. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A.3](#a3-symbol-pronunciation).
 
 - **$Q_q$**: $q$th quantile ($0 \le q \le 1$). With the $M$ values sorted as $x_{(1)} \le \cdots \le x_{(M)}$ and $h = (M - 1)\, q + 1$, the linearly interpolated value $Q_q = x_{(\lfloor h \rfloor)} + (h - \lfloor h \rfloor) \left( x_{(\lfloor h \rfloor + 1)} - x_{(\lfloor h \rfloor)} \right)$ (Hyndman–Fan type 7). If $h = M$, $Q_q = x_{(M)}$. $q = 0$ gives the minimum and $q = 1$ the maximum.
+- **$U_q$**: $q$ quantile of the true NU, $`U_q := Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)`$.
 - **%p**: percentage point. The plain difference of two percentage (%) values.
 - **P95**: $Q_q$ with $q = 0.95$.
 
@@ -368,6 +370,14 @@ Because $I_{\mathrm{interaction}}$ is defined as in Table 5, the combined improv
 I_{\mathrm{combined}} = I_\mu + I_\sigma + I_{\mathrm{interaction}} \hspace{19em} (21)
 ```
 
+Eq. (21) is an identity that holds by definition, not a separate mathematical finding or a verified result. Written out in $D_{uv}$, the four definitions of Table 5 give the interaction effect below.
+
+```math
+I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}
+```
+
+This is the discrete mixed difference that represents the non-additive effect of the two factors.
+
 Case 00 and Case 11 reproduce the NU APEs of the Baseline Model and the Proposed Model, so the combined improvement effect is the change of the $q$ quantile of the NU APEs with its sign reversed. The proof is in [Appendix B.2](#b2-combined-effect-and-model-improvement).
 
 <a id="eq-22"></a>
@@ -409,11 +419,11 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 <a id="eq-24"></a>
 
 ```math
-D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (24)\ \text{🌳}
+D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q \hspace{19em} (24)\ \text{🌳}
 ```
 
 - Eq. (24) holds when $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\sigma,i}^{(m)} \rvert \le B_\sigma`$ on every wafer. The two bounds lie in $0 \le B_\mu \lt 1$ and $B_\sigma \ge 0$.
-- It needs only the $q$ quantile of the true NU. The upper bound on $D^{(m)}$ is therefore available before a model is built.
+- It needs only $U_q$, the $q$ quantile of the true NU ([Section 3](#3-notation)). The upper bound on $D^{(m)}$ is therefore available before a model is built.
 
 #### How
 
@@ -462,29 +472,34 @@ B_\sigma =
 
 Eqs. (26), (27) and (28) are derived in [Appendix B.3](#b3-error-bound).
 
-When a target maximum $T$ is fixed first, the NU Upper Bound, the right-hand side of Eq. (24), is set equal to $T$ and solved for $B_\sigma$.
+When a target maximum $T$ is fixed first, the NU Upper Bound, the right-hand side of Eq. (24), is kept at or below $T$ and solved for $B_\sigma$. Eq. (29) is the allowed range of $B_\sigma$ that guarantees $D^{(m)} \le T$, and its right-hand side is the largest allowed value.
 
 <a id="eq-29"></a>
 
 ```math
-B_\sigma = \frac{T\, (1 - B_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - B_\mu \hspace{19em} (29)\ \text{📌}
+0 \le B_\sigma \le \frac{T\, (1 - B_\mu)}{U_q} - B_\mu \hspace{19em} (29)\ \text{📌}
 ```
 
-For $0 \le B_\sigma \le 1$, the bound on the variance RPE is set to the magnitude of Eq. (25) at $`e_{\sigma,i}^{(m)} = -B_\sigma`$.
+With the bound on the standard deviation RPE fixed at $B_\sigma$, the largest allowed bound on the variance RPE, $`B_{\sigma^2,\mathrm{max}}`$, comes from solving Eq. (28) for $`B_{\sigma^2}`$: its first case for $B_\sigma \lt 1$ and its third case for $B_\sigma \ge 1$. Every $`B_{\sigma^2}`$ from 1 to 3 corresponds to $B_\sigma = 1$, so the largest value there is 3.
 
 <a id="eq-30"></a>
 
 ```math
-B_{\sigma^2} = 2 B_\sigma - B_\sigma^2 \hspace{19em} (30)
+B_{\sigma^2,\mathrm{max}} =
+\begin{cases}
+2 B_\sigma - B_\sigma^2 & 0 \le B_\sigma \lt 1 \\
+(1 + B_\sigma)^2 - 1 & B_\sigma \ge 1
+\end{cases}
+\hspace{19em} (30)
 ```
 
 #### Interpretation
 
 - Reducing $B_\mu$ or $B_\sigma$ lowers the NU Upper Bound. When both are 0, the NU Upper Bound is 0.
 - For $B_\sigma \ge 1$, the NU Upper Bound is at least the $q$ quantile of the true NU.
-- If $B_\sigma$ of Eq. (29) is negative, $D^{(m)} \le T$ cannot be guaranteed at that $B_\mu$.
-- In Eq. (30), the condition $`0 \le B_{\sigma^2} \le 1`$ is the same as $0 \le B_\sigma \le 1$. The bound $B_\sigma$ on the standard deviation RPE limits the predicted standard deviation to between $(1 - B_\sigma)$ and $(1 + B_\sigma)$ times the measured one. At $B_\sigma = 0$ the two must be equal, at $B_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $B_\sigma = 1$ it is 0 to 2 times.
-- For $B_\sigma \gt 1$, Eq. (30) cannot be used. Putting $B_\sigma = 1.5$ into Eq. (30) gives 0.75, the same as $B_\sigma = 0.5$, but Eq. (28) gives $B_\sigma = 0.5$ for $`B_{\sigma^2} = 0.75`$.
+- A $B_\sigma$ that satisfies Eq. (29) exists only when $B_\mu \le T / (U_q + T)$. Above this $B_\mu$, $D^{(m)} \le T$ cannot be guaranteed even with a perfect standard deviation prediction ($B_\sigma = 0$).
+- $B_\sigma$ limits the predicted standard deviation, which is at least 0, to between $(1 - B_\sigma)$ and $(1 + B_\sigma)$ times the measured one. At $B_\sigma = 0$ the two must be equal, at $B_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $B_\sigma = 1$ it is 0 to 2 times.
+- $0 \le B_\sigma \le 1$ and $`0 \le B_{\sigma^2} \le 1`$ are not equivalent. By Eq. (28), $B_\sigma = 1$ is equivalent to $`1 \le B_{\sigma^2} \le 3`$, so $0 \le B_\sigma \le 1$ is equivalent to $`0 \le B_{\sigma^2} \le 3`$.
 
 ### 6.6 NU Improvement Upper Bound
 
@@ -495,7 +510,7 @@ B_{\sigma^2} = 2 B_\sigma - B_\sigma^2 \hspace{19em} (30)
 <a id="eq-31"></a>
 
 ```math
-\Delta D \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (31)\ \text{🌳}
+\Delta D \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q - D^{(b)} \hspace{19em} (31)\ \text{🌳}
 ```
 
 - Eq. (31) holds when $`\lvert e_{\mu,i}^{(p)} \rvert \le B_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le B_{\sigma^2}`$ on every wafer. The two bounds lie in $0 \le B_\mu \lt 1$ and $`B_{\sigma^2} \ge 0`$.
@@ -513,11 +528,23 @@ D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (32)
 
 With the NU Upper Bound of the Proposed Model as $T$, Eq. (24) gives $D^{(p)} \le T$, so putting the right-hand side of Eq. (24) into $T$ of Eq. (32) yields Eq. (31). The derivation is in [Appendix B.3](#b3-error-bound).
 
+The bound of Eq. (24) with $B_\sigma$ from Eq. (28) is valid, but it may not be the smallest one when only the bound $`B_{\sigma^2}`$ on the variance RPE is given, because Eq. (28) applies the larger of the over- and under-prediction sizes to both directions. The NU Upper Bound taken directly from $`B_{\sigma^2}`$, without $B_\sigma$, is below.
+
+<a id="eq-33"></a>
+
+```math
+D^{(m)} \le U_q\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2},\, 0)}}{1 + B_\mu} \right\rbrace \hspace{19em} (33)
+```
+
+Eq. (33) holds when $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le B_{\sigma^2}`$ on every wafer. The first value in the max is the size of the NU RPE at the largest over-prediction of NU, and the second is that at the largest under-prediction. For $m = p$, the right-hand side of Eq. (33) minus $D^{(b)}$ is an upper bound on $\Delta D$ that is smaller than or equal to the right-hand side of Eq. (31). The derivation is in [Appendix B.3](#b3-error-bound).
+
 #### Interpretation
 
 - Eq. (31) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive. The numerical check is in [Appendix E.6](#e6-numerical-check-of-the-nu-improvement-upper-bound).
 - Reducing $B_\mu$ or $`B_{\sigma^2}`$ lowers the right-hand side. When both are 0, it equals $-D^{(b)}$.
-- The $`B_{\sigma^2}`$ at which the right-hand side is 0 comes from the $B_\sigma$ that Eq. (29) gives for $T = D^{(b)}$. It is the value converted by Eq. (30) for $0 \le B_\sigma \le 1$ and $(1 + B_\sigma)^2 - 1$ for $B_\sigma \gt 1$, and it does not exist for $B_\sigma \lt 0$. At the same $B_\mu$, any smaller $`B_{\sigma^2}`$ guarantees improvement.
+- When the right-hand side is 0, only $\Delta D \le 0$ is guaranteed: the model does not get worse, but improvement is not guaranteed. Improvement ($\Delta D \lt 0$) is guaranteed when the right-hand side is negative.
+- The largest $`B_{\sigma^2}`$ that keeps the right-hand side at or below 0 is $`B_{\sigma^2,\mathrm{max}}`$, converted by Eq. (30) from the largest $B_\sigma$ that Eq. (29) allows for $T = D^{(b)}$. It does not exist when the right-hand side of Eq. (29) is negative. At the same $B_\mu$, a smaller $`B_{\sigma^2}`$ makes the right-hand side negative and guarantees improvement. If the largest $B_\sigma$ is 1, however, the right-hand side stays 0 for $`1 \le B_{\sigma^2} \le 3`$, so $`B_{\sigma^2} \lt 1`$ is needed.
+- Eq. (33) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $U_q$ are all that is given. It keeps the over- and under-prediction sizes apart, so it is smaller than or equal to the bound from Eqs. (24) and (28).
 - For $`B_{\sigma^2} \gt 1`$, $B_\sigma \ge 1$, so the right-hand side is at least the $q$ quantile of the true NU minus $D^{(b)}$. When that quantile is not below $D^{(b)}$, the right-hand side cannot be negative, and improvement cannot be guaranteed.
 
 ## 7. Worked Example
@@ -565,7 +592,7 @@ Table 9. Model improvement of the example (%p except $R$)
 - $I_\sigma$ is about 20 times $I_\mu$, so most of the improvement on these data is the effect of the Within-Wafer factor.
 - Wafer 4's error drops from 0.8750 to 0.8317 %p in Case 10, where only the Between-Wafer factor changes, while those of wafers 1, 2, 3 and 5 rise. Wafer 1 has $e_{\sigma,1} - e_{\mu,1} = 0.18$ in the Baseline, and in Case 10, where $e_{\mu,1}$ drops from 0.02 to 0.01, that difference grows to 0.19.
 
-The accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 7. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $B_\mu = 0.02$, Eq. (29) gives $B_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (30) gives $B_{\sigma^2} = 0.2001$.
+The accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 7. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $B_\mu = 0.02$, the largest $B_\sigma$ by Eq. (29) is $0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (30) gives $`B_{\sigma^2,\mathrm{max}} = 0.2001`$. $B_\sigma$ and $`B_{\sigma^2}`$ are set to these largest values. $B_\mu = 0.02$ is within $T / (U_q + T) = 0.5 / 4.4 = 0.1136$, so a $B_\sigma$ that satisfies Eq. (29) exists.
 
 Table 10. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0.1056$)
 
@@ -575,6 +602,7 @@ Table 10. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 | Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
 
 - The Proposed Model is within both bounds. Eq. (24) guarantees $D^{(p)} \le 0.5$ %p, and the actual $D^{(p)}$ is 0.2254 %p. The largest magnitude of its variance RPE, 0.1664, is also within $B_{\sigma^2} = 0.2001$, so Eq. (31) gives $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p, and the actual $\Delta D$ is -0.5805 %p.
+- Putting $`B_{\sigma^2} = 0.2001`$ directly into Eq. (33) gives $D^{(p)} \le 0.4804$ %p and $\Delta D \le 0.4804 - 0.8059 = -0.3255$ %p, smaller bounds than 0.5 %p of Eq. (24) and -0.3059 %p of Eq. (31).
 - The standard deviation RPE of the Baseline Model exceeds the bound, and $D^{(b)}$ is 0.8059 %p, above the target.
 
 ## 8. Application
@@ -605,10 +633,11 @@ Table 10. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
 - **NU**: The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
 - **NU Improvement Upper Bound**: the right-hand side of Eq. (31). It is the upper bound of the change $\Delta D$ of the $q$ quantile of the NU APEs, and the name is given by this document.
-- **NU Upper Bound**: the right-hand side of Eq. (24). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document.
+- **NU Upper Bound**: the right-hand side of Eq. (24). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (33).
 - **Proposed Model**: the prediction model compared with the Baseline Model.
 - **RPE**: the difference of the predicted value minus the measured value, divided by the measured value.
 - **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. Its use in this document is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
+- **Sharp Upper Bound**: an upper bound that holds in every case allowed by the given conditions and is reached with equality in one of them, so it cannot be lowered.
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
 
 ### A.2 Abbreviations
@@ -709,7 +738,7 @@ If no wafer value increases, $Q_q$ does not increase. Applying $Q_q$ to both sid
 <a id="eq-b7"></a>
 
 ```math
-D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B7)
+D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q \hspace{19em} (B7)
 ```
 
 Let model $m$ keep $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le B_{\sigma^2}`$ on every wafer, with $0 \le B_\mu \lt 1$ and $`B_{\sigma^2} \ge 0`$.
@@ -739,18 +768,41 @@ Let model $m$ keep $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\
 <a id="eq-b10"></a>
 
 ```math
-T = \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B10)
+T = \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q \hspace{19em} (B10)
 ```
 
-- Eq. (B10): Eq. (29) is solved for $T$. This $T$ equals the NU Upper Bound, the right-hand side of Eq. (B7), so $D^{(p)} \le T$.
+- Eq. (B10): Eq. (29) with $B_\sigma$ equal to its largest allowed value is solved for $T$. This $T$ equals the NU Upper Bound, the right-hand side of Eq. (B7), so $D^{(p)} \le T$.
 
 If $D^{(p)} \le T$, Eq. (32) gives $\Delta D \le T - D^{(b)}$. Putting in Eq. (B10) yields Eq. (B11) below, which is Eq. (31).
 
 <a id="eq-b11"></a>
 
 ```math
-\Delta D \le T - D^{(b)} = \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (B11)
+\Delta D \le T - D^{(b)} = \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q - D^{(b)} \hspace{19em} (B11)
 ```
+
+Eq. (33) comes straight from Eq. (B3), without Eq. (B7). Eq. (25) gives $`1 + e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}}`$, so the ratio of the two NUs in Eq. (B3) is $`\sqrt{1 + e_{\sigma^2,i}^{(m)}} / (1 + e_{\mu,i}^{(m)})`$. It increases with $`e_{\sigma^2,i}^{(m)}`$ and decreases with $`e_{\mu,i}^{(m)}`$, so the end values of the two RPEs give Eq. (B12) below.
+
+<a id="eq-b12"></a>
+
+```math
+\frac{\sqrt{\max(1 - B_{\sigma^2},\, 0)}}{1 + B_\mu} \le \frac{NU_{i,\mathrm{pred}}^{(m)}}{NU_{i,\mathrm{true}}} \le \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} \hspace{19em} (B12)
+```
+
+The size of this ratio minus 1 does not exceed the larger of the sizes at the two ends of Eq. (B12).
+
+<a id="eq-b13"></a>
+
+```math
+E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{NU_{i,\mathrm{pred}}^{(m)}}{NU_{i,\mathrm{true}}} - 1 \right| \le NU_{i,\mathrm{true}}\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2},\, 0)}}{1 + B_\mu} \right\rbrace \hspace{19em} (B13)
+```
+
+As for Eq. (B7), applying $Q_q$ to both sides of Eq. (B13) and taking the common factor out of $Q_q$ gives Eq. (33).
+
+- **Comparison with Eq. (B7)**: both values in the max of Eq. (33) are at most $(B_\sigma + B_\mu) / (1 - B_\mu)$, as shown below, so the right-hand side of Eq. (33) is smaller than or equal to that of Eq. (B7) with $B_\sigma$ from Eq. (28).
+    - First value: $`(\sqrt{1 + B_{\sigma^2}} - 1 + B_\mu) / (1 - B_\mu)`$, and $`\sqrt{1 + B_{\sigma^2}} - 1 \le B_\sigma`$ by Eq. (B9).
+    - Second value: $`(1 - \sqrt{\max(1 - B_{\sigma^2},\, 0)} + B_\mu) / (1 + B_\mu)`$, and $`1 - \sqrt{\max(1 - B_{\sigma^2},\, 0)} \le B_\sigma`$ by Eq. (B9), with a denominator of at least $1 - B_\mu$.
+- **Sharp Upper Bound**: Eqs. (B13) and (33) hold with equality when the two RPEs of every wafer are the end values that give the larger value in the max. These are $`e_{\sigma^2,i}^{(m)} = B_{\sigma^2}`$ and $`e_{\mu,i}^{(m)} = -B_\mu`$ for the first value, and $`e_{\sigma^2,i}^{(m)} = -\min(B_{\sigma^2}, 1)`$ and $`e_{\mu,i}^{(m)} = B_\mu`$ for the second. No smaller bound exists under the same conditions.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
