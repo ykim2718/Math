@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 65 | Created: 2026-12-19 | Updated: 2026-12-23 06:28 UTC<br>
-1157 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 66 | Created: 2026-12-19 | Updated: 2026-12-23 06:42 UTC<br>
+1166 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -495,6 +495,14 @@ The largest $U_{\sigma^2}$ for which $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_
 U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 ```
 
+Subtracting $D^{(b)}$ from both sides of the target condition $D^{(p)} \le T$ and using Eq. (14) gives the relation between $T$ and $\Delta D$ below.
+
+<a id="eq-33"></a>
+
+```math
+D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
+```
+
 #### Interpretation
 
 - Eq. (29) is a sufficient condition over all wafers. The actual $D^{(m)}$ can be smaller than the bound.
@@ -502,6 +510,7 @@ U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 - A 0.01 increase of $U_\mu$ reduces $U_\sigma$ of Eq. (30) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
 - Eq. (30) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
 - The range of Eq. (32) has equal widths above and below. The range of the variance RPE equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is wider above, at $2 U_\sigma + U_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
+- $T - D^{(b)}$ of Eq. (33) is the largest $\Delta D$ that meets the target. If $T \lt D^{(b)}$, a Proposed Model that meets the target always has $\Delta D \lt 0$.
 
 ## 7. Worked Example
 
