@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 122 | Created: 2026-12-19 | Updated: 2026-12-23 19:20 UTC<br>
+Version 123 | Created: 2026-12-19 | Updated: 2026-12-23 19:24 UTC<br>
 1315 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -621,11 +621,11 @@ Table 8. Example wafers
 
 | $i$ | $NU_{i,\mathrm{true}}$ (%) | $e_{\mu,i}^{(b)}$ | $e_{\sigma,i}^{(b)}$ | $e_{\mu,i}^{(p)}$ | $e_{\sigma,i}^{(p)}$ |
 | :-: | :------------------------: | :---------------: | :------------------: | :---------------: | :------------------: |
-| 1   | 3.0                        | 0.02              | 0.20                 | 0.01              | 0.05                 |
-| 2   | 2.5                        | -0.01             | -0.15                | 0.00              | -0.04                |
-| 3   | 4.0                        | 0.03              | 0.10                 | 0.02              | 0.06                 |
-| 4   | 3.5                        | 0.00              | 0.25                 | 0.01              | 0.08                 |
-| 5   | 2.0                        | -0.02             | -0.10                | -0.01             | 0.02                 |
+| 1   | 3.0000                     | 0.0200            | 0.2000               | 0.0100            | 0.0500               |
+| 2   | 2.5000                     | -0.0100           | -0.1500              | 0.0000            | -0.0400              |
+| 3   | 4.0000                     | 0.0300            | 0.1000               | 0.0200            | 0.0600               |
+| 4   | 3.5000                     | 0.0000            | 0.2500               | 0.0100            | 0.0800               |
+| 5   | 2.0000                     | -0.0200           | -0.1000              | -0.0100           | 0.0200               |
 
 Eq. (18) gives the NU APEs of the four combinations in Table 9 below. The last row is $D_{uv}$ of Eq. (19).
 
