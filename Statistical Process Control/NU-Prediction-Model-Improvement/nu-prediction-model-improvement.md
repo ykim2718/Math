@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 89 | Created: 2026-12-19 | Updated: 2026-12-23 08:16 UTC<br>
+Version 90 | Created: 2026-12-19 | Updated: 2026-12-23 08:20 UTC<br>
 1176 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -15,7 +15,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.3 NU APE Quantile and Model Improvement](#63-nu-ape-quantile-and-model-improvement)
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 Sensitivity](#65-sensitivity)
-    - [6.6 Allowed Ranges for the Target Maximum of the NU APE Quantile](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)
+    - [6.6 NU Improvement Bound and Allowed RPE Ranges](#66-nu-improvement-bound-and-allowed-rpe-ranges)
 - [7. Worked Example](#7-worked-example)
 - [8. Application](#8-application)
 - [References](#references)
@@ -72,8 +72,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - On a wafer where the two RPEs are equal, the NU APE is 0 and the two errors cancel each other ([6.4](#64-improvement-factor-decomposition), [Eq. (23)](#eq-23)).
     - The magnitude of the sensitivity to the standard deviation RPE divided by that of the sensitivity to the mean thickness RPE equals the true NU divided by the predicted NU ([6.5](#65-sensitivity), [Eq. (28)](#eq-28)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
-3. If the mean thickness and variance RPEs of the Proposed Model are kept within $U_\mu$ and $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) on every wafer, the change of the $q$ quantile of the NU APEs does not exceed $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ times the $q$ quantile of the true NU minus the $q$ quantile of the NU APEs of the Baseline Model ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (29)](#eq-29)).
-    - When this bound is negative, the improvement of the Proposed Model is guaranteed ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
+3. If the mean thickness and variance RPEs of the Proposed Model are kept within $U_\mu$ and $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) on every wafer, the change of the $q$ quantile of the NU APEs does not exceed $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ times the $q$ quantile of the true NU minus the $q$ quantile of the NU APEs of the Baseline Model ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges), [Eq. (29)](#eq-29)).
+    - When this bound is negative, the improvement of the Proposed Model is guaranteed ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
 
 ## 3. Notation
 
@@ -451,7 +451,7 @@ When the predicted standard deviation is positive ($e_{\sigma,i} \gt -1$), the r
 - The sensitivity is the local slope at the current error point and is not the size of the error that can actually be removed.
 - The theoretical limitations of the sensitivity are in [Appendix F.2](#f2-sensitivity).
 
-### 6.6 Allowed Ranges for the Target Maximum of the NU APE Quantile
+### 6.6 NU Improvement Bound and Allowed RPE Ranges
 
 #### What
 
@@ -592,7 +592,7 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 - Use this method when the predictions of both models are available at the same measurement sites of the same sample wafers ([Section 4](#4-assumptions)).
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-bound).
 - The effects of the factor combinations are effects of virtual combinations ([Section 4](#4-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
-- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target maximum for the $q$ quantile of the NU APEs with Eq. (31) and Eq. (33) ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
+- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target maximum for the $q$ quantile of the NU APEs with Eq. (31) and Eq. (33) ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
@@ -1133,7 +1133,7 @@ Plotting the two values over $R_\sigma$ gives Fig E3 below.
 Fig E3. NU Improvement Bound and actual $\Delta D$ over the reduction rate $R_\sigma$
 
 - The bound is negative when $R_\sigma$ is 80.0 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$.
-- Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because Eq. (29) is a sufficient condition ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
+- Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because Eq. (29) is a sufficient condition ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
 - The gap between the bound and the actual $\Delta D$ is 1.213 %p at $R_\sigma = 0$ and 0.235 %p at $R_\sigma = 100$ %. The bound is the value when the errors of every wafer are as large as $U_\mu$ and $U_\sigma$ at once without cancelling, so it is larger than the actual value.
 - On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, Eq. (29) holds at all 101,000 points, and the smallest gap between the bound and the actual $\Delta D$ is 0.056 %p.
 - Table E3, Fig E3 and the check on the 1000 datasets come from running [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) of E.5 with the same command.

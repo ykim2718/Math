@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 90 | Created: 2026-12-19 | Updated: 2026-12-23 08:10 UTC<br>
+Version 91 | Created: 2026-12-19 | Updated: 2026-12-23 08:20 UTC<br>
 총 532 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -322,7 +322,7 @@ Table 15. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
 ## 9. NU Accuracy Target from the Measured Data
 
-[[1](#ref-1)] 6.6 절의 방법 ([6.6](nu-prediction-model-improvement-ko.md#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)) 을 이 데이터에 적용한다. 식과 해석은 [[1](#ref-1)] 에 있고, 여기서는 이 데이터의 값만 구한다. 입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 하나이다.
+[[1](#ref-1)] 6.6 절의 방법 ([6.6](nu-prediction-model-improvement-ko.md#66-nu-improvement-bound-and-allowed-rpe-ranges)) 을 이 데이터에 적용한다. 식과 해석은 [[1](#ref-1)] 에 있고, 여기서는 이 데이터의 값만 구한다. 입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 하나이다.
 
 모든 웨이퍼의 $\mu$ RPE 를 $`U_\mu`$ 이내로 맞출 때, P95 NU APE $D \le T$ 를 보장하는 $\sigma$ RPE 상한은 [[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31) 이다.
 
