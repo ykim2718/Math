@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 158 | Created: 2026-12-17 | Updated: 2026-12-23 05:49 UTC<br>
+Version 159 | Created: 2026-12-17 | Updated: 2026-12-23 05:52 UTC<br>
 총 1144 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -91,7 +91,7 @@ Table 1. Symbols
 | $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model                       | -      | $D^{(m)}$                    | NU 절대예측오차 $q$ 분위수                        | %p   |
 | $y_{ij}$                     | 실측 증착두께                                      | length | $\Delta D$                   | NU 절대예측오차 $q$ 분위수 변화량                 | %p   |
 | $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                                      | length | $R$                          | NU 절대예측오차 $q$ 분위수 감소율                 | -    |
-| $\mu_i$                      | 실측 평균 두께                                     | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차                            | -    |
+| $\mu_i$                      | 실측 평균 두께                                     | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차, $e_{\mu,i}^{(m)} \gt -1$  | -    |
 | $\hat{\mu}_i^{(m)}$          | 예측 평균 두께                                     | length | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차                             | -    |
 | $s_{ij}$                     | 실측 공간 변동 성분                                | length | $I_\mu$                      | Between-Wafer 개선 효과                           | %p   |
 | $\hat{s}_{ij}^{(m)}$         | 예측 공간 변동 성분                                | length | $I_\sigma$                   | Within-Wafer 개선 효과                            | %p   |
