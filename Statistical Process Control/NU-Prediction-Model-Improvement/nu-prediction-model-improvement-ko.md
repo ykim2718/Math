@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 159 | Created: 2026-12-17 | Updated: 2026-12-23 05:52 UTC<br>
+Version 160 | Created: 2026-12-17 | Updated: 2026-12-23 06:07 UTC<br>
 총 1144 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -82,25 +82,25 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 Table 1. Symbols
 
-| Symbol                       | Meaning                                            | Unit   | Symbol                       | Meaning                                           | Unit |
-| :--------------------------: | :------------------------------------------------: | :----: | :--------------------------: | :-----------------------------------------------: | :--: |
-| $M$                          | sample wafer 수                                    | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | 예측 NU                                           | %    |
-| $N$                          | wafer 당 측정 위치 수                              | -      | $E_i^{(m)}$                  | NU 절대예측오차                                   | %p   |
-| $i$                          | wafer index, $1 \le i \le M$                       | -      | $q$                          | 분위수의 확률, $0 \le q \le 1$                    | -    |
-| $j$                          | 측정 위치 index, $1 \le j \le N$                   | -      | $Q_q$                        | $q$ 분위수 연산자                                 | -    |
-| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model                       | -      | $D^{(m)}$                    | NU 절대예측오차 $q$ 분위수                        | %p   |
-| $y_{ij}$                     | 실측 증착두께                                      | length | $\Delta D$                   | NU 절대예측오차 $q$ 분위수 변화량                 | %p   |
-| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                                      | length | $R$                          | NU 절대예측오차 $q$ 분위수 감소율                 | -    |
-| $\mu_i$                      | 실측 평균 두께                                     | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차, $e_{\mu,i}^{(m)} \gt -1$  | -    |
-| $\hat{\mu}_i^{(m)}$          | 예측 평균 두께                                     | length | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차                             | -    |
-| $s_{ij}$                     | 실측 공간 변동 성분                                | length | $I_\mu$                      | Between-Wafer 개선 효과                           | %p   |
-| $\hat{s}_{ij}^{(m)}$         | 예측 공간 변동 성분                                | length | $I_\sigma$                   | Within-Wafer 개선 효과                            | %p   |
-| $\sigma_i$                   | 실측 두께 표준편차                                 | length | $S_{\mu,i}$                  | 평균 두께 상대예측오차에 대한 민감도              | %p   |
-| $\hat{\sigma}_i^{(m)}$       | 예측 두께 표준편차                                 | length | $S_{\sigma,i}$               | 표준편차 상대예측오차에 대한 민감도               | %p   |
-| $NU_{i,\mathrm{true}}$       | 실측 NU                                            | %      | $I_{\mathrm{combined}}$      | 전체 개선 효과                                    | %p   |
-| $e_{\sigma^2,i}^{(m)}$       | 분산 상대예측오차                                  | -      | $I_{\mathrm{interaction}}$   | 상호작용 효과                                     | %p   |
-| $\varepsilon_\mu$            | 모든 wafer 에서 평균 두께 상대예측오차 크기의 상한 | -      | $\varepsilon_\sigma$         | 모든 wafer 에서 표준편차 상대예측오차 크기의 상한 | -    |
-| $\varepsilon_{\sigma^2}$     | 모든 wafer 에서 분산 상대예측오차 크기의 상한      | -      | $T$                          | NU 절대예측오차 $q$ 분위수의 목표 최대값          | %p   |
+| Symbol                       | Meaning                                            | Unit   | Symbol                       | Meaning                                            | Unit |
+| :--------------------------: | :------------------------------------------------: | :----: | :--------------------------: | :------------------------------------------------: | :--: |
+| $M$                          | sample wafer 수                                    | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | 예측 NU                                            | %    |
+| $N$                          | wafer 당 측정 위치 수                              | -      | $E_i^{(m)}$                  | NU 절대예측오차                                    | %p   |
+| $i$                          | wafer index, $1 \le i \le M$                       | -      | $q$                          | 분위수의 확률, $0 \le q \le 1$                     | -    |
+| $j$                          | 측정 위치 index, $1 \le j \le N$                   | -      | $Q_q$                        | $q$ 분위수 연산자                                  | -    |
+| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model                       | -      | $D^{(m)}$                    | NU 절대예측오차 $q$ 분위수                         | %p   |
+| $y_{ij}$                     | 실측 증착두께                                      | length | $\Delta D$                   | NU 절대예측오차 $q$ 분위수 변화량                  | %p   |
+| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                                      | length | $R$                          | NU 절대예측오차 $q$ 분위수 감소율                  | -    |
+| $\mu_i$                      | 실측 평균 두께                                     | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차, $e_{\mu,i}^{(m)} \gt -1$   | -    |
+| $\hat{\mu}_i^{(m)}$          | 예측 평균 두께                                     | length | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차, $e_{\sigma,i}^{(m)} \ge -1$ | -    |
+| $s_{ij}$                     | 실측 공간 변동 성분                                | length | $I_\mu$                      | Between-Wafer 개선 효과                            | %p   |
+| $\hat{s}_{ij}^{(m)}$         | 예측 공간 변동 성분                                | length | $I_\sigma$                   | Within-Wafer 개선 효과                             | %p   |
+| $\sigma_i$                   | 실측 두께 표준편차                                 | length | $S_{\mu,i}$                  | 평균 두께 상대예측오차에 대한 민감도               | %p   |
+| $\hat{\sigma}_i^{(m)}$       | 예측 두께 표준편차                                 | length | $S_{\sigma,i}$               | 표준편차 상대예측오차에 대한 민감도                | %p   |
+| $NU_{i,\mathrm{true}}$       | 실측 NU                                            | %      | $I_{\mathrm{combined}}$      | 전체 개선 효과                                     | %p   |
+| $e_{\sigma^2,i}^{(m)}$       | 분산 상대예측오차                                  | -      | $I_{\mathrm{interaction}}$   | 상호작용 효과                                      | %p   |
+| $\varepsilon_\mu$            | 모든 wafer 에서 평균 두께 상대예측오차 크기의 상한 | -      | $\varepsilon_\sigma$         | 모든 wafer 에서 표준편차 상대예측오차 크기의 상한  | -    |
+| $\varepsilon_{\sigma^2}$     | 모든 wafer 에서 분산 상대예측오차 크기의 상한      | -      | $T$                          | NU 절대예측오차 $q$ 분위수의 목표 최대값           | %p   |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.2](#a2-symbol-pronunciation) 에 있다.
 
