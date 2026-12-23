@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 93 | Created: 2026-12-19 | Updated: 2026-12-23 08:27 UTC<br>
+Version 94 | Created: 2026-12-19 | Updated: 2026-12-23 08:28 UTC<br>
 총 655 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -44,8 +44,8 @@ Version 93 | Created: 2026-12-19 | Updated: 2026-12-23 08:27 UTC<br>
 
 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
 2. 파악된 요인의 개선방향을 제시한다.
-3. Baseline model 대비 Proposed model의 개선요인을 비교한다.
-4. [[1](#ref-1)] 의 NU Improvement Bound 방법으로 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
+3. [[1](#ref-1)] 의 NU Improvement Bound 방법으로 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
+4. Baseline model 대비 Proposed model의 개선요인을 비교한다.
 
 **Non-Goal**:<br>
 모델을 특정하고 개발 방법의 실체를 제시하지 않는다.
@@ -58,14 +58,14 @@ Version 93 | Created: 2026-12-19 | Updated: 2026-12-23 08:27 UTC<br>
 2. 개선방향은 $\hat\sigma$ 의 편향과 과대 산포를 바로잡는 것이다 ([9.1](#91-linear-recalibration-of-sigma)).
     - $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 가 1.754 → 0.777 %p (LOOCV, $R$ 73.7 %) 로 줄어든다 ([9.1](#91-linear-recalibration-of-sigma)).
     - 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([9.2](#92-bound-after-the-recalibration)).
-3. Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다 ([8.3](#83-effect-of-sigma-improvement-on-r)).
-    - P95 NU APE 는 2.948 → 1.754 %p ($\Delta D$ = −1.193 %p, $R$ = 40.5 %) 이다. $R$ 의 95 % CI (−0.7 – 74.2 %) 는 0 을 포함한다 ([6.1](#61-dm-vs-q-p)).
-    - P95 $R$ 40.5 % 는 $\sigma$ 기여 38.0 %p 와 $\mu$ 기여 2.4 %p 로 나뉜다 ([8.3](#83-effect-of-sigma-improvement-on-r)).
-4. NU Improvement Bound 로 구한 정확도 목표치는 $\mu$ RPE 상한 1 % 에서 분산 RPE 88.4 % 미만이며, 모든 웨이퍼가 이를 지키면 P95 개선이 보장된다 ([7.1](#71-bound-by-the-rpe-limits)).
+3. NU Improvement Bound 로 구한 정확도 목표치는 $\mu$ RPE 상한 1 % 에서 분산 RPE 88.4 % 미만이며, 모든 웨이퍼가 이를 지키면 P95 개선이 보장된다 ([7.1](#71-bound-by-the-rpe-limits)).
     - P95 NU APE 를 $T$ = 1.0 %p 이하로 보장하는 목표치는 $\mu$ RPE 상한 1 % 에서 $\sigma$ RPE 상한 21.7 % 이다 ([7.2](#72-allowed-rpe-ranges-for-a-target-maximum)).
     - Proposed 는 목표치를 만족하지 못한다. 분산 RPE 크기의 최대값이 189.7 % 이고, 웨이퍼 44 장 중 3 장이 조건 $`U_{\sigma^2} \le 1`$ 을 어긴다. 그래서 실측으로는 개선이지만 보장된 개선은 아니다 ([7.3](#73-condition-check-of-the-proposed-model)).
     - $\sigma$ RPE 의 상한으로 구한 $\Delta D$ 의 상한 +0.270 %p 와 실측값의 차이 1.464 %p 가운데 98 % 는 모든 웨이퍼의 RPE 를 최대값으로 둔 데서 생긴다 ([7.4](#74-gap-between-the-bound-and-the-actual-change)).
     - $\sigma$ 선형 재보정 뒤에는 최대값이 86.3 % 로 줄어 Proposed 의 $\mu$ RPE 최대값 2.07 % 에서의 목표치 87.1 % 를 만족하고, NU Improvement Bound 는 −0.050 %p 이다 ([9.2](#92-bound-after-the-recalibration)).
+4. Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다 ([8.3](#83-effect-of-sigma-improvement-on-r)).
+    - P95 NU APE 는 2.948 → 1.754 %p ($\Delta D$ = −1.193 %p, $R$ = 40.5 %) 이다. $R$ 의 95 % CI (−0.7 – 74.2 %) 는 0 을 포함한다 ([6.1](#61-dm-vs-q-p)).
+    - P95 $R$ 40.5 % 는 $\sigma$ 기여 38.0 %p 와 $\mu$ 기여 2.4 %p 로 나뉜다 ([8.3](#83-effect-of-sigma-improvement-on-r)).
 
 ## 3. Notation
 
