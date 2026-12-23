@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="372" viewBox="0 0 606 372" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<title>n = 10 에서 z-score 의 최댓값</title>
+<desc>0 아홉 개와 1 한 개인 sample. 1 의 z-score 는 2.846 이고 기준 3 에 닿지 않는다.</desc>
+<rect width="606" height="372" fill="#ffffff"/>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">n = 10 에서 z-score 의 최댓값</text>
+<rect x="16.0" y="54.0" width="574.0" height="302.0" rx="14" fill="#f8fafc"/>
+<rect x="502.0" y="118" width="76.0" height="132" fill="#eef2ff"/>
+<line x1="32.0" y1="250.0" x2="578.0" y2="250.0" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="70.9" cy="241.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="227.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="213.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="199.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="185.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="171.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="157.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="143.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="70.9" cy="129.0" r="5.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<circle cx="482.0" cy="241.0" r="6.5" fill="#4f46e5" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="86.9" y="190.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="start">0 이 아홉 개</text>
+<text x="468.0" y="244.0" font-size="13" fill="#4f46e5" font-weight="600" text-anchor="end">1 이 한 개</text>
+<line x1="482.0" y1="230.0" x2="482.0" y2="118.0" stroke="#4f46e5" stroke-width="2"/>
+<line x1="502.0" y1="250.0" x2="502.0" y2="118.0" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="474.0" y="92.0" font-size="13" fill="#4f46e5" font-weight="600" text-anchor="end">Maximum</text>
+<text x="474.0" y="110.0" font-size="14" fill="#4f46e5" font-weight="600" text-anchor="end">2.846</text>
+<text x="506.0" y="92.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start">outlier</text>
+<text x="506.0" y="109.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start">기준 3</text>
+<text x="509.0" y="176.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">나올 수</text>
+<text x="509.0" y="194.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">없는 값</text>
+<line x1="112.0" y1="250.0" x2="112.0" y2="220.0" stroke="#0f172a" stroke-width="1.5"/>
+<text x="119.0" y="232.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">평균 0.1</text>
+<text x="32.0" y="274.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">값</text>
+<text x="70.9" y="274.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">0</text>
+<text x="482.0" y="274.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">1</text>
+<line x1="32.0" y1="288.0" x2="578.0" y2="288.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="32.0" y="310.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="start">z</text>
+<line x1="112.0" y1="288.0" x2="112.0" y2="293.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="112.0" y="310.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">0</text>
+<line x1="242.0" y1="288.0" x2="242.0" y2="293.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="242.0" y="310.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">1</text>
+<line x1="372.0" y1="288.0" x2="372.0" y2="293.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="372.0" y="310.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">2</text>
+<text x="68.9" y="310.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">−0.32</text>
+<text x="484.0" y="310.0" font-size="13" fill="#4f46e5" font-weight="600" text-anchor="end">2.846</text>
+<text x="503.0" y="310.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="start">3</text>
+<text x="303.0" y="340.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">z = (값 − 평균 0.1) / 표준편차 0.3162</text>
+</svg>
