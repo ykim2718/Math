@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 56 | Created: 2026-12-19 | Updated: 2026-12-23 05:49 UTC<br>
+Version 57 | Created: 2026-12-19 | Updated: 2026-12-23 05:52 UTC<br>
 1144 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -91,7 +91,7 @@ Table 1. Symbols
 | $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model                                                              | -      | $D^{(m)}$                    | $q$ quantile of the NU absolute prediction errors                                           | %p   |
 | $y_{ij}$                     | measured deposition thickness                                                           | length | $\Delta D$                   | change of the $q$ quantile of the NU absolute prediction errors                             | %p   |
 | $\hat{y}_{ij}^{(m)}$         | predicted deposition thickness                                                          | length | $R$                          | reduction rate of the $q$ quantile of the NU absolute prediction errors                     | -    |
-| $\mu_i$                      | measured mean thickness                                                                 | length | $e_{\mu,i}^{(m)}$            | mean thickness relative prediction error                                                    | -    |
+| $\mu_i$                      | measured mean thickness                                                                 | length | $e_{\mu,i}^{(m)}$            | mean thickness relative prediction error, $e_{\mu,i}^{(m)} \gt -1$                          | -    |
 | $\hat{\mu}_i^{(m)}$          | predicted mean thickness                                                                | length | $e_{\sigma,i}^{(m)}$         | standard deviation relative prediction error                                                | -    |
 | $s_{ij}$                     | measured spatial variation component                                                    | length | $I_\mu$                      | Between-Wafer improvement effect                                                            | %p   |
 | $\hat{s}_{ij}^{(m)}$         | predicted spatial variation component                                                   | length | $I_\sigma$                   | Within-Wafer improvement effect                                                             | %p   |
