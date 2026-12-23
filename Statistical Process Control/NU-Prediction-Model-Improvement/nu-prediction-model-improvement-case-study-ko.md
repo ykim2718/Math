@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 131 | Created: 2026-12-19 | Updated: 2026-12-23 22:28 UTC<br>
+Version 132 | Created: 2026-12-19 | Updated: 2026-12-23 22:30 UTC<br>
 총 801 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -57,24 +57,24 @@ Version 131 | Created: 2026-12-19 | Updated: 2026-12-23 22:28 UTC<br>
 
 ## 2. Summary
 
-**Proposed 의 P95 개선은 보장되지 않는다.** Proposed 의 NU Upper Bound 는 4.36 %p, Guaranteed Minimum Improvement 는 −1.412 %p 로 음수이다 ([8.3](#83-condition-check-of-the-proposed-model)).
-
-Table 1. NU Upper Bound and Guaranteed Minimum Improvement at P95
-
-| Model | NU Upper Bound $A$ | Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ | Improvement guaranteed |
-| :--: | :--: | :--: | :--: |
-| Proposed | 4.36 %p | −1.412 %p | 아니오 |
-| Proposed, 재보정 뒤 (LOOCV) | 2.78 %p | +0.1674 %p | 예 |
-
-$`I_{\mathrm{min}} = D^{(b)} - A`$ 이고, Baseline 의 P95 NU APE $D^{(b)}$ 는 2.948 %p 이다 ([8.5](#85-bounds-after-the-recalibration)). Goal 마다의 결론은 아래이다.
-
 1. NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
     - P95 에서 $\sigma$ 를 참값으로 바꾸면 $D^{(p)}$ = 0.04294 %p ($R$ 98.54 %), $\mu$ 를 참값으로 바꾸면 1.715 %p ($R$ 41.82 %) 이다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
     - Proposed 의 $`\hat{\sigma}_i^{(p)}`$ 에는 양의 편향 ($`e_{\sigma,i}^{(p)}`$ 평균 +9.643 %) 과 과대 산포 (표준편차 비 1.501) 가 있고, 둘 다 split 번호가 클수록 커져 외삽 가능성이 있다 ([6.4](#64-evidence-of-sigma-over-prediction-bias-and-over-dispersion)).
 2. 개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 편향과 과대 산포를 바로잡는 것이다 ([7.2](#72-linear-recalibration-of-sigma)).
     - $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 가 1.754 → 0.7765 %p (LOOCV, $R$ 73.66 %) 로 줄어든다 ([7.2](#72-linear-recalibration-of-sigma)).
     - 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([8.5](#85-bounds-after-the-recalibration)).
-3. 정확도 목표치는 NU Upper Bound 와 Guaranteed Minimum Improvement 로 정한 RPE 의 허용 범위이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
+3. **Proposed 의 P95 개선은 보장되지 않는다.** Proposed 의 NU Upper Bound 는 4.36 %p, Guaranteed Minimum Improvement 는 −1.412 %p 로 음수이다 ([8.3](#83-condition-check-of-the-proposed-model)).
+
+    Table 1. NU Upper Bound and Guaranteed Minimum Improvement at P95
+
+    | Model | NU Upper Bound $A$ | Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ | Improvement guaranteed |
+    | :--: | :--: | :--: | :--: |
+    | Proposed | 4.36 %p | −1.412 %p | 아니오 |
+    | Proposed, 재보정 뒤 (LOOCV) | 2.78 %p | +0.1674 %p | 예 |
+
+    $`I_{\mathrm{min}} = D^{(b)} - A`$ 이고, Baseline 의 P95 NU APE $D^{(b)}$ 는 2.948 %p 이다 ([8.5](#85-bounds-after-the-recalibration)).
+
+    - 정확도 목표치는 NU Upper Bound 와 Guaranteed Minimum Improvement 로 정한 RPE 의 허용 범위이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
     - NU Upper Bound 로 구하면, P95 NU APE 를 1.5 %p 이하로 보장하는 표준편차 RPE 의 상한은 평균 두께 RPE 상한 3 % 에서 30.37 % 이다 ([8.1](#81-nu-upper-bound-and-allowed-rpe-range)).
     - Guaranteed Minimum Improvement 로 구하면, P95 개선을 보장하는 분산 RPE 의 상한은 평균 두께 RPE 상한 1 % 에서 89.3 % 미만이다 ([8.2](#82-guaranteed-minimum-improvement)).
     - $`B_{\sigma^2}`$ = 50 %, $`B_\mu`$ = 3 % 이면 −1.581 %p 가 $\Delta D$ 의 목표치이다. 이때 NU Upper Bound 는 2.948 − 1.581 ≈ 1.367 %p 이므로, $D^{(p)}$ 는 1.367 %p 이하가 된다 ([8.2](#82-guaranteed-minimum-improvement)).
