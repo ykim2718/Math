@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 66 | Created: 2026-12-19 | Updated: 2026-12-23 06:42 UTC<br>
+Version 67 | Created: 2026-12-19 | Updated: 2026-12-23 06:45 UTC<br>
 1166 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -500,7 +500,7 @@ Subtracting $D^{(b)}$ from both sides of the target condition $D^{(p)} \le T$ an
 <a id="eq-33"></a>
 
 ```math
-D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
+D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)\ \text{🌳}
 ```
 
 #### Interpretation
