@@ -43,7 +43,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.23.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.23.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -219,7 +219,7 @@ def over_prediction_tables(data: dict = None) -> list:
     slope, intercept = np.polyfit(hat, sigma, 1)
     lines += ['', 'Table 10. Dispersion of predicted and measured sigma', '',
               f'mean {hat.mean():.4g} / {sigma.mean():.4g} = {hat.mean() / sigma.mean():.4g}, '
-              f'SD {hat.std(ddof=1):.4g} / {sigma.std(ddof=1):.4g} = {hat.std() / sigma.std():.4g}, '
+              f'stdev {hat.std(ddof=1):.4g} / {sigma.std(ddof=1):.4g} = {hat.std() / sigma.std():.4g}, '
               f'sigma = {intercept:.4g} + {slope:.4g} sigma^',
               '', 'Table 11. Bias by sigma^ range', '']
     for low, high in zip(SIGMA_EDGES[:-1], SIGMA_EDGES[1:]):
@@ -227,7 +227,7 @@ def over_prediction_tables(data: dict = None) -> list:
         lines.append(f'{low:.0f}-{high:.0f}: n {k.sum()}, e_sigma {e[k].mean():+.4g}, sigma^ - sigma {(hat - sigma)[k].mean():+.4g}')
     lines += ['', 'Table 12. Bias and dispersion by split', '']
     for name, k in [(s, split == s) for s in SPLITS] + [('all', split > 0)]:
-        lines.append(f'{name}: over-predicted {(e[k] > 0).sum()}/{k.sum()}, e_sigma {e[k].mean():+.4g}, SD ratio {hat[k].std() / sigma[k].std():.4g}, '
+        lines.append(f'{name}: over-predicted {(e[k] > 0).sum()}/{k.sum()}, e_sigma {e[k].mean():+.4g}, stdev ratio {hat[k].std() / sigma[k].std():.4g}, '
                      f'slope {np.polyfit(hat[k], sigma[k], 1)[0]:.4g}, P95 {summarize(error[k], 0.95):.4g} %p')
     order = np.argsort(-nu)
     lines.append(f'mean e_sigma of the {HIGH_NU_WAFERS} wafers of the highest NU {e[order[:HIGH_NU_WAFERS]].mean():+.4g}, '

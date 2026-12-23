@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 137 | Created: 2026-12-19 | Updated: 2026-12-23 23:23 UTC<br>
-총 689 줄 | 읽기 약 40 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 138 | Created: 2026-12-19 | Updated: 2026-12-23 23:23 UTC<br>
+총 688 줄 | 읽기 약 40 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -285,7 +285,7 @@ Table 11. Bias by $`\hat{\sigma}_i^{(p)}`$ range
 
 Table 12. Bias and dispersion by split
 
-| Split | $n$ | Over-predicted wafers | Mean $`e_{\sigma,i}^{(p)}`$ | SD ratio ($`\mathrm{SD}(\hat{\sigma}_i^{(p)})/\mathrm{SD}(\sigma_i)`$) | Slope ($`\sigma_i`$ on $`\hat{\sigma}_i^{(p)}`$) | $`E_i^{(p)}`$ P95 (%p) |
+| Split | $n$ | Over-predicted wafers | Mean $`e_{\sigma,i}^{(p)}`$ | Stdev ratio ($`\hat{\sigma}_i^{(p)}`$ to $`\sigma_i`$) | Slope ($`\sigma_i`$ on $`\hat{\sigma}_i^{(p)}`$) | $`E_i^{(p)}`$ P95 (%p) |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
 | 70 | 15 | 9/15 | +0.02178 | 1.24 | 0.766 | 0.6043 |
 | 80 | 22 | 15/22 | +0.06884 | 1.431 | 0.6715 | 1.155 |
@@ -573,7 +573,7 @@ Table 24. Error bound check ($T$ = 2 %p, $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415)
 - **%p**: 두 백분율 (%) 의 값을 그대로 뺀 차이.
 - **Baseline**: 비교의 기준이 되는 예측 모델. 모든 웨이퍼에 같은 상수 $`\hat{\mu}_i^{(b)}`$, $`\hat{\sigma}_i^{(b)}`$ 를 예측한다.
 - **Break-Even Variance RPE Bound**: $\Delta D$ 의 상한이 0 이 되는 $`B_{\sigma^2}`$. [[1](#ref-1)] 식 [(37)](nu-prediction-model-improvement-ko.md#eq-37) 의 $T$ 에 $D^{(b)}$ 를 넣은 $`B_{\sigma^2,\mathrm{max}}`$ 이다.
-- **over-dispersion (과대 산포)**: 예측값의 웨이퍼 사이 퍼짐이 실측값보다 큰 상태, $`\mathrm{SD}(\hat{\sigma}_i^{(p)}) \gt \mathrm{SD}(\sigma_i)`$. 여기서는 1.501 배이다. 개별 웨이퍼의 과대예측 ($`\hat{\sigma}_i^{(p)} \gt \sigma_i`$) 이나 양의 편향 ($`e_{\sigma,i}^{(p)}`$ 평균 > 0) 과 다른 현상이다.
+- **over-dispersion (과대 산포)**: 웨이퍼 사이에서 구한 $`\hat{\sigma}_i^{(p)}`$ 의 표준편차가 $`\sigma_i`$ 의 표준편차보다 큰 상태. 여기서는 1.501 배이다. 개별 웨이퍼의 과대예측 ($`\hat{\sigma}_i^{(p)} \gt \sigma_i`$) 이나 양의 편향 ($`e_{\sigma,i}^{(p)}`$ 평균 > 0) 과 다른 현상이다.
 - **P90, P95, P99**: $q$ = 0.9, 0.95, 0.99 인 $`Q_q`$.
 - **paired bootstrap**: 웨이퍼를 복원추출하되 같은 웨이퍼의 두 모델 오차를 짝지어 함께 뽑아, 통계량의 분포를 구하는 방법.
 - **Proposed**: Baseline 과 비교하는 예측 모델. 웨이퍼마다 $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ 를 예측한다.
@@ -594,7 +594,6 @@ Table 24. Error bound check ($T$ = 2 %p, $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415)
 - **CI**: confidence interval
 - **NU**: Non-Uniformity
 - **RPE**: relative prediction error (상대예측오차)
-- **SD**: standard deviation
 
 ### A.3 Symbol Pronunciation
 
