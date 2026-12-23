@@ -3,7 +3,8 @@
 
 Figures:
     case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (13) of [1] (section 6.1)
-    case-study-bound-vs-u-variance.svg  NU Improvement Bound, Eq. (29) of [1], over U_(sigma^2) at the measured U_mu, with the
+    case-study-bound-vs-u-variance.svg  NU Improvement Bound, Eq. (29) of [1], over U_(sigma^2) at the measured U_mu, continued
+                                 by Eq. (31) of [1] over U_(sigma^2) > 1, with the
                                  actual Delta D of the Proposed before and after the linear recalibration (section 7.2)
     case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
                                  with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (Appendix C)
@@ -11,10 +12,11 @@ Figures:
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
 
 Changelog:
+    0.3.0  bound of Eq. (31) of [1] over U_(sigma^2) > 1 in the figure of the NU Improvement Bound
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.2.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.3.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -23,7 +25,7 @@ import sys
 import numpy as np
 from matplotlib import pyplot as plt
 
-from nu_case_study_analysis import bound_check, change_bound, load_dataset, loocv_recalibration, representative_error
+from nu_case_study_analysis import bound_check, change_bound, general_bound, load_dataset, loocv_recalibration, representative_error
 from within_wafer_improvement_figure import content_bbox
 
 __all__ = ['relative_errors', 'curve_over_r_sigma', 'draw_d_vs_q', 'draw_bound_vs_u_variance', 'draw_d_vs_r_sigma']
@@ -89,8 +91,11 @@ def draw_bound_vs_u_variance(data: dict = None, folder: pathlib.Path = None) -> 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color=BASELINE_COLOR, linestyle='--', linewidth=1.5)
     ax.axvspan(100, 200, color=BASELINE_COLOR, alpha=0.15, linewidth=0)
-    ax.text(150, 1.0, 'Eq. (29) not usable\n$U_{\\sigma^2}$ > 100 %', ha='center', va='center', fontsize=FONT_SIZE * 0.9)
+    ax.text(150, 0.8, 'Eq. (29) not usable\n$U_{\\sigma^2}$ > 100 %', ha='center', va='center', fontsize=FONT_SIZE * 0.9)
     ax.plot(100 * u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"NU Improvement Bound, $U_\\mu$ = {100 * u_mu:.2f} %")
+    beyond = np.linspace(1.0, 2.0, 501)
+    ax.plot(100 * beyond, [general_bound(nu=data['nu'], q=Q, u_variance=x, u_mu=u_mu, d_baseline=d_b) for x in beyond],
+            color=PROPOSED_COLOR, linestyle=':', linewidth=2, label=f"Bound of Eq. (31), Proposed ({before['bound_31']:+.3f} %p)")
     ax.plot(100 * before['break_even'], 0, 'o', color=PROPOSED_COLOR, markersize=8,
             label=f"Bound = 0 at $U_{{\\sigma^2}}$ = {100 * before['break_even']:.1f} %")
     ax.plot(100 * before['u_variance'], before['delta'], 's', color=MEASURED_COLOR, markersize=9,

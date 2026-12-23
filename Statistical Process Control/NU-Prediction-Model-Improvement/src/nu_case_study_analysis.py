@@ -12,9 +12,9 @@ Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 5   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
     Table 6   P90 and P95 improvement rates of the stdev and variance errors
-    Table 7   NU Improvement Bound (Eq. (29) of [1]) by U_(sigma^2), its U_sigma by Eq. (33), and U_mu,
+    Table 7   NU Improvement Bound (Eq. (29) of [1]) by U_(sigma^2), its U_sigma by Eq. (35), and U_mu,
               and the U_(sigma^2) at which it is 0
-    Table 8   conditions of the bound checked on the Proposed
+    Table 8   conditions of the bound checked on the Proposed, and its bound by Eq. (31) of [1]
     Table 9   gap between the bound and the actual Delta D by replacement step, Eqs. (B6), (B7), (B9), (B10) of [1]
     Table 10  wafers with the largest abs(e_sigma^2) of the Proposed
     Tables 11, 12, 13  over-prediction of sigma: dispersion, by sigma^ range, by split
@@ -27,12 +27,13 @@ Printed tables:
     Table D1  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
 
 Changelog:
+    0.13.0  upper bound on Delta D without the condition U_(sigma^2) <= 1 (Eqs. (30), (31) of [1])
     0.12.0  Tables 6, 11, 12, 13 and 16: error improvement rates, sigma over-prediction and recalibration methods
     0.11.0  Tables 10, 11, 12 and 22: conditions, gap and wafers of the NU Improvement Bound
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.12.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.13.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -42,7 +43,7 @@ import sys
 import numpy as np
 
 __all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'error_bound', 'target_from_bound',
-           'change_bound', 'break_even_variance', 'bound_check', 'over_prediction_tables', 'report']
+           'change_bound', 'sigma_bound', 'general_bound', 'break_even_variance', 'bound_check', 'over_prediction_tables', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
@@ -133,13 +134,13 @@ def linearity_check(data: dict = None) -> dict:
 
 
 def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, u_mu: float = None) -> dict:
-    """Return the U_sigma, U_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (30), (31) and (33) of [1])."""
+    """Return the U_sigma, U_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (32), (33) and (35) of [1])."""
     u_sigma = target * (1.0 - u_mu) / summarize(nu, q) - u_mu
     return {'u_sigma': u_sigma, 'u_variance': 2.0 * u_sigma - u_sigma ** 2}
 
 
 def target_from_bound(nu: np.ndarray = None, q: float = None, u_sigma: float = None, u_mu: float = None) -> float:
-    """Return the target T (%p) that U_sigma and U_mu on every wafer guarantee (right side of Eq. (30) of [1])."""
+    """Return the target T (%p) that U_sigma and U_mu on every wafer guarantee (right side of Eq. (32) of [1])."""
     return (u_sigma + u_mu) / (1.0 - u_mu) * summarize(nu, q)
 
 
@@ -152,8 +153,23 @@ def change_bound(nu: np.ndarray = None, q: float = None, u_variance: float = Non
     return target_from_bound(nu=nu, q=q, u_sigma=u_sigma, u_mu=u_mu) - d_baseline
 
 
+def sigma_bound(u_variance: float = None) -> float:
+    """Return the U_sigma implied by any U_(sigma^2) >= 0 (Eq. (30) of [1])."""
+    if u_variance is None or not u_variance >= 0.0:
+        raise ValueError(f"Eq. (30) needs u_variance >= 0: {u_variance=}")
+    if u_variance <= 1.0:
+        return float(1.0 - np.sqrt(1.0 - u_variance))
+    return max(1.0, float(np.sqrt(1.0 + u_variance) - 1.0))
+
+
+def general_bound(nu: np.ndarray = None, q: float = None, u_variance: float = None, u_mu: float = None,
+                  d_baseline: float = None) -> float:
+    """Return the upper bound on Delta D (%p) for any U_(sigma^2) >= 0 (Eq. (31) of [1])."""
+    return target_from_bound(nu=nu, q=q, u_sigma=sigma_bound(u_variance), u_mu=u_mu) - d_baseline
+
+
 def break_even_variance(nu: np.ndarray = None, q: float = None, u_mu: float = None, d_baseline: float = None) -> float:
-    """Return the U_(sigma^2) at which the upper bound of Eq. (29) of [1] is 0, that is, T = D^(b) in Eq. (31)."""
+    """Return the U_(sigma^2) at which the upper bound of Eq. (29) of [1] is 0, that is, T = D^(b) in Eq. (33)."""
     bound = error_bound(nu=nu, q=q, target=d_baseline, u_mu=u_mu)
     if not 0.0 <= bound['u_sigma'] <= 1.0:
         raise ValueError(f"Eq. (29) needs 0 <= U_sigma <= 1: {bound['u_sigma']=}")
@@ -164,7 +180,7 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
     """Return the conditions, bounds and gap steps of the NU Improvement Bound for the Proposed; sigma overrides sigma^p.
 
     U_mu, U_sigma and U_(sigma^2) are the largest abs(e_mu), abs(e_sigma) and abs(e_sigma^2) of the wafers.
-    bound_29 is None when U_(sigma^2) > 1, where Eq. (29) of [1] cannot be used; bound_30 uses U_sigma in Eqs. (30), (34).
+    bound_29 is None when U_(sigma^2) > 1, where Eq. (29) of [1] cannot be used; bound_32 uses U_sigma in Eqs. (32), (36).
     """
     if data is None or q is None:
         raise ValueError('data and q are both required.')
@@ -173,7 +189,7 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
     e_variance = (1.0 + e_sigma) ** 2 - 1.0
     u_mu, u_sigma, u_variance = (float(np.abs(e).max()) for e in (e_mu, e_sigma, e_variance))
     if u_mu >= 1:
-        raise ValueError(f"Eqs. (29) and (30) need U_mu < 1: {u_mu=}")
+        raise ValueError(f"Eqs. (29) and (32) need U_mu < 1: {u_mu=}")
     d_b, d_p = representative_error(data, 'b', 'b', q), representative_error(data, 'p', 'p', q, sigma=sigma_p)
     size = nu * (np.abs(e_sigma) + np.abs(e_mu))
     steps = [d_p, summarize(size / (1.0 + e_mu), q), summarize(size / (1.0 - u_mu), q),
@@ -185,7 +201,8 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
         raise ArithmeticError(f"a replacement step decreases the value: {steps=}")
     return {'e_mu': e_mu, 'e_sigma': e_sigma, 'e_variance': e_variance, 'u_mu': u_mu, 'u_sigma': u_sigma,
             'u_variance': u_variance, 'above': int(np.sum(np.abs(e_variance) > 1)), 'd_p': d_p, 'delta': d_p - d_b,
-            'bound_29': bound_29, 'bound_30': steps[3] - d_b, 'parts': np.diff(steps), 'gap': steps[-1] - steps[0],
+            'bound_29': bound_29, 'bound_31': general_bound(nu=nu, q=q, u_variance=u_variance, u_mu=u_mu, d_baseline=d_b),
+            'bound_32': steps[3] - d_b, 'parts': np.diff(steps), 'gap': steps[-1] - steps[0],
             'break_even': break_even_variance(nu=nu, q=q, u_mu=u_mu, d_baseline=d_b)}
 
 
@@ -333,8 +350,8 @@ def report(data: dict = None) -> str:
     for name, c in checks.items():
         bound = 'not usable' if c['bound_29'] is None else f"{c['bound_29']:+.3f} %p"
         lines.append(f"{name}: U_mu {100 * c['u_mu']:.2f} %, max abs(e_sigma) {100 * c['u_sigma']:.1f} %, "
-                     f"max abs(e_sigma^2) {100 * c['u_variance']:.1f} % ({c['above']} wafers above 100 %), Eq. (29) {bound}, "
-                     f"Eqs. (30), (34) {c['bound_30']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
+                     f"max abs(e_sigma^2) {100 * c['u_variance']:.1f} % ({c['above']} wafers above 100 %), Eq. (29) {bound}, Eq. (31) {c['bound_31']:+.3f} %p, "
+                     f"Eqs. (32), (36) {c['bound_32']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
                      f"break-even U_(sigma^2) {100 * c['break_even']:.1f} %")
     lines += ['', 'Table 9. Gap by replacement step (%p): (B6), (B7), (B9), (B10)', '']
     for name, c in checks.items():
