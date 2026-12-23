@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 173 | Created: 2026-12-17 | Updated: 2026-12-23 07:05 UTC<br>
-총 1182 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 174 | Created: 2026-12-17 | Updated: 2026-12-23 07:12 UTC<br>
+총 1183 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -79,6 +79,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 NU APE $q$ 분위수가 Baseline Model 보다 작은 후보 가운데 NU APE $q$ 분위수가 가장 작은 것으로 고른다 ([Appendix D.3](#d3-constrained-optimization)).
 4. 모든 wafer 의 평균 두께와 표준편차 RPE 를 각각 $U_\mu$, $U_\sigma$ 이내로 맞추면, NU APE $q$ 분위수는 $(U_\sigma + U_\mu) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [식 (29)](#eq-29)).
     - 그 결과 NU APE $q$ 분위수의 목표 최대값 $T$ 를 보장하는 표준편차 RPE 의 허용 범위는 실측 NU 의 $q$ 분위수 하나로 정해진다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [식 (30)](#eq-30)).
+    - Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $U_\mu$, $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) 이내로 맞추면, NU APE $q$ 분위수 변화량은 $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [식 (34)](#eq-34)).
 
 ## 3. Notation
 
