@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 144 | Created: 2026-12-19 | Updated: 2026-12-23 23:46 UTC<br>
+Version 145 | Created: 2026-12-19 | Updated: 2026-12-23 23:55 UTC<br>
 총 544 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -166,7 +166,7 @@ Table 6. Dataset
 
 이 문서에 필요한 데이터셋의 schema 는 아래 Table 7 이다.
 
-Table 7. Schema of the data sets (one row per test wafer, $i$ = 1, …, 44)
+Table 7. Schema of the test data set (one row per wafer, $i$ = 1, …, 44)
 
 | Column or data set | Type | Unit | Source |
 | :-- | :--: | :--: | :-- |
