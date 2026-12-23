@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 185 | Created: 2026-12-17 | Updated: 2026-12-23 08:01 UTC<br>
-총 1206 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 186 | Created: 2026-12-17 | Updated: 2026-12-23 08:04 UTC<br>
+총 1203 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -57,8 +57,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 1. Baseline Model 대비 Proposed Model 의 NU 예측 개선을, 같은 wafer 끼리 짝지은 NU APE $q$ 분위수 하나로 판정한다.
 2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별로 관측된 개선 효과를 견준다.
-3. Between-Wafer 와 Within-Wafer 예측 손실이 Baseline Model 보다 커지지 않고 NU APE $q$ 분위수가 줄어드는 개선 조건을 정한다.
-4. Proposed Model 의 평균 두께와 분산 RPE 의 상한으로부터 NU APE $q$ 분위수 변화량의 상한을 구한다.
+3. Proposed Model 의 평균 두께와 분산 RPE 의 상한으로부터 NU APE $q$ 분위수 변화량의 상한을 구한다.
     - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다고 판정한다.
 
 **Non-Goal**:
@@ -76,8 +75,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 두 RPE 가 같은 wafer 에서는 NU 예측오차가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (23)](#eq-23)).
     - 표준편차 RPE 에 대한 민감도의 크기를 평균 두께 RPE 에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([6.5](#65-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
-3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 NU APE $q$ 분위수가 Baseline Model 보다 작은 후보 가운데 NU APE $q$ 분위수가 가장 작은 것으로 고른다 ([Appendix D.3](#d3-constrained-optimization)).
-4. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $U_\mu$, $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) 이내로 맞추면, NU APE $q$ 분위수 변화량은 $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [식 (29)](#eq-29)).
+3. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $U_\mu$, $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) 이내로 맞추면, NU APE $q$ 분위수 변화량은 $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [식 (29)](#eq-29)).
     - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
 
 ## 3. Notation
@@ -595,7 +593,6 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 ## 8. Application
 
 - 두 model 의 예측을 같은 sample wafer 의 같은 측정 위치에서 얻을 수 있을 때 쓴다 ([꼭지 4](#4-assumptions)).
-- Proposed Model 후보가 여럿이면, Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 $D^{(p)} \lt D^{(b)}$ 인 후보 가운데 $D^{(p)}$ 가 가장 작은 것을 고른다. 두 손실의 정의와 최적화 식은 [Appendix D](#appendix-d-model-improvement-optimization) 에 있다.
 - Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-and-nu-improvement) 에 있다.
 - 요인 조합의 효과는 가상 조합의 효과이므로 ([꼭지 4](#4-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
 - 실측 NU 만 있고 model 이 아직 없을 때, NU APE $q$ 분위수의 목표 최대값을 보장하는 정확도 사양은 식 (31) 과 식 (33) 으로 정한다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
