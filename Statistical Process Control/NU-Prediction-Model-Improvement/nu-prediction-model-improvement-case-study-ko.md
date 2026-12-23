@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 128 | Created: 2026-12-19 | Updated: 2026-12-23 22:10 UTC<br>
+Version 129 | Created: 2026-12-19 | Updated: 2026-12-23 22:11 UTC<br>
 총 776 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -769,7 +769,7 @@ Table D1. Linearity check of the recalibration
 | 2차항 추가 OLS: $`\sigma_i = a + b\,\hat{\sigma}_i^{(p)} + c\,(\hat{\sigma}_i^{(p)})^2 + \varepsilon_i`$ | $c$ 의 t = 0.4316, $R^2$ 0.8864 → 0.8869 | 2차항 불필요 |
 | LOOCV P95 / P99 $D^{(p)}$ (%p) | 1차 0.7765 / 1.124, 2차 0.86 / 1.179 | 1차의 오차가 더 작음 |
 | $`\hat{\sigma}_i^{(p)}`$ 사분위 구간별 잔차 평균 | 5.592–11.52: +0.0541, 11.82–15.23: −0.3843, 15.72–21.64: −0.1346, 21.89–55.71: +0.4648 | $`\hat{\sigma}_i^{(p)}`$ 에 따라 한 방향으로 커지거나 작아지지 않음 |
-| $\lvert$잔차$\rvert$ 와 $`\hat{\sigma}_i^{(p)}`$ 의 상관 | 0.3091 | 이분산 가능성 |
+| 잔차의 절대값과 $`\hat{\sigma}_i^{(p)}`$ 의 상관 | 0.3091 | 이분산 가능성 |
 | split 별 기울기 (Table 10) | 0.766 / 0.6715 / 0.5225 | split 간 기울기 차이 |
 
 - 이 범위에서 1차식에서 벗어난 증거는 없으나, 이분산 가능성과 split 간 기울기 차이로 하나의 직선이 모든 웨이퍼에 맞지 않을 수 있다 (split 별 보정, Table 11).
