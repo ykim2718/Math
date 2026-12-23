@@ -16,11 +16,11 @@ Printed tables:
     Tables 8, 9, 10  over-prediction of sigma: dispersion, by sigma^ range, by split
     Table 11  P95 and P99 D^(p) of the recalibration methods (LOOCV)
     Tables 13, 14  coefficients, P95 D^(p) and R of the linear recalibration sigma~ = a + b sigma^, LOOCV and in-sample (section 7.2)
-    Table 15  B_sigma and B_(sigma^2) that guarantee D^(m) <= T, by T and B_mu, Eqs. (29), (33) of [1]
-    Table 16  upper bound on Delta D (Eq. (33) of [1] minus D^(b)) by B_(sigma^2), its two limits of e_sigma, and B_mu,
+    Table 15  B_sigma and B_(sigma^2) that guarantee D^(m) <= T, by T and B_mu, Eqs. (27), (37) of [1]
+    Table 16  upper bound on Delta D (Eq. (35) of [1] minus D^(b)) by B_(sigma^2), its two limits of e_sigma, and B_mu,
               and the B_(sigma^2) at which it is 0
     Table 17  conditions of the bound checked on the Proposed, and its bound
-    Table 18  gap between the bound and the actual Delta D by replacement step, Eqs. (B4), (B5), (B7), (33) of [1]
+    Table 18  gap between the bound and the actual Delta D by replacement step, Eqs. (B4), (B5), (B7), (35) of [1]
     Table 19  conditions and bounds of the Proposed before and after the recalibration (section 8.5)
     Table 20  D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 21  P90 and P95 improvement rates of the stdev and variance errors
@@ -39,7 +39,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.18.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.18.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -142,31 +142,31 @@ def linearity_check(data: dict = None) -> dict:
 
 
 def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, b_mu: float = None) -> dict:
-    """Return the largest B_sigma (Eq. (29) of [1]) and the largest B_(sigma^2) (Eq. (33) of [1]) on every wafer that guarantee D <= target."""
+    """Return the largest B_sigma (Eq. (27) of [1]) and the largest B_(sigma^2) (Eq. (37) of [1]) on every wafer that guarantee D <= target."""
     return {'b_sigma': target * (1.0 - b_mu) / summarize(nu, q) - b_mu,
             'b_variance': largest_b_variance(ratio=target / summarize(nu, q), b_mu=b_mu)}
 
 
 def target_from_bound(nu: np.ndarray = None, q: float = None, b_sigma: float = None, b_mu: float = None) -> float:
-    """Return the target T (%p) that B_sigma and B_mu on every wafer guarantee (right side of Eq. (24) of [1])."""
+    """Return the target T (%p) that B_sigma and B_mu on every wafer guarantee (right side of Eq. (23) of [1])."""
     return (b_sigma + b_mu) / (1.0 - b_mu) * summarize(nu, q)
 
 
 def largest_b_variance(ratio: float = None, b_mu: float = None) -> float:
-    """Return the largest B_(sigma^2) >= 0 at which both values in the max of Eq. (33) of [1] are at most ratio."""
+    """Return the largest B_(sigma^2) >= 0 at which both values in the max of Eq. (35) of [1] are at most ratio, Eq. (37) of [1]."""
     if ratio is None or b_mu is None or not 0.0 <= b_mu < 1.0:
         raise ValueError(f"ratio and 0 <= b_mu < 1 are required: {ratio=}, {b_mu=}")
     over = ((1.0 + ratio) * (1.0 - b_mu)) ** 2 - 1.0
     under = np.inf if ratio >= 1.0 else 1.0 - ((1.0 - ratio) * (1.0 + b_mu)) ** 2
     if min(over, under) < 0.0:
-        raise ValueError(f"no B_(sigma^2) >= 0 keeps Eq. (33) within the target: {ratio=}, {b_mu=}")
+        raise ValueError(f"no B_(sigma^2) >= 0 keeps Eq. (35) within the target: {ratio=}, {b_mu=}")
     return float(min(over, under))
 
 
 def variance_bound_values(b_variance: float = None, b_mu: float = None) -> tuple:
-    """Return the over- and under-prediction values in the max of Eq. (33) of [1]."""
+    """Return the over- and under-prediction values in the max of Eq. (35) of [1]."""
     if b_variance is None or b_mu is None or not b_variance >= 0.0 or not 0.0 <= b_mu < 1.0:
-        raise ValueError(f"Eq. (33) needs b_variance >= 0 and 0 <= b_mu < 1: {b_variance=}, {b_mu=}")
+        raise ValueError(f"Eq. (35) needs b_variance >= 0 and 0 <= b_mu < 1: {b_variance=}, {b_mu=}")
     return (float(np.sqrt(1.0 + b_variance) / (1.0 - b_mu) - 1.0),
             float(1.0 - np.sqrt(max(1.0 - b_variance, 0.0)) / (1.0 + b_mu)))
 
@@ -180,12 +180,12 @@ def sigma_limits(b_variance: float = None) -> tuple:
 
 def change_bound(nu: np.ndarray = None, q: float = None, b_variance: float = None, b_mu: float = None,
                  d_baseline: float = None) -> float:
-    """Return the upper bound on Delta D (%p), Eq. (33) of [1] minus D^(b); its sign reversed is the Guaranteed Minimum Improvement."""
+    """Return the upper bound on Delta D (%p), Eq. (35) of [1] minus D^(b); its sign reversed is the Guaranteed Minimum Improvement."""
     return max(variance_bound_values(b_variance=b_variance, b_mu=b_mu)) * summarize(nu, q) - d_baseline
 
 
 def break_even_variance(nu: np.ndarray = None, q: float = None, b_mu: float = None, d_baseline: float = None) -> float:
-    """Return the largest B_(sigma^2) at which the upper bound on Delta D by Eq. (33) of [1] is at most 0."""
+    """Return the largest B_(sigma^2) at which the upper bound on Delta D by Eq. (35) of [1] is at most 0."""
     return largest_b_variance(ratio=d_baseline / summarize(nu, q), b_mu=b_mu)
 
 
@@ -193,8 +193,8 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
     """Return the conditions, bounds and gap steps of the upper bound on Delta D for the Proposed; sigma overrides sigma^p.
 
     B_mu, B_sigma and B_(sigma^2) are the largest abs(e_mu), abs(e_sigma) and abs(e_sigma^2) of the wafers.
-    nu_bound is the NU Upper Bound by Eq. (33) of [1]; nu_bound_sigma is that by Eq. (24) with the largest abs(e_sigma).
-    bound is nu_bound - D^(b), and -bound is the Guaranteed Minimum Improvement; bound_sigma uses the largest abs(e_sigma) in Eqs. (24), (32).
+    nu_bound is the NU Upper Bound by Eq. (35) of [1]; nu_bound_sigma is that by Eq. (23) with the largest abs(e_sigma).
+    bound is nu_bound - D^(b), and -bound is the Guaranteed Minimum Improvement; bound_sigma uses the largest abs(e_sigma) in Eqs. (23), (33).
     """
     if data is None or q is None:
         raise ValueError('data and q are both required.')
@@ -203,7 +203,7 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
     e_variance = (1.0 + e_sigma) ** 2 - 1.0
     b_mu, b_sigma, b_variance = (float(np.abs(e).max()) for e in (e_mu, e_sigma, e_variance))
     if b_mu >= 1:
-        raise ValueError(f"Eqs. (24) and (33) need B_mu < 1: {b_mu=}")
+        raise ValueError(f"Eqs. (23) and (35) need B_mu < 1: {b_mu=}")
     d_b, d_p = representative_error(data, 'b', 'b', q), representative_error(data, 'p', 'p', q, sigma=sigma_p)
     size = nu * (np.abs(e_sigma) + np.abs(e_mu))
     steps = [d_p, summarize(size / (1.0 + e_mu), q), summarize(size / (1.0 - b_mu), q),
@@ -356,15 +356,15 @@ def report(data: dict = None) -> str:
     for name, value in {'before': d_p[q], 'LOOCV': d_recal[q], 'in-sample': in_sample}.items():
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
     nu = data['nu']
-    lines += ['', f'Table 15. B_sigma and B_(sigma^2) that guarantee P95 D^(m) <= T, Eqs. (29), (33) of [1] (P95 NU {summarize(nu, q):.3f} %)', '',
+    lines += ['', f'Table 15. B_sigma and B_(sigma^2) that guarantee P95 D^(m) <= T, Eqs. (27), (37) of [1] (P95 NU {summarize(nu, q):.3f} %)', '',
               '| T (%p) | ' + ' | '.join(f'{name}, B_mu = {100 * m:.0f} %' for name in ('B_sigma', 'B_(sigma^2)') for m in B_MU_TARGET_STEPS) + ' |',
               '|---|' + '---|' * (2 * len(B_MU_TARGET_STEPS))]
     for target in TARGET_STEPS:
         limits = [error_bound(nu=nu, q=q, target=target, b_mu=m) for m in B_MU_TARGET_STEPS]
         if not all(x['b_sigma'] >= 0.0 for x in limits):
-            raise ValueError(f"Eq. (29) needs B_sigma >= 0: {target=}")
+            raise ValueError(f"Eq. (27) needs B_sigma >= 0: {target=}")
         lines.append(f'| {target:.1f} | ' + ' | '.join(f'{100 * x[k]:.1f} %' for k in ('b_sigma', 'b_variance') for x in limits) + ' |')
-    lines += ['', f'Table 16. Upper bound on P95 Delta D (%p), Eq. (33) of [1] minus D^(b) († : over-prediction value is the max; D^(b) {d_b[q]:.3f} %p)', '',
+    lines += ['', f'Table 16. Upper bound on P95 Delta D (%p), Eq. (35) of [1] minus D^(b) († : over-prediction value is the max; D^(b) {d_b[q]:.3f} %p)', '',
               '| B_(sigma^2) | Under-prediction limit of e_sigma | Over-prediction limit of e_sigma | ' + ' | '.join(f'B_mu = {100 * m:.0f} %' for m in B_MU_BOUND_STEPS) + ' |',
               '|---|---|---|' + '---|' * len(B_MU_BOUND_STEPS)]
     for u in B_VARIANCE_STEPS:
@@ -379,10 +379,10 @@ def report(data: dict = None) -> str:
     for name, c in checks.items():
         lines.append(f"{name}: B_mu {100 * c['b_mu']:.2f} %, max abs(e_sigma) {100 * c['b_sigma']:.1f} %, "
                      f"max abs(e_sigma^2) {100 * c['b_variance']:.1f} % ({c['above']} wafers above 100 %), "
-                     f"NU Upper Bound by Eq. (33) {c['nu_bound']:.3f} %p, by Eq. (24) {c['nu_bound_sigma']:.3f} %p, upper bound on Delta D {c['bound']:+.3f} %p, Guaranteed Minimum Improvement {-c['bound']:+.3f} %p, "
-                     f"Eqs. (24), (32) {c['bound_sigma']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
+                     f"NU Upper Bound by Eq. (35) {c['nu_bound']:.3f} %p, by Eq. (23) {c['nu_bound_sigma']:.3f} %p, upper bound on Delta D {c['bound']:+.3f} %p, Guaranteed Minimum Improvement {-c['bound']:+.3f} %p, "
+                     f"Eqs. (23), (33) {c['bound_sigma']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
                      f"break-even B_(sigma^2) {100 * c['break_even']:.1f} %")
-    lines += ['', 'Table 18. Gap by replacement step (%p): (B4), (B5), (B7), (33)', '']
+    lines += ['', 'Table 18. Gap by replacement step (%p): (B4), (B5), (B7), (35)', '']
     for name, c in checks.items():
         lines.append(f"{name}: " + ', '.join(f'{x:.3f}' for x in c['parts']) + f", gap {c['gap']:.3f}")
     lines += ['', 'Table 7. Wafers with the largest abs(e_sigma^2) of the Proposed', '',
