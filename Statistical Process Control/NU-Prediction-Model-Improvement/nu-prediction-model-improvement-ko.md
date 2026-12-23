@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 192 | Created: 2026-12-17 | Updated: 2026-12-23 08:20 UTC<br>
-총 1176 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 193 | Created: 2026-12-17 | Updated: 2026-12-23 08:23 UTC<br>
+총 1199 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -1111,6 +1111,12 @@ U_\mu = \max_i \left| e_{\mu,i} \right| \hspace{19em} (E15)
 U_{\sigma^2} = \max_i \left| \left( 1 + (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \right)^2 - 1 \right| \hspace{19em} (E16)
 ```
 
+이 test dataset 은 식 (29) 의 조건을 모두 만족한다.
+
+- 식 (E15) 와 식 (E16) 은 모든 wafer 의 최댓값이므로, $`\lvert e_{\mu,i} \rvert \le U_\mu`$ 와 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 는 모든 wafer 에서 성립한다.
+- $U_\mu = 0.1113$ 은 $0 \le U_\mu \lt 1$ 을 만족한다.
+- $`U_{\sigma^2}`$ 는 $R_\sigma = 0$ 에서 0.5720, $R_\sigma = 100$ % 에서 0 이므로 $`0 \le U_{\sigma^2} \le 1`$ 을 만족한다.
+
 Fig E1 의 wafer 에서 실측 NU 의 $Q_{0.95}$ 는 3.897 %, $D^{(b)}$ 는 0.792 %p 이다. 이 값으로 식 (29) 의 우변과 실제 $\Delta D$ 를 구하면 아래 Table E3 이다.
 
 Table E3. NU Improvement Bound and actual $\Delta D$ at $q = 0.95$ ($U_\mu = 0.1113$)
@@ -1134,9 +1140,26 @@ Fig E3. NU Improvement Bound and actual $\Delta D$ over the reduction rate $R_\s
 
 - 상한은 $R_\sigma$ 가 80.0 % 이상일 때 음수이며, 이 구간에서는 실제 $\Delta D$ 를 구하지 않아도 개선이 보장된다.
 - $R_\sigma$ 가 80 % 보다 작으면 상한은 0 이상이지만, $R_\sigma \gt 0$ 에서 실제 $\Delta D$ 는 음수이다. 식 (29) 는 충분조건이기 때문이다 ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
-- 상한과 실제 $\Delta D$ 의 차이는 $R_\sigma = 0$ 에서 1.213 %p, $R_\sigma = 100$ % 에서 0.235 %p 이다. 상한은 모든 wafer 의 오차가 동시에 $U_\mu$, $U_\sigma$ 만큼 크고 상쇄되지 않는 경우의 값이므로 실제 값보다 크다.
-- Seed 1 에서 1000 까지의 test dataset 1000 개에서 $R_\sigma$ 를 1 % 간격으로 바꾼 101,000 개 점 모두에서 식 (29) 가 성립하며, 상한과 실제 $\Delta D$ 의 차이는 가장 작을 때 0.056 %p 이다.
-- Table E3, Fig E3 과 1000 개 dataset 의 확인은 E.5 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 를 같은 명령으로 실행하여 얻는다.
+- Seed 1 에서 1000 까지의 test dataset 1000 개에서 $R_\sigma$ 를 1 % 간격으로 바꾼 101,000 개 점 모두에서 식 (29) 가 성립하며, 상한과 실제 $\Delta D$ 의 차이는 가장 작을 때 0.056 %p 이다. 이 dataset 들에서 $U_\mu$ 는 최대 0.178, $`U_{\sigma^2}`$ 는 최대 0.816 으로 식 (29) 의 조건을 만족한다.
+
+상한이 실제 $\Delta D$ 보다 큰 이유는, 상한이 모든 wafer 의 RPE 가 동시에 $U_\mu$, $U_\sigma$ 만큼 크고 상쇄되지 않는 경우의 값이기 때문이다. 실제 $D^{(p)}$ 에 식 (B6), 식 (B7), 식 (B9) 의 부등식을 차례로 적용하여 커진 값은 아래 Table E4 이다.
+
+Table E4. Gap between the NU Improvement Bound and actual $\Delta D$ by replacement step (%p)
+
+| $R_\sigma$ (%) | Sign cancellation, Eq. (B6) | Denominator, Eq. (B7) | Maximum over wafers, Eq. (B9) | Gap   |
+| :------------: | :-------------------------: | :-------------------: | :---------------------------: | :---: |
+| 0              | 0.277                       | 0.107                 | 0.829                         | 1.213 |
+| 25             | 0.264                       | 0.070                 | 0.719                         | 1.053 |
+| 50             | 0.200                       | 0.054                 | 0.593                         | 0.847 |
+| 75             | 0.128                       | 0.016                 | 0.462                         | 0.605 |
+| 90             | 0.063                       | 0.015                 | 0.326                         | 0.404 |
+| 100            | 0.000                       | 0.011                 | 0.224                         | 0.235 |
+
+- **Sign cancellation**: 실제 오차에는 $`\lvert e_{\sigma,i}^{(p)} - e_{\mu,i} \rvert`$ 가 들어가지만, 식 (B6) 은 이를 $`\lvert e_{\sigma,i}^{(p)} \rvert + \lvert e_{\mu,i} \rvert`$ 로 바꾼다. Wafer 의 84 % 에서 $`e_{\sigma,i}^{(b)}`$ 와 $`e_{\mu,i}`$ 의 부호가 같아, 실제 오차에서는 두 RPE 가 서로 상쇄된다.
+- **Denominator**: 식 (B7) 은 $`1 + e_{\mu,i}`$ 를 $1 - U_\mu$ 로 바꾼다.
+- **Maximum over wafers**: 식 (B9) 는 모든 wafer 의 RPE 를 $U_\mu$, $U_\sigma$ 로 두고, 여기에 실측 NU 의 $Q_q$ 를 곱한다. $R_\sigma = 0$ 에서 차이의 68 % 이다.
+- $R_\sigma$ 가 커지면 $U_\sigma$ 가 줄어 차이도 작아진다. 부등식을 적용하는 순서를 바꾸면 단계별 값은 달라지지만 차이의 합은 같다. 반올림 때문에 세 값의 합은 Gap 과 0.001 %p 다를 수 있다.
+- Table E3, Fig E3, Table E4 와 1000 개 dataset 의 확인은 E.5 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 를 같은 명령으로 실행하여 얻는다.
 
 ## Appendix F. Theoretical Limitations
 

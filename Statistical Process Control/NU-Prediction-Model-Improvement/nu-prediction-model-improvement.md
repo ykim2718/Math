@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 90 | Created: 2026-12-19 | Updated: 2026-12-23 08:20 UTC<br>
-1176 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 91 | Created: 2026-12-19 | Updated: 2026-12-23 08:23 UTC<br>
+1199 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -1111,6 +1111,12 @@ U_\mu = \max_i \left| e_{\mu,i} \right| \hspace{19em} (E15)
 U_{\sigma^2} = \max_i \left| \left( 1 + (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \right)^2 - 1 \right| \hspace{19em} (E16)
 ```
 
+This test dataset satisfies every condition of Eq. (29).
+
+- Eq. (E15) and Eq. (E16) are maxima over all wafers, so $`\lvert e_{\mu,i} \rvert \le U_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ hold on every wafer.
+- $U_\mu = 0.1113$ satisfies $0 \le U_\mu \lt 1$.
+- $`U_{\sigma^2}`$ is 0.5720 at $R_\sigma = 0$ and 0 at $R_\sigma = 100$ %, which satisfies $`0 \le U_{\sigma^2} \le 1`$.
+
 For the wafers of Fig E1, $Q_{0.95}$ of the true NU is 3.897 % and $D^{(b)}$ is 0.792 %p. The right-hand side of Eq. (29) and the actual $\Delta D$ computed from them are in Table E3 below.
 
 Table E3. NU Improvement Bound and actual $\Delta D$ at $q = 0.95$ ($U_\mu = 0.1113$)
@@ -1134,9 +1140,26 @@ Fig E3. NU Improvement Bound and actual $\Delta D$ over the reduction rate $R_\s
 
 - The bound is negative when $R_\sigma$ is 80.0 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$.
 - Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because Eq. (29) is a sufficient condition ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
-- The gap between the bound and the actual $\Delta D$ is 1.213 %p at $R_\sigma = 0$ and 0.235 %p at $R_\sigma = 100$ %. The bound is the value when the errors of every wafer are as large as $U_\mu$ and $U_\sigma$ at once without cancelling, so it is larger than the actual value.
-- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, Eq. (29) holds at all 101,000 points, and the smallest gap between the bound and the actual $\Delta D$ is 0.056 %p.
-- Table E3, Fig E3 and the check on the 1000 datasets come from running [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) of E.5 with the same command.
+- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, Eq. (29) holds at all 101,000 points, and the smallest gap between the bound and the actual $\Delta D$ is 0.056 %p. Across these datasets $U_\mu$ is at most 0.178 and $`U_{\sigma^2}`$ at most 0.816, within the conditions of Eq. (29).
+
+The bound is larger than the actual $\Delta D$ because it is the value when the RPEs of every wafer are as large as $U_\mu$ and $U_\sigma$ at once without cancelling. Table E4 below gives the increase from applying the inequalities of Eq. (B6), Eq. (B7) and Eq. (B9) in turn to the actual $D^{(p)}$.
+
+Table E4. Gap between the NU Improvement Bound and actual $\Delta D$ by replacement step (%p)
+
+| $R_\sigma$ (%) | Sign cancellation, Eq. (B6) | Denominator, Eq. (B7) | Maximum over wafers, Eq. (B9) | Gap   |
+| :------------: | :-------------------------: | :-------------------: | :---------------------------: | :---: |
+| 0              | 0.277                       | 0.107                 | 0.829                         | 1.213 |
+| 25             | 0.264                       | 0.070                 | 0.719                         | 1.053 |
+| 50             | 0.200                       | 0.054                 | 0.593                         | 0.847 |
+| 75             | 0.128                       | 0.016                 | 0.462                         | 0.605 |
+| 90             | 0.063                       | 0.015                 | 0.326                         | 0.404 |
+| 100            | 0.000                       | 0.011                 | 0.224                         | 0.235 |
+
+- **Sign cancellation**: the actual error contains $`\lvert e_{\sigma,i}^{(p)} - e_{\mu,i} \rvert`$, which Eq. (B6) replaces with $`\lvert e_{\sigma,i}^{(p)} \rvert + \lvert e_{\mu,i} \rvert`$. On 84 % of the wafers $`e_{\sigma,i}^{(b)}`$ and $`e_{\mu,i}`$ have the same sign, so the two RPEs cancel in the actual error.
+- **Denominator**: Eq. (B7) replaces $`1 + e_{\mu,i}`$ with $1 - U_\mu$.
+- **Maximum over wafers**: Eq. (B9) sets the RPEs of every wafer to $U_\mu$ and $U_\sigma$ and multiplies by $Q_q$ of the true NU. It is 68 % of the gap at $R_\sigma = 0$.
+- As $R_\sigma$ grows, $U_\sigma$ shrinks and so does the gap. Applying the inequalities in another order changes the value of each step but not their sum. Because of rounding, the three values can differ from the Gap by 0.001 %p in total.
+- Table E3, Fig E3, Table E4 and the check on the 1000 datasets come from running [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) of E.5 with the same command.
 
 ## Appendix F. Theoretical Limitations
 
