@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 213 | Created: 2026-12-17 | Updated: 2026-12-23 18:01 UTC<br>
-총 1226 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 214 | Created: 2026-12-17 | Updated: 2026-12-23 18:03 UTC<br>
+총 1228 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -561,6 +561,8 @@ D^{(m)} \le A_q\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 
 - $`B_{\sigma^2} \gt 1`$ 이면 $B_\sigma \ge 1$ 이므로, 우변은 $A_q - D^{(b)}$ 이상이다. $A_q$ 가 $D^{(b)}$ 이상이면 우변이 음수가 되지 않아 개선을 보장할 수 없다.
 
 ## 7. Worked Example
+
+이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 세 Goal 을 작은 data 로 처음부터 끝까지 계산해 보이는 것이다. Proposed Model 의 개선을 NU APE $q$ 분위수로 판정하고, 그 개선을 요인별 효과로 나눈 뒤, NU Upper Bound 와 Guaranteed Minimum Improvement 로 목표 최대값과 개선이 보장되는지 확인한다.
 
 Wafer 다섯 개 ($M = 5$) 와 $q = 0.95$ 로 꼭지 6 의 계산을 따라간다. RPE 는 계산을 보이려고 정한 값이며, 5 개 wafer 의 P95 는 계산 절차의 예로 통계적으로 안정된 model 평가가 아니다.
 
