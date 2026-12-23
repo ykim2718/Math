@@ -12,7 +12,7 @@ Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 5   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
     Table 6   P90 and P95 improvement rates of the stdev and variance errors
-    Table 7   NU Improvement Bound (Eq. (34) of [1]) by U_(sigma^2), its U_sigma by Eq. (31), and U_mu,
+    Table 7   NU Improvement Bound (Eq. (34) of [1]) by U_(sigma^2), its two limits of e_sigma (the larger size is U_sigma), and U_mu,
               and the U_(sigma^2) at which it is 0
     Table 8   conditions of the bound checked on the Proposed, and its bound
     Table 9   gap between the bound and the actual Delta D by replacement step, Eqs. (B6), (B7), (B9), (31) of [1]
@@ -27,6 +27,7 @@ Printed tables:
     Table D1  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
 
 Changelog:
+    0.16.0  Table 7 prints the under- and over-prediction limits of e_sigma and marks the one used as U_sigma
     0.15.0  NU Bound (Eq. (29) of [1]) of the Proposed before and after the recalibration
     0.14.0  NU Improvement Bound for any U_(sigma^2) >= 0 (Eqs. (29), (30) of the renumbered [1]) replaces the bound for U_(sigma^2) <= 1
     0.13.0  upper bound on Delta D without the condition U_(sigma^2) <= 1 (Eqs. (30), (31) of [1])
@@ -35,7 +36,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.15.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.16.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -153,6 +154,13 @@ def sigma_bound(u_variance: float = None) -> float:
     if u_variance <= 1.0:
         return float(1.0 - np.sqrt(1.0 - u_variance))
     return max(1.0, float(np.sqrt(1.0 + u_variance) - 1.0))
+
+
+def sigma_limits(u_variance: float = None) -> tuple:
+    """Return the under- and over-prediction limits of e_sigma for abs(e_sigma^2) <= U_(sigma^2) (Eq. (B10) of [1])."""
+    if u_variance is None or not u_variance >= 0.0:
+        raise ValueError(f"Eq. (B10) needs u_variance >= 0: {u_variance=}")
+    return float(np.sqrt(max(1.0 - u_variance, 0.0)) - 1.0), float(np.sqrt(1.0 + u_variance) - 1.0)
 
 
 def change_bound(nu: np.ndarray = None, q: float = None, u_variance: float = None, u_mu: float = None,
@@ -330,13 +338,18 @@ def report(data: dict = None) -> str:
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
     nu = data['nu']
     lines += ['', f'Table 7. Upper bound on P95 Delta D (%p), Eq. (34) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
-              '| U_(sigma^2) | U_sigma | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_BOUND_STEPS) + ' |',
-              '|---|---|' + '---|' * len(U_MU_BOUND_STEPS)]
+              '| U_(sigma^2) | Under-prediction limit of e_sigma | Over-prediction limit of e_sigma | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_BOUND_STEPS) + ' |',
+              '|---|---|---|' + '---|' * len(U_MU_BOUND_STEPS)]
     for u in U_VARIANCE_STEPS:
         bounds = [change_bound(nu=nu, q=q, u_variance=u, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
-        lines.append(f'| {100 * u:.0f} % | {100 * sigma_bound(u):.1f} % | ' + ' | '.join(f'{x:+.3f}' for x in bounds) + ' |')
+        limits = sigma_limits(u)
+        used = [abs(x) == max(abs(y) for y in limits) for x in limits]
+        if not np.isclose(max(abs(x) for x in limits), sigma_bound(u)):
+            raise ArithmeticError(f"Eqs. (B10) and (31) disagree: {u=}")
+        cells = ' | '.join(f"{100 * x:+.1f} %{' ✔' if mark else ''}" for x, mark in zip(limits, used))
+        lines.append(f'| {100 * u:.0f} % | {cells} | ' + ' | '.join(f'{x:+.3f}' for x in bounds) + ' |')
     even = [break_even_variance(nu=nu, q=q, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
-    lines.append('| U_(sigma^2) at bound 0 | | ' + ' | '.join(f'{100 * x:.1f} %' for x in even) + ' |')
+    lines.append('| U_(sigma^2) at bound 0 | | | ' + ' | '.join(f'{100 * x:.1f} %' for x in even) + ' |')
     checks = {'Proposed': bound_check(data, q), 'recalibrated (LOOCV)': bound_check(data, q, sigma=recalibrated)}
     lines += ['', 'Tables 8 and 20. Conditions of the NU Improvement Bound', '']
     for name, c in checks.items():
