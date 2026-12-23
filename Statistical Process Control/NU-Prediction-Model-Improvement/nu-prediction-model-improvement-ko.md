@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 204 | Created: 2026-12-17 | Updated: 2026-12-23 17:21 UTC<br>
-총 1254 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 205 | Created: 2026-12-17 | Updated: 2026-12-23 17:22 UTC<br>
+총 1257 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -55,8 +55,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 1. Baseline Model 대비 Proposed Model 의 NU 예측 개선을, 같은 wafer 끼리 짝지은 NU APE $q$ 분위수 하나로 판정한다.
 2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별 개선 효과를 견준다.
-3. Proposed Model 의 평균 두께와 분산 RPE 의 상한으로부터 NU APE $q$ 분위수 변화량의 상한을 구한다.
-    - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다고 판정한다.
+3. 평균 두께 RPE 의 상한과, 표준편차 또는 분산 RPE 의 상한으로부터 NU APE $q$ 분위수의 상한인 NU Upper Bound 와, 그 변화량의 상한인 NU Improvement Upper Bound 를 구한다.
+    - NU Upper Bound 로 NU APE $q$ 분위수를 목표 최대값 이내로 보장하는 RPE 의 허용 범위를 정한다.
+    - NU Improvement Upper Bound 가 음수이면 Proposed Model 의 개선이 보장된다고 판정한다.
 
 **Non-Goal**:
 
@@ -73,8 +74,10 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (23)](#eq-23)).
     - 표준편차 RPE 에 대한 민감도의 크기를 평균 두께 RPE 에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([6.5](#65-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
-3. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $B_\mu$, $B_{\sigma^2}$ 이내로 맞추면, NU APE $q$ 분위수 변화량은 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다. $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해지는 표준편차 RPE 크기의 상한이다 ([6.7](#67-nu-improvement-upper-bound), [식 (33)](#eq-33), [식 (36)](#eq-36)).
-    - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다 ([6.7](#67-nu-improvement-upper-bound)).
+3. 평균 두께와 표준편차 RPE 의 크기가 모든 wafer 에서 각각 $B_\mu$, $B_\sigma$ 이내이면, NU APE $q$ 분위수는 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 NU Upper Bound 를 넘지 않는다 ([6.6](#66-nu-upper-bound), [식 (29)](#eq-29)).
+    - 목표 최대값을 보장하는 $B_\sigma$ 는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.6](#66-nu-upper-bound), [식 (34)](#eq-34)).
+    - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.6](#66-nu-upper-bound), [식 (33)](#eq-33)).
+    - Proposed Model 의 NU Upper Bound 에서 Baseline Model 의 NU APE $q$ 분위수를 뺀 NU Improvement Upper Bound 가 음수이면, Proposed Model 의 개선이 보장된다 ([6.7](#67-nu-improvement-upper-bound), [식 (36)](#eq-36)).
 
 ## 3. Notation
 
