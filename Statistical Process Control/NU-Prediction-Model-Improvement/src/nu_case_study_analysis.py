@@ -30,7 +30,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.11.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.11.2+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -47,7 +47,8 @@ BASELINE_MU: float = 617.13
 BASELINE_SIGMA: float = 8.714   # 1.412 % (median of the per-wafer train NU) x BASELINE_MU
 QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
-U_MU_STEPS: tuple = (0.0, 0.01, 0.02, 0.03)
+U_MU_STEPS: tuple = (0.0, 0.01, 0.02, 0.03)   # U_mu of Table 8
+U_MU_BOUND_STEPS: tuple = (0.0, 0.01, 0.02, 0.03, 0.04, 0.05)   # U_mu of Table 7
 TARGETS: tuple = (1.5, 1.0, 0.5, 0.3)   # NU target T (%p)
 U_SIGMA_GIVEN: tuple = (0.50, 0.30)   # U_sigma from which T is solved backward (Table 9)
 TOP_WAFERS: int = 6   # rows of Table 12
@@ -274,12 +275,12 @@ def report(data: dict = None) -> str:
         lines.append(f"| {text} | {100 * e['u_sigma']:.1f} % | {100 * e['u_variance']:.1f} % | "
                      f"{-100 * e['u_variance']:.1f} to +{100 * (2 * e['u_sigma'] + e['u_sigma'] ** 2):.1f} % |")
     lines += ['', f'Table 7. Upper bound on P95 Delta D (%p), Eq. (29) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
-              '| U_(sigma^2) | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_STEPS) + ' |',
-              '|---|' + '---|' * len(U_MU_STEPS)]
+              '| U_(sigma^2) | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_BOUND_STEPS) + ' |',
+              '|---|' + '---|' * len(U_MU_BOUND_STEPS)]
     for u in U_VARIANCE_STEPS:
-        bounds = [change_bound(nu=nu, q=q, u_variance=u, u_mu=m, d_baseline=d_b[q]) for m in U_MU_STEPS]
+        bounds = [change_bound(nu=nu, q=q, u_variance=u, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
         lines.append(f'| {100 * u:.0f} % | ' + ' | '.join(f'{x:+.3f}' for x in bounds) + ' |')
-    even = [break_even_variance(nu=nu, q=q, u_mu=m, d_baseline=d_b[q]) for m in U_MU_STEPS]
+    even = [break_even_variance(nu=nu, q=q, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
     lines.append('| U_(sigma^2) at bound 0 | ' + ' | '.join(f'{100 * x:.1f} %' for x in even) + ' |')
     checks = {'Proposed': bound_check(data, q), 'recalibrated (LOOCV)': bound_check(data, q, sigma=recalibrated)}
     lines += ['', 'Tables 10 and 22. Conditions of the NU Improvement Bound', '']
