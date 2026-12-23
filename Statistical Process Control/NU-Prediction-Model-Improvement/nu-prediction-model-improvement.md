@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 114 | Created: 2026-12-19 | Updated: 2026-12-23 18:18 UTC<br>
+Version 116 | Created: 2026-12-19 | Updated: 2026-12-23 18:22 UTC<br>
 1272 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -98,7 +98,7 @@ Table 1. Symbols
 | $e_{\sigma^2,i}^{(m)}$       | variance RPE, $e_{\sigma^2,i}^{(m)} \ge -1$                                            | -      | $B_{\sigma^2}$               | upper bound on the size of the variance RPE over all wafers, $B_{\sigma^2} \ge 0$       | -    |
 | $B_\mu$                      | upper bound on the size of the mean thickness RPE over all wafers, $0 \le B_\mu \lt 1$ | -      | $T$                          | target maximum of the $q$ quantile of the NU APEs, $T \ge 0$                            | %p   |
 | $A_q$                        | $q$ quantile of the true NU, $A_q \gt 0$                                               | %      | $B_{\sigma^2,\mathrm{max}}$  | largest $B_{\sigma^2}$ that keeps a given bound or target maximum, Eq. (28) or Eq. (37) | -    |
-| $U$                          | NU Upper Bound of the Proposed Model, $U \ge 0$                                        | %p     | $I_{\mathrm{min}}$           | Guaranteed Minimum Improvement, $I_{\mathrm{min}} \le D^{(b)}$                          | %p   |
+| $A$                          | NU Upper Bound of the Proposed Model, $A \ge 0$                                        | %p     | $I_{\mathrm{min}}$           | Guaranteed Minimum Improvement, $I_{\mathrm{min}} \le D^{(b)}$                          | %p   |
 | $t$                          | target maximum divided by the $q$ quantile of the true NU, $T / A_q$, $t \ge 0$        | -      |                              |                                                                                         |      |
 
 $Q_q$ is the quantile operator that maps $M$ values to one value, and every other symbol is a scalar. NU and its errors are computed as ratios in the equations and written in % and %p, multiplied by 100, in the tables and numbers. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A.3](#a3-symbol-pronunciation).
@@ -496,18 +496,18 @@ Fig 3. $B_\sigma$ of Eq. (26) over $B_{\sigma^2}$
 
 #### What
 
-**With $U$ as the NU Upper Bound of the Proposed Model, the combined improvement effect $`I_{\mathrm{combined}}`$ is at least $`I_{\mathrm{min}} = D^{(b)} - U`$.** This document calls $`I_{\mathrm{min}}`$ the Guaranteed Minimum Improvement.
+**With $A$ as the NU Upper Bound of the Proposed Model, the combined improvement effect $`I_{\mathrm{combined}}`$ is at least $`I_{\mathrm{min}} = D^{(b)} - A`$.** This document calls $`I_{\mathrm{min}}`$ the Guaranteed Minimum Improvement.
 
 <a id="eq-29"></a>
 
 ```math
-D^{(p)} \le U \hspace{19em} (29)
+D^{(p)} \le A \hspace{19em} (29)
 ```
 
 <a id="eq-30"></a>
 
 ```math
-I_{\mathrm{min}} := D^{(b)} - U \hspace{19em} (30)
+I_{\mathrm{min}} := D^{(b)} - A \hspace{19em} (30)
 ```
 
 Eqs. (13) and (21) give $`I_{\mathrm{combined}} = D^{(b)} - D^{(p)}`$, so Eq. (29) leads to Eq. (31). Dividing it by $D^{(b)}$ gives Eq. (32), the lower bound on the reduction rate $R$.
@@ -515,7 +515,7 @@ Eqs. (13) and (21) give $`I_{\mathrm{combined}} = D^{(b)} - D^{(p)}`$, so Eq. (2
 <a id="eq-31"></a>
 
 ```math
-I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - U}_{I_{\mathrm{min}}} \hspace{19em} (31)\ \text{🌳}
+I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - A}_{I_{\mathrm{min}}} \hspace{19em} (31)\ \text{🌳}
 ```
 
 <a id="eq-32"></a>
@@ -524,14 +524,14 @@ I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - U}_{I_{\mathrm{min}}} \hspace{19
 R \ge \frac{I_{\mathrm{min}}}{D^{(b)}}, \quad D^{(b)} \gt 0 \hspace{19em} (32)
 ```
 
-- $U$ is the right-hand side of Eq. (23), or that of Eq. (35) below, which comes directly from the bound $`B_{\sigma^2}`$ on the variance RPE. Eqs. (31) and (32) stay the same with either one. When $`B_{\sigma^2}`$ is specified and Eq. (23) is used, $B_\sigma$ comes from Eq. (26).
-- Eq. (31) holds when the Proposed Model satisfies, on every wafer, the two RPE bounds from which $U$ is computed. Nothing is guaranteed for a Proposed Model that does not satisfy them.
+- $A$ is the right-hand side of Eq. (23), or that of Eq. (35) below, which comes directly from the bound $`B_{\sigma^2}`$ on the variance RPE. Eqs. (31) and (32) stay the same with either one. When $`B_{\sigma^2}`$ is specified and Eq. (23) is used, $B_\sigma$ comes from Eq. (26).
+- Eq. (31) holds when the Proposed Model satisfies, on every wafer, the two RPE bounds from which $A$ is computed. Nothing is guaranteed for a Proposed Model that does not satisfy them.
 - It needs only $A_q$ of the $M$ evaluated wafers and $D^{(b)}$ of the Baseline Model. With the two RPE bounds specified in advance, $`I_{\mathrm{min}}`$ is therefore available before the Proposed Model is built.
 - As in [6.5](#65-nu-upper-bound), every wafer means the $M$ evaluated wafers. The improvement on wafers produced in the future is not guaranteed.
 
 #### How
 
-With the right-hand side of Eq. (23) as $U$, Eq. (13) gives Eq. (33), the upper bound on $\Delta D$. Its right-hand side is $`-I_{\mathrm{min}}`$. The derivation is in [Appendix B.3](#b3-error-bound).
+With the right-hand side of Eq. (23) as $A$, Eq. (13) gives Eq. (33), the upper bound on $\Delta D$. The right-hand side of Eq. (33) is $`-I_{\mathrm{min}}`$. The derivation is in [Appendix B.3](#b3-error-bound).
 
 <a id="eq-33"></a>
 
@@ -592,9 +592,9 @@ Table 7. Guaranteed Minimum Improvement
 
 - A negative right-hand side of Eq. (33) ($`I_{\mathrm{min}} \gt 0`$) is a sufficient condition for improvement. The actual $\Delta D$ can be negative even when the right-hand side of Eq. (33) is positive. The numerical check on a simulated test dataset is in [Appendix E.6](#e6-numerical-check-of-the-guaranteed-minimum-improvement).
 - At the same $B_\mu$, reducing $`B_{\sigma^2}`$ does not increase the right-hand side of Eq. (33). $B_\sigma$ of Eq. (26) stays at 1 for $`1 \le B_{\sigma^2} \le 3`$, so the right-hand side of Eq. (33) is also constant there. When $B_\mu$ and $`B_{\sigma^2}`$ are both 0, the right-hand side of Eq. (33) equals $-D^{(b)}$.
-- The largest $`B_{\sigma^2}`$ that keeps the right-hand side of Eq. (33) at or below 0 is $`B_{\sigma^2,\mathrm{max}}`$, converted by Eq. (28) from the largest $B_\sigma$ that Eq. (27) allows for $T = D^{(b)}$. With the right-hand side of Eq. (35) as $U$, it is the value of Eq. (37) for $T = D^{(b)}$. At the same $B_\mu$, a smaller $`B_{\sigma^2}`$ guarantees improvement. If the largest $B_\sigma$ of Eq. (27) is 1, or $t$ of Eq. (37) is 1, however, $`B_{\sigma^2} \lt 1`$ is needed.
+- The largest $`B_{\sigma^2}`$ that keeps the right-hand side of Eq. (33) at or below 0 is $`B_{\sigma^2,\mathrm{max}}`$, converted by Eq. (28) from the largest $B_\sigma$ that Eq. (27) allows for $T = D^{(b)}$. With the right-hand side of Eq. (35) as $A$, it is the value of Eq. (37) for $T = D^{(b)}$. At the same $B_\mu$, a smaller $`B_{\sigma^2}`$ guarantees improvement. If the largest $B_\sigma$ of Eq. (27) is 1, or $t$ of Eq. (37) is 1, however, $`B_{\sigma^2} \lt 1`$ is needed.
 - Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given.
-- For $`B_{\sigma^2} \ge 1`$, $U$ is at least $A_q$ with either Eq. (23) or Eq. (35). When $A_q$ is not below $D^{(b)}$, $`I_{\mathrm{min}}`$ therefore cannot be positive, and improvement cannot be guaranteed.
+- For $`B_{\sigma^2} \ge 1`$, $A$ is at least $A_q$ with either Eq. (23) or Eq. (35). When $A_q$ is not below $D^{(b)}$, $`I_{\mathrm{min}}`$ therefore cannot be positive, and improvement cannot be guaranteed.
 
 ## 7. Worked Example
 
@@ -683,7 +683,7 @@ Table 11. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 - **APE**: the absolute difference between the predicted value and the measured value.
 - **Baseline Model**: the prediction model fixed as the reference of the comparison.
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
-- **Guaranteed Minimum Improvement**: $`I_{\mathrm{min}} = D^{(b)} - U`$ of Eq. (30). It is the lower bound on the combined improvement effect $`I_{\mathrm{combined}}`$ guaranteed by a Proposed Model that satisfies the specified RPE bounds, and the name is given by this document.
+- **Guaranteed Minimum Improvement**: $`I_{\mathrm{min}} = D^{(b)} - A`$ of Eq. (30). It is the lower bound on the combined improvement effect $`I_{\mathrm{combined}}`$ guaranteed by a Proposed Model that satisfies the specified RPE bounds, and the name is given by this document.
 - **NU**: The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
 - **NU Upper Bound**: the right-hand side of Eq. (23). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (35).
 - **Proposed Model**: the prediction model compared with the Baseline Model.
