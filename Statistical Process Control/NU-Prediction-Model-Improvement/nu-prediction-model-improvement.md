@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 97 | Created: 2026-12-19 | Updated: 2026-12-23 17:06 UTC<br>
-1252 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 98 | Created: 2026-12-19 | Updated: 2026-12-23 17:09 UTC<br>
+1253 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -477,7 +477,8 @@ The derivation of Eq. (29) is in [Appendix B.4](#b4-error-bound). When the bound
 e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (30)
 ```
 
-Eq. (30) gives $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$. With $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$, the range of $`e_{\sigma,i}^{(m)}`$ is one of two inequalities, depending on its sign. Eq. (31) is the range for over-prediction ($`e_{\sigma,i}^{(m)} \gt 0`$).
+Eq. (30) gives $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$. With $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$, the range of $`e_{\sigma,i}^{(m)}`$ is one of two inequalities, depending on its sign.<br>
+Eq. (31) is the range for over-prediction ($`e_{\sigma,i}^{(m)} \gt 0`$).
 
 <a id="eq-31"></a>
 
