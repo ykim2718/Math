@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 166 | Created: 2026-12-17 | Updated: 2026-12-23 06:24 UTC<br>
+Version 167 | Created: 2026-12-17 | Updated: 2026-12-23 06:28 UTC<br>
 총 1157 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -272,7 +272,7 @@ $M$ 개 wafer 의 NU APE 를 하나의 수로 요약하고, 그 수가 Baseline 
 <a id="eq-14"></a>
 
 ```math
-\Delta D := D^{(p)} - D^{(b)} \hspace{19em} (14)
+\Delta D := D^{(p)} - D^{(b)} \hspace{19em} (14)\ \text{🌳}
 ```
 
 <a id="eq-15"></a>

@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 64 | Created: 2026-12-19 | Updated: 2026-12-23 06:24 UTC<br>
+Version 65 | Created: 2026-12-19 | Updated: 2026-12-23 06:28 UTC<br>
 1157 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -272,7 +272,7 @@ The change and the reduction rate are below.
 <a id="eq-14"></a>
 
 ```math
-\Delta D := D^{(p)} - D^{(b)} \hspace{19em} (14)
+\Delta D := D^{(p)} - D^{(b)} \hspace{19em} (14)\ \text{🌳}
 ```
 
 <a id="eq-15"></a>
