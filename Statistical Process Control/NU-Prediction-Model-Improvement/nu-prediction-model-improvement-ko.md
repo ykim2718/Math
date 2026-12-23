@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 208 | Created: 2026-12-17 | Updated: 2026-12-23 17:34 UTC<br>
+Version 209 | Created: 2026-12-17 | Updated: 2026-12-23 17:34 UTC<br>
 총 1161 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -462,7 +462,7 @@ B_\sigma =
 
 식 (26), (27), (28) 의 유도는 [Appendix B.3](#b3-error-bound) 에 있다.
 
-반대로 목표 최대값 $T$ 를 먼저 정하면, NU Upper Bound 를 $T$ 와 같게 두고 $B_\sigma$ 에 대해 푼다.
+반대로 목표 최대값 $T$ 를 먼저 정하면, 식 (24) 의 우변인 NU Upper Bound 를 $T$ 와 같게 두고 $B_\sigma$ 에 대해 푼다.
 
 <a id="eq-29"></a>
 

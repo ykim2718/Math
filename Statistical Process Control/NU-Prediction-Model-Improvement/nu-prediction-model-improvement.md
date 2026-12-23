@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 106 | Created: 2026-12-19 | Updated: 2026-12-23 17:34 UTC<br>
+Version 107 | Created: 2026-12-19 | Updated: 2026-12-23 17:34 UTC<br>
 1161 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -462,7 +462,7 @@ B_\sigma =
 
 Eqs. (26), (27) and (28) are derived in [Appendix B.3](#b3-error-bound).
 
-When a target maximum $T$ is fixed first, the NU Upper Bound is set equal to $T$ and solved for $B_\sigma$.
+When a target maximum $T$ is fixed first, the NU Upper Bound, the right-hand side of Eq. (24), is set equal to $T$ and solved for $B_\sigma$.
 
 <a id="eq-29"></a>
 
