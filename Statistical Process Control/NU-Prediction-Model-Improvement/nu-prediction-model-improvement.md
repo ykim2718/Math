@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 67 | Created: 2026-12-19 | Updated: 2026-12-23 06:45 UTC<br>
-1166 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 68 | Created: 2026-12-19 | Updated: 2026-12-23 06:49 UTC<br>
+1175 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -503,6 +503,14 @@ Subtracting $D^{(b)}$ from both sides of the target condition $D^{(p)} \le T$ an
 D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)\ \text{🌳}
 ```
 
+For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$. Putting this into Eq. (30), solving for $T$ and substituting $T$ into Eq. (33) writes the upper bound on $\Delta D$ with the variance bound $U_{\sigma^2}$.
+
+<a id="eq-34"></a>
+
+```math
+\Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)
+```
+
 #### Interpretation
 
 - Eq. (29) is a sufficient condition over all wafers. The actual $D^{(m)}$ can be smaller than the bound.
@@ -511,6 +519,7 @@ D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)\ \text{🌳}
 - Eq. (30) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
 - The range of Eq. (32) has equal widths above and below. The range of the variance RPE equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is wider above, at $2 U_\sigma + U_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
 - $T - D^{(b)}$ of Eq. (33) is the largest $\Delta D$ that meets the target. If $T \lt D^{(b)}$, a Proposed Model that meets the target always has $\Delta D \lt 0$.
+- Eq. (34) holds when the Proposed Model keeps the mean thickness RPE within $U_\mu$ and the variance RPE within $U_{\sigma^2}$ on every wafer. If the right-hand side is negative, $\Delta D \lt 0$ is guaranteed.
 
 ## 7. Worked Example
 
