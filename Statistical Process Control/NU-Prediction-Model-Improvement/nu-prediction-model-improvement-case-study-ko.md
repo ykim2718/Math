@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 86 | Created: 2026-12-19 | Updated: 2026-12-23 07:39 UTC<br>
+Version 87 | Created: 2026-12-19 | Updated: 2026-12-23 07:44 UTC<br>
 총 532 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -57,9 +57,9 @@ Version 86 | Created: 2026-12-19 | Updated: 2026-12-23 07:39 UTC<br>
     - P95: 2.948 → 1.754 %p ($R$ 40.5 %, paired bootstrap 95 % CI −0.7 – 74.2 %), P90: 2.582 → 1.066 %p (58.7 %, CI 19.7 – 75.9 %) 이며, P95 와 P99 의 CI 는 0 을 포함한다 ([6.1](#61-dm-vs-q-p)).
     - 각 모델의 대표 NU APE 를 참값 기준 Shapley 분해로 나누면 $R$ 의 대부분이 $\sigma$ 기여이다 (P95: $R$ 40.5 % = $\sigma$ 38.0 %p + $\mu$ 2.4 %p, 평균: 53.7 % = 51.3 %p + 2.5 %p) ([꼭지 8](#8-effect-of-sigma-improvement-on-r), [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6)).
     - 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1](#ref-1)] 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않으며 ($`e_\sigma`$ 상관 −0.38), Fig E2 의 등가 $`R_\sigma`$ (40.0 %) 는 실측 $\sigma$ 개선율 (P95 25.4 %) 과 다르다 ([6.4](#64-fig-e2-1-p95-measured-baseline-errors-with-eq-e1-and-e3), [6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)).
-4. 이 데이터의 실측 NU 의 P95 (4.36 %) 를 [[1](#ref-1)] 식 (30) 에 넣으면, P95 NU APE 목표 $T$ = 1.0 %p 와 $\mu$ RPE 상한 1 % 에서 모든 웨이퍼의 $\sigma$ RPE 상한은 21.7 % 이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (30)](nu-prediction-model-improvement-ko.md#eq-30)).
-    - $\mu$ RPE 상한 1 % 에서 P95 $\Delta D$ 의 상한은 분산 RPE 상한 80 % 이면 −0.469 %p, 90 % 이면 +0.108 %p 이고, 88.4 % 에서 0 이 된다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (34)](nu-prediction-model-improvement-ko.md#eq-34)).
-    - 이 데이터의 Proposed 는 분산 RPE 크기의 최대값이 189.7 % 로 100 % 를 넘어 식 (34) 를 쓸 수 없다. 실측 $\Delta D$ 는 −1.193 %p 로 개선이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data)).
+4. 이 데이터의 실측 NU 의 P95 (4.36 %) 를 [[1](#ref-1)] 식 (31) 에 넣으면, P95 NU APE 목표 $T$ = 1.0 %p 와 $\mu$ RPE 상한 1 % 에서 모든 웨이퍼의 $\sigma$ RPE 상한은 21.7 % 이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (31)](nu-prediction-model-improvement-ko.md#eq-31)).
+    - $\mu$ RPE 상한 1 % 에서 P95 $\Delta D$ 의 상한은 분산 RPE 상한 80 % 이면 −0.469 %p, 90 % 이면 +0.108 %p 이고, 88.4 % 에서 0 이 된다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (29)](nu-prediction-model-improvement-ko.md#eq-29)).
+    - 이 데이터의 Proposed 는 분산 RPE 크기의 최대값이 189.7 % 로 100 % 를 넘어 식 (29) 를 쓸 수 없다. 실측 $\Delta D$ 는 −1.193 %p 로 개선이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data)).
 
 ## 3. Notation
 
@@ -324,13 +324,13 @@ Table 15. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
 [[1](#ref-1)] 6.6 절의 방법 ([6.6](nu-prediction-model-improvement-ko.md#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)) 을 이 데이터에 적용한다. 식과 해석은 [[1](#ref-1)] 에 있고, 여기서는 이 데이터의 값만 구한다. 입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 하나이다.
 
-모든 웨이퍼의 $\mu$ RPE 를 $`U_\mu`$ 이내로 맞출 때, P95 NU APE $D \le T$ 를 보장하는 $\sigma$ RPE 상한은 [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 이다.
+모든 웨이퍼의 $\mu$ RPE 를 $`U_\mu`$ 이내로 맞출 때, P95 NU APE $D \le T$ 를 보장하는 $\sigma$ RPE 상한은 [[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31) 이다.
 
 ```math
-U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{6em} \text{[1] (30)}
+U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{6em} \text{[1] (31)}
 ```
 
-Table 16. $\sigma$ RPE bound $`U_\sigma`$ on every wafer that guarantees P95 $D \le T$, by $T$ and the $\mu$ RPE bound $`U_\mu`$ ([[1](#ref-1)] Eq. [(30)](nu-prediction-model-improvement-ko.md#eq-30))
+Table 16. $\sigma$ RPE bound $`U_\sigma`$ on every wafer that guarantees P95 $D \le T$, by $T$ and the $\mu$ RPE bound $`U_\mu`$ ([[1](#ref-1)] Eq. [(31)](nu-prediction-model-improvement-ko.md#eq-31))
 
 | $T$ (%p) | $`U_\mu`$ = 0 % | 1 % | 2 % | 3 % |
 | :--: | :--: | :--: | :--: | :--: |
@@ -339,7 +339,7 @@ Table 16. $\sigma$ RPE bound $`U_\sigma`$ on every wafer that guarantees P95 $D 
 | 0.5 | 11.5 % | 10.4 % | 9.2 % | 8.1 % |
 | 0.3 | 6.9 % | 5.8 % | 4.7 % | 3.7 % |
 
-Table 17. Variance RPE bounds for $`U_\mu`$ = 0 % ([[1](#ref-1)] Eq. [(32)](nu-prediction-model-improvement-ko.md#eq-32) and [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-error-bound))
+Table 17. Variance RPE bounds for $`U_\mu`$ = 0 % ([[1](#ref-1)] Eq. [(33)](nu-prediction-model-improvement-ko.md#eq-33) and [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-error-bound))
 
 | $T$ (%p) | $`U_\sigma`$ | $`U_{\sigma^2}`$ | $`e_{\sigma^2}`$ 동치 범위 |
 | :--: | :--: | :--: | :--: |
@@ -350,16 +350,16 @@ Table 17. Variance RPE bounds for $`U_\mu`$ = 0 % ([[1](#ref-1)] Eq. [(32)](nu-p
 | 0.5 | 11.5 % | 21.6 % | −21.6 – +24.3 % |
 | 0.3 | 6.9 % | 13.3 % | −13.3 – +14.2 % |
 
-- $T$ = 2.18, 1.31 %p 의 두 행은 $`U_\sigma`$ = 50 %, 30 % 를 먼저 정하고 $T$ 를 거꾸로 구한 값이다. [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 의 우변에 $`U_\mu`$ = 0 을 넣으면 $`T = U_\sigma\, Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ 이므로, 0.50 × 4.36 = 2.18 %p, 0.30 × 4.36 = 1.31 %p 이다.
+- $T$ = 2.18, 1.31 %p 의 두 행은 $`U_\sigma`$ = 50 %, 30 % 를 먼저 정하고 $T$ 를 거꾸로 구한 값이다. [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 의 우변에 $`U_\mu`$ = 0 을 넣으면 $`T = U_\sigma\, Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ 이므로, 0.50 × 4.36 = 2.18 %p, 0.30 × 4.36 = 1.31 %p 이다.
 - $`e_{\sigma^2}`$ 동치 범위는 $`\lvert e_\sigma\rvert \le U_\sigma`$ 를 $`e_{\sigma^2}`$ 로 바꾸어 적은 범위이다. $`e_\sigma`$ 가 이 상한 안에 있는 웨이퍼와 $`e_{\sigma^2}`$ 가 동치 범위 안에 있는 웨이퍼는 같다. 두 끝은 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 에 $`e_\sigma = \pm U_\sigma`$ 를 넣은 값이다 ([[1](#ref-1)] 식 [(B9)](nu-prediction-model-improvement-ko.md#eq-b9)). $`U_\sigma`$ = 50 % 이면 $0.5^2 - 1$ = −75 % 와 $1.5^2 - 1$ = +125 % 이다.
 
-분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 먼저 정하면, [[1](#ref-1)] 식 [(34)](nu-prediction-model-improvement-ko.md#eq-34) 로 P95 $\Delta D$ 의 상한을 구한다. 입력은 위의 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다.
+분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 먼저 정하면, [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 로 P95 $\Delta D$ 의 상한을 구한다. 입력은 위의 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다.
 
 ```math
-\Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{6em} \text{[1] (34)}
+\Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{6em} \text{[1] (29)}
 ```
 
-Table 18. Upper bound on P95 $\Delta D$ (%p) by $`U_{\sigma^2}`$ and $`U_\mu`$ ([[1](#ref-1)] Eq. [(34)](nu-prediction-model-improvement-ko.md#eq-34))
+Table 18. Upper bound on P95 $\Delta D$ (%p) by $`U_{\sigma^2}`$ and $`U_\mu`$ ([[1](#ref-1)] Eq. [(29)](nu-prediction-model-improvement-ko.md#eq-29))
 
 | $`U_{\sigma^2}`$ | $`U_\mu`$ = 0 % | 1 % | 2 % | 3 % |
 | :--: | :--: | :--: | :--: | :--: |
@@ -371,8 +371,8 @@ Table 18. Upper bound on P95 $\Delta D$ (%p) by $`U_{\sigma^2}`$ and $`U_\mu`$ (
 | 100 % | +1.412 | +1.500 | +1.590 | +1.682 |
 
 - 상한이 음수인 칸은 $\Delta D \lt 0$, 곧 개선이 보장되는 조건이다. 상한이 0 이 되는 $`U_{\sigma^2}`$ 는 $`U_\mu`$ = 0, 1, 2, 3 % 에서 각각 89.5, 88.4, 87.2, 86.0 % 이다.
-- 이 데이터의 Proposed 에는 식 (34) 를 쓸 수 없다. $`\lvert e_{\sigma^2}\rvert`$ 의 최대값이 189.7 % 이고 44 장 중 3 장이 100 % 를 넘어, $`U_{\sigma^2} \le 1`$ 을 지키지 못한다.
-- Proposed 의 $`\lvert e_\mu\rvert`$, $`\lvert e_\sigma\rvert`$ 최대값 2.07 %, 70.2 % 를 $`U_\mu`$, $`U_\sigma`$ 로 두고 [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 의 우변을 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33) 의 $T$ 에 넣으면, $\Delta D$ 의 상한은 +0.270 %p 이다. 상한이 양수이므로 이 식만으로는 개선을 보장하지 못하지만, 실측 $\Delta D$ 는 −1.193 %p 로 개선이다.
+- 이 데이터의 Proposed 에는 식 (29) 를 쓸 수 없다. $`\lvert e_{\sigma^2}\rvert`$ 의 최대값이 189.7 % 이고 44 장 중 3 장이 100 % 를 넘어, $`U_{\sigma^2} \le 1`$ 을 지키지 못한다.
+- Proposed 의 $`\lvert e_\mu\rvert`$, $`\lvert e_\sigma\rvert`$ 최대값 2.07 %, 70.2 % 를 $`U_\mu`$, $`U_\sigma`$ 로 두고 [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 의 우변을 식 [(34)](nu-prediction-model-improvement-ko.md#eq-34) 의 $T$ 에 넣으면, $\Delta D$ 의 상한은 +0.270 %p 이다. 상한이 양수이므로 이 식만으로는 개선을 보장하지 못하지만, 실측 $\Delta D$ 는 −1.193 %p 로 개선이다.
 
 ## 10. Improvement Methods
 

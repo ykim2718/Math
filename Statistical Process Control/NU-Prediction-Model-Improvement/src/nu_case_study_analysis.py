@@ -19,14 +19,14 @@ Printed tables:
     Table 16  sigma RPE bound U_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
     Table 17  variance RPE bounds U_(sigma^2) and equivalent ranges for U_mu = 0
               of Eq. (T3), for the targets T and for the T solved backward from a given U_sigma, and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= U_sigma
-    Table 18  upper bound on Delta D by U_(sigma^2) and U_mu, Eq. (34) of [1], the U_(sigma^2) at which it is 0,
+    Table 18  upper bound on Delta D by U_(sigma^2) and U_mu, Eq. (29) of [1], the U_(sigma^2) at which it is 0,
               and the largest RPEs of the Proposed
 
 Changelog:
-    0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (34) of [1])
+    0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.10.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.10.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -124,30 +124,30 @@ def linearity_check(data: dict = None) -> dict:
 
 
 def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, u_mu: float = None) -> dict:
-    """Return the U_sigma, U_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (29), (30) and (32) of [1])."""
+    """Return the U_sigma, U_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (30), (31) and (33) of [1])."""
     u_sigma = target * (1.0 - u_mu) / summarize(nu, q) - u_mu
     return {'u_sigma': u_sigma, 'u_variance': 2.0 * u_sigma - u_sigma ** 2}
 
 
 def target_from_bound(nu: np.ndarray = None, q: float = None, u_sigma: float = None, u_mu: float = None) -> float:
-    """Return the target T (%p) that U_sigma and U_mu on every wafer guarantee (right side of Eq. (29) of [1])."""
+    """Return the target T (%p) that U_sigma and U_mu on every wafer guarantee (right side of Eq. (30) of [1])."""
     return (u_sigma + u_mu) / (1.0 - u_mu) * summarize(nu, q)
 
 
 def change_bound(nu: np.ndarray = None, q: float = None, u_variance: float = None, u_mu: float = None,
                  d_baseline: float = None) -> float:
-    """Return the upper bound on Delta D (%p) that U_(sigma^2) and U_mu on every wafer guarantee (Eq. (34) of [1])."""
+    """Return the upper bound on Delta D (%p) that U_(sigma^2) and U_mu on every wafer guarantee (Eq. (29) of [1])."""
     if not 0.0 <= u_variance <= 1.0:
-        raise ValueError(f"Eq. (34) needs 0 <= u_variance <= 1: {u_variance=}")
+        raise ValueError(f"Eq. (29) needs 0 <= u_variance <= 1: {u_variance=}")
     u_sigma = 1.0 - np.sqrt(1.0 - u_variance)
     return target_from_bound(nu=nu, q=q, u_sigma=u_sigma, u_mu=u_mu) - d_baseline
 
 
 def break_even_variance(nu: np.ndarray = None, q: float = None, u_mu: float = None, d_baseline: float = None) -> float:
-    """Return the U_(sigma^2) at which the upper bound of Eq. (34) of [1] is 0, that is, T = D^(b) in Eq. (30)."""
+    """Return the U_(sigma^2) at which the upper bound of Eq. (29) of [1] is 0, that is, T = D^(b) in Eq. (31)."""
     bound = error_bound(nu=nu, q=q, target=d_baseline, u_mu=u_mu)
     if not 0.0 <= bound['u_sigma'] <= 1.0:
-        raise ValueError(f"Eq. (34) needs 0 <= U_sigma <= 1: {bound['u_sigma']=}")
+        raise ValueError(f"Eq. (29) needs 0 <= U_sigma <= 1: {bound['u_sigma']=}")
     return bound['u_variance']
 
 
@@ -234,7 +234,7 @@ def report(data: dict = None) -> str:
         e = error_bound(nu, q, t, 0.0)
         lines.append(f"| {text} | {100 * e['u_sigma']:.1f} % | {100 * e['u_variance']:.1f} % | "
                      f"{-100 * e['u_variance']:.1f} to +{100 * (2 * e['u_sigma'] + e['u_sigma'] ** 2):.1f} % |")
-    lines += ['', f'Table 18. Upper bound on P95 Delta D (%p), Eq. (34) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
+    lines += ['', f'Table 18. Upper bound on P95 Delta D (%p), Eq. (29) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
               '| U_(sigma^2) | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_STEPS) + ' |',
               '|---|' + '---|' * len(U_MU_STEPS)]
     for u in U_VARIANCE_STEPS:
@@ -249,7 +249,7 @@ def report(data: dict = None) -> str:
     lines += ['', f'Proposed: max abs(e_mu) {100 * u_mu:.2f} %, max abs(e_sigma) {100 * u_sigma:.1f} %, '
                   f'max abs(e_sigma^2) {100 * abs(e_variance).max():.1f} % '
                   f'({(abs(e_variance) > 1).sum()} wafers above 100 %), '
-                  f'Delta D {d_p[q] - d_b[q]:+.3f} %p, bound from U_sigma by Eqs. (29) and (33) {from_sigma:+.3f} %p']
+                  f'Delta D {d_p[q] - d_b[q]:+.3f} %p, bound from U_sigma by Eqs. (30) and (34) {from_sigma:+.3f} %p']
     return '\n'.join(lines)
 
 
