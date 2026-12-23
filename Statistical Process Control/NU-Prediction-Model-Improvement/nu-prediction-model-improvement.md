@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 123 | Created: 2026-12-19 | Updated: 2026-12-23 19:24 UTC<br>
+Version 124 | Created: 2026-12-19 | Updated: 2026-12-23 19:27 UTC<br>
 1315 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -481,7 +481,7 @@ B_{\sigma^2,\mathrm{max}} =
 - Reducing $B_\mu$ or $B_\sigma$ lowers the NU Upper Bound. When both are 0, the NU Upper Bound is 0.
 - For $B_\sigma \ge 1$, the NU Upper Bound is at least $A_q$.
 - A $B_\sigma$ that satisfies Eq. (27) exists only when $B_\mu \le T / (A_q + T)$. Above this $B_\mu$, $D^{(m)} \le T$ cannot be guaranteed even with a perfect standard deviation prediction ($B_\sigma = 0$).
-- $B_\sigma$ limits the predicted standard deviation to between $\max(0, 1 - B_\sigma)$ and $(1 + B_\sigma)$ times the measured one. At $B_\sigma = 0.5$ the range is 0.5 to 1.5 times.
+- $B_\sigma$ limits the predicted standard deviation to between $\max(0, 1 - B_\sigma)$ and $(1 + B_\sigma)$ times the measured one. At $B_\sigma = 0.5000$ the range is 0.5000 to 1.500 times.
 - $0 \le B_\sigma \le 1$ is equivalent to $`0 \le B_{\sigma^2} \le 3`$, not to $`0 \le B_{\sigma^2} \le 1`$.
 
 Plotting Eq. (26) gives Fig 3 below.
@@ -621,11 +621,11 @@ Table 8. Example wafers
 
 | $i$ | $NU_{i,\mathrm{true}}$ (%) | $e_{\mu,i}^{(b)}$ | $e_{\sigma,i}^{(b)}$ | $e_{\mu,i}^{(p)}$ | $e_{\sigma,i}^{(p)}$ |
 | :-: | :------------------------: | :---------------: | :------------------: | :---------------: | :------------------: |
-| 1   | 3.0000                     | 0.0200            | 0.2000               | 0.0100            | 0.0500               |
-| 2   | 2.5000                     | -0.0100           | -0.1500              | 0.0000            | -0.0400              |
-| 3   | 4.0000                     | 0.0300            | 0.1000               | 0.0200            | 0.0600               |
-| 4   | 3.5000                     | 0.0000            | 0.2500               | 0.0100            | 0.0800               |
-| 5   | 2.0000                     | -0.0200           | -0.1000              | -0.0100           | 0.0200               |
+| 1   | 3.000                      | 0.02000           | 0.2000               | 0.01000           | 0.05000              |
+| 2   | 2.500                      | -0.01000          | -0.1500              | 0.000             | -0.04000             |
+| 3   | 4.000                      | 0.03000           | 0.1000               | 0.02000           | 0.06000              |
+| 4   | 3.500                      | 0.000             | 0.2500               | 0.01000           | 0.08000              |
+| 5   | 2.000                      | -0.02000          | -0.1000              | -0.01000          | 0.02000              |
 
 Eq. (18) gives the NU APEs of the four combinations in Table 9 below. The last row is $D_{uv}$ of Eq. (19).
 
@@ -633,19 +633,19 @@ Table 9. NU APEs of the four cases (%p)
 
 | $i$      | $E_{00,i}$ | $E_{10,i}$ | $E_{01,i}$ | $E_{11,i}$ |
 | :------: | :--------: | :--------: | :--------: | :--------: |
-| 1        | 0.5294     | 0.5644     | 0.0882     | 0.1188     |
-| 2        | 0.3535     | 0.3750     | 0.0758     | 0.1000     |
+| 1        | 0.5294     | 0.5644     | 0.08824    | 0.1188     |
+| 2        | 0.3535     | 0.3750     | 0.07576    | 0.1000     |
 | 3        | 0.2718     | 0.3137     | 0.1165     | 0.1569     |
 | 4        | 0.8750     | 0.8317     | 0.2800     | 0.2426     |
-| 5        | 0.1633     | 0.1818     | 0.0816     | 0.0606     |
+| 5        | 0.1633     | 0.1818     | 0.08163    | 0.06061    |
 | $D_{uv}$ | 0.8059     | 0.7782     | 0.2473     | 0.2254     |
 
-- For $Q_{0.95}$, the equation of [Section 3](#3-notation) gives $h = (5 - 1) \times 0.95 + 1 = 4.8$, so the quantile interpolates 0.8 of the way from the fourth to the fifth sorted value: $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p.
-- $E_{00,1}$ is $3.0 \times \lvert 0.20 - 0.02 \rvert / 1.02 = 0.5294$ %p.
+- For $Q_{0.95}$, the equation of [Section 3](#3-notation) gives $h = (5 - 1) \times 0.95 + 1 = 4.800$, so the quantile interpolates 0.8000 of the way from the fourth to the fifth sorted value: $D_{00} = 0.5294 + 0.8000 \times (0.8750 - 0.5294) = 0.8059$ %p.
+- $E_{00,1}$ is $3.000 \times \lvert 0.2000 - 0.02000 \rvert / 1.020 = 0.5294$ %p.
 
 ### 7.1 Model Improvement
 
-The NU APE $q$ quantile falls by 72.0 %, from 0.8059 to 0.2254 %p, so $\Delta D \lt 0$ and by Table 3 the Proposed Model is improved.
+The NU APE $q$ quantile falls by 72.03 %, from 0.8059 to 0.2254 %p, so $\Delta D \lt 0$ and by Table 3 the Proposed Model is improved.
 
 Case 00 is the Baseline Model and Case 11 the Proposed Model, so $D^{(b)} = D_{00}$ and $D^{(p)} = D_{11}$. These two values of Table 9 give $\Delta D$ and $R$ of Section 6.3 in Table 10 below.
 
@@ -653,11 +653,11 @@ Table 10. Model improvement of the example (%p except $R$)
 
 | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R$ (%) |
 | :-------: | :-------: | :--------: | :-----: |
-| 0.8059    | 0.2254    | -0.5805    | 72.0    |
+| 0.8059    | 0.2254    | -0.5805    | 72.03   |
 
 ### 7.2 Improvement Factor Decomposition
 
-Most of the improvement is the effect of the Within-Wafer factor: $I_\sigma$ is 0.5586 %p, about 20 times the 0.0277 %p of $I_\mu$.
+Most of the improvement is the effect of the Within-Wafer factor: $I_\sigma$ is 0.5586 %p, about 20 times the 0.02766 %p of $I_\mu$.
 
 The four $D_{uv}$ in the last row of Table 9 give the effects of Section 6.4 in Table 11 below.
 
@@ -665,28 +665,28 @@ Table 11. Factor effects of the example (%p)
 
 | $I_\mu$ | $I_\sigma$ | $I_{\mathrm{interaction}}$ | $I_{\mathrm{combined}}$ |
 | :-----: | :--------: | :------------------------: | :---------------------: |
-| 0.0277  | 0.5586     | -0.0058                    | 0.5805                  |
+| 0.02766 | 0.5586     | -0.005796                  | 0.5805                  |
 
-- The three effects add up to $I_{\mathrm{combined}}$: $0.0277 + 0.5586 - 0.0058 = 0.5805$ %p.
-- Wafer 4's error drops from 0.8750 to 0.8317 %p in Case 10, where only the Between-Wafer factor changes, while those of wafers 1, 2, 3 and 5 rise. Wafer 1 has $e_{\sigma,1} - e_{\mu,1} = 0.18$ in the Baseline, and in Case 10, where $e_{\mu,1}$ drops from 0.02 to 0.01, that difference grows to 0.19.
+- The three effects add up to $I_{\mathrm{combined}}$: $0.02766 + 0.5586 - 0.005796 = 0.5805$ %p.
+- Wafer 4's error drops from 0.8750 to 0.8317 %p in Case 10, where only the Between-Wafer factor changes, while those of wafers 1, 2, 3 and 5 rise. Wafer 1 has $e_{\sigma,1} - e_{\mu,1} = 0.1800$ in the Baseline, and in Case 10, where $e_{\mu,1}$ drops from 0.02000 to 0.01000, that difference grows to 0.19.
 
 ### 7.3 NU Upper Bound and Guaranteed Minimum Improvement
 
-Both the target maximum $T = 0.5$ %p and the improvement are guaranteed: the Proposed Model is within the two RPE bounds, and $`I_{\mathrm{min}}`$ is positive at 0.3059 %p.
+Both the target maximum $T = 0.5000$ %p and the improvement are guaranteed: the Proposed Model is within the two RPE bounds, and $`I_{\mathrm{min}}`$ is positive at 0.3059 %p.
 
-The accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 8. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $B_\mu = 0.02$, the largest $B_\sigma$ by Eq. (27) is $0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (28) gives $`B_{\sigma^2,\mathrm{max}} = 0.200122\ldots`$, which rounds to 0.2001. The calculations below use the unrounded value. $B_\sigma$ and $`B_{\sigma^2}`$ are set to these largest values. $B_\mu = 0.02$ is within $T / (A_q + T) = 0.5 / 4.4 = 0.1136$, so a $B_\sigma$ that satisfies Eq. (27) exists.
+The accuracy specification that guarantees a target $T = 0.5000$ %p is set from the true NU of Table 8. $Q_{0.95}$ of the true NU is 3.900 %, interpolated at 0.8000 between the fourth sorted value 3.500 % and the fifth 4.000 %. With $B_\mu = 0.02000$, the largest $B_\sigma$ by Eq. (27) is $0.5000 \times 0.9800 / 3.900 - 0.02000 = 0.1056$, and Eq. (28) gives $`B_{\sigma^2,\mathrm{max}} = 0.2001`$. The calculations below use the unrounded value. $B_\sigma$ and $`B_{\sigma^2}`$ are set to these largest values. $B_\mu = 0.02000$ is within $T / (A_q + T) = 0.5000 / 4.400 = 0.1136$, so a $B_\sigma$ that satisfies Eq. (27) exists.
 
-Table 12. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0.1056$)
+Table 12. Error bound check of the example models ($B_\mu = 0.02000$, $B_\sigma = 0.1056$)
 
 | Model    | Max $\lvert e_{\mu,i} \rvert$ | Max $\lvert e_{\sigma,i} \rvert$ | Within both bounds | $D^{(m)}$ (%p) |
 | :------: | :---------------------------: | :------------------------------: | :----------------: | :------------: |
-| Baseline | 0.03                          | 0.25                             | No                 | 0.8059         |
-| Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
+| Baseline | 0.03000                       | 0.2500                           | No                 | 0.8059         |
+| Proposed | 0.02000                       | 0.08000                          | Yes                | 0.2254         |
 
-- The Proposed Model is within both bounds. Eq. (23) guarantees $D^{(p)} \le 0.5$ %p, and the actual $D^{(p)}$ is 0.2254 %p. The largest magnitude of its variance RPE, 0.1664, is also within $B_{\sigma^2} = 0.2001$, so Eq. (33) gives $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p, and the actual $\Delta D$ is -0.5805 %p.
-- Putting the unrounded $`B_{\sigma^2} = 0.200122\ldots`$ directly into Eq. (35) gives $D^{(p)} \le 0.4804$ %p and $\Delta D \le 0.4804 - 0.8059 = -0.3255$ %p, smaller bounds than 0.5 %p of Eq. (23) and -0.3059 %p of Eq. (33).
-- Eq. (37) starts directly from $T = 0.5$ %p. With $t = 0.5 / 3.9 = 0.1282$, the over-prediction value is $0.98^2 \times 1.1282^2 - 1 = 0.2224$ and the under-prediction value is $1 - 1.02^2 \times 0.8718^2 = 0.2093$. The smaller one, $`B_{\sigma^2,\mathrm{max}} = 0.2093`$, is larger than 0.2001 of Eq. (28).
-- The Baseline Model exceeds both bounds: its largest mean thickness RPE size, 0.03, is above $B_\mu = 0.02$, and its largest standard deviation RPE size, 0.25, is above $B_\sigma = 0.1056$. $D^{(b)}$ is 0.8059 %p, above the target.
+- The Proposed Model is within both bounds. Eq. (23) guarantees $D^{(p)} \le 0.5000$ %p, and the actual $D^{(p)}$ is 0.2254 %p. The largest magnitude of its variance RPE, 0.1664, is also within $B_{\sigma^2} = 0.2001$, so Eq. (33) gives $\Delta D \le 0.5000 - 0.8059 = -0.3059$ %p, and the actual $\Delta D$ is -0.5805 %p.
+- Putting the unrounded $`B_{\sigma^2}`$ directly into Eq. (35) gives $D^{(p)} \le 0.4804$ %p and $\Delta D \le 0.4804 - 0.8059 = -0.3255$ %p, smaller bounds than 0.5000 %p of Eq. (23) and -0.3059 %p of Eq. (33).
+- Eq. (37) starts directly from $T = 0.5000$ %p. With $t = 0.5000 / 3.900 = 0.1282$, the over-prediction value is $0.9800^2 \times (1 + t)^2 - 1 = 0.2224$ and the under-prediction value is $1 - 1.020^2 \times (1 - t)^2 = 0.2093$. The smaller one, $`B_{\sigma^2,\mathrm{max}} = 0.2093`$, is larger than 0.2001 of Eq. (28).
+- The Baseline Model exceeds both bounds: its largest mean thickness RPE size, 0.03000, is above $B_\mu = 0.02000$, and its largest standard deviation RPE size, 0.2500, is above $B_\sigma = 0.1056$. $D^{(b)}$ is 0.8059 %p, above the target.
 
 Table 13 below takes each of the two NU Upper Bounds above as $A$, with $`I_{\mathrm{min}}`$ from Eq. (30) and the lower bound of $R$ from Eq. (32).
 
@@ -694,12 +694,12 @@ Table 13. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 
 | NU Upper Bound | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
 | :------------: | :------: | :---------------------: | :--------------------: |
-| Eq. (23)       | 0.5000   | 0.3059                  | 38.0                   |
-| Eq. (35)       | 0.4804   | 0.3255                  | 40.4                   |
+| Eq. (23)       | 0.5000   | 0.3059                  | 37.96                  |
+| Eq. (35)       | 0.4804   | 0.3255                  | 40.39                  |
 
 - Both values of $`I_{\mathrm{min}}`$ are positive, so by Table 7 the improvement of the Proposed Model is guaranteed.
-- The actual $`I_{\mathrm{combined}}`$ is 0.5805 %p (Table 11) and the actual $R$ is 72.0 % (Table 10), both above the two lower bounds.
-- $A$ of Eq. (35) is smaller, which makes its $`I_{\mathrm{min}}`$ larger by 0.0196 %p.
+- The actual $`I_{\mathrm{combined}}`$ is 0.5805 %p (Table 11) and the actual $R$ is 72.03 % (Table 10), both above the two lower bounds.
+- $A$ of Eq. (35) is smaller, which makes its $`I_{\mathrm{min}}`$ larger by 0.01961 %p.
 
 ## 8. Application
 
@@ -1248,20 +1248,20 @@ B_{\sigma^2} = \max_i \left| \left( 1 + (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \rig
 
 $B_\mu = 0.1113$ is below 1, and $`B_{\sigma^2}`$ is at most 1, from 0.5720 at $R_\sigma = 0$ to 0 at $R_\sigma = 100$ %, so Eq. (26) gives $`B_\sigma = 1 - \sqrt{1 - B_{\sigma^2}}`$.
 
-For the wafers of Fig E1, $Q_{0.95}$ of the true NU is 3.897 % and $D^{(b)}$ is 0.792 %p. The right-hand side of Eq. (33) and the actual $\Delta D$ computed from them are in Table E3 below.
+For the wafers of Fig E1, $Q_{0.95}$ of the true NU is 3.897 % and $D^{(b)}$ is 0.7919 %p. The right-hand side of Eq. (33) and the actual $\Delta D$ computed from them are in Table E3 below.
 
 Table E3. Upper bound on $\Delta D$ and actual $\Delta D$ at $q = 0.95$ ($B_\mu = 0.1113$)
 
 | $R_\sigma$ (%) | $B_{\sigma^2}$ | Upper bound (%p) | Actual $\Delta D$ (%p) |
 | :------------: | :------------: | :--------------: | :--------------------: |
 | 0              | 0.5720         | 1.213            | 0.000                  |
-| 25             | 0.4514         | 0.834            | -0.219                 |
-| 50             | 0.3159         | 0.455            | -0.393                 |
-| 75             | 0.1654         | 0.076            | -0.530                 |
-| 90             | 0.0680         | -0.152           | -0.556                 |
-| 100            | 0.0000         | -0.304           | -0.539                 |
+| 25             | 0.4514         | 0.8337           | -0.2188                |
+| 50             | 0.3159         | 0.4546           | -0.3928                |
+| 75             | 0.1654         | 0.07552          | -0.5297                |
+| 90             | 0.06796        | -0.1519          | -0.5563                |
+| 100            | 0.000          | -0.3036          | -0.5389                |
 
-- At $R_\sigma = 50$ %, the right-hand side of Eq. (33) is $\left( 1 - \sqrt{1 - 0.31587} + 0.11134 \right) / (1 - 0.11134) \times 3.8975 - 0.7919 = 0.455$ %p, and the actual $\Delta D$ is -0.393 %p.
+- At $R_\sigma = 50$ %, the right-hand side of Eq. (33) is $\left( 1 - \sqrt{1 - 0.3159} + 0.1113 \right) / (1 - 0.1113) \times 3.897 - 0.7919 = 0.4546$ %p, and the actual $\Delta D$ is -0.3928 %p. The calculation uses the unrounded values.
 
 Plotting the two values over $R_\sigma$ gives Fig E3 below.
 
@@ -1269,27 +1269,27 @@ Plotting the two values over $R_\sigma$ gives Fig E3 below.
 
 Fig E3. Upper bound on $\Delta D$ and actual $\Delta D$ over the reduction rate $R_\sigma$
 
-- The bound is negative when $R_\sigma$ is 80.0 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$. The Guaranteed Minimum Improvement is the bound with its sign reversed, so it is 0.304 %p at $R_\sigma = 100$ %.
+- The bound is negative when $R_\sigma$ is 80.0 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$. The Guaranteed Minimum Improvement is the bound with its sign reversed, so it is 0.3036 %p at $R_\sigma = 100$ %.
 - Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because a negative right-hand side of Eq. (33) is a sufficient condition for improvement ([6.6](#66-guaranteed-minimum-improvement)).
-- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, the computed values satisfy Eq. (33) at all 101,000 points. The smallest gap between the bound and the actual $\Delta D$ is 0.056 %p. Across these datasets $B_\mu$ is at most 0.178 and $`B_{\sigma^2}`$ at most 0.816.
+- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, the computed values satisfy Eq. (33) at all 101,000 points. The smallest gap between the bound and the actual $\Delta D$ is 0.05632 %p. Across these datasets $B_\mu$ is at most 0.1779 and $`B_{\sigma^2}`$ at most 0.8155.
 
 The bound is larger than the actual $\Delta D$ because it is the value when the RPEs of every wafer are as large as $B_\mu$ and $B_\sigma$ at once without cancelling. Table E4 below gives the increase from applying the inequalities of Eq. (B4), Eq. (B5) and Eq. (B7) in turn to the actual $D^{(p)}$.
 
 Table E4. Gap between the upper bound on $\Delta D$ and actual $\Delta D$ by replacement step (%p)
 
-| $R_\sigma$ (%) | Sign cancellation, Eq. (B4) | Denominator, Eq. (B5) | Maximum over wafers, Eq. (B7) | Gap   |
-| :------------: | :-------------------------: | :-------------------: | :---------------------------: | :---: |
-| 0              | 0.277                       | 0.107                 | 0.829                         | 1.213 |
-| 25             | 0.264                       | 0.070                 | 0.719                         | 1.053 |
-| 50             | 0.200                       | 0.054                 | 0.593                         | 0.847 |
-| 75             | 0.128                       | 0.016                 | 0.462                         | 0.605 |
-| 90             | 0.063                       | 0.015                 | 0.326                         | 0.404 |
-| 100            | 0.000                       | 0.011                 | 0.224                         | 0.235 |
+| $R_\sigma$ (%) | Sign cancellation, Eq. (B4) | Denominator, Eq. (B5) | Maximum over wafers, Eq. (B7) | Gap    |
+| :------------: | :-------------------------: | :-------------------: | :---------------------------: | :----: |
+| 0              | 0.2768                      | 0.1070                | 0.8290                        | 1.213  |
+| 25             | 0.2639                      | 0.07014               | 0.7185                        | 1.053  |
+| 50             | 0.2001                      | 0.05394               | 0.5934                        | 0.8474 |
+| 75             | 0.1280                      | 0.01553               | 0.4617                        | 0.6052 |
+| 90             | 0.06345                     | 0.01531               | 0.3256                        | 0.4044 |
+| 100            | 0.000                       | 0.01095               | 0.2244                        | 0.2354 |
 
 - **Sign cancellation**: the actual error contains $`\lvert e_{\sigma,i}^{(p)} - e_{\mu,i} \rvert`$, which Eq. (B4) replaces with $`\lvert e_{\sigma,i}^{(p)} \rvert + \lvert e_{\mu,i} \rvert`$. On 84 % of the wafers $`e_{\sigma,i}^{(b)}`$ and $`e_{\mu,i}`$ have the same sign, so the two RPEs cancel in the actual error.
 - **Denominator**: Eq. (B5) replaces $`1 + e_{\mu,i}`$ with $1 - B_\mu$.
-- **Maximum over wafers**: Eq. (B7) sets the RPEs of every wafer to $B_\mu$ and $B_\sigma$ and multiplies by $Q_q$ of the true NU. It is 68 % of the gap at $R_\sigma = 0$.
-- As $R_\sigma$ grows, $B_\sigma$ shrinks and so does the gap. Applying the inequalities in another order changes the value of each step but not their sum. Because of rounding, the three values can differ from the Gap by 0.001 %p in total.
+- **Maximum over wafers**: Eq. (B7) sets the RPEs of every wafer to $B_\mu$ and $B_\sigma$ and multiplies by $Q_q$ of the true NU. It is 68.35 % of the gap at $R_\sigma = 0$.
+- As $R_\sigma$ grows, $B_\sigma$ shrinks and so does the gap. Applying the inequalities in another order changes the value of each step but not their sum. Because of rounding, the three values can differ from the Gap in the last digit.
 - Table E3, Fig E3, Table E4 and the check on the 1000 datasets come from running [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) of E.5 with the same command.
 
 ## Appendix F. Theoretical Limitations

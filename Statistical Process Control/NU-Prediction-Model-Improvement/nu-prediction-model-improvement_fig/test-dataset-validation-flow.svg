@@ -45,12 +45,12 @@ text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans
 <line x1="485" y1="328" x2="485" y2="364" class="arr" marker-end="url(#arrow)"/>
 <g class="c-coral">
 <rect x="60" y="368" width="270" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="195" y="386" text-anchor="middle" dominant-baseline="central">D^(b) = 0.792 %p  (E6)</text>
+<text class="th" x="195" y="386" text-anchor="middle" dominant-baseline="central">D^(b) = 0.7919 %p  (E6)</text>
 <text class="ts" x="195" y="406" text-anchor="middle" dominant-baseline="central">Q_0.95 of M values</text>
 </g>
 <g class="c-purple">
 <rect x="350" y="368" width="270" height="56" rx="8" stroke-width="0.5"/>
-<text class="th" x="485" y="386" text-anchor="middle" dominant-baseline="central">D^(p) = 0.399 %p  (E6)</text>
+<text class="th" x="485" y="386" text-anchor="middle" dominant-baseline="central">D^(p) = 0.3991 %p  (E6)</text>
 <text class="ts" x="485" y="406" text-anchor="middle" dominant-baseline="central">Q_0.95 of M values</text>
 </g>
 <line x1="195" y1="424" x2="195" y2="460" class="arr" marker-end="url(#arrow)"/>
@@ -59,12 +59,12 @@ text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans
 <g class="c-gray">
 <rect x="60" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="195" y="482" text-anchor="middle" dominant-baseline="central">ΔD, R  Eq. (13), (14)</text>
-<text class="ts" x="195" y="502" text-anchor="middle" dominant-baseline="central">−0.393 %p, 49.6 %</text>
+<text class="ts" x="195" y="502" text-anchor="middle" dominant-baseline="central">−0.3928 %p, 49.60 %</text>
 </g>
 <g class="c-gray">
 <rect x="350" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="485" y="482" text-anchor="middle" dominant-baseline="central">R_σ,q* = 91.6 %  Eq. (E15)</text>
-<text class="ts" x="485" y="502" text-anchor="middle" dominant-baseline="central">R_σ grid 0 to 100 %, D^(p) = 0.232 %p</text>
+<text class="ts" x="485" y="502" text-anchor="middle" dominant-baseline="central">R_σ grid 0 to 100 %, D^(p) = 0.2322 %p</text>
 </g>
 <rect class="c-coral" x="60" y="548" width="14" height="14" rx="3" stroke-width="0.5"/>
 <text class="ts" x="80" y="555" dominant-baseline="central">Baseline model</text>
