@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 119 | Created: 2026-12-19 | Updated: 2026-12-23 18:35 UTC<br>
+Version 120 | Created: 2026-12-19 | Updated: 2026-12-23 18:36 UTC<br>
 1284 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -593,7 +593,7 @@ Table 7. Guaranteed Minimum Improvement
 - A negative right-hand side of Eq. (33) ($`I_{\mathrm{min}} \gt 0`$) is a sufficient condition for improvement. The actual $\Delta D$ can be negative even when the right-hand side of Eq. (33) is positive. The numerical check on a simulated test dataset is in [Appendix E.6](#e6-numerical-check-of-the-guaranteed-minimum-improvement).
 - At the same $B_\mu$, reducing $`B_{\sigma^2}`$ does not increase the right-hand side of Eq. (33). $B_\sigma$ of Eq. (26) stays at 1 for $`1 \le B_{\sigma^2} \le 3`$, so the right-hand side of Eq. (33) is also constant there. When $B_\mu$ and $`B_{\sigma^2}`$ are both 0, the right-hand side of Eq. (33) equals $-D^{(b)}$.
 - The largest $`B_{\sigma^2}`$ that keeps the right-hand side of Eq. (33) at or below 0 is $`B_{\sigma^2,\mathrm{max}}`$, converted by Eq. (28) from the largest $B_\sigma$ that Eq. (27) allows for $T = D^{(b)}$. With the right-hand side of Eq. (35) as $A$, it is the value of Eq. (37) for $T = D^{(b)}$. At the same $B_\mu$, a smaller $`B_{\sigma^2}`$ guarantees improvement. If the largest $B_\sigma$ of Eq. (27) is 1, or $t$ of Eq. (37) is 1, however, $`B_{\sigma^2} \lt 1`$ is needed.
-- Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given.
+- Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given. The general definition and examples of a Sharp Upper Bound are in [Sharp Upper Bound Quick Start](../../Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md) (Korean).
 - For $`B_{\sigma^2} \ge 1`$, $A$ is at least $A_q$ with either Eq. (23) or Eq. (35). When $A_q$ is not below $D^{(b)}$, $`I_{\mathrm{min}}`$ therefore cannot be positive, and improvement cannot be guaranteed.
 
 ## 7. Worked Example
