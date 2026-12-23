@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-23T22:10:49.750113</dc:date>
+    <dc:date>2026-12-23T23:05:23.466177</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1216,10 +1216,10 @@ z
    <g id="legend_1">
     <g id="patch_7">
      <path d="M 55.92 91.162734 
-L 309.396 91.162734 
-Q 311.556 91.162734 311.556 89.002734 
-L 311.556 34.68 
-Q 311.556 32.52 309.396 32.52 
+L 302.592 91.162734 
+Q 304.752 91.162734 304.752 89.002734 
+L 304.752 34.68 
+Q 304.752 32.52 302.592 32.52 
 L 55.92 32.52 
 Q 53.76 32.52 53.76 34.68 
 L 53.76 89.002734 
@@ -1439,7 +1439,7 @@ z
      </g>
     </g>
     <g id="text_18">
-     <!-- q = 0.95: 2.948 → 1.754 %p ($R$ = 40.48 %) -->
+     <!-- q = 0.95: 2.948 → 1.754 %p ($R$ = 0.4048) -->
      <g transform="translate(88.32 84.237656) scale(0.108 -0.108)">
       <defs>
        <path id="Inter-Regular-353" d="M 3425 -1306 
@@ -1595,14 +1595,13 @@ z
       <use xlink:href="#Inter-Regular-6eb" transform="translate(1458.300781 0.796875)"/>
       <use xlink:href="#Inter-Regular-5f2" transform="translate(1486.425781 0.796875)"/>
       <use xlink:href="#Inter-Regular-6eb" transform="translate(1552.587891 0.796875)"/>
-      <use xlink:href="#Inter-Regular-544" transform="translate(1580.712891 0.796875)"/>
-      <use xlink:href="#Inter-Regular-53f" transform="translate(1645.3125 0.796875)"/>
-      <use xlink:href="#Inter-Regular-5e0" transform="translate(1708.398438 0.796875)"/>
-      <use xlink:href="#Inter-Regular-544" transform="translate(1737.207031 0.796875)"/>
-      <use xlink:href="#Inter-Regular-549" transform="translate(1801.806641 0.796875)"/>
-      <use xlink:href="#Inter-Regular-6eb" transform="translate(1863.671875 0.796875)"/>
-      <use xlink:href="#Inter-Regular-6ca" transform="translate(1891.796875 0.796875)"/>
-      <use xlink:href="#Inter-Regular-5a0" transform="translate(1989.990234 0.796875)"/>
+      <use xlink:href="#Inter-Regular-53f" transform="translate(1580.712891 0.796875)"/>
+      <use xlink:href="#Inter-Regular-5e0" transform="translate(1643.798828 0.796875)"/>
+      <use xlink:href="#Inter-Regular-544" transform="translate(1672.607422 0.796875)"/>
+      <use xlink:href="#Inter-Regular-53f" transform="translate(1737.207031 0.796875)"/>
+      <use xlink:href="#Inter-Regular-544" transform="translate(1800.292969 0.796875)"/>
+      <use xlink:href="#Inter-Regular-549" transform="translate(1864.892578 0.796875)"/>
+      <use xlink:href="#Inter-Regular-5a0" transform="translate(1926.757812 0.796875)"/>
      </g>
     </g>
    </g>
