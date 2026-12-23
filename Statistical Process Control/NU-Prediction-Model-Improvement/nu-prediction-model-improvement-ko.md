@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 154 | Created: 2026-12-17 | Updated: 2026-12-23 05:37 UTC<br>
+Version 155 | Created: 2026-12-17 | Updated: 2026-12-23 05:42 UTC<br>
 총 1143 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -491,7 +491,7 @@ $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lver
 <a id="eq-32"></a>
 
 ```math
-\varepsilon_{\sigma^2} = 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{19em} (32)
+\varepsilon_{\sigma^2} = 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{19em} (32)\ \text{📌}
 ```
 
 #### Interpretation

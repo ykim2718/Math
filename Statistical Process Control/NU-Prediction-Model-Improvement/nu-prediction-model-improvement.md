@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 52 | Created: 2026-12-19 | Updated: 2026-12-23 05:37 UTC<br>
+Version 53 | Created: 2026-12-19 | Updated: 2026-12-23 05:42 UTC<br>
 1143 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -491,7 +491,7 @@ The largest $\varepsilon_{\sigma^2}$ for which $`\lvert e_{\sigma^2,i}^{(m)} \rv
 <a id="eq-32"></a>
 
 ```math
-\varepsilon_{\sigma^2} = 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{19em} (32)
+\varepsilon_{\sigma^2} = 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{19em} (32)\ \text{📌}
 ```
 
 #### Interpretation
