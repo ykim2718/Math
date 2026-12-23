@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 117 | Created: 2026-12-19 | Updated: 2026-12-23 18:28 UTC<br>
-1285 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 118 | Created: 2026-12-19 | Updated: 2026-12-23 18:31 UTC<br>
+1334 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -27,6 +27,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.1 NU Prediction Error in the Relative Errors](#b1-nu-prediction-error-in-the-relative-errors)
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Error Bound](#b3-error-bound)
+    - [B.4 Sharp Upper Bound](#b4-sharp-upper-bound)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Representative NU of Multiple Wafers](#appendix-d-representative-nu-of-multiple-wafers)
     - [D.1 Definition](#d1-definition)
@@ -593,7 +594,7 @@ Table 7. Guaranteed Minimum Improvement
 - A negative right-hand side of Eq. (33) ($`I_{\mathrm{min}} \gt 0`$) is a sufficient condition for improvement. The actual $\Delta D$ can be negative even when the right-hand side of Eq. (33) is positive. The numerical check on a simulated test dataset is in [Appendix E.6](#e6-numerical-check-of-the-guaranteed-minimum-improvement).
 - At the same $B_\mu$, reducing $`B_{\sigma^2}`$ does not increase the right-hand side of Eq. (33). $B_\sigma$ of Eq. (26) stays at 1 for $`1 \le B_{\sigma^2} \le 3`$, so the right-hand side of Eq. (33) is also constant there. When $B_\mu$ and $`B_{\sigma^2}`$ are both 0, the right-hand side of Eq. (33) equals $-D^{(b)}$.
 - The largest $`B_{\sigma^2}`$ that keeps the right-hand side of Eq. (33) at or below 0 is $`B_{\sigma^2,\mathrm{max}}`$, converted by Eq. (28) from the largest $B_\sigma$ that Eq. (27) allows for $T = D^{(b)}$. With the right-hand side of Eq. (35) as $A$, it is the value of Eq. (37) for $T = D^{(b)}$. At the same $B_\mu$, a smaller $`B_{\sigma^2}`$ guarantees improvement. If the largest $B_\sigma$ of Eq. (27) is 1, or $t$ of Eq. (37) is 1, however, $`B_{\sigma^2} \lt 1`$ is needed.
-- Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given.
+- Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given. The general definition and examples are in [Appendix B.4](#b4-sharp-upper-bound).
 - For $`B_{\sigma^2} \ge 1`$, $A$ is at least $A_q$ with either Eq. (23) or Eq. (35). When $A_q$ is not below $D^{(b)}$, $`I_{\mathrm{min}}`$ therefore cannot be positive, and improvement cannot be guaranteed.
 
 ## 7. Worked Example
@@ -681,10 +682,11 @@ Table 12. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 ## References
 
 <a id="ref-1"></a>
-[1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.
-
+[1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.<br>
 <a id="ref-2"></a>
-[2] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
+[2] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.<br>
+<a id="ref-3"></a>
+[3] Wikipedia. [Upper and lower bounds](https://en.wikipedia.org/wiki/Upper_and_lower_bounds).
 
 ---
 
@@ -868,6 +870,53 @@ Eq. (37) comes from keeping the right-hand side of Eq. (35) at or below $T$ and 
 
 - For $0 \le t \lt 1$ both conditions must hold, so $`B_{\sigma^2,\mathrm{max}}`$ is the smaller of the two right-hand sides. For $t \ge 1$ the left-hand side of Eq. (B14) does not exceed 1 and so is always at most $t$, which leaves only Eq. (B13).
 - $`B_{\sigma^2} \ge 0`$ in Eq. (B13) needs $(1 - B_\mu)(1 + t) \ge 1$, that is $B_\mu \le t / (1 + t) = T / (A_q + T)$. Then $B_\mu \le t / (1 - t)$ also holds, so the right-hand side of Eq. (B14) is at least 0 as well.
+
+### B.4 Sharp Upper Bound
+
+> **Definition: Sharp Upper Bound**<br>
+> Let $S$ be the set of all $x$ that satisfy the given conditions. A real number $C$ is a Sharp Upper Bound of the function $g$ on $S$ if $g(x)$ is at most $C$ for every $x$ in $S$ and equals $C$ at one or more points $x^{\ast}$ of $S$.
+>
+> <a id="eq-b15"></a>
+>
+> ```math
+> g(x) \le C \quad \mathrm{for\ all}\ x \in S \hspace{19em} (B15)
+> ```
+>
+> <a id="eq-b16"></a>
+>
+> ```math
+> g(x^{\ast}) = C \quad \mathrm{for\ some}\ x^{\ast} \in S \hspace{19em} (B16)
+> ```
+
+This is the general definition for an upper bound of a function [[3](#ref-3)]. Eq. (B15) makes $C$ an upper bound, and Eq. (B16) makes it impossible to lower. Any value below $C$ is also below $`g(x^{\ast}) = C`$, so it breaks Eq. (B15) at $`x^{\ast}`$ and is not an upper bound.
+
+Table B1 below gives examples with ordinary functions.
+
+Table B1. Upper bounds of two functions
+
+| $g(x)$        | $S$             | $C$ | Eq. (B15)           | Eq. (B16)           | Sharp |
+| :-----------: | :-------------: | :-: | :-----------------: | :-----------------: | :---: |
+| $x^2$         | $0 \le x \le 2$ | 5   | Yes                 | No                  | No    |
+| $x^2$         | $0 \le x \le 2$ | 4   | Yes                 | Yes, $x^{\ast} = 2$ | Yes   |
+| $x^2$         | $0 \le x \le 2$ | 3   | No, $2^2 = 4 \gt 3$ | -                   | -     |
+| $x / (1 + x)$ | $x \ge 0$       | 1   | Yes                 | No                  | No    |
+
+- $x^2$: 5 is an upper bound but can be lowered to 4. The value 4 is reached at $x = 2$, so it cannot be lowered. The value 3 is not an upper bound.
+- $x / (1 + x)$: the function approaches 1 as $x$ grows, so no upper bound is below 1, yet no $x$ gives exactly 1. The value 1 is therefore the least upper bound without satisfying Eq. (B16). A Sharp Upper Bound is always the least upper bound, but the converse does not hold.
+
+In this document $x$ is the pair of RPEs of every wafer, $S$ is the set of cases that keep both RPE bounds, and $g$ is $D^{(m)}$. The values of [Section 7](#7-worked-example) ($A_q = 3.9$ %, $q = 0.95$) give Table B2 below.
+
+Table B2. Sharpness of the two NU Upper Bounds in the example
+
+| NU Upper Bound | Given bounds                            | Value (%p) | RPEs that reach it                                         | Sharp |
+| :------------: | :-------------------------------------: | :--------: | :--------------------------------------------------------: | :---: |
+| Eq. (23)       | $B_\mu = 0.02$, $B_\sigma = 0.1056$     | 0.5000     | $e_{\mu,i}^{(m)} = -0.02$, $e_{\sigma,i}^{(m)} = 0.1056$   | Yes   |
+| Eq. (23)       | $B_\mu = 0.02$, $B_{\sigma^2} = 0.2001$ | 0.5000     | None                                                       | No    |
+| Eq. (35)       | $B_\mu = 0.02$, $B_{\sigma^2} = 0.2001$ | 0.4804     | $e_{\mu,i}^{(m)} = 0.02$, $e_{\sigma^2,i}^{(m)} = -0.2001$ | Yes   |
+
+- **Given conditions**: the same Eq. (23) is a Sharp Upper Bound when $B_\sigma$ is given, but not when $`B_{\sigma^2}`$ is given. With $`B_{\sigma^2} = 0.2001`$, Eq. (B8) limits $`e_{\sigma,i}^{(m)}`$ to at most 0.0955, so it cannot take the value 0.1056 that equality needs.
+- **Equality**: 0.4804 %p of Eq. (35) is $D^{(m)}$ when every wafer has the two RPEs in Table B2. $`e_{\sigma^2,i}^{(m)} = -0.2001`$ means $`e_{\sigma,i}^{(m)} = -0.1056`$, which gives $3.9 \times \lvert -0.1056 - 0.02 \rvert / 1.02 = 0.4804$ %p. The general equality conditions are in [Appendix B.3](#b3-error-bound).
+- **Gap to the actual value**: a Sharp Upper Bound is the largest value among the cases that satisfy the conditions, and it does not mean that the actual value of a given model is close to it. The Proposed Model in Table 11 keeps both bounds, yet its $D^{(p)}$ is 0.2254 %p.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
