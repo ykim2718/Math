@@ -9,8 +9,8 @@ taken from a and sigma from c (a, c in {true, Baseline, Proposed}), and D = Q_q 
 of numpy ('linear', Hyndman-Fan type 7).
 
 Printed tables:
-    Table 1   shares of phi_sigma^(p), phi_mu^(p) in P95 D^(p) (the other outputs of Table 1 are in Tables 3, 11, 14, 15, 16)
-    Table 3   sigma and mu factors of the P95 improvement: phi^(b), phi^(p), their difference and the share of R
+    Table 2   sigma and mu factors of the P95 improvement: phi^(b), phi^(p), their difference and the share of R
+    Table 3   shares of phi_sigma^(p), phi_mu^(p) in P95 D^(p) (the other outputs of Table 3 are in Tables 2, 11, 14, 15, 16)
     Table 8   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
     Table 9   each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
     Table 10   P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value
@@ -43,7 +43,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.26.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.26.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -280,14 +280,14 @@ def report(data: dict = None) -> str:
 
     q = 0.95
     sb, sp = splits[q]
-    lines += ['', 'Table 3. Improvement of the Proposed over the Baseline at P95 (%p except the contribution)', '',
+    lines += ['', 'Table 2. Improvement of the Proposed over the Baseline at P95 (%p except the contribution)', '',
               '| Factor | Baseline | Proposed | Reduction | Contribution to R |', '|---|---|---|---|---|']
     for name, k in {'sigma prediction': 'phi_sigma', 'mu prediction': 'phi_mu', 'total': 'D'}.items():
         lines.append(f"| {name} | {sb[k]:.4g} | {sp[k]:.4g} | {sb[k] - sp[k]:.4g} | {(sb[k] - sp[k]) / (sb['D'] - sp['D']):.4g} |")
     cases = {'current': d_p[q], 'mu true': representative_error(data, 't', 'p', q),
              'sigma true': representative_error(data, 'p', 't', q)}
     share = {k: sp[k] / sp['D'] for k in ('phi_sigma', 'phi_mu')}
-    lines += ['', f"Table 1. Shares of P95 D^(p): sigma {share['phi_sigma']:.4g}, mu {share['phi_mu']:.4g}"]
+    lines += ['', f"Table 3. Shares of P95 D^(p): sigma {share['phi_sigma']:.4g}, mu {share['phi_mu']:.4g}"]
     lines += ['', 'Table 10. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.4g} | {1 - value / d_b[q]:.4g} |')

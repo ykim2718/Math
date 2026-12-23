@@ -1,9 +1,9 @@
 # NU Prediction Model Improvement: Case Study
-Version 141 | Created: 2026-12-19 | Updated: 2026-12-23 23:32 UTC<br>
+Version 142 | Created: 2026-12-19 | Updated: 2026-12-23 23:36 UTC<br>
 총 554 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
-- [2. Summary](#2-summary)
+- [2. Conclusion](#2-conclusion)
 - [3. Notation](#3-notation)
 - [4. Assumptions](#4-assumptions)
 - [5. Dataset](#5-dataset)
@@ -44,11 +44,33 @@ Version 141 | Created: 2026-12-19 | Updated: 2026-12-23 23:32 UTC<br>
 **Non-Goal**:<br>
 예측 모델의 구조와 개발 방법은 다루지 않는다.
 
-## 2. Summary
+## 2. Conclusion
 
-분석의 input 과 output 은 아래 Table 1 이다. Input 은 test 웨이퍼 44 장의 실측값과 두 모델의 예측값에서 구하며 ([꼭지 5](#5-dataset)), $T$ = 1.5 %p 와 $`B_\mu`$ = 0.03 만 정한 값이다.
+1. **NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다.** Proposed 의 P95 NU APE 1.754 %p 중 $\sigma$ 기여의 비율은 0.9765 이다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
+2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.** $`\hat{\sigma}_i^{(p)}`$ 는 $`\sigma_i`$ 에 비해 평균이 1.131 배, 표준편차가 1.501 배이다 ([6.3](#63-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-improvement-direction)).
+3. **Proposed 의 P95 개선은 보장되지 않는다.** 모든 웨이퍼의 RPE 크기가 평균 두께 0.03 이내, 분산 0.8887 미만이어야 개선이 보장되지만, Proposed 는 웨이퍼 3 장이 분산의 범위를 넘는다 ([8.2](#82-guaranteed-minimum-improvement), [8.3](#83-condition-check-of-the-proposed-model)).
 
-Table 1. Input and output of the analysis (P95)
+    Table 1. NU Upper Bound and Guaranteed Minimum Improvement at P95
+
+    | Model | NU Upper Bound $A$ | Guaranteed Minimum Improvement $`I_{\mathrm{min}} = D^{(b)} - A`$ | Improvement guaranteed |
+    | :--: | :--: | :--: | :--: |
+    | Proposed | 4.36 %p | −1.412 %p | 아니오 |
+
+    - P95 NU APE 를 1.5 %p 이하로 보장하는 RPE 크기의 상한은 평균 두께 0.03, 표준편차 0.3037 이다 ([8.1](#81-nu-upper-bound-and-allowed-rpe-range)).
+
+4. **Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다.** P95 NU APE 의 감소율 $R$ = 0.4048 중 $\sigma$ 기여는 0.9396 이다 ([9.2](#92-sigma-and-mu-contributions-to-r)). $R$ 의 95 % CI (−0.00723 – 0.7418) 는 0 을 포함하므로, P95 의 개선은 44 장만으로 확정할 수 없다 ([9.1](#91-dm-vs-q-p)).
+
+    Table 2. Factors of the improvement from the Baseline to the Proposed at P95
+
+    | Factor | Baseline | Proposed | Reduction | Contribution to $R$ |
+    | :--: | :--: | :--: | :--: | :--: |
+    | $\sigma$ 예측 ($`\phi_\sigma^{(m)}`$) | 2.834 %p | 1.713 %p | 1.121 %p | 0.9396 |
+    | $\mu$ 예측 ($`\phi_\mu^{(m)}`$) | 0.1133 %p | 0.04122 %p | 0.07212 %p | 0.06043 |
+    | 합계 ($D^{(m)}$) | 2.948 %p | 1.754 %p | 1.193 %p | 1 |
+
+결론마다의 input 과 output 은 아래 Table 3 이다. Input 은 test 웨이퍼 44 장의 실측값과 두 모델의 예측값에서 구하며 ([꼭지 5](#5-dataset)), $T$ = 1.5 %p 와 $`B_\mu`$ = 0.03 만 정한 값이다.
+
+Table 3. Input and output of each conclusion (P95)
 
 | Goal | Input | Output | Value |
 | :--: | :-- | :-- | :--: |
@@ -60,28 +82,6 @@ Table 1. Input and output of the analysis (P95)
 | 3 | $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p, Proposed 의 $`B_\mu`$ = 0.02069, $`B_{\sigma^2}`$ = 1.897 | Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ | −1.412 %p |
 | 4 | $D^{(b)}$ = 2.948 %p, $D^{(p)}$ = 1.754 %p | 감소율 $R$ | 0.4048 |
 | 4 | $`\phi_\sigma^{(b)}`$ = 2.834 %p, $`\phi_\sigma^{(p)}`$ = 1.713 %p | $R$ 중 $\sigma$ 기여 | 0.9396 |
-
-결론은 Goal 의 번호대로 아래이다.
-
-1. **NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다** ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
-2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다** ([6.3](#63-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-improvement-direction)).
-3. **Proposed 의 P95 개선은 보장되지 않는다.** 모든 웨이퍼의 RPE 크기가 평균 두께 0.03 이내, 분산 0.8887 미만이어야 개선이 보장되지만, Proposed 는 웨이퍼 3 장이 분산의 범위를 넘는다 ([8.2](#82-guaranteed-minimum-improvement), [8.3](#83-condition-check-of-the-proposed-model)).
-
-    Table 2. NU Upper Bound and Guaranteed Minimum Improvement at P95
-
-    | Model | NU Upper Bound $A$ | Guaranteed Minimum Improvement $`I_{\mathrm{min}} = D^{(b)} - A`$ | Improvement guaranteed |
-    | :--: | :--: | :--: | :--: |
-    | Proposed | 4.36 %p | −1.412 %p | 아니오 |
-
-4. **Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다** ([9.2](#92-sigma-and-mu-contributions-to-r)). $R$ 의 95 % CI (−0.00723 – 0.7418) 는 0 을 포함하므로, P95 의 개선은 44 장만으로 확정할 수 없다 ([9.1](#91-dm-vs-q-p)).
-
-    Table 3. Factors of the improvement from the Baseline to the Proposed at P95
-
-    | Factor | Baseline | Proposed | Reduction | Contribution to $R$ |
-    | :--: | :--: | :--: | :--: | :--: |
-    | $\sigma$ 예측 ($`\phi_\sigma^{(m)}`$) | 2.834 %p | 1.713 %p | 1.121 %p | 0.9396 |
-    | $\mu$ 예측 ($`\phi_\mu^{(m)}`$) | 0.1133 %p | 0.04122 %p | 0.07212 %p | 0.06043 |
-    | 합계 ($D^{(m)}$) | 2.948 %p | 1.754 %p | 1.193 %p | 1 |
 
 ## 3. Notation
 
