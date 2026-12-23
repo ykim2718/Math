@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 165 | Created: 2026-12-17 | Updated: 2026-12-23 06:23 UTC<br>
+Version 166 | Created: 2026-12-17 | Updated: 2026-12-23 06:24 UTC<br>
 총 1157 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -500,8 +500,8 @@ U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 - 식 (29) 는 모든 wafer 에 대한 충분조건이다. 실제 $D^{(m)}$ 는 상한보다 작을 수 있다.
 - 식 (30) 의 $U_\sigma$ 가 음수이면, 그 $U_\mu$ 로는 목표 최대값 $T$ 를 식 (29) 로 보장할 수 없다.
 - $U_\mu$ 가 0.01 커지면 식 (30) 의 $U_\sigma$ 는 $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$ 만큼 줄어든다.
-- 식 (32) 의 범위는 위아래 폭이 같다. $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 와 동치인 분산 RPE 의 범위는 위쪽 폭이 $2 U_\sigma + U_\sigma^2$ 로 더 넓다 ([Appendix B.4](#b4-error-bound)).
 - 식 (30) 에 필요한 데이터는 실측 NU 의 $q$ 분위수 하나이다. 따라서 model 을 만들기 전에 정확도 사양을 정할 수 있다.
+- 식 (32) 의 범위는 위아래 폭이 같다. $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 와 동치인 분산 RPE 의 범위는 위쪽 폭이 $2 U_\sigma + U_\sigma^2$ 로 더 넓다 ([Appendix B.4](#b4-error-bound)).
 
 ## 7. Worked Example
 

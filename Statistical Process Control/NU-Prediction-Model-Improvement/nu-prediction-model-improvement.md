@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 63 | Created: 2026-12-19 | Updated: 2026-12-23 06:23 UTC<br>
+Version 64 | Created: 2026-12-19 | Updated: 2026-12-23 06:24 UTC<br>
 1157 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -500,8 +500,8 @@ U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 - Eq. (29) is a sufficient condition over all wafers. The actual $D^{(m)}$ can be smaller than the bound.
 - If $U_\sigma$ of Eq. (30) is negative, that $U_\mu$ cannot guarantee the target maximum $T$ through Eq. (29).
 - A 0.01 increase of $U_\mu$ reduces $U_\sigma$ of Eq. (30) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
-- The range of Eq. (32) has equal widths above and below. The range of the variance RPE equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is wider above, at $2 U_\sigma + U_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
 - Eq. (30) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
+- The range of Eq. (32) has equal widths above and below. The range of the variance RPE equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is wider above, at $2 U_\sigma + U_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
 
 ## 7. Worked Example
 
