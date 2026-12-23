@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 191 | Created: 2026-12-17 | Updated: 2026-12-23 08:16 UTC<br>
+Version 192 | Created: 2026-12-17 | Updated: 2026-12-23 08:20 UTC<br>
 총 1176 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -15,7 +15,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.3 NU APE Quantile and Model Improvement](#63-nu-ape-quantile-and-model-improvement)
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 Sensitivity](#65-sensitivity)
-    - [6.6 Allowed Ranges for the Target Maximum of the NU APE Quantile](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)
+    - [6.6 NU Improvement Bound and Allowed RPE Ranges](#66-nu-improvement-bound-and-allowed-rpe-ranges)
 - [7. Worked Example](#7-worked-example)
 - [8. Application](#8-application)
 - [References](#references)
@@ -72,8 +72,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (23)](#eq-23)).
     - 표준편차 RPE 에 대한 민감도의 크기를 평균 두께 RPE 에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([6.5](#65-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
-3. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $U_\mu$, $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) 이내로 맞추면, NU APE $q$ 분위수 변화량은 $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [식 (29)](#eq-29)).
-    - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
+3. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $U_\mu$, $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) 이내로 맞추면, NU APE $q$ 분위수 변화량은 $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다 ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges), [식 (29)](#eq-29)).
+    - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다 ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
 
 ## 3. Notation
 
@@ -451,7 +451,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 - 민감도는 현재 오차 점에서의 국소 기울기이며, 실제로 줄일 수 있는 오차의 크기는 아니다.
 - 민감도의 이론적 한계는 [Appendix F.2](#f2-sensitivity) 에 있다.
 
-### 6.6 Allowed Ranges for the Target Maximum of the NU APE Quantile
+### 6.6 NU Improvement Bound and Allowed RPE Ranges
 
 #### What
 
@@ -592,7 +592,7 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 - 두 model 의 예측을 같은 sample wafer 의 같은 측정 위치에서 얻을 수 있을 때 쓴다 ([꼭지 4](#4-assumptions)).
 - Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-bound) 에 있다.
 - 요인 조합의 효과는 가상 조합의 효과이므로 ([꼭지 4](#4-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
-- 실측 NU 만 있고 model 이 아직 없을 때, NU APE $q$ 분위수의 목표 최대값을 보장하는 정확도 사양은 식 (31) 과 식 (33) 으로 정한다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
+- 실측 NU 만 있고 model 이 아직 없을 때, NU APE $q$ 분위수의 목표 최대값을 보장하는 정확도 사양은 식 (31) 과 식 (33) 으로 정한다 ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
 - 반도체 wafer 의 증착두께 예측 model 에 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
 
 ## References
@@ -1133,7 +1133,7 @@ Table E3. NU Improvement Bound and actual $\Delta D$ at $q = 0.95$ ($U_\mu = 0.1
 Fig E3. NU Improvement Bound and actual $\Delta D$ over the reduction rate $R_\sigma$
 
 - 상한은 $R_\sigma$ 가 80.0 % 이상일 때 음수이며, 이 구간에서는 실제 $\Delta D$ 를 구하지 않아도 개선이 보장된다.
-- $R_\sigma$ 가 80 % 보다 작으면 상한은 0 이상이지만, $R_\sigma \gt 0$ 에서 실제 $\Delta D$ 는 음수이다. 식 (29) 는 충분조건이기 때문이다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile)).
+- $R_\sigma$ 가 80 % 보다 작으면 상한은 0 이상이지만, $R_\sigma \gt 0$ 에서 실제 $\Delta D$ 는 음수이다. 식 (29) 는 충분조건이기 때문이다 ([6.6](#66-nu-improvement-bound-and-allowed-rpe-ranges)).
 - 상한과 실제 $\Delta D$ 의 차이는 $R_\sigma = 0$ 에서 1.213 %p, $R_\sigma = 100$ % 에서 0.235 %p 이다. 상한은 모든 wafer 의 오차가 동시에 $U_\mu$, $U_\sigma$ 만큼 크고 상쇄되지 않는 경우의 값이므로 실제 값보다 크다.
 - Seed 1 에서 1000 까지의 test dataset 1000 개에서 $R_\sigma$ 를 1 % 간격으로 바꾼 101,000 개 점 모두에서 식 (29) 가 성립하며, 상한과 실제 $\Delta D$ 의 차이는 가장 작을 때 0.056 %p 이다.
 - Table E3, Fig E3 과 1000 개 dataset 의 확인은 E.5 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 를 같은 명령으로 실행하여 얻는다.
