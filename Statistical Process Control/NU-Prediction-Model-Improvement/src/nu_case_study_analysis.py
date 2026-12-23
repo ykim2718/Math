@@ -10,7 +10,7 @@ of numpy ('linear', Hyndman-Fan type 7).
 
 Printed tables:
     Table 2   sigma and mu factors of the P95 improvement: phi^(b), phi^(p), their difference and the share of R
-    Table 6   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
+    Table 6   data sets of the test wafers (measured, predicted, NU, NU APE, RPE) and their statistics
     Table 7   each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
     Table 8   P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value
     Table 9   wafers with the largest abs(e_sigma^2) of the Proposed
@@ -27,6 +27,7 @@ Printed tables:
     Table 24  largest abs(e_mu), abs(e_sigma) of the models against the B_mu, B_sigma that guarantee T
 
 Changelog:
+    0.24.0  Table 6: every data set of the test wafers instead of the RPE only; stdev with ddof = 1
     0.23.0  linear recalibration removed; Table 2: factors of the P95 improvement; tables renumbered
     0.22.0  symbols without a unit in Table 2 (RPE, R, B, shares) printed as plain numbers instead of %
     0.21.0  Table 23: contributions as shares of R instead of %p
@@ -43,7 +44,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.23.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.24.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -283,18 +284,21 @@ def report(data: dict = None) -> str:
         lines.append(f'| {label(q)} | {d_b[q]:.4g} | {d_p[q]:.4g} | {d_p[q] - d_b[q]:+.4g} | '
                      f'{1 - d_p[q] / d_b[q]:.4g} | {low:.4g} – {high:.4g} |')
 
-    lines += ['', 'Table 6. RPE of mu and sigma', '', '| item | Baseline | Proposed |', '|---|---|---|']
-    e = {m: (data[m][0] / data['t'][0] - 1, data[m][1] / data['t'][1] - 1) for m in 'bp'}
-    lines.append(f"| e_mu mean / sd | {e['b'][0].mean():+.4g} / {e['b'][0].std(ddof=0):.4g} | "
-                 f"{e['p'][0].mean():+.4g} / {e['p'][0].std(ddof=0):.4g} |")
-    lines.append(f"| abs(e_mu) P95 | {np.percentile(abs(e['b'][0]), 95):.4g} | {np.percentile(abs(e['p'][0]), 95):.4g} |")
-    lines.append(f"| e_sigma mean / sd | {e['b'][1].mean():+.4g} / {e['b'][1].std(ddof=0):.4g} | "
-                 f"{e['p'][1].mean():+.4g} / {e['p'][1].std(ddof=0):.4g} |")
-    for name, k in (('e_mu', 0), ('e_sigma', 1)):
-        lines.append(f"| abs({name}) max | {abs(e['b'][k]).max():.4g} | {abs(e['p'][k]).max():.4g} |")
-    variance = {m: (1 + e[m][1]) ** 2 - 1 for m in 'bp'}
-    lines.append(f"| abs(e_sigma^2) max | {abs(variance['b']).max():.4g} | {abs(variance['p']).max():.4g} |")
-    lines.append(f"| abs(e_sigma) mean | {abs(e['b'][1]).mean():.4g} | {abs(e['p'][1]).mean():.4g} |")
+    lines += ['', 'Table 6. Data sets of the test wafers, i = 1..44 (stdev with ddof = 1; magnitude = absolute value)', '',
+              '| data set | model | mean | stdev | mean magnitude | P95 magnitude | max magnitude |', '|---|---|---|---|---|---|---|']
+    names, true = {'b': 'Baseline', 'p': 'Proposed'}, data['t']
+    e = {m: (data[m][0] / true[0] - 1, data[m][1] / true[1] - 1) for m in 'bp'}
+    sets = [('mu (length)', 'measured', true[0]), ('sigma (length)', 'measured', true[1]), ('NU_true (%)', 'measured', data['nu'])]
+    sets += [('mu^ (length)', names[m], data[m][0]) for m in 'bp'] + [('sigma^ (length)', names[m], data[m][1]) for m in 'bp']
+    sets += [('NU_pred (%)', names[m], 100.0 * data[m][1] / data[m][0]) for m in 'bp']
+    sets += [('NU APE E (%p)', names[m], np.abs(100.0 * data[m][1] / data[m][0] - data['nu'])) for m in 'bp']
+    sets += [('e_mu', names[m], e[m][0]) for m in 'bp'] + [('e_sigma', names[m], e[m][1]) for m in 'bp']
+    sets += [('e_sigma^2', names[m], (1 + e[m][1]) ** 2 - 1) for m in 'bp']
+    for name, model, values in sets:
+        size = np.abs(values)
+        spread = 0.0 if np.ptp(values) == 0.0 else values.std(ddof=1)   # the Baseline constants have no spread
+        lines.append(f'| {name} | {model} | {values.mean():.4g} | {spread:.4g} | {size.mean():.4g} | '
+                     f'{summarize(size, 0.95):.4g} | {size.max():.4g} |')
 
     splits = {q: (shapley_against_truth(data, 'b', q), shapley_against_truth(data, 'p', q)) for q in SHAPLEY_QUANTILES}
     lines += ['', 'Table 7. Split of each model error into sigma and mu contributions (%p)', '',
