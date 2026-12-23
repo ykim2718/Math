@@ -6,12 +6,11 @@ Figures:
     case-study-e-sigma-by-wafer.svg  e_sigma^(b) and e_sigma^(p) of every wafer, Eq. (16) of [1] (section 6.1)
     case-study-bound-vs-b-variance.svg  upper bound on Delta D, Eq. (35) of [1] minus D^(b), over B_(sigma^2) at the measured B_mu, with its
                                  value for the Proposed and the actual Delta D of the Proposed (section 8.3)
-    case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
-                                 with the measured D^(p), its equivalent R_sigma and R_sigma* of Eq. (E11) (Appendix C)
 
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
 
 Changelog:
+    0.9.0  figure of D^(p)(R_sigma) removed
     0.8.0  linear recalibration removed
     0.7.0  symbols without a unit in Table 2 (R, e_sigma, B, R_sigma) drawn as plain numbers instead of %
     0.6.0  figure of the linear recalibration
@@ -21,7 +20,7 @@ Changelog:
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.8.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.9.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -33,15 +32,14 @@ from matplotlib import pyplot as plt
 from nu_case_study_analysis import bound_check, change_bound, load_dataset, representative_error
 from within_wafer_improvement_figure import content_bbox
 
-__all__ = ['relative_errors', 'curve_over_r_sigma', 'draw_d_vs_q', 'draw_e_sigma_by_wafer',
-           'draw_bound_vs_b_variance', 'draw_d_vs_r_sigma']
+__all__ = ['relative_errors', 'draw_d_vs_q', 'draw_e_sigma_by_wafer',
+           'draw_bound_vs_b_variance']
 
 FIGSIZE: tuple = (8.0, 5.0)
 FONT_SIZE: float = 12.0   # points
 Q: float = 0.95
 B_VARIANCE_MAX: float = 2.0   # right end of the B_(sigma^2) axis
 Q_GRID: np.ndarray = np.linspace(0.0, 1.0, 201)
-R_GRID: np.ndarray = np.linspace(0.0, 1.0, 1001)
 BASELINE_COLOR, PROPOSED_COLOR, MEASURED_COLOR = 'gray', 'royalblue', 'darkorange'
 
 
@@ -49,13 +47,6 @@ def relative_errors(data: dict = None, m: str = None) -> tuple:
     """Return e_mu^(m), e_sigma^(m) of every wafer, Eqs. (15), (16) of [1]."""
     (mu, sigma), (mu_hat, sigma_hat) = data['t'], data[m]
     return mu_hat / mu - 1.0, sigma_hat / sigma - 1.0
-
-
-def curve_over_r_sigma(data: dict = None, q: float = None) -> np.ndarray:
-    """Return D^(p)(R_sigma) on R_GRID with e_mu^(p) = e_mu^(b) and e_sigma^(p) = (1 - R_sigma) e_sigma^(b)."""
-    e_mu, e_sigma = relative_errors(data, 'b')
-    nu = data['nu']
-    return np.array([np.percentile(nu * np.abs((1.0 - r) * e_sigma - e_mu) / (1.0 + e_mu), 100.0 * q) for r in R_GRID])
 
 
 def save(fig: plt.Figure = None, path: pathlib.Path = None) -> pathlib.Path:
@@ -139,33 +130,6 @@ def draw_bound_vs_b_variance(data: dict = None, folder: pathlib.Path = None) -> 
     return save(fig, folder / 'case-study-bound-vs-b-variance.svg')
 
 
-def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw P95 D^(p)(R_sigma), the measured D^(b), D^(p), the equivalent R_sigma and R_sigma*."""
-    curve = curve_over_r_sigma(data, Q)
-    d_b, d_p = representative_error(data, 'b', 'b', Q), representative_error(data, 'p', 'p', Q)
-    k_opt = int(np.argmin(curve))
-    k_eq = int(np.argmin(np.abs(curve[:k_opt + 1] - d_p)))
-    fig, ax = plt.subplots(figsize=FIGSIZE)
-    ax.axhline(d_b, color=BASELINE_COLOR, linestyle='--', linewidth=1.5, label=f"Baseline $D^{{(b)}}$ = {d_b:.4g} %p")
-    ax.axhline(d_p, color=MEASURED_COLOR, linestyle=':', linewidth=2, label=f"Proposed measured $D^{{(p)}}$ = {d_p:.4g} %p")
-    ax.plot(R_GRID, curve, color=PROPOSED_COLOR, linewidth=2, label=r'$D^{(p)}(R_\sigma)$ by (E1), (E3)')
-    ax.plot(R_GRID[k_eq], curve[k_eq], 'D', color=MEASURED_COLOR, markersize=8,
-            label=f"Equivalent $R_\\sigma$ = {R_GRID[k_eq]:.4g}")
-    ax.plot(R_GRID[k_opt], curve[k_opt], 'o', color=PROPOSED_COLOR, markersize=9,
-            label=f"$R_\\sigma^*$ = {R_GRID[k_opt]:.4g}, $D^{{(p)}}$ = {curve[k_opt]:.4g} %p (E11)")
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, d_b * 1.15)
-    ax.grid(alpha=0.3)
-    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.4g}", fontsize=FONT_SIZE)
-    ax.set_xlabel(r'Std. dev. RPE reduction rate $R_\sigma$')
-    ax.set_ylabel(f"$D^{{(p)}}$ at P{Q * 100:.0f} (%p)")
-    ax.legend(loc='lower left', fontsize=FONT_SIZE * 0.85)
-    fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
-    print(f"D^(b) {d_b:.4g}, D^(p) {d_p:.4g}, D^(p)(1) {curve[-1]:.4g}, equivalent R_sigma {R_GRID[k_eq]:.4g}, "
-          f"R_sigma* {R_GRID[k_opt]:.4g} with D^(p) {curve[k_opt]:.4g}")
-    return save(fig, folder / 'case-study-d-vs-r-sigma.svg')
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=f"{pathlib.Path(__file__).name} {__version__}\nDraw the figures of the NU case study.",
@@ -186,7 +150,6 @@ if __name__ == '__main__':
     arguments.output_folder.mkdir(parents=True, exist_ok=True)
     dataset = load_dataset(arguments.data)
     for saved in (draw_d_vs_q(dataset, arguments.output_folder), draw_e_sigma_by_wafer(dataset, arguments.output_folder),
-                  draw_bound_vs_b_variance(dataset, arguments.output_folder),
-                  draw_d_vs_r_sigma(dataset, arguments.output_folder)):
+                  draw_bound_vs_b_variance(dataset, arguments.output_folder)):
         print(f"saved {saved}")
     sys.exit(0)

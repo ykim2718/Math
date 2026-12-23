@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 140 | Created: 2026-12-19 | Updated: 2026-12-23 23:30 UTC<br>
-총 713 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 141 | Created: 2026-12-19 | Updated: 2026-12-23 23:32 UTC<br>
+총 554 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -10,28 +10,21 @@ Version 140 | Created: 2026-12-19 | Updated: 2026-12-23 23:30 UTC<br>
 - [6. Factors of the NU Accuracy](#6-factors-of-the-nu-accuracy)
     - [6.1 RPE of μ and σ](#61-rpe-of-mu-and-sigma)
     - [6.2 σ and μ Contributions to the NU APE](#62-sigma-and-mu-contributions-to-the-nu-ape)
-    - [6.3 Wafers with the Largest Variance RPE](#63-wafers-with-the-largest-variance-rpe)
-    - [6.4 Evidence of σ Over-Prediction, Bias and Over-Dispersion](#64-evidence-of-sigma-over-prediction-bias-and-over-dispersion)
+    - [6.3 Bias and Over-Dispersion of σ̂](#63-bias-and-over-dispersion-of-hatsigma)
 - [7. Improvement Direction](#7-improvement-direction)
 - [8. NU Accuracy Target by the Two Upper Bounds](#8-nu-accuracy-target-by-the-two-upper-bounds)
     - [8.1 NU Upper Bound and Allowed RPE Range](#81-nu-upper-bound-and-allowed-rpe-range)
     - [8.2 Guaranteed Minimum Improvement](#82-guaranteed-minimum-improvement)
     - [8.3 Condition Check of the Proposed Model](#83-condition-check-of-the-proposed-model)
-    - [8.4 Gap between the Bound and the Actual Change](#84-gap-between-the-bound-and-the-actual-change)
 - [9. Improvement from the Baseline to the Proposed](#9-improvement-from-the-baseline-to-the-proposed)
     - [9.1 D⁽ᵐ⁾ vs q (%p)](#91-dm-vs-q-p)
-    - [9.2 P90 / P95 Stdev and Variance Improvement Rates](#92-p90--p95-stdev-and-variance-improvement-rates)
-    - [9.3 σ and μ Contributions to R](#93-sigma-and-mu-contributions-to-r)
-    - [9.4 Four-Case Calculation of the Improvement](#94-four-case-calculation-of-the-improvement)
+    - [9.2 σ and μ Contributions to R](#92-sigma-and-mu-contributions-to-r)
+    - [9.3 Four-Case Calculation of the Improvement](#93-four-case-calculation-of-the-improvement)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
     - [A.1 Glossary](#a1-glossary)
     - [A.2 Abbreviations](#a2-abbreviations)
     - [A.3 Symbol Pronunciation](#a3-symbol-pronunciation)
-- [Appendix B. Invariance of the Shapley Contribution under Reparameterization](#appendix-b-invariance-of-the-shapley-contribution-under-reparameterization)
-- [Appendix C. Proportional Reduction Assumption](#appendix-c-proportional-reduction-assumption)
-    - [C.1 Fig E2 of the Applied Note at P95](#c1-fig-e2-of-the-applied-note-at-p95)
-    - [C.2 Impact of the Failed Assumption](#c2-impact-of-the-failed-assumption)
 
 ## 1. Purpose
 
@@ -53,42 +46,46 @@ Version 140 | Created: 2026-12-19 | Updated: 2026-12-23 23:30 UTC<br>
 
 ## 2. Summary
 
-1. NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
-    - P95 $R$ 는 Proposed 의 $\sigma$ 예측을 참값으로 바꾸면 0.4048 에서 0.9854 로, $\mu$ 예측을 참값으로 바꾸면 0.4182 로 오른다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
-    - Proposed 의 $`\hat{\sigma}_i^{(p)}`$ 에는 양의 편향과 과대 산포가 있다 ([6.4](#64-evidence-of-sigma-over-prediction-bias-and-over-dispersion)).
-2. 개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다 ([꼭지 7](#7-improvement-direction)).
-3. **Proposed 의 P95 개선은 보장되지 않는다.** Proposed 의 NU Upper Bound 는 4.36 %p, Guaranteed Minimum Improvement 는 −1.412 %p 로 음수이다 ([8.3](#83-condition-check-of-the-proposed-model)).
+분석의 input 과 output 은 아래 Table 1 이다. Input 은 test 웨이퍼 44 장의 실측값과 두 모델의 예측값에서 구하며 ([꼭지 5](#5-dataset)), $T$ = 1.5 %p 와 $`B_\mu`$ = 0.03 만 정한 값이다.
 
-    Table 1. NU Upper Bound and Guaranteed Minimum Improvement at P95
+Table 1. Input and output of the analysis (P95)
 
-    | Model | NU Upper Bound $A$ | Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ | Improvement guaranteed |
+| Goal | Input | Output | Value |
+| :--: | :-- | :-- | :--: |
+| 1 | $`\mu_i`$, $`\sigma_i`$, $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ | $D^{(p)}$ 중 $\sigma$ 기여의 비율 $`\phi_\sigma^{(p)} / D^{(p)}`$ | 0.9765 |
+| 2 | $`\sigma_i`$, $`\hat{\sigma}_i^{(p)}`$ | $`\hat{\sigma}_i^{(p)}`$ 와 $`\sigma_i`$ 의 평균 비 (편향) | 1.131 |
+| 2 | $`\sigma_i`$, $`\hat{\sigma}_i^{(p)}`$ | $`\hat{\sigma}_i^{(p)}`$ 와 $`\sigma_i`$ 의 표준편차 비 (과대 산포) | 1.501 |
+| 3 | $`A_q`$ = 4.36 %, $T$ = 1.5 %p, $`B_\mu`$ = 0.03 | $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값 | 0.3037 |
+| 3 | $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p, $`B_\mu`$ = 0.03 | 개선을 보장하는 $`B_{\sigma^2}`$ 의 경계값 | 0.8887 |
+| 3 | $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p, Proposed 의 $`B_\mu`$ = 0.02069, $`B_{\sigma^2}`$ = 1.897 | Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ | −1.412 %p |
+| 4 | $D^{(b)}$ = 2.948 %p, $D^{(p)}$ = 1.754 %p | 감소율 $R$ | 0.4048 |
+| 4 | $`\phi_\sigma^{(b)}`$ = 2.834 %p, $`\phi_\sigma^{(p)}`$ = 1.713 %p | $R$ 중 $\sigma$ 기여 | 0.9396 |
+
+결론은 Goal 의 번호대로 아래이다.
+
+1. **NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다** ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
+2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다** ([6.3](#63-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-improvement-direction)).
+3. **Proposed 의 P95 개선은 보장되지 않는다.** 모든 웨이퍼의 RPE 크기가 평균 두께 0.03 이내, 분산 0.8887 미만이어야 개선이 보장되지만, Proposed 는 웨이퍼 3 장이 분산의 범위를 넘는다 ([8.2](#82-guaranteed-minimum-improvement), [8.3](#83-condition-check-of-the-proposed-model)).
+
+    Table 2. NU Upper Bound and Guaranteed Minimum Improvement at P95
+
+    | Model | NU Upper Bound $A$ | Guaranteed Minimum Improvement $`I_{\mathrm{min}} = D^{(b)} - A`$ | Improvement guaranteed |
     | :--: | :--: | :--: | :--: |
     | Proposed | 4.36 %p | −1.412 %p | 아니오 |
 
-    $`I_{\mathrm{min}} = D^{(b)} - A`$ 이고, Baseline 의 P95 NU APE $D^{(b)}$ 는 2.948 %p 이다 ([8.2](#82-guaranteed-minimum-improvement)).
+4. **Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다** ([9.2](#92-sigma-and-mu-contributions-to-r)). $R$ 의 95 % CI (−0.00723 – 0.7418) 는 0 을 포함하므로, P95 의 개선은 44 장만으로 확정할 수 없다 ([9.1](#91-dm-vs-q-p)).
 
-    - 정확도 목표치는 NU Upper Bound 와 Guaranteed Minimum Improvement 로 정한 RPE 의 허용 범위이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
-    - NU Upper Bound 로 구하면, P95 NU APE 를 1.5 %p 이하로 보장하는 RPE 의 상한은 평균 두께 0.03, 표준편차 0.3037 이다 ([8.1](#81-nu-upper-bound-and-allowed-rpe-range)).
-    - Guaranteed Minimum Improvement 로 구하면, P95 개선을 보장하는 RPE 의 허용 범위는 평균 두께 0.03 이내, 분산 0.8887 미만이다 ([8.2](#82-guaranteed-minimum-improvement)).
-    - $`B_{\sigma^2}`$ = 0.5, $`B_\mu`$ = 0.03 이면 −1.581 %p 가 $\Delta D$ 의 목표치이며, $D^{(p)}$ 는 1.367 %p 이하가 된다 ([8.2](#82-guaranteed-minimum-improvement)).
-    - Proposed 는 웨이퍼 3 장의 분산 RPE 가 1 을 넘어 개선을 보장하는 범위를 만족하지 못한다. 44 장에서 사후에 계산한 상한은 새 웨이퍼의 성능을 보장하지 않는다 ([8.3](#83-condition-check-of-the-proposed-model)).
-4. **Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다.** P95 $R$ 중 $\sigma$ 기여는 0.9396, $\mu$ 기여는 0.06043 이다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
-
-    Table 2. Factors of the improvement from the Baseline to the Proposed at P95
+    Table 3. Factors of the improvement from the Baseline to the Proposed at P95
 
     | Factor | Baseline | Proposed | Reduction | Contribution to $R$ |
     | :--: | :--: | :--: | :--: | :--: |
-    | $\sigma$ 예측 | 2.834 %p | 1.713 %p | 1.121 %p | 0.9396 |
-    | $\mu$ 예측 | 0.1133 %p | 0.04122 %p | 0.07212 %p | 0.06043 |
-    | 합계 | 2.948 %p | 1.754 %p | 1.193 %p | 1 |
-
-    $\sigma$, $\mu$ 예측의 값은 Shapley 기여 $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ 이고, 합계는 P95 NU APE $D^{(m)}$ 이다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
-
-    - P95 NU APE 는 2.948 → 1.754 %p ($\Delta D$ = −1.193 %p, $R$ = 0.4048) 이다. $R$ 의 95 % CI (−0.00723 – 0.7418) 는 0 을 포함한다 ([9.1](#91-dm-vs-q-p)).
+    | $\sigma$ 예측 ($`\phi_\sigma^{(m)}`$) | 2.834 %p | 1.713 %p | 1.121 %p | 0.9396 |
+    | $\mu$ 예측 ($`\phi_\mu^{(m)}`$) | 0.1133 %p | 0.04122 %p | 0.07212 %p | 0.06043 |
+    | 합계 ($D^{(m)}$) | 2.948 %p | 1.754 %p | 1.193 %p | 1 |
 
 ## 3. Notation
 
-Table 3. Symbols
+Table 4. Symbols
 
 | Symbol | Meaning | Unit |
 | :--: | :-- | :--: |
@@ -101,16 +98,16 @@ Table 3. Symbols
 | $`\hat{\sigma}_i^{(m)}`$ | 예측 두께 표준편차, $`\hat{\sigma}_i^{(m)} \ge 0`$ | length |
 | $`NU_{i,\mathrm{true}}`$ | 실측 NU, $`\sigma_i / \mu_i`$, $`NU_{i,\mathrm{true}} \gt 0`$ | % |
 | $`NU_{i,\mathrm{pred}}^{(m)}`$ | 예측 NU, $`\hat{\sigma}_i^{(m)} / \hat{\mu}_i^{(m)}`$, $`NU_{i,\mathrm{pred}}^{(m)} \ge 0`$ | % |
-| $`E_i^{(m)}`$ | NU APE (Table 4), $`E_i^{(m)} \ge 0`$ | %p |
-| $`e_{\mu,i}^{(m)}`$ | 평균 두께 RPE (Table 4), $`e_{\mu,i}^{(m)} \gt -1`$ | - |
-| $`e_{\sigma,i}^{(m)}`$ | 표준편차 RPE (Table 4), $`e_{\sigma,i}^{(m)} \ge -1`$ | - |
+| $`E_i^{(m)}`$ | NU APE (Table 5), $`E_i^{(m)} \ge 0`$ | %p |
+| $`e_{\mu,i}^{(m)}`$ | 평균 두께 RPE (Table 5), $`e_{\mu,i}^{(m)} \gt -1`$ | - |
+| $`e_{\sigma,i}^{(m)}`$ | 표준편차 RPE (Table 5), $`e_{\sigma,i}^{(m)} \ge -1`$ | - |
 | $`e_{\sigma^2,i}^{(m)}`$ | 분산 RPE, [[1](#ref-1)] 식 [(24)](nu-prediction-model-improvement-ko.md#eq-24), $`e_{\sigma^2,i}^{(m)} \ge -1`$ | - |
 | $q$ | 분위수의 확률, $0 \le q \le 1$ | - |
 | $`Q_q`$ | $q$ 분위수 연산자 | - |
 | $`A_q`$ | 실측 NU 의 $q$ 분위수, $`A_q \gt 0`$ | % |
-| $D^{(m)}$ | NU APE $q$ 분위수 (Table 4), $D^{(m)} \ge 0$ | %p |
-| $\Delta D$ | NU APE $q$ 분위수 변화량 (Table 4), $\Delta D \ge -D^{(b)}$ | %p |
-| $R$ | NU APE $q$ 분위수 감소율 (Table 4), $R \le 1$ | - |
+| $D^{(m)}$ | NU APE $q$ 분위수 (Table 5), $D^{(m)} \ge 0$ | %p |
+| $\Delta D$ | NU APE $q$ 분위수 변화량 (Table 5), $\Delta D \ge -D^{(b)}$ | %p |
+| $R$ | NU APE $q$ 분위수 감소율 (Table 5), $R \le 1$ | - |
 | $T$ | NU APE $q$ 분위수의 목표 최댓값, $T \ge 0$ | %p |
 | $`B_\mu`$ | 모든 wafer 에서 평균 두께 RPE 크기의 상한, $`0 \le B_\mu \lt 1`$ | - |
 | $`B_\sigma`$ | 모든 wafer 에서 표준편차 RPE 크기의 상한, $`B_\sigma \ge 0`$ | - |
@@ -125,27 +122,22 @@ Table 3. Symbols
 | $`I_\sigma`$ | Within-Wafer 개선 효과 $`D_{00} - D_{01}`$, $`I_\sigma \le D^{(b)}`$ | %p |
 | $`I_{\mathrm{combined}}`$ | 전체 개선 효과 $`D_{00} - D_{11} = -\Delta D`$, $`I_{\mathrm{combined}} \le D^{(b)}`$ | %p |
 | $`I_{\mathrm{interaction}}`$ | 상호작용 효과 $`I_{\mathrm{combined}} - I_\mu - I_\sigma`$ | %p |
-| $`R_\sigma`$ | 표준편차 RPE 감소율 (모든 wafer 공통), [[1](#ref-1)] 식 [(E2)](nu-prediction-model-improvement-ko.md#eq-e2), $`0 \le R_\sigma \le 1`$ | - |
-| $`R_\sigma^{\ast}`$ | $D^{(p)}$ 를 최소화하는 $`R_\sigma`$, [[1](#ref-1)] 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11), $`0 \le R_\sigma^{\ast} \le 1`$ | - |
-| $`\beta_0`$, $`\beta_1`$ † | $`e_{\sigma,i}^{(p)}`$ 를 $`e_{\sigma,i}^{(b)}`$ 로 회귀한 절편, 기울기 | - |
-| $`\varepsilon_i`$ † | 회귀 잔차 | 종속변수의 단위 |
-| $n$ † | 구간 또는 split 의 웨이퍼 수, $n \ge 1$ | - |
+| $n$ † | split 의 웨이퍼 수, $n \ge 1$ | - |
 
 - 기호, 뜻, 단위는 [[1](#ref-1)] 과 같다. † 는 [[1](#ref-1)] 에 없어 이 문서에서 더한 기호이다.
 - 첨자 없는 $\mu$ 와 $\sigma$ 는 값이 아니라 평균 두께 예측과 표준편차 예측이라는 두 요인의 이름이다.
 - 수식의 NU 는 비율로 계산하고, NU 와 NU 의 차이만 100 을 곱해 % 와 %p 로 적는다. 단위가 `-` 인 기호와 그 밖의 비율은 % 없이 소수로 적는다.
 
-Table 4. Definitions
+Table 5. Definitions
 
 | Symbol | Definition | Reference |
 | :-- | :-- | :-- |
-| 부호 오차 (signed error) | $`\hat{\mu}_i^{(m)} - \mu_i`$, $`\hat{\sigma}_i^{(m)} - \sigma_i`$ (기준값: 실측 $`\mu_i`$, $`\sigma_i`$, 대상: 예측 $`\hat{\mu}_i^{(m)}`$, $`\hat{\sigma}_i^{(m)}`$, 단위: length). APE 는 $`\lvert\hat{\sigma}_i^{(m)} - \sigma_i\rvert`$ | [[1](#ref-1)] 식 [(15)](nu-prediction-model-improvement-ko.md#eq-15), [(16)](nu-prediction-model-improvement-ko.md#eq-16) 의 분자 |
+| 부호 오차 (signed error) | $`\hat{\mu}_i^{(m)} - \mu_i`$, $`\hat{\sigma}_i^{(m)} - \sigma_i`$ (기준값: 실측 $`\mu_i`$, $`\sigma_i`$, 대상: 예측 $`\hat{\mu}_i^{(m)}`$, $`\hat{\sigma}_i^{(m)}`$, 단위: length) | [[1](#ref-1)] 식 [(15)](nu-prediction-model-improvement-ko.md#eq-15), [(16)](nu-prediction-model-improvement-ko.md#eq-16) 의 분자 |
 | RPE | 부호 오차 / 기준값: $`e_{\mu,i}^{(m)} = (\hat{\mu}_i^{(m)} - \mu_i)/\mu_i = \hat{\mu}_i^{(m)}/\mu_i - 1`$, $`e_{\sigma,i}^{(m)} = (\hat{\sigma}_i^{(m)} - \sigma_i)/\sigma_i = \hat{\sigma}_i^{(m)}/\sigma_i - 1`$ (무차원) | [[1](#ref-1)] 식 [(15)](nu-prediction-model-improvement-ko.md#eq-15), [(16)](nu-prediction-model-improvement-ko.md#eq-16) |
 | NU APE | $`E_i^{(m)} = NU_{i,\mathrm{true}}\lvert e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}\rvert/(1+e_{\mu,i}^{(m)}) = \lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}}\rvert`$ | [[1](#ref-1)] 식 [(11)](nu-prediction-model-improvement-ko.md#eq-11), [(17)](nu-prediction-model-improvement-ko.md#eq-17) |
-| $D^{(m)}$ | $`Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right)`$ (웨이퍼 대응 후 분위수, Hyndman–Fan type 7 선형보간). Table 19, 8 의 '평균' 행은 $`Q_q`$ 대신 산술평균 $`\tfrac{1}{M}\sum_i E_i^{(m)}`$ | [[1](#ref-1)] 식 [(12)](nu-prediction-model-improvement-ko.md#eq-12) |
+| $D^{(m)}$ | $`Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right)`$ (웨이퍼 대응 후 분위수, Hyndman–Fan type 7 선형보간). Table 9, 17 의 '평균' 행은 $`Q_q`$ 대신 산술평균 $`\tfrac{1}{M}\sum_i E_i^{(m)}`$ | [[1](#ref-1)] 식 [(12)](nu-prediction-model-improvement-ko.md#eq-12) |
 | $\Delta D$ | $D^{(p)} - D^{(b)}$ (음수이면 개선) | [[1](#ref-1)] 식 [(13)](nu-prediction-model-improvement-ko.md#eq-13) |
 | $R$ | $1 - D^{(p)}/D^{(b)}$. $R \gt 0$ 이면 개선, $R = 1$ 이면 $D^{(p)} = 0$, $D^{(b)} \gt 0$ 일 때만 정의 | [[1](#ref-1)] 식 [(14)](nu-prediction-model-improvement-ko.md#eq-14) |
-| 개선율 (일반) | $`1 - Q_q(\text{Proposed 오차})/Q_q(\text{Baseline 오차})`$ (무차원) | [[1](#ref-1)] 식 [(14)](nu-prediction-model-improvement-ko.md#eq-14) 의 형태 |
 | Shapley (2 요인) | 두 요인의 두 투입 순서에 대한 한계 기여의 평균: $`\phi_\sigma^{(m)} = \tfrac12[D_\sigma^{(m)} + (D^{(m)} - D_\mu^{(m)})]`$, $`\phi_\mu^{(m)} = \tfrac12[D_\mu^{(m)} + (D^{(m)} - D_\sigma^{(m)})]`$, $`\phi_\mu^{(m)} + \phi_\sigma^{(m)} = D^{(m)}`$ | [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5) |
 
 특수 기호를 읽는 법은 [Appendix A.3](#a3-symbol-pronunciation) 에 있다.
@@ -153,7 +145,7 @@ Table 4. Definitions
 ## 4. Assumptions
 
 - 실측 $`\mu_i`$, $`\sigma_i`$ 는 웨이퍼마다 13 점 실측 두께의 평균과 표본 표준편차 (ddof = 1) 이다.
-- $D^{(m)}$ 은 두 모델의 $`E_i^{(m)}`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 4).
+- $D^{(m)}$ 은 두 모델의 $`E_i^{(m)}`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 5).
 - Proposed 의 $`B_\mu`$, $`B_\sigma`$, $`B_{\sigma^2}`$ 는 test 웨이퍼 44 장에서 RPE 크기의 최댓값으로 둔다. 모든 웨이퍼가 지키는 상한 가운데 가장 작은 값이기 때문이다. 이렇게 구한 $\Delta D$ 의 상한은 이 44 장에 대한 값이며, 사후에 계산한 상한이므로 새 웨이퍼의 성능을 독립적으로 보장하지 않는다 ([8.3](#83-condition-check-of-the-proposed-model)).
 - 값은 유효숫자 4 자리로 적고, 계산에는 반올림 전의 값을 쓴다. 그러므로 적힌 값으로 다시 계산하면 마지막 자리가 다를 수 있다.
 - NU Upper Bound 와 Guaranteed Minimum Improvement 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
@@ -162,7 +154,7 @@ Table 4. Definitions
 
 ## 5. Dataset
 
-Table 5. Dataset
+Table 6. Dataset
 
 | Item | Description |
 | :-- | :-- |
@@ -172,9 +164,9 @@ Table 5. Dataset
 | Proposed | 웨이퍼마다 예측한 $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$, 예측 NU = $`\hat{\sigma}_i^{(p)}/\hat{\mu}_i^{(p)}`$ |
 | 파일 | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv): test 44 웨이퍼의 13 점 실측 두께 `p1`–`p13` 과 Proposed 예측 두께 `pred_p1`–`pred_p13`. 웨이퍼는 split 70, 80, 90 의 차례로 있다. 표: [src/nu_case_study_analysis.py](src/nu_case_study_analysis.py). 그림: [src/nu_case_study_figures.py](src/nu_case_study_figures.py) |
 
-이 문서에 필요한 데이터셋의 schema 는 아래 Table 6 이다.
+이 문서에 필요한 데이터셋의 schema 는 아래 Table 7 이다.
 
-Table 6. Schema of the data sets (one row per test wafer, $i$ = 1, …, 44)
+Table 7. Schema of the data sets (one row per test wafer, $i$ = 1, …, 44)
 
 | Column or data set | Type | Unit | Source |
 | :-- | :--: | :--: | :-- |
@@ -184,8 +176,8 @@ Table 6. Schema of the data sets (one row per test wafer, $i$ = 1, …, 44)
 | split | integer | - | 파일에 없다. 웨이퍼의 차례로 정한다: 70 (1–15), 80 (16–37), 90 (38–44) |
 | $`{\lbrace \mu_i \rbrace}_{i=1}^{44}`$ | float | length | `p1`–`p13` 의 평균 |
 | $`{\lbrace \sigma_i \rbrace}_{i=1}^{44}`$ | float | length | `p1`–`p13` 의 표본 표준편차 (ddof = 1) |
-| $`{\lbrace \hat{\mu}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 617.1 (Table 5) |
-| $`{\lbrace \hat{\sigma}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 8.714 (Table 5) |
+| $`{\lbrace \hat{\mu}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 617.1 (Table 6) |
+| $`{\lbrace \hat{\sigma}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 8.714 (Table 6) |
 | $`{\lbrace \hat{\mu}_i^{(p)} \rbrace}_{i=1}^{44}`$ | float | length | `pred_p1`–`pred_p13` 의 평균 |
 | $`{\lbrace \hat{\sigma}_i^{(p)} \rbrace}_{i=1}^{44}`$ | float | length | `pred_p1`–`pred_p13` 의 표본 표준편차 (ddof = 1) |
 | $`{\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{44}`$ | float | % | $`\sigma_i / \mu_i`$ |
@@ -199,11 +191,14 @@ Table 6. Schema of the data sets (one row per test wafer, $i$ = 1, …, 44)
 
 ## 6. Factors of the NU Accuracy
 
-NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다. 큰 $\sigma$ 오차는 대부분 과대예측이다.
+NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다.
+
+- **Input**: $`\mu_i`$, $`\sigma_i`$, $`\hat{\mu}_i^{(m)}`$, $`\hat{\sigma}_i^{(m)}`$ (Table 7)
+- **Output**: P95 $D^{(p)}$ 중 $\sigma$ 기여의 비율 0.9765, $`\hat{\sigma}_i^{(p)}`$ 의 평균 비 1.131 과 표준편차 비 1.501
 
 ### 6.1 RPE of $\mu$ and $\sigma$
 
-Table 7. RPE of $\mu$ and $\sigma$
+Table 8. RPE of $\mu$ and $\sigma$
 
 | Quantity | Baseline | Proposed |
 | :-- | :--: | :--: |
@@ -232,9 +227,9 @@ Fig 1. $`e_{\sigma,i}^{(m)}`$ of the Baseline and the Proposed by wafer ([[1](#r
 
 ### 6.2 $\sigma$ and $\mu$ Contributions to the NU APE
 
-[[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5) 로 각 모델의 NU APE $q$ 분위수 $D^{(m)}$ 를 참값 기준의 $\sigma$ 기여 $`\phi_\sigma^{(m)}`$ 와 $\mu$ 기여 $`\phi_\mu^{(m)}`$ 로 나누면 아래 Table 8 이다.
+[[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5) 로 각 모델의 NU APE $q$ 분위수 $D^{(m)}$ 를 참값 기준의 $\sigma$ 기여 $`\phi_\sigma^{(m)}`$ 와 $\mu$ 기여 $`\phi_\mu^{(m)}`$ 로 나누면 아래 Table 9 이다.
 
-Table 8. Split of each model's $D^{(m)}$ into $\sigma$ and $\mu$ contributions (%p)
+Table 9. Split of each model's $D^{(m)}$ into $\sigma$ and $\mu$ contributions (%p)
 
 | $q$ | $D^{(b)}$ | $`\phi_\sigma^{(b)}`$ | $`\phi_\mu^{(b)}`$ | $D^{(p)}$ | $`\phi_\sigma^{(p)}`$ | $`\phi_\mu^{(p)}`$ |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -245,11 +240,10 @@ Table 8. Split of each model's $D^{(m)}$ into $\sigma$ and $\mu$ contributions (
 | 평균 | 1.092 | 1.058 | 0.0337 | 0.505 | 0.4983 | 0.006717 |
 
 - 두 모델 모두 NU APE $q$ 분위수의 대부분이 $`\phi_\sigma^{(m)}`$ 이다 (P95 $`\phi_\sigma^{(m)} / D^{(m)}`$: Baseline 0.9616, Proposed 0.9765).
-- $\sigma$ 기여를 분산 기여로 부를 때의 해석은 [Appendix B](#appendix-b-invariance-of-the-shapley-contribution-under-reparameterization) 에 있다.
 
-Proposed 의 $\mu$ 나 $\sigma$ 예측만 참값으로 바꾸면 P95 $D^{(p)}$ 는 아래 Table 9 이다.
+Proposed 의 $\mu$ 나 $\sigma$ 예측만 참값으로 바꾸면 P95 $D^{(p)}$ 는 아래 Table 10 이다.
 
-Table 9. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
+Table 10. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 
 | Prediction of the Proposed | P95 $D^{(p)}$ (%p) | P95 $R$ |
 | :-- | :--: | :--: |
@@ -258,32 +252,10 @@ Table 9. P95 $R$ when the $\sigma$ or $\mu$ prediction changes
 | $\sigma$ 를 참값으로 | 0.04294 | 0.9854 |
 
 - P95 $R$ 는 $\mu$ 를 참값으로 바꾸면 0.0134, $\sigma$ 를 참값으로 바꾸면 0.5806 오른다.
-- $\sigma$ 를 참값으로 바꿀 때 줄어드는 양 $`D^{(p)} - D_\mu^{(p)}`$ (P95 1.754 − 0.04294 = 1.711 %p) 는 Shapley 기여 $`\phi_\sigma^{(p)}`$ (1.713 %p) 와 정의가 다르다.
 
-### 6.3 Wafers with the Largest Variance RPE
+### 6.3 Bias and Over-Dispersion of $\hat{\sigma}$
 
-분산 RPE 의 크기가 1 을 넘은 세 장 모두와 $`E_i^{(p)}`$ 가 가장 큰 다섯 장 중 네 장은 표준편차 RPE 가 0.29 이상인 웨이퍼이다.
-
-Table 10. Wafers with the largest $`\lvert e_{\sigma^2,i}^{(p)}\rvert`$ of the Proposed
-
-| Wafer | Split | $`e_{\sigma^2,i}^{(p)}`$ | $`e_{\sigma,i}^{(p)}`$ | $`e_{\mu,i}^{(p)}`$ | NU (%) | $`E_i^{(p)}`$ (%p) |
-| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
-| 20260127_0023 | 90 | +1.897 | +0.7022 | −0.005496 | 4.218 | 3.001 |
-| 20260127_0022 | 90 | +1.427 | +0.5577 | −0.00844 | 3.212 | 1.834 |
-| 20260127_0011 | 80 | +1.079 | +0.4418 | −0.00324 | 1.595 | 0.7124 |
-| 20260127_0016 | 80 | +0.8147 | +0.3471 | −0.001184 | 6.317 | 2.203 |
-| 20260127_0008 | 80 | −0.7791 | −0.53 | +0.005065 | 2.203 | 1.173 |
-| 20260127_0017 | 90 | +0.6713 | +0.2928 | −0.003868 | 4.373 | 1.302 |
-
-- 위의 세 장은 분산 RPE 의 크기가 1 을 넘는다.
-- $`E_i^{(p)}`$ 가 가장 큰 다섯 장은 이 표에서 20260127_0011 을 뺀 나머지이다. 20260127_0011 은 NU 가 1.595 % 로 낮아 분산 RPE 가 커도 $`E_i^{(p)}`$ 는 작다. RPE 항 $`\lvert e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)}\rvert/(1+e_{\mu,i}^{(m)})`$ 이 같으면 $`E_i^{(m)} \propto NU_{i,\mathrm{true}}`$ 이므로, 고 NU 웨이퍼가 꼬리를 차지하기 쉽다.
-- 20260127_0008 만 과소예측이다. 이상치 판정 기준은 적용하지 않았다.
-
-### 6.4 Evidence of $\sigma$ Over-Prediction, Bias and Over-Dispersion
-
-$`\hat{\sigma}_i^{(p)}`$ 가 클수록 $\sigma$ 는 평균적으로 더 크게 과대예측된다. 근거는 전체의 편향과 산포, $`\hat{\sigma}_i^{(p)}`$ 크기에 따른 편향, split 에 따른 편향의 차이이다.
-
-① 전체의 편향과 산포: 평균 비 1.131 은 양의 편향, 표준편차 비 1.501 은 과대 산포이다.
+Proposed 의 $`\hat{\sigma}_i^{(p)}`$ 에는 양의 편향 (평균 비 1.131) 과 과대 산포 (표준편차 비 1.501) 가 있다.
 
 Table 11. Dispersion of predicted and measured $`\sigma_i`$
 
@@ -292,36 +264,27 @@ Table 11. Dispersion of predicted and measured $`\sigma_i`$
 | 평균 | 17.95 | 15.87 | 1.131 |
 | 표준편차 | 9.809 | 6.537 | 1.501 |
 
-- $`\sigma_i`$ 를 $`\hat{\sigma}_i^{(p)}`$ 에 회귀한 직선은 $`\sigma_i = 4.605 + 0.6274\,\hat{\sigma}_i^{(p)}`$ ($R^2$ = 0.8864) 이다.
-- 기울기는 상관계수를 표준편차 비로 나눈 값 $`\sqrt{0.8864}/1.501 \approx`$ 0.6274 이다. 그러므로 표준편차 비와 기울기는 서로 독립인 근거가 아니다.
-- 기울기가 1 보다 작다는 것은 이 직선에서 $`\hat{\sigma}_i^{(p)}`$ 가 클수록 과대예측의 조건부 평균이 커진다는 뜻이며, 모든 웨이퍼의 과대예측이 커진다는 뜻은 아니다.
+Split 마다 보면, 편향 ($`e_{\sigma,i}^{(p)}`$ 의 평균) 과 표준편차 비는 split 번호가 train split 10–50 에서 멀어질수록 커진다.
 
-② $`\hat{\sigma}_i^{(p)}`$ 크기에 따른 편향: $`\hat{\sigma}_i^{(p)}`$ 가 12 보다 작으면 평균적으로 과소예측, 12 이상이면 과대예측이다.
+Table 12. Bias and dispersion by split
 
-Table 12. Bias by $`\hat{\sigma}_i^{(p)}`$ range
-
-| $`\hat{\sigma}_i^{(p)}`$ range | $n$ | Mean $`e_{\sigma,i}^{(p)}`$ | Mean $`\hat{\sigma}_i^{(p)} - \sigma_i`$ |
-| :-- | :--: | :--: | :--: |
-| < 12 | 13 | −0.1016 | −1.221 |
-| 12–20 | 18 | +0.129 | +1.672 |
-| ≥ 20 | 13 | +0.2494 | +5.957 |
-
-③ split 에 따른 편향의 차이: split 번호가 train split 10–50 에서 멀어질수록 편향과 표준편차 비가 커지고 기울기가 작아진다. 외삽이 원인이라는 것은 split 번호를 외삽 거리로 본 가설이며, 공정 변수나 feature 공간의 거리로는 확인하지 않았다.
-
-Table 13. Bias and dispersion by split
-
-| Split | $n$ | Over-predicted wafers | Mean $`e_{\sigma,i}^{(p)}`$ | Stdev ratio ($`\hat{\sigma}_i^{(p)}`$ to $`\sigma_i`$) | Slope ($`\sigma_i`$ on $`\hat{\sigma}_i^{(p)}`$) | $`E_i^{(p)}`$ P95 (%p) |
-| :--: | :--: | :--: | :--: | :--: | :--: | :--: |
-| 70 | 15 | 9/15 | +0.02178 | 1.24 | 0.766 | 0.6043 |
-| 80 | 22 | 15/22 | +0.06884 | 1.431 | 0.6715 | 1.155 |
-| 90 | 7 | 7/7 | +0.3431 | 1.775 | 0.5225 | 2.651 |
-| 전체 | 44 | 31/44 | +0.09643 | 1.501 | 0.6274 | 1.754 |
+| Split | $n$ | Over-predicted wafers | Mean $`e_{\sigma,i}^{(p)}`$ | Stdev ratio ($`\hat{\sigma}_i^{(p)}`$ to $`\sigma_i`$) | $`E_i^{(p)}`$ P95 (%p) |
+| :--: | :--: | :--: | :--: | :--: | :--: |
+| 70 | 15 | 9/15 | +0.02178 | 1.24 | 0.6043 |
+| 80 | 22 | 15/22 | +0.06884 | 1.431 | 1.155 |
+| 90 | 7 | 7/7 | +0.3431 | 1.775 | 2.651 |
+| 전체 | 44 | 31/44 | +0.09643 | 1.501 | 1.754 |
 
 ## 7. Improvement Direction
 
-개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다 ([6.4](#64-evidence-of-sigma-over-prediction-bias-and-over-dispersion)). 이를 위한 후보는 아래 Table 14 이며, 모두 이 데이터로 검증하지 않았다.
+개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.
 
-Table 14. Candidates for the improvement
+- **Input**: 평균 비 1.131, 표준편차 비 1.501 (Table 11)
+- **Output**: 두 비를 1 에 가깝게 줄이는 후보 (Table 13)
+
+후보는 아래 Table 13 이며, 모두 이 데이터로 검증하지 않았다.
+
+Table 13. Candidates for the improvement
 
 | Candidate | Purpose |
 | :-- | :-- |
@@ -331,7 +294,12 @@ Table 14. Candidates for the improvement
 
 ## 8. NU Accuracy Target by the Two Upper Bounds
 
-정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와, Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 두 가지이다. 이 데이터에서 P95 개선을 보장하는 목표치는 평균 두께 RPE 0.03 이내, 분산 RPE 0.8887 미만이다. Proposed 는 $\sigma$ 를 크게 과대예측한 웨이퍼 3 장 때문에 이 목표치를 만족하지 못한다. 식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-guaranteed-minimum-improvement), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
+정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와, Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 두 가지이다. 이 데이터에서 P95 개선을 보장하는 목표치는 평균 두께 RPE 0.03 이내, 분산 RPE 0.8887 미만이다. Proposed 는 $\sigma$ 를 크게 과대예측한 웨이퍼 3 장 때문에 이 목표치를 만족하지 못한다.
+
+- **Input**: $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p, 정하는 값 $T$ 와 $`B_\mu`$, Proposed 의 RPE 크기의 최댓값 (Table 8)
+- **Output**: RPE 의 허용 범위 (Table 14, 15), Proposed 의 $`I_{\mathrm{min}}`$ = −1.412 %p (개선이 보장되지 않는다)
+
+식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-guaranteed-minimum-improvement), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
 
 ### 8.1 NU Upper Bound and Allowed RPE Range
 
@@ -345,9 +313,9 @@ D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, A_q \hspace{6em} \text{[1] (23)
 D^{(m)} \le A_q\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2},\, 0)}}{1 + B_\mu} \right\rbrace \hspace{6em} \text{[1] (35)}
 ```
 
-입력은 $q$ = 0.95 의 $`A_q`$ = 4.36 % 뿐이다. 두 식은 평가 대상인 test 웨이퍼 44 장이 모두 정한 RPE 상한을 만족할 때 성립한다. 목표 최댓값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27) 로 구한다. $`B_{\sigma^2,\mathrm{max}}`$ 는 식 (35) 의 우변을 $T$ 이하로 두고 $`B_{\sigma^2}`$ 에 대해 푼 식 [(37)](nu-prediction-model-improvement-ko.md#eq-37) 로 구한다. 두 값은 아래 Table 15 이다.
+데이터에서 구하는 input 은 $q$ = 0.95 의 $`A_q`$ = 4.36 % 뿐이다. 두 식은 평가 대상인 test 웨이퍼 44 장이 모두 정한 RPE 상한을 만족할 때 성립한다. 목표 최댓값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27) 로 구한다. $`B_{\sigma^2,\mathrm{max}}`$ 는 식 (35) 의 우변을 $T$ 이하로 두고 $`B_{\sigma^2}`$ 에 대해 푼 식 [(37)](nu-prediction-model-improvement-ko.md#eq-37) 로 구한다. 두 값은 아래 Table 14 이다.
 
-Table 15. Largest $`B_\sigma`$ and $`B_{\sigma^2,\mathrm{max}}`$ that guarantee P95 $D^{(m)} \le T$ ([[1](#ref-1)] Eqs. [(27)](nu-prediction-model-improvement-ko.md#eq-27), [(37)](nu-prediction-model-improvement-ko.md#eq-37))
+Table 14. Largest $`B_\sigma`$ and $`B_{\sigma^2,\mathrm{max}}`$ that guarantee P95 $D^{(m)} \le T$ ([[1](#ref-1)] Eqs. [(27)](nu-prediction-model-improvement-ko.md#eq-27), [(37)](nu-prediction-model-improvement-ko.md#eq-37))
 
 | $T$ (%p) | $`B_\sigma`$ at $`B_\mu`$ = 0.01 | $`B_\sigma`$ at 0.03 | $`B_\sigma`$ at 0.05 | $`B_{\sigma^2,\mathrm{max}}`$ at $`B_\mu`$ = 0.01 | $`B_{\sigma^2,\mathrm{max}}`$ at 0.03 | $`B_{\sigma^2,\mathrm{max}}`$ at 0.05 |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -359,22 +327,22 @@ Table 15. Largest $`B_\sigma`$ and $`B_{\sigma^2,\mathrm{max}}`$ that guarantee 
 | 0.5 | 0.1035 | 0.08125 | 0.05895 | 0.2005 | 0.1685 | 0.1214 |
 
 - $T$ = 1.5 %p, $`B_\mu`$ = 0.03 이면 $`B_\sigma = 1.5 \times 0.97 / 4.36 - 0.03 \approx`$ 0.3037 이고, $`B_{\sigma^2,\mathrm{max}} = 1 - [(1 - 1.5/4.36) \times 1.03]^2 \approx`$ 0.5435 이다. 모든 웨이퍼의 평균 두께 RPE 와 표준편차 RPE 의 크기가 각각 0.03, 0.3037 이내이거나, 평균 두께 RPE 와 분산 RPE 의 크기가 각각 0.03, 0.5435 이내이면 P95 NU APE 는 1.5 %p 이하이다.
-- Proposed 의 표준편차 RPE 크기의 최댓값 0.7022 (Table 7) 는 표의 모든 $`B_\sigma`$ 보다 크고, 분산 RPE 크기의 최댓값 1.897 도 표의 모든 $`B_{\sigma^2,\mathrm{max}}`$ 보다 크다. 그러므로 Proposed 는 표의 어느 $T$ 도 보장하지 못한다.
+- Proposed 의 표준편차 RPE 크기의 최댓값 0.7022 (Table 8) 는 표의 모든 $`B_\sigma`$ 보다 크고, 분산 RPE 크기의 최댓값 1.897 도 표의 모든 $`B_{\sigma^2,\mathrm{max}}`$ 보다 크다. 그러므로 Proposed 는 표의 어느 $T$ 도 보장하지 못한다.
 
 ### 8.2 Guaranteed Minimum Improvement
 
-Proposed 의 NU Upper Bound, 곧 식 (35) 의 우변을 $A$ 로 두면 $A$ 에서 $D^{(b)}$ 를 뺀 값이 $\Delta D$ 의 상한이며, P95 $\Delta D$ 는 이 값을 넘지 않는다. 이 상한의 부호를 바꾼 값이 Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ 이다 ([[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30)). 상한이 음수이면, 즉 $A \lt D^{(b)}$ 이면 $`I_{\mathrm{min}}`$ 이 양수이므로, RPE 상한을 만족하는 모델의 개선이 보장된다. 모든 웨이퍼는 평가 대상인 test 웨이퍼 44 장이며, 미래에 생산할 웨이퍼의 개선은 보장하지 않는다. 식 (35) 에는 $`B_{\sigma^2}`$ 를 바로 넣으므로, $`B_\sigma`$ 로 바꾸는 식 [(26)](nu-prediction-model-improvement-ko.md#eq-26) 을 거치는 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33) 보다 상한이 작거나 같다.
+Proposed 의 NU Upper Bound, 곧 식 (35) 의 우변을 $A$ 로 두면 $A$ 에서 $D^{(b)}$ 를 뺀 값이 $\Delta D$ 의 상한이며, P95 $\Delta D$ 는 이 값을 넘지 않는다. 이 상한의 부호를 바꾼 값이 Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ 이다 ([[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30)). 상한이 음수이면, 즉 $A \lt D^{(b)}$ 이면 $`I_{\mathrm{min}}`$ 이 양수이므로, RPE 상한을 만족하는 모델의 개선이 보장된다. 모든 웨이퍼는 평가 대상인 test 웨이퍼 44 장이며, 미래에 생산할 웨이퍼의 개선은 보장하지 않는다.
 
 ```math
 \Delta D \le \underbrace{A_q\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2},\, 0)}}{1 + B_\mu} \right\rbrace}_{A} - D^{(b)} = -I_{\mathrm{min}}
 ```
 
-입력은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range) 의 $`A_q`$ = 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다.
+Input 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range) 의 $`A_q`$ = 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다.
 
-- Baseline 은 모든 웨이퍼의 NU 를 train 웨이퍼별 실측 NU 의 중앙값인 1.412 % 로 예측한다 (Table 5). 그러므로 $D^{(b)}$ 는 test 웨이퍼 44 장의 $`\lvert 1.412 - NU_{i,\mathrm{true}}\rvert`$ 에서 P95 이며, 2.948 %p 이다.
+- Baseline 은 모든 웨이퍼의 NU 를 train 웨이퍼별 실측 NU 의 중앙값인 1.412 % 로 예측한다 (Table 6). 그러므로 $D^{(b)}$ 는 test 웨이퍼 44 장의 $`\lvert 1.412 - NU_{i,\mathrm{true}}\rvert`$ 에서 P95 이며, 2.948 %p 이다.
 - 1.412 % 도 실측 NU 에서 나온 값이므로, 정확도 목표치는 실측 NU 만으로 정해진다. Proposed 의 예측값은 쓰지 않으므로, 모델을 개발하기 전에 목표치를 정할 수 있다.
 
-Table 16. Upper bound $`-I_{\mathrm{min}}`$ on $\Delta D$ at P95 (%p) by $`B_{\sigma^2}`$ and $`B_\mu`$ ([[1](#ref-1)] Eq. [(35)](nu-prediction-model-improvement-ko.md#eq-35) minus $D^{(b)}$)
+Table 15. Upper bound $`-I_{\mathrm{min}}`$ on $\Delta D$ at P95 (%p) by $`B_{\sigma^2}`$ and $`B_\mu`$ ([[1](#ref-1)] Eq. [(35)](nu-prediction-model-improvement-ko.md#eq-35) minus $D^{(b)}$)
 
 | $`B_{\sigma^2}`$ | Under-prediction<br>limit of $`e_{\sigma,i}^{(m)}`$ | Over-prediction<br>limit of $`e_{\sigma,i}^{(m)}`$ | $`B_\mu`$ = 0 | 0.01 | 0.02 | 0.03 | 0.04 | 0.05 |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -389,7 +357,7 @@ Table 16. Upper bound $`-I_{\mathrm{min}}`$ on $\Delta D$ at P95 (%p) by $`B_{\s
 | 0.9 | −0.6838 | +0.3784 | +0.03336 | +0.04701 | +0.0604 | +0.07352 | +0.08639 | +0.09901 |
 | 1 | −1 | +0.4142 | +1.412 | +1.412 | +1.412 | +1.412 | +1.412 | +1.412 |
 
-- $`B_\mu`$ 와 $`B_{\sigma^2}`$ 는 모든 웨이퍼가 지켜야 하는 RPE 크기의 상한이다 (기호는 Table 3, RPE 의 정의는 Table 4). $`B_\mu`$ = 0.01, $`B_{\sigma^2}`$ = 0.8 이면 모든 웨이퍼에서 예측 평균 두께는 실측값의 0.99–1.01 배, 예측 분산은 실측값의 0.2–1.8 배이다.
+- $`B_\mu`$ 와 $`B_{\sigma^2}`$ 는 모든 웨이퍼가 지켜야 하는 RPE 크기의 상한이다 (기호는 Table 4, RPE 의 정의는 Table 5). $`B_\mu`$ = 0.01, $`B_{\sigma^2}`$ = 0.8 이면 모든 웨이퍼에서 예측 평균 두께는 실측값의 0.99–1.01 배, 예측 분산은 실측값의 0.2–1.8 배이다.
 - 둘째 열과 셋째 열은 분산 RPE 의 크기가 $`B_{\sigma^2}`$ 이내일 때 $`e_{\sigma,i}^{(m)}`$ 의 과소예측 한계 $`\sqrt{1 - B_{\sigma^2}} - 1`$ 과 과대예측 한계 $`\sqrt{1 + B_{\sigma^2}} - 1`$ 이다 ([[1](#ref-1)] 식 [(25)](nu-prediction-model-improvement-ko.md#eq-25)). $`B_{\sigma^2}`$ = 0.9 이면 모든 웨이퍼의 $`e_{\sigma,i}^{(m)}`$ 는 −0.6838 과 +0.3784 사이에 있다.
 - † 는 식 (35) 의 $\max$ 안에서 과대예측의 값 $`\sqrt{1 + B_{\sigma^2}}/(1 - B_\mu) - 1`$ 이 더 큰 칸이다. † 가 없는 칸에서는 과소예측의 값 $`1 - \sqrt{1 - B_{\sigma^2}}/(1 + B_\mu)`$ 이 상한을 정한다.
     - $`B_\mu`$ 가 커지면 과대예측의 값이 과소예측의 값보다 빨리 커진다. 그래서 $`B_{\sigma^2}`$ = 0.1 에서는 $`B_\mu`$ = 0.02 부터, 0.2 에서는 0.04 부터 과대예측의 값이 상한을 정한다.
@@ -397,30 +365,26 @@ Table 16. Upper bound $`-I_{\mathrm{min}}`$ on $\Delta D$ at P95 (%p) by $`B_{\s
     - † 는 실제 웨이퍼의 예측 방향이 아니라 $\max$ 안의 두 값 가운데 큰 쪽을 표시한다.
 - 각 칸의 $`B_{\sigma^2}`$ 와 $`B_\mu`$ 가 정확도 목표치이고, 칸의 값은 모든 웨이퍼가 그 목표치를 지킬 때 보장되는 $\Delta D$ 의 상한이다. $`B_{\sigma^2}`$ = 0.5, $`B_\mu`$ = 0.03 이면 −1.581 %p 가 $\Delta D$ 의 목표치이다. 이때 $A$ 는 2.948 − 1.581 ≈ 1.367 %p 이므로, $D^{(p)}$ 는 1.367 %p 이하가 된다. 🌳
 - 상한이 0 이 되는 $`B_{\sigma^2}`$ 를 Break-Even Variance RPE Bound 라 부른다. 식 (37) 의 $T$ 에 $D^{(b)}$ 를 넣은 $`B_{\sigma^2,\mathrm{max}}`$ 이며, $`B_\mu`$ = 0, 0.01, 0.02, 0.03, 0.04, 0.05 에서 각각 0.8951, 0.893, 0.8909, 0.8887, 0.8865, 0.8843 이다. 모든 웨이퍼의 분산 RPE 크기를 이 값보다 작게 맞추면 상한이 음수이므로 개선이 보장된다. 이 값은 개선 보장의 경계값이며, 개선은 경계값 미만에서 보장된다.
-- 상한이 0 이라는 것은 $\Delta D$ = 0 이 아니라 $\Delta D \le 0$ 이라는 뜻이다. $`B_\mu`$ = 0 일 때 $`B_{\sigma^2}`$ = 0.8951 을 식 (35) 에 넣고 $D^{(b)}$ 를 빼면 $(1 - \sqrt{1 - 0.8951}) \times 4.36 - 2.948 \approx 0$ %p 이다.
 - $`B_\mu`$ 를 0 에서 0.05 로 늘려도 Break-Even Variance RPE Bound 는 0.01075 만 낮아진다. 개선의 보장은 주로 분산 RPE 의 최댓값으로 정해진다.
 
 ### 8.3 Condition Check of the Proposed Model
 
 Proposed 는 P95 개선을 보장하는 목표 사양을 만족하지 못하고, 관측된 RPE 로 계산한 Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ 도 −1.412 %p 로 음수이다.
 
-**목표 사양의 검증**: 목표 사양은 Proposed 의 예측값을 쓰지 않고 [8.2](#82-guaranteed-minimum-improvement) 에서 정한 $`B_\mu`$ = 0.03 과 그 Break-Even Variance RPE Bound 0.8887 이다. 검증 결과는 아래 Table 17 이다.
+**목표 사양의 검증**: 목표 사양은 Proposed 의 예측값을 쓰지 않고 [8.2](#82-guaranteed-minimum-improvement) 에서 정한 $`B_\mu`$ = 0.03 과 그 Break-Even Variance RPE Bound 0.8887 이다. 검증 결과는 아래 Table 16 이다.
 
-Table 17. Check of the Proposed against the target specification
+Table 16. Check of the Proposed against the target specification
 
 | Target specification | Value of the Proposed | Satisfied |
 | :-- | :--: | :--: |
 | $`\max_i \lvert e_{\mu,i}^{(p)}\rvert \le`$ 0.03 | 0.02069 | 예 |
 | $`\max_i \lvert e_{\sigma^2,i}^{(p)}\rvert \lt`$ 0.8887 | 1.897 | 아니오 |
 
-- 44 장 중 41 장은 분산 RPE 의 크기가 0.8887 보다 작으므로, 나머지 3 장이 개선의 보장을 막는다.
+- 44 장 중 41 장은 분산 RPE 의 크기가 0.8887 보다 작으므로, 나머지 3 장 (20260127_0023, 20260127_0022, 20260127_0011) 이 개선의 보장을 막는다. 세 장 모두 $\sigma$ 를 과대예측했다.
 
 **관측된 상한의 계산**: 관측된 RPE 크기의 최댓값을 $`B_\mu`$, $`B_{\sigma^2}`$ 로 두고 상한을 계산한다. 이 두 값은 44 장에서 얻었으므로 44 장이 언제나 만족하며, 목표 사양의 검증이 아니다.
 
 - $`B_{\sigma^2}`$ = 1.897 과 $`B_\mu`$ = 0.02069 를 [[1](#ref-1)] 식 [(35)](nu-prediction-model-improvement-ko.md#eq-35) 에 넣으면 과대예측의 값은 $`\sqrt{1 + 1.897}/(1 - 0.02069) - 1 \approx`$ 0.7381 이고, 과소예측의 값은 $`B_{\sigma^2}`$ 가 1 을 넘으므로 1 이다. $A$ 는 큰 쪽인 1 에 $`A_q`$ 를 곱한 4.36 %p 이고, 여기서 $D^{(b)}$ 를 빼면 $\Delta D$ 의 상한은 4.36 − 2.948 = 1.412 %p 이다. 부호를 바꾼 $`I_{\mathrm{min}}`$ 은 −1.412 %p 이다.
-- 관측 $D^{(p)}$ 는 1.754 %p 로 $A$ = 4.36 %p 보다 작다. 이 데이터는 식 (35) 의 이론적 상한과 일치한다.
-- $`B_{\sigma^2}`$ 가 1 이상이면 과소예측의 값이 1 이므로, $`B_\mu`$ 와 관계없이 상한은 1.412 %p 이상이다.
-- 분산 RPE 의 크기가 1 을 넘은 웨이퍼는 3 장이다. $`e_{\sigma^2,i}^{(m)} \ge -1`$ 이므로 과소예측으로는 1 을 넘을 수 없고, 표준편차 RPE 가 0.4142 ($`\sqrt{2} - 1`$) 보다 큰 웨이퍼만 1 을 넘는다.
 
 상한과 관측 $\Delta D$ 를 함께 그리면 아래 Fig 2 이다.
 
@@ -430,37 +394,20 @@ Table 17. Check of the Proposed against the target specification
 
 Fig 2. Upper bound on $\Delta D$ over $`B_{\sigma^2}`$ and actual $\Delta D$ of the Proposed
 
-- 곡선은 $`B_\mu`$ = 0.02069 에서 구한 $\Delta D$ 의 상한이다. $`B_{\sigma^2}`$ 가 1 이상이고 과대예측의 값이 1 이하인 구간에서는 상한이 1.412 %p 로 일정하다. 이 구간은 $`(2 \times 0.9793)^2 - 1 \approx`$ 2.836 까지이다.
+- 곡선은 $`B_\mu`$ = 0.02069 에서 구한 $\Delta D$ 의 상한이다.
 - 파란 ■ 는 Proposed 의 상한 +1.412 %p, 주황 ■ 는 관측 $\Delta D$ = −1.193 %p 이다. 실측으로는 개선이지만 상한이 양수이므로 이를 보장할 수 없다.
 - ● 는 상한이 0 이 되는 점이며, $`B_\mu`$ = 0.02069 의 Break-Even Variance RPE Bound 는 0.8907 이다.
-
-### 8.4 Gap between the Bound and the Actual Change
-
-Proposed 에서 $\Delta D$ 의 상한 +1.412 %p 는 관측 $\Delta D$ = −1.193 %p 보다 2.605 %p 크다. 이 차이를 [[1](#ref-1)] [Appendix E.6](nu-prediction-model-improvement-ko.md#e6-numerical-check-of-the-guaranteed-minimum-improvement) 의 방법으로 나누고, 표준편차 RPE 의 최댓값을 쓴 식 (23) 에서 분산 RPE 의 최댓값을 쓴 식 (35) 로 바꾸는 단계를 더하면 아래 Table 18 이다.
-
-Table 18. Gap between the upper bound on $\Delta D$ and the actual $\Delta D$ of the Proposed by replacement step (%p)
-
-| Step | Equation of [[1](#ref-1)] | Increase |
-| :-- | :--: | :--: |
-| Sign cancellation | [(B4)](nu-prediction-model-improvement-ko.md#eq-b4) | 0 |
-| Denominator | [(B5)](nu-prediction-model-improvement-ko.md#eq-b5) | 0.02285 |
-| Maximum over wafers | [(B7)](nu-prediction-model-improvement-ko.md#eq-b7) | 1.441 |
-| Use of $`B_{\sigma^2}`$ instead of $`B_\sigma`$ | [(35)](nu-prediction-model-improvement-ko.md#eq-35) | 1.142 |
-| Gap | | 2.605 |
-
-- 차이 2.605 %p 가운데 1.441 %p (비율 0.553) 는 모든 웨이퍼의 RPE 를 최댓값으로 두고, 여기에 실측 NU 의 P95 를 곱한 데서 생긴다 (Maximum over wafers). 표준편차 RPE 의 최댓값 0.7022 는 웨이퍼 1 장의 값이며, 크기의 평균은 0.1922 이다 (Table 7).
-- 차이 가운데 1.142 %p (비율 0.4382) 는 표준편차 RPE 의 최댓값 대신 분산 RPE 의 최댓값으로 상한을 구한 데서 생긴다. 두 상한 사이에는 일반적인 대소관계가 없으므로, 다른 데이터에서는 이 단계의 값이 음수일 수 있다. 분산 RPE 의 크기만으로는 과대예측과 과소예측을 구분할 수 없어, 식 (35) 는 $`e_{\sigma,i}^{(p)}`$ = −1 의 과소예측까지 허용한다. 실제로 가장 큰 과소예측은 웨이퍼 20260127_0008 의 −0.53 이다.
-- $`B_\sigma`$ = 0.7022 를 [[1](#ref-1)] 식 [(23)](nu-prediction-model-improvement-ko.md#eq-23) 에 바로 넣으면 $A$ 는 3.218 %p 이고, $D^{(b)}$ 를 빼도 상한은 +0.2703 %p 로 양수이다. 그러므로 표준편차 RPE 의 최댓값을 써도 개선이 보장되지 않는다.
-- 두 RPE 의 상쇄를 무시해서 커진 값은 0 %p 이다. P95 를 정하는 고 NU 웨이퍼에서는 표준편차 RPE 와 평균 두께 RPE 의 부호가 서로 달라 (Table 10) 상쇄가 일어나지 않는다.
-- 그러므로 상한을 낮추려면 평균 성능이 아니라 오차가 가장 큰 웨이퍼의 표준편차 RPE 를 줄여야 한다.
 
 ## 9. Improvement from the Baseline to the Proposed
 
 Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었으나, 꼬리의 개선은 웨이퍼 44 장만으로 확정할 수 없다.
 
+- **Input**: 두 모델의 $`E_i^{(m)}`$ (Table 7)
+- **Output**: P95 $R$ = 0.4048, $R$ 중 $\sigma$ 기여 0.9396
+
 ### 9.1 $D^{(m)}$ vs $q$ (%p)
 
-Table 19. $D^{(m)}$ by $q$ (%p) and the 95 % CI of $R$ (paired bootstrap)
+Table 17. $D^{(m)}$ by $q$ (%p) and the 95 % CI of $R$ (paired bootstrap)
 
 | $q$ | $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R$ | $R$ 95 % CI |
 | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -485,32 +432,9 @@ Fig 3. $D^{(m)}$ vs $q$ ([[1](#ref-1)] Eq. [(12)](nu-prediction-model-improvemen
 - 점은 $q$ = 0.95 의 $D^{(b)}$, $D^{(p)}$ 이다.
 - $q$ 를 0.01 에서 1 까지 0.01 간격으로 보면, 0.01–0.04 를 제외한 모든 $q$ 에서 $D^{(p)}$ 가 $D^{(b)}$ 보다 작다.
 
-### 9.2 P90 / P95 Stdev and Variance Improvement Rates
+### 9.2 $\sigma$ and $\mu$ Contributions to $R$
 
-Table 20. P90 and P95 improvement rates of stdev and variance errors
-
-<table>
-<thead>
-<tr><th align="left">Error type</th><th align="left">Error (unit)</th><th align="center">q</th><th align="center">Baseline</th><th align="center">Proposed</th><th align="center">Improvement rate</th></tr>
-</thead>
-<tbody>
-<tr><td rowspan="2">stdev RPE</td><td rowspan="2">|e<sub>σ,i</sub><sup>(m)</sup>|</td><td align="center">P90</td><td align="center">0.6332</td><td align="center">0.379</td><td align="center">0.4014</td></tr>
-<tr><td align="center">P95</td><td align="center">0.6919</td><td align="center">0.5168</td><td align="center">0.2532</td></tr>
-<tr><td rowspan="2">stdev APE</td><td rowspan="2">|σ̂<sub>i</sub><sup>(m)</sup> − σ<sub>i</sub>| (length)</td><td align="center">P90</td><td align="center">15.05</td><td align="center">6.798</td><td align="center">0.5483</td></tr>
-<tr><td align="center">P95</td><td align="center">19.58</td><td align="center">10.21</td><td align="center">0.4784</td></tr>
-<tr><td rowspan="2">variance RPE</td><td rowspan="2">|e<sub>σ²,i</sub><sup>(m)</sup>|</td><td align="center">P90</td><td align="center">0.8654</td><td align="center">0.7467</td><td align="center">0.1371</td></tr>
-<tr><td align="center">P95</td><td align="center">0.9051</td><td align="center">1.039</td><td align="center">−0.1483</td></tr>
-<tr><td rowspan="2">variance APE</td><td rowspan="2">|(σ̂<sub>i</sub><sup>(m)</sup>)² − σ<sub>i</sub>²| (length²)</td><td align="center">P90</td><td align="center">488.9</td><td align="center">244.7</td><td align="center">0.4994</td></tr>
-<tr><td align="center">P95</td><td align="center">724.5</td><td align="center">537.5</td><td align="center">0.2582</td></tr>
-</tbody>
-</table>
-
-- P95 에서 표준편차 RPE 의 개선율은 0.2532 이지만, 분산 RPE 의 개선율은 −0.1483 으로 음수이다. 분산 RPE $`(1 + e_{\sigma,i}^{(m)})^2 - 1`$ 은 같은 크기의 과소예측보다 과대예측에서 크기가 크고, Proposed 의 큰 오차는 과대예측이기 때문이다.
-- Baseline 의 $\sigma$ 오차가 모든 웨이퍼에서 같은 비율로 줄어든다는 가정이 이 데이터에서 성립하지 않는 것은 [Appendix C](#appendix-c-proportional-reduction-assumption) 에 있다.
-
-### 9.3 $\sigma$ and $\mu$ Contributions to $R$
-
-$R$ 는 [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6) 으로 $\sigma$ 항과 $\mu$ 항으로 나뉜다. $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ 는 Table 8 의 값이다.
+$R$ 는 [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6) 으로 $\sigma$ 항과 $\mu$ 항으로 나뉜다. $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ 는 Table 9 의 값이다.
 
 ```math
 R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{term}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{term}} \hspace{10em} \text{[1] (C6)}
@@ -518,7 +442,7 @@ R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ 
 
 $\sigma$ 기여와 $\mu$ 기여는 각 항을 $R$ 로 나눈 값, 즉 $R$ 중 그 항의 비중으로 적는다. 두 기여의 합은 1 이며, $R \ne 0$ 일 때만 정의된다.
 
-Table 21. $\sigma$ and $\mu$ contributions as shares of $R$
+Table 18. $\sigma$ and $\mu$ contributions as shares of $R$
 
 | $q$ | $\sigma$ contribution | $\mu$ contribution | $R$ |
 | :--: | :--: | :--: | :--: |
@@ -529,15 +453,14 @@ Table 21. $\sigma$ and $\mu$ contributions as shares of $R$
 | 평균 | 0.954 | 0.04601 | 0.5373 |
 
 - $R$ 의 대부분은 $\sigma$ 기여이다. P95 에서 $\sigma$ 기여는 0.9396 이다.
-- $R$ 는 꼬리로 갈수록 줄어들지만 (P50 0.606, P99 0.353), $\sigma$ 기여는 Table 21 의 모든 행에서 0.9112–0.954 이다.
-- 고 NU 웨이퍼에서 $\sigma$ 를 더 크게 과대예측하는 경향도 함께 관측된다. $`e_{\sigma,i}^{(p)}`$ 평균은 실측 NU 상위 11 장에서 +0.2559, 나머지 33 장에서 +0.04328 이다. 이 경향이 꼬리에서 $R$ 가 줄어드는 원인인지는 확인하지 않았다.
-- $\mu$ 기여는 Table 21 의 $q$ 에서 모두 양수이지만 작다 (0.04601–0.08875). $`\lvert e_{\mu,i}^{(m)}\rvert`$ P95 는 0.08433 → 0.01631 로 크게 줄었으나 (Table 7), 두 모델 모두 $`\phi_\mu^{(m)}`$ 가 작기 때문이다 (Table 8).
+- $R$ 는 꼬리로 갈수록 줄어들지만 (P50 0.606, P99 0.353), $\sigma$ 기여는 Table 18 의 모든 행에서 0.9112–0.954 이다.
+- $\mu$ 기여는 Table 18 의 $q$ 에서 모두 양수이지만 작다 (0.04601–0.08875). $`\lvert e_{\mu,i}^{(m)}\rvert`$ P95 는 0.08433 → 0.01631 로 크게 줄었으나 (Table 8), 두 모델 모두 $`\phi_\mu^{(m)}`$ 가 작기 때문이다 (Table 9).
 
-### 9.4 Four-Case Calculation of the Improvement
+### 9.3 Four-Case Calculation of the Improvement
 
 두 모델의 평균 두께 RPE 와 표준편차 RPE 를 섞은 네 조합으로 P95 개선을 나누면, 개선은 모두 $\sigma$ 예측의 효과이고 $\mu$ 예측의 효과는 음수이다. 계산은 [[1](#ref-1)] [꼭지 7](nu-prediction-model-improvement-ko.md#7-worked-example) 의 차례를 따르며, 웨이퍼 44 장과 $q$ = 0.95 를 쓴다.
 
-Table 22. Wafers that determine $`D_{00}`$ and $`D_{11}`$
+Table 19. Wafers that determine $`D_{00}`$ and $`D_{11}`$
 
 | Wafer | NU (%) | $`e_{\mu,i}^{(b)}`$ | $`e_{\sigma,i}^{(b)}`$ | $`e_{\mu,i}^{(p)}`$ | $`e_{\sigma,i}^{(p)}`$ |
 | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -545,9 +468,9 @@ Table 22. Wafers that determine $`D_{00}`$ and $`D_{11}`$
 | 20260123_0007 | 4.286 | −0.03927 | −0.6835 | +0.006997 | +0.09764 |
 | 20260127_0022 | 3.212 | +0.04865 | −0.539 | −0.00844 | +0.5577 |
 
-[[1](#ref-1)] 식 [(18)](nu-prediction-model-improvement-ko.md#eq-18) 로 네 조합의 NU APE 를 구하면 아래 Table 23 이다. 마지막 행은 44 장으로 구한 식 [(19)](nu-prediction-model-improvement-ko.md#eq-19) 의 $`D_{uv}`$ 이다.
+[[1](#ref-1)] 식 [(18)](nu-prediction-model-improvement-ko.md#eq-18) 로 네 조합의 NU APE 를 구하면 아래 Table 20 이다. 마지막 행은 44 장으로 구한 식 [(19)](nu-prediction-model-improvement-ko.md#eq-19) 의 $`D_{uv}`$ 이다.
 
-Table 23. NU APEs of the four cases (%p)
+Table 20. NU APEs of the four cases (%p)
 
 | Wafer | $`E_{00,i}`$ | $`E_{10,i}`$ | $`E_{01,i}`$ | $`E_{11,i}`$ |
 | :--: | :--: | :--: | :--: | :--: |
@@ -559,9 +482,9 @@ Table 23. NU APEs of the four cases (%p)
 - 첨자의 첫 자리는 $\mu$ 예측, 둘째 자리는 $\sigma$ 예측의 모델이며, 0 은 Baseline, 1 은 Proposed 이다. $`D_{00} = D^{(b)}`$, $`D_{11} = D^{(p)}`$ 이다.
 - 44 장의 P95 에 해당하는 순위는 $(44 - 1) \times 0.95 + 1 = 41.85$ 이므로, 정렬한 41 번째 값과 42 번째 값 사이를 0.85 로 보간한다. $`D_{00} = 2.874 + 0.85 \times (2.961 - 2.874) = 2.948`$ %p 이다.
 
-Table 23 의 마지막 행으로 [[1](#ref-1)] Table 5 의 개선 효과를 구하면 아래 Table 24 이다.
+Table 20 의 마지막 행으로 [[1](#ref-1)] Table 5 의 개선 효과를 구하면 아래 Table 21 이다.
 
-Table 24. Model improvement at P95 (%p except $R$)
+Table 21. Model improvement at P95 (%p except $R$)
 
 | Quantity | Value | Quantity | Value |
 | :--: | :--: | :--: | :--: |
@@ -572,11 +495,11 @@ Table 24. Model improvement at P95 (%p except $R$)
 
 - $\sigma$ 예측만 Proposed 로 바꾸면 P95 NU APE 는 1.369 %p 줄고, $\mu$ 예측만 바꾸면 0.06605 %p 늘어난다.
 - $`I_\mu`$ 가 음수인 것은 Baseline 에서 두 RPE 가 일부 상쇄되기 때문이다. 웨이퍼 20260127_0017 의 $`\lvert e_{\sigma,i}^{(b)} - e_{\mu,i}^{(b)}\rvert`$ 는 0.6428 이고, $\mu$ 예측만 바꾼 $`\lvert e_{\sigma,i}^{(b)} - e_{\mu,i}^{(p)}\rvert`$ 는 0.6896 으로 더 크다.
-- [9.3](#93-sigma-and-mu-contributions-to-r) 의 $\mu$ 기여 +0.06043 과 $`I_\mu`$ 의 부호가 다른 것은 기준이 다르기 때문이다. $\mu$ 기여는 참값을, $`I_\mu`$ 는 Baseline 을 기준으로 한다.
+- [9.2](#92-sigma-and-mu-contributions-to-r) 의 $\mu$ 기여 +0.06043 과 $`I_\mu`$ 의 부호가 다른 것은 기준이 다르기 때문이다. $\mu$ 기여는 참값을, $`I_\mu`$ 는 Baseline 을 기준으로 한다.
 
-목표 $T$ = 2 %p 를 보장하는 RPE 상한은 Table 15 에서 $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415 이다. 두 모델을 이 상한과 견주면 아래 Table 25 이다.
+목표 $T$ = 2 %p 를 보장하는 RPE 상한은 Table 14 에서 $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415 이다. 두 모델을 이 상한과 견주면 아래 Table 22 이다.
 
-Table 25. Error bound check ($T$ = 2 %p, $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415)
+Table 22. Error bound check ($T$ = 2 %p, $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415)
 
 | Model | Max $`\lvert e_{\mu,i}^{(m)}\rvert`$ | Max $`\lvert e_{\sigma,i}^{(m)}\rvert`$ | Within both bounds | P95 NU APE (%p) |
 | :--: | :--: | :--: | :--: | :--: |
@@ -608,8 +531,6 @@ Table 25. Error bound check ($T$ = 2 %p, $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415)
 - **train set**: 모델 학습에 쓰는 데이터. 여기서는 split 10–50 의 97 웨이퍼.
 - **과대예측, 과소예측**: 예측값이 실측값보다 큰 경우, 작은 경우.
 - **꼬리 (tail)**: 웨이퍼별 NU APE 분포의 상위 분위수 (P95, P99) 영역.
-- **등가 $`R_\sigma`$**: [[1](#ref-1)] 의 Fig E2 곡선에서 Proposed 의 관측 $D^{(p)}$ 를 주는 $`R_\sigma`$.
-- **비례 가정**: Proposed 의 표준편차 RPE 가 모든 웨이퍼에서 Baseline 오차의 $`(1-R_\sigma)`$ 배라는 [[1](#ref-1)] 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 의 가정.
 - **외삽 (extrapolation)**: 학습 데이터의 범위 (split 10–50) 밖 조건 (split 70–90) 에서 예측하는 것.
 - **편향 (bias)**: 오차의 평균이 0 에서 벗어난 정도. 여기서는 $`e_{\sigma,i}^{(p)}`$ 의 평균.
 
@@ -623,7 +544,6 @@ Table 25. Error bound check ($T$ = 2 %p, $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415)
 ### A.3 Symbol Pronunciation
 
 - $\hat{\sigma}$: 영어로 "sigma hat", 한국어로 "시그마 햇" 이라 읽는다.
-- $`R_\sigma^{\ast}`$: 영어로 "R sigma star", 한국어로 "알 시그마 스타" 라 읽는다.
 - $`B_\mu`$: 영어로 "B mu", 한국어로 "비 뮤" 라 읽는다.
 - $`B_\sigma`$: 영어로 "B sigma", 한국어로 "비 시그마" 라 읽는다.
 - $`B_{\sigma^2}`$: 영어로 "B sigma squared", 한국어로 "비 시그마 제곱" 이라 읽는다.
@@ -632,82 +552,3 @@ Table 25. Error bound check ($T$ = 2 %p, $`B_\mu`$ = 0.03, $`B_\sigma`$ = 0.415)
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
 - $\lvert x \rvert$: 영어로 "absolute value of x", 한국어로 "x 의 절대값" 이라 읽는다.
 - $\in$: 영어로 "element of", 한국어로 "속한다" 라 읽는다.
-- $\propto$: 영어로 "proportional to", 한국어로 "비례한다" 라 읽는다.
-
-## Appendix B. Invariance of the Shapley Contribution under Reparameterization
-
-분산 $`V_i = \sigma_i^2`$, $`\hat{V}_i^{(m)} = (\hat{\sigma}_i^{(m)})^2`$ 로 쓰면 NU APE 는 아래이다.
-
-```math
-E_i^{(m)} = \left\lvert \frac{\sqrt{\hat{V}_i^{(m)}}}{\hat{\mu}_i^{(m)}} - \frac{\sqrt{V_i}}{\mu_i} \right\rvert \hspace{6em} \text{(B1)}
-```
-
-$`\sigma_i \gt 0`$ 에서 $`\sigma_i`$ 와 $`V_i`$ 는 일대일 대응하므로, 같은 NU 평가함수와 같은 요인 교체 조건 (예측값과 참값, [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5)) 에서 각 조합의 NU APE $q$ 분위수가 같다. 따라서 아래 식이 성립한다.
-
-```math
-\phi_V^{(m)} = \phi_\sigma^{(m)} \hspace{6em} \text{(B2)}
-```
-
-Table B1. Three relations of $`\sigma_i`$ and $`V_i`$
-
-| Quantity | Relation |
-| :-- | :-- |
-| 값 자체 | $`V_i = \sigma_i^2`$ |
-| RPE | $`e_{\sigma^2,i}^{(m)} = (1+e_{\sigma,i}^{(m)})^2 - 1 = 2e_{\sigma,i}^{(m)} + (e_{\sigma,i}^{(m)})^2`$ |
-| NU APE 에 대한 Shapley 기여 | $`\phi_V^{(m)} = \phi_\sigma^{(m)}`$ |
-
-- 앞의 둘은 비선형 관계이고, 셋째는 같은 평가함수에서 요인을 다시 매개변수화한 것이므로 값이 같다.
-- (B2) 는 NU APE 에 대한 기여가 같다는 뜻이며, $`\sigma_i`$ 와 $`V_i`$ 의 예측오차나 그 감소율이 같다는 뜻은 아니다 (Table 20: P95 RPE 개선율 $\sigma$ 0.2532, 분산 −0.1483).
-- 요인의 교체 방식이나 Shapley 기준 상태를 바꾸면 기여가 달라질 수 있다.
-
-## Appendix C. Proportional Reduction Assumption
-
-Baseline 의 $\sigma$ 오차가 모든 웨이퍼에서 같은 비율로 줄어든다는 [[1](#ref-1)] 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 의 가정은 이 데이터에서 성립하지 않는다 (Table C2). 그러므로 이 가정으로 구한 등가 $`R_\sigma`$ 와 $`R_\sigma^{\ast}`$ 는 개선 목표로 쓰지 않는다.
-
-### C.1 Fig E2 of the Applied Note at P95
-
-Table C1. Fig E2 values at P95
-
-| Quantity | Value |
-| :-- | :-- |
-| $D^{(b)}$ | 2.948 %p |
-| $`D^{(p)}(R_\sigma = 1)`$ | 0.2957 %p |
-| $`R_\sigma^{\ast}`$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) | 0.917, $D^{(p)}$ = 0.1455 %p |
-| 실측 Proposed 의 등가 $`R_\sigma`$ | 0.4 ($D^{(p)}$ = 1.754) |
-| 실측 $\sigma$ 개선율 (P95, RPE) | 0.2532 |
-
-이 값들을 $`R_\sigma`$ 에 대해 그리면 아래 Fig C1 이다.
-
-<a id="fig-c1"></a>
-
-![P95 D^(p) vs R_sigma](nu-prediction-model-improvement-case-study_fig/case-study-d-vs-r-sigma.svg)
-
-Fig C1. P95 $`D^{(p)}(R_\sigma)`$ from the measured Baseline errors with Eqs. (E1) and (E3) of [[1](#ref-1)]
-
-- 곡선은 Baseline 실측 오차에 [[1](#ref-1)] 식 [(E1)](nu-prediction-model-improvement-ko.md#eq-e1), [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 를 적용한 값이다. ◆ 는 관측 $D^{(p)}$ 의 등가 $`R_\sigma`$, ● 는 식 [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 의 $`R_\sigma^{\ast}`$ 이다.
-- 등가 $`R_\sigma`$ 는 관측 $D^{(p)}$ 에서 역산한 값이므로, Proposed 의 개선 원인을 보이는 독립 근거가 아니다 ([C.2](#c2-impact-of-the-failed-assumption)).
-
-### C.2 Impact of the Failed Assumption
-
-식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1](#ref-1)] $`e_{\sigma,i}^{(p)} = (1-R_\sigma)\,e_{\sigma,i}^{(b)}`$ 는 모든 웨이퍼에서 Proposed 의 $\sigma$ 오차가 Baseline 오차와 같은 부호로, 같은 비율 $`(1-R_\sigma)`$ 만큼 축소된다고 가정한다.
-
-Table C2. Measured departures from Eq. [(E1)](nu-prediction-model-improvement-ko.md#eq-e1) and [(E3)](nu-prediction-model-improvement-ko.md#eq-e3)
-
-| Measurement | Value |
-| :-- | :-- |
-| corr($`e_{\sigma,i}^{(b)}`$, $`e_{\sigma,i}^{(p)}`$) | −0.376 (가정: +1) |
-| $`e_{\sigma,i}^{(m)}`$ 평균 (편향) | Baseline −0.3757, Proposed +0.09643 (부호 반전) |
-| 식 [(E1)](nu-prediction-model-improvement-ko.md#eq-e1) $`e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)}`$ | 불성립 ($`\lvert e_{\mu,i}^{(m)}\rvert`$ P95: 0.08433 vs 0.01631) |
-
-Table C3. Impact of the failed proportional assumption
-
-| Impact | Description |
-| :-- | :-- |
-| $`R_\sigma`$ 의 비유일성 | 웨이퍼마다 비 $`e_{\sigma,i}^{(p)}/e_{\sigma,i}^{(b)}`$ 가 달라, 단일 $`R_\sigma`$ 로 Proposed 를 표현할 수 없다. |
-| Fig E2 곡선의 의미 축소 | $`D^{(p)}(R_\sigma)`$ 곡선은 "Baseline 오차를 비례 축소한 가상 모델" 의 성능이며, 실제 Proposed 는 곡선 위에 있지 않다. |
-| 등가 $`R_\sigma`$ ≠ 실측 개선율 | 등가 $`R_\sigma`$ 는 실측 $\sigma$ 개선율 (Table 20) 을 대신하지 못한다. |
-| $`R_\sigma^{\ast}`$ [(E11)](nu-prediction-model-improvement-ko.md#eq-e11) 해석 불가 | 비례 축소할 때의 최적점이며, 실제 모델의 개선 목표치가 아니다. |
-| 분산 환산 불가 | 분산 RPE 는 $`e_{\sigma^2,i}^{(m)} = 2e_{\sigma,i}^{(m)} + (e_{\sigma,i}^{(m)})^2`$ 이므로, 비례 가정 아래에서도 분산 RPE 의 감소율은 웨이퍼마다 다르고 $`1-(1-R_\sigma)^2`$ 가 아니다. |
-| 편향과 과대 산포 누락 | 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) 는 Proposed 의 편향과 과대 산포를 표현하지 못한다 ([6.4](#64-evidence-of-sigma-over-prediction-bias-and-over-dispersion)). |
-
-그러므로 Proposed 는 실측 $`e_{\sigma,i}^{(m)}`$ 의 분위수 비 ([9.2](#92-p90--p95-stdev-and-variance-improvement-rates)) 와 Shapley 분해 ([9.3](#93-sigma-and-mu-contributions-to-r)) 로 평가한다. 편향, 축소, 잔차를 나누려면 $`e_{\sigma,i}^{(p)} = \beta_0 + \beta_1 e_{\sigma,i}^{(b)} + \varepsilon_i`$ 으로 회귀한다.
