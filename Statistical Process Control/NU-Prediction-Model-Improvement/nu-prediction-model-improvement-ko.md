@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 193 | Created: 2026-12-17 | Updated: 2026-12-23 08:23 UTC<br>
-총 1199 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 194 | Created: 2026-12-17 | Updated: 2026-12-23 09:25 UTC<br>
+총 1229 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -97,7 +97,7 @@ Table 1. Symbols
 | $NU_{i,\mathrm{true}}$       | 실측 NU, $NU_{i,\mathrm{true}} \gt 0$                            | %      | $I_{\mathrm{combined}}$      | 전체 개선 효과, $I_{\mathrm{combined}} \le D^{(b)}$        | %p   |
 | $e_{\sigma^2,i}^{(m)}$       | 분산 RPE, $e_{\sigma^2,i}^{(m)} \ge -1$                          | -      | $I_{\mathrm{interaction}}$   | 상호작용 효과                                              | %p   |
 | $U_\mu$                      | 모든 wafer 에서 평균 두께 RPE 크기의 상한, $0 \le U_\mu \lt 1$   | -      | $U_\sigma$                   | 모든 wafer 에서 표준편차 RPE 크기의 상한, $U_\sigma \ge 0$ | -    |
-| $U_{\sigma^2}$               | 모든 wafer 에서 분산 RPE 크기의 상한, $0 \le U_{\sigma^2} \le 1$ | -      | $T$                          | NU APE $q$ 분위수의 목표 최대값, $T \ge 0$                 | %p   |
+| $U_{\sigma^2}$               | 모든 wafer 에서 분산 RPE 크기의 상한, $U_{\sigma^2} \ge 0$       | -      | $T$                          | NU APE $q$ 분위수의 목표 최대값, $T \ge 0$                 | %p   |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.3](#a3-symbol-pronunciation) 에 있다.
 
@@ -512,13 +512,43 @@ D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (34)
 
 식 (33) 을 풀어 얻은 $`U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}`$ 를 식 (31) 에 넣어 $T$ 를 구하고, 그 $T$ 를 식 (34) 에 넣으면 식 (29) 이다.
 
+조건 $`U_{\sigma^2} \le 1`$ 이 없는 상한은 $U_\sigma$ 를 아래로 바꾸어 구한다. 식 (32) 를 풀면 $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$ 이고, $`e_{\sigma,i}^{(p)}`$ 의 크기는 부호에 따라 아래 두 값을 넘지 않는다.
+
+- 과대예측 ($`e_{\sigma,i}^{(p)} \gt 0`$): $`\sqrt{1 + U_{\sigma^2}} - 1`$
+- 과소예측 ($`e_{\sigma,i}^{(p)} \lt 0`$): $`U_{\sigma^2} \le 1`$ 이면 $`1 - \sqrt{1 - U_{\sigma^2}}`$, $`U_{\sigma^2} \gt 1`$ 이면 1 ($`e_{\sigma,i}^{(p)} \ge -1`$)
+
+두 값 가운데 큰 값이 $U_\sigma$ 이다. $`U_{\sigma^2} \le 3`$ 이면 과소예측의 값이, $`U_{\sigma^2} \gt 3`$ 이면 과대예측의 값이 $U_\sigma$ 이며, $`U_{\sigma^2} = 3`$ 에서 두 값은 1 로 같다.
+
+<a id="eq-35"></a>
+
+```math
+U_\sigma =
+\begin{cases}
+1 - \sqrt{1 - U_{\sigma^2}} & 0 \le U_{\sigma^2} \le 1 \\
+1 & 1 \lt U_{\sigma^2} \le 3 \\
+\sqrt{1 + U_{\sigma^2}} - 1 & U_{\sigma^2} \gt 3
+\end{cases}
+\hspace{19em} (35)
+```
+
+이 $U_\sigma$ 를 식 (30) 에 넣고 $D^{(b)}$ 를 빼면 $\Delta D$ 의 상한이다.
+
+<a id="eq-36"></a>
+
+```math
+\Delta D \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (36)
+```
+
+- 식 (36) 은 $0 \le U_\mu \lt 1$, $`U_{\sigma^2} \ge 0`$ 에서 성립한다. $`U_{\sigma^2} \le 1`$ 이면 식 (29) 와 같다.
+- $`U_{\sigma^2} \gt 1`$ 이면 $U_\sigma \ge 1$ 이므로, 식 (36) 의 우변은 실측 NU 의 $q$ 분위수에서 $D^{(b)}$ 를 뺀 값 이상이다. 실측 NU 의 $q$ 분위수가 $D^{(b)}$ 이상이면 우변이 음수가 되지 않아, 식 (36) 으로 개선을 보장할 수 없다.
+
 #### Interpretation
 
 - 식 (29) 는 충분조건이므로, 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다. Simulated test dataset 으로 확인한 결과는 [Appendix E.6](#e6-numerical-check-of-the-nu-improvement-bound) 에 있다.
 - $U_\mu$ 나 $`U_{\sigma^2}`$ 를 줄이면 우변이 작아진다. 둘 다 0 이면 우변은 $-D^{(b)}$ 이다.
 - 우변이 0 이 되는 $`U_{\sigma^2}`$ 는 식 (31) 의 $T$ 에 $D^{(b)}$ 를 넣어 $U_\sigma$ 를 구하고, 식 (33) 으로 바꾼 값이며, 구한 $U_\sigma$ 가 0 이상 1 이하일 때만 있다. $U_\mu$ 를 그대로 두고 $`U_{\sigma^2}`$ 를 이보다 작게 하면 개선이 보장된다.
-- 조건 $`0 \le U_{\sigma^2} \le 1`$ 은 $0 \le U_\sigma \le 1$ 과 같다. 표준편차 RPE 의 상한 $U_\sigma$ 는 예측 표준편차를 실측 표준편차의 $(1 - U_\sigma)$ 배와 $(1 + U_\sigma)$ 배 사이로 제한한다. $U_\sigma = 0$ 이면 예측 표준편차가 실측 표준편차와 같아야 하고, $U_\sigma = 0.5$ 이면 0.5 배에서 1.5 배, $U_\sigma = 1$ 이면 0 에서 2 배까지 허용된다.
-- $U_\sigma \gt 1$ 이면 식 (33) 과 식 (29) 를 쓸 수 없다. $U_\sigma = 1.5$ 를 식 (33) 에 넣어도 $U_\sigma = 0.5$ 와 같은 0.75 가 나와, $`U_{\sigma^2}`$ 에서 $U_\sigma$ 를 하나로 정할 수 없다.
+- 식 (33) 에서 조건 $`0 \le U_{\sigma^2} \le 1`$ 은 $0 \le U_\sigma \le 1$ 과 같다. 표준편차 RPE 의 상한 $U_\sigma$ 는 예측 표준편차를 실측 표준편차의 $(1 - U_\sigma)$ 배와 $(1 + U_\sigma)$ 배 사이로 제한한다. $U_\sigma = 0$ 이면 예측 표준편차가 실측 표준편차와 같아야 하고, $U_\sigma = 0.5$ 이면 0.5 배에서 1.5 배, $U_\sigma = 1$ 이면 0 에서 2 배까지 허용된다.
+- $U_\sigma \gt 1$ 이면 식 (33) 과 식 (29) 를 쓸 수 없다. $U_\sigma = 1.5$ 를 식 (33) 에 넣어도 $U_\sigma = 0.5$ 와 같은 0.75 가 나와, 식 (33) 으로는 $`U_{\sigma^2}`$ 에서 $U_\sigma$ 를 하나로 정할 수 없다. $`U_{\sigma^2} \gt 1`$ 이면 식 (35), (36) 을 쓴다.
 
 ## 7. Worked Example
 
