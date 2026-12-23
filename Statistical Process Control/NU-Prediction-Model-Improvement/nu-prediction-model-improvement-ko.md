@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 206 | Created: 2026-12-17 | Updated: 2026-12-23 17:27 UTC<br>
-총 1156 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 207 | Created: 2026-12-17 | Updated: 2026-12-23 17:34 UTC<br>
+총 1161 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -460,6 +460,8 @@ B_\sigma =
 \hspace{19em} (28)
 ```
 
+식 (26), (27), (28) 의 유도는 [Appendix B.3](#b3-error-bound) 에 있다.
+
 반대로 목표 최대값 $T$ 를 먼저 정하면, NU Upper Bound 를 $T$ 와 같게 두고 $B_\sigma$ 에 대해 푼다.
 
 <a id="eq-29"></a>
@@ -718,7 +720,10 @@ Model $m$ 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$, $
 \sqrt{\max(1 - B_{\sigma^2},\, 0)} - 1 \le e_{\sigma,i}^{(m)} \le \sqrt{1 + B_{\sigma^2}} - 1 \hspace{19em} (B8)
 ```
 
-- 식 (B8): 식 (25) 를 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 로 풀고 $`-B_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \le B_{\sigma^2}`$ 와 $`e_{\sigma^2,i}^{(m)} \ge -1`$ 을 넣었다.
+- 식 (B8): 식 (25) 에서 $`(1 + e_{\sigma,i}^{(m)})^2 = 1 + e_{\sigma^2,i}^{(m)}`$ 이고 $`1 + e_{\sigma,i}^{(m)} \ge 0`$ 이므로 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 이다. 우변은 $`e_{\sigma^2,i}^{(m)}`$ 가 커지면 커지므로, $`-B_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \le B_{\sigma^2}`$ 와 $`e_{\sigma^2,i}^{(m)} \ge -1`$ 의 끝값을 넣었다. 우변은 $`e_{\sigma^2,i}^{(m)} = 0`$ 에서 0 이므로 두 RPE 의 부호는 같고, 부호에 따라 나누면 식 (26) 과 식 (27) 이다.
+    - 식 (26): $`e_{\sigma,i}^{(m)} \gt 0`$ 이면 $`0 \lt e_{\sigma^2,i}^{(m)} \le B_{\sigma^2}`$ 이므로, $`0 \lt e_{\sigma,i}^{(m)} \le \sqrt{1 + B_{\sigma^2}} - 1`$ 이다.
+    - 식 (27) 의 $`0 \le B_{\sigma^2} \le 1`$: $`e_{\sigma,i}^{(m)} \lt 0`$ 이면 $`-B_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \lt 0`$ 이므로, $`\sqrt{1 - B_{\sigma^2}} - 1 \le e_{\sigma,i}^{(m)} \lt 0`$ 이다.
+    - 식 (27) 의 $`B_{\sigma^2} \gt 1`$: $`-B_{\sigma^2} \lt -1`$ 이므로 아래쪽 끝값은 $`e_{\sigma^2,i}^{(m)} = -1`$ 이고, $`-1 \le e_{\sigma,i}^{(m)} \lt 0`$ 이다.
 
 <a id="eq-b9"></a>
 
@@ -727,7 +732,7 @@ Model $m$ 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$, $
 ```
 
 - 식 (B9): 식 (B8) 의 두 한계 가운데 크기가 큰 값이 $B_\sigma$ 이며, 아래 세 경우로 나누면 식 (28) 이다. 따라서 분산 RPE 의 상한 $`B_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $B_\sigma$ 도 지켜져, 식 (B7) 을 쓸 수 있다.
-    - $`B_{\sigma^2} \le 1`$: $`\sqrt{1 + B_{\sigma^2}} + \sqrt{1 - B_{\sigma^2}} \le 2`$ 이므로 $`1 - \sqrt{1 - B_{\sigma^2}}`$ 이다.
+    - $`B_{\sigma^2} \le 1`$: $`(\sqrt{1 + B_{\sigma^2}} + \sqrt{1 - B_{\sigma^2}})^2 = 2 + 2 \sqrt{1 - B_{\sigma^2}^2} \le 4`$ 에서 $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1 - \sqrt{1 - B_{\sigma^2}}`$ 이므로 $`1 - \sqrt{1 - B_{\sigma^2}}`$ 이다.
     - $`1 \lt B_{\sigma^2} \le 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1`$ 이므로 1 이다.
     - $`B_{\sigma^2} \gt 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1 \gt 1`$ 이므로 $`\sqrt{1 + B_{\sigma^2}} - 1`$ 이다.
 

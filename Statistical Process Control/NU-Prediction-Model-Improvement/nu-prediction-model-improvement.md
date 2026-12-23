@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 104 | Created: 2026-12-19 | Updated: 2026-12-23 17:27 UTC<br>
-1156 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 105 | Created: 2026-12-19 | Updated: 2026-12-23 17:34 UTC<br>
+1161 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -460,6 +460,8 @@ B_\sigma =
 \hspace{19em} (28)
 ```
 
+Eqs. (26), (27) and (28) are derived in [Appendix B.3](#b3-error-bound).
+
 When a target maximum $T$ is fixed first, the NU Upper Bound is set equal to $T$ and solved for $B_\sigma$.
 
 <a id="eq-29"></a>
@@ -718,7 +720,10 @@ Let model $m$ keep $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\
 \sqrt{\max(1 - B_{\sigma^2},\, 0)} - 1 \le e_{\sigma,i}^{(m)} \le \sqrt{1 + B_{\sigma^2}} - 1 \hspace{19em} (B8)
 ```
 
-- Eq. (B8): Eq. (25) is solved as $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$, and $`-B_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \le B_{\sigma^2}`$ and $`e_{\sigma^2,i}^{(m)} \ge -1`$ are put in.
+- Eq. (B8): Eq. (25) gives $`(1 + e_{\sigma,i}^{(m)})^2 = 1 + e_{\sigma^2,i}^{(m)}`$, and $`1 + e_{\sigma,i}^{(m)} \ge 0`$, so $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$. The right-hand side increases with $`e_{\sigma^2,i}^{(m)}`$, so the end values of $`-B_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \le B_{\sigma^2}`$ and $`e_{\sigma^2,i}^{(m)} \ge -1`$ are put in. It is 0 at $`e_{\sigma^2,i}^{(m)} = 0`$, so the two RPEs have the same sign, and splitting by the sign gives Eqs. (26) and (27).
+    - Eq. (26): $`e_{\sigma,i}^{(m)} \gt 0`$ means $`0 \lt e_{\sigma^2,i}^{(m)} \le B_{\sigma^2}`$, so $`0 \lt e_{\sigma,i}^{(m)} \le \sqrt{1 + B_{\sigma^2}} - 1`$.
+    - Eq. (27) for $`0 \le B_{\sigma^2} \le 1`$: $`e_{\sigma,i}^{(m)} \lt 0`$ means $`-B_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \lt 0`$, so $`\sqrt{1 - B_{\sigma^2}} - 1 \le e_{\sigma,i}^{(m)} \lt 0`$.
+    - Eq. (27) for $`B_{\sigma^2} \gt 1`$: $`-B_{\sigma^2} \lt -1`$, so the lower end is $`e_{\sigma^2,i}^{(m)} = -1`$ and $`-1 \le e_{\sigma,i}^{(m)} \lt 0`$.
 
 <a id="eq-b9"></a>
 
@@ -727,7 +732,7 @@ Let model $m$ keep $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\
 ```
 
 - Eq. (B9): $B_\sigma$ is the larger magnitude of the two limits in Eq. (B8), and the three cases below give Eq. (28). Keeping the variance RPE within $`B_{\sigma^2}`$ therefore also keeps the standard deviation RPE within $B_\sigma$, so Eq. (B7) applies.
-    - $`B_{\sigma^2} \le 1`$: $`1 - \sqrt{1 - B_{\sigma^2}}`$, because $`\sqrt{1 + B_{\sigma^2}} + \sqrt{1 - B_{\sigma^2}} \le 2`$.
+    - $`B_{\sigma^2} \le 1`$: $`1 - \sqrt{1 - B_{\sigma^2}}`$, because $`(\sqrt{1 + B_{\sigma^2}} + \sqrt{1 - B_{\sigma^2}})^2 = 2 + 2 \sqrt{1 - B_{\sigma^2}^2} \le 4`$ gives $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1 - \sqrt{1 - B_{\sigma^2}}`$.
     - $`1 \lt B_{\sigma^2} \le 3`$: 1, because $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1`$.
     - $`B_{\sigma^2} \gt 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1`$, because it is larger than 1.
 
