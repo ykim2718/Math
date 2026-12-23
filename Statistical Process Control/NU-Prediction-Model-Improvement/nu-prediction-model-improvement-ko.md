@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 157 | Created: 2026-12-17 | Updated: 2026-12-23 05:44 UTC<br>
+Version 158 | Created: 2026-12-17 | Updated: 2026-12-23 05:49 UTC<br>
 총 1144 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -462,7 +462,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 
 #### How
 
-모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, $D^{(m)}$ 는 아래 상한을 넘지 않는다. 여기서 $`0 \le \varepsilon_\mu \lt 1`$ 이고 $`\varepsilon_\sigma \ge 0`$ 이다. 유도는 [Appendix B.4](#b4-error-bound) 에 있다.
+$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, $D^{(m)}$ 는 아래 상한을 넘지 않는다. 여기서 $\max_i$ 는 모든 wafer 에서 구한 최대값이며, $`0 \le \varepsilon_\mu \lt 1`$ 이고 $`\varepsilon_\sigma \ge 0`$ 이다. 유도는 [Appendix B.4](#b4-error-bound) 에 있다.
 
 <a id="eq-29"></a>
 
@@ -675,7 +675,7 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 ### B.4 Error Bound
 
-모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
+$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
 
 <a id="eq-b6"></a>
 
