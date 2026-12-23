@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 95 | Created: 2026-12-19 | Updated: 2026-12-23 08:41 UTC<br>
-총 657 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 96 | Created: 2026-12-19 | Updated: 2026-12-23 08:54 UTC<br>
+총 660 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -242,6 +242,9 @@ Table 7. NU Improvement Bound at P95 (%p) by $`U_{\sigma^2}`$ and $`U_\mu`$ ([[1
 | 100 % | +1.412 | +1.500 | +1.590 | +1.682 |
 | Bound = 0 | 89.5 % | 88.4 % | 87.2 % | 86.0 % |
 
+- $`U_\mu`$ 와 $`U_{\sigma^2}`$ 는 모든 웨이퍼가 지켜야 하는 RPE 크기의 상한이다.
+    - $`U_\mu`$ 는 평균 두께 RPE 크기의 상한이다. 모든 웨이퍼에서 $`\lvert e_\mu\rvert \le U_\mu`$ 이고, 범위는 $`0 \le U_\mu \lt 1`$ 이다. $`U_\mu`$ = 1 % 이면 모든 웨이퍼에서 예측 평균 두께가 실측값의 ±1 % 안에 있다.
+    - $`U_{\sigma^2}`$ 는 두께 분산 RPE 크기의 상한이다. 모든 웨이퍼에서 $`\lvert e_{\sigma^2}\rvert \le U_{\sigma^2}`$ 이고, 범위는 $`0 \le U_{\sigma^2} \le 1`$ 이다. $`U_{\sigma^2}`$ = 80 % 이면 모든 웨이퍼에서 예측 분산이 실측값의 ±80 % 안에 있다.
 - 마지막 행의 Bound = 0 은 $\Delta D$ = 0 이 아니라, $\Delta D$ 의 상한인 NU Improvement Bound 가 0 이라는 뜻이다. 그러므로 $\Delta D \le 0$ 이다.
 - 마지막 행의 값은 다른 행과 달리 $\Delta D$ 의 상한 (%p) 이 아니라, 상한이 0 이 되는 $`U_{\sigma^2}`$ (%) 이다. 예를 들어 89.5 % 는 $`U_\mu`$ = 0 % 일 때 모든 웨이퍼에서 분산 RPE 크기의 상한이며, 식 (29) 에 넣으면 $(1 - \sqrt{1 - 0.895}) \times 4.36 - 2.948 \approx 0$ %p 이다.
 - 마지막 행의 $`U_{\sigma^2}`$ 가 정확도 목표치이다. 모든 웨이퍼의 분산 RPE 크기를 이 값보다 작게 맞추면 상한이 음수이므로 개선이 보장된다.
