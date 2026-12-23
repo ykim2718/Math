@@ -8,7 +8,7 @@ and the wafers are summarized by Q_q of eq. (E5) with the linear interpolation o
 D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (E14) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 
-The second figure checks the upper bound of Delta D, eq. (30), on the same wafers (Appendix E.6). U_mu and U_(sigma^2) are the
+The second figure checks the upper bound of Delta D, eq. (34), on the same wafers (Appendix E.6). U_mu and U_(sigma^2) are the
 largest |e_mu,i| and |e_sigma^2,i| of the wafers at each R_sigma, eqs. (E15) and (E16). The check is repeated on
 CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
@@ -18,7 +18,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.4.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.4.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -170,7 +170,7 @@ def save_smaller(fig: plt.Figure = None, output_folder: pathlib.Path = None, ste
 
 
 def bound_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> dict:
-    """Return Delta D and its upper bound of eq. (30) over r_grid, with U_mu (E15) and U_(sigma^2) (E16), all in fractions."""
+    """Return Delta D and its upper bound of eq. (34) over r_grid, with U_mu (E15) and U_(sigma^2) (E16), all in fractions."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
     nu_true, e_mu, e_sigma_b = wafers
@@ -184,9 +184,9 @@ def bound_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None
     u_mu = float(np.max(np.abs(e_mu)))
     u_variance = np.max(np.abs(ratio ** 2 - 1.0), axis=1)
     if u_mu >= 1:
-        raise ValueError(f"eq. (30) needs U_mu < 1: {u_mu=}")
+        raise ValueError(f"eq. (34) needs U_mu < 1: {u_mu=}")
     q_nu = float(np.quantile(nu_true, q, method='linear'))
-    u_sigma = np.maximum(1.0 - np.sqrt(np.maximum(1.0 - u_variance, 0.0)), np.sqrt(1.0 + u_variance) - 1.0)   # eq. (29)
+    u_sigma = np.maximum(1.0 - np.sqrt(np.maximum(1.0 - u_variance, 0.0)), np.sqrt(1.0 + u_variance) - 1.0)   # eq. (31)
     bound = (u_sigma + u_mu) / (1.0 - u_mu) * q_nu - d_b
     return {'r_grid': r_grid, 'delta': delta, 'bound': bound, 'u_mu': u_mu, 'u_variance': u_variance, 'd_b': d_b, 'q_nu': q_nu}
 
@@ -218,13 +218,13 @@ def check_bound(seeds: range = None, m: int = None, q: float = None) -> dict:
         gaps.append(float(gap.min()))
         u_mu, u_variance = max(u_mu, c['u_mu']), max(u_variance, float(c['u_variance'].max()))
     if violations:
-        raise ArithmeticError(f"eq. (30) is violated at {violations} points.")
+        raise ArithmeticError(f"eq. (34) is violated at {violations} points.")
     return {'datasets': len(gaps), 'points': len(gaps) * CHECK_GRID, 'violations': violations, 'min_gap': min(gaps),
             'u_mu': u_mu, 'u_variance': u_variance}
 
 
 def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
-    """Draw Delta D and its upper bound of eq. (30) over R_sigma; return the figure path and the R_sigma from which the bound is negative."""
+    """Draw Delta D and its upper bound of eq. (34) over R_sigma; return the figure path and the R_sigma from which the bound is negative."""
     if output_folder is None:
         raise ValueError('output_folder is required.')
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -238,7 +238,7 @@ def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color='gray', linestyle='--', linewidth=1.5)
-    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label='NU Improvement Bound, Eq. (30)')
+    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label='NU Improvement Bound, Eq. (34)')
     ax.plot(c['r_grid'] * 100, c['delta'] * 100, color=COLORS[2], linewidth=2.5, label=r'Actual $\Delta D$')
     ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.1f} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.45),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
@@ -257,7 +257,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=f"{pathlib.Path(__file__).name} {__version__}\n"
                     'Draw the representative NU prediction error Q_q over the std. dev. error reduction rate,\n'
-                    'and check the upper bound of Delta D, eq. (30).',
+                    'and check the upper bound of Delta D, eq. (34).',
         formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('-v', '--version', action='version', version=__version__)
     parser.add_argument('--output-folder', type=pathlib.Path, help='folder that receives the figures')
