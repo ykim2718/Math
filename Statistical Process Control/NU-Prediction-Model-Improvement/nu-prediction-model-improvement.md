@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 69 | Created: 2026-12-19 | Updated: 2026-12-23 06:54 UTC<br>
-1175 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 70 | Created: 2026-12-19 | Updated: 2026-12-23 07:02 UTC<br>
+1181 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -510,6 +510,12 @@ For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 
 ```math
 \Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)\ \text{🌳}
 ```
+
+The condition $0 \le U_\sigma \le 1$ of Eq. (32) and Eq. (34) means that the upper bound on the size of the standard deviation RPE is between 0 % and 100 %.
+
+- At $U_\sigma = 0$, the predicted standard deviation must equal the measured standard deviation on every wafer. At $U_\sigma = 1$, the predicted standard deviation may range from 0 to 2 times the measured standard deviation.
+- For $U_\sigma \lt 1$, the predicted standard deviation is limited to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured standard deviation. A smaller $U_\sigma$ narrows this range. At $U_\sigma = 0.5$ it is between 0.5 and 1.5 times, and Eq. (32) gives $U_{\sigma^2} = 0.75$.
+- For $U_\sigma \gt 1$, Eq. (32) cannot be used. Putting in $U_\sigma = 1.5$ gives 0.75, the same as $U_\sigma = 0.5$, so $U_{\sigma^2}$ does not determine a single $U_\sigma$.
 
 #### Interpretation
 
