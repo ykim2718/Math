@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 102 | Created: 2026-12-19 | Updated: 2026-12-23 09:03 UTC<br>
-총 663 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 103 | Created: 2026-12-19 | Updated: 2026-12-23 09:04 UTC<br>
+총 664 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -59,6 +59,7 @@ Version 102 | Created: 2026-12-19 | Updated: 2026-12-23 09:03 UTC<br>
     - $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 가 1.754 → 0.777 %p (LOOCV, $R$ 73.7 %) 로 줄어든다 ([9.1](#91-linear-recalibration-of-sigma)).
     - 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([9.2](#92-bound-after-the-recalibration)).
 3. NU Improvement Bound 로 구한 정확도 목표치는 $\mu$ RPE 상한 1 % 에서 분산 RPE 88.4 % 미만이며, 모든 웨이퍼가 이를 지키면 P95 개선이 보장된다 ([7.1](#71-bound-by-the-rpe-limits)).
+    - $`U_{\sigma^2}`$ = 50 %, $`U_\mu`$ = 3 % 이면 −1.496 %p 가 $\Delta D$ 의 목표치이다. 이때 $D^{(p)}$ 는 2.948 − 1.496 ≈ 1.45 %p 이하가 된다 ([7.1](#71-bound-by-the-rpe-limits)).
     - P95 NU APE 를 $T$ = 1.0 %p 이하로 보장하는 목표치는 $\mu$ RPE 상한 1 % 에서 $\sigma$ RPE 상한 21.7 % 이다 ([7.2](#72-allowed-rpe-ranges-for-a-target-maximum)).
     - Proposed 는 목표치를 만족하지 못한다. 분산 RPE 크기의 최대값이 189.7 % 이고, 웨이퍼 44 장 중 3 장이 조건 $`U_{\sigma^2} \le 1`$ 을 어긴다. 그래서 실측으로는 개선이지만 보장된 개선은 아니다 ([7.3](#73-condition-check-of-the-proposed-model)).
     - $\sigma$ RPE 의 상한으로 구한 $\Delta D$ 의 상한 +0.270 %p 와 실측값의 차이 1.464 %p 가운데 98 % 는 모든 웨이퍼의 RPE 를 최대값으로 둔 데서 생긴다 ([7.4](#74-gap-between-the-bound-and-the-actual-change)).
@@ -248,7 +249,7 @@ Table 7. NU Improvement Bound at P95 (%p) by $`U_{\sigma^2}`$ and $`U_\mu`$ ([[1
 - $`U_\mu`$ 와 $`U_{\sigma^2}`$ 는 모든 웨이퍼가 지켜야 하는 RPE 크기의 상한이다.
     - 평균 두께 RPE 는 $`e_\mu = (\hat\mu - \mu)/\mu`$ 이다 (Table 2). $`e_\mu`$ 는 웨이퍼마다 하나씩 있고 부호가 있으며, $`U_\mu`$ 는 그 크기 $`\lvert e_\mu\rvert`$ 의 상한이다. 모든 웨이퍼에서 $`\lvert e_\mu\rvert \le U_\mu`$ 이고, 범위는 $`0 \le U_\mu \lt 1`$ 이다. $`U_\mu`$ = 1 % 이면 모든 웨이퍼에서 예측 평균 두께가 실측값의 ±1 % 안에 있다.
     - $`U_{\sigma^2}`$ 는 두께 분산 RPE 크기의 상한이다. 모든 웨이퍼에서 $`\lvert e_{\sigma^2}\rvert \le U_{\sigma^2}`$ 이고, 범위는 $`0 \le U_{\sigma^2} \le 1`$ 이다. $`U_{\sigma^2}`$ = 80 % 이면 모든 웨이퍼에서 예측 분산이 실측값의 ±80 % 안에 있다.
-- 각 칸의 $`U_{\sigma^2}`$ 와 $`U_\mu`$ 가 정확도 목표치이고, 칸의 값은 모든 웨이퍼가 그 목표치를 지킬 때 보장되는 $\Delta D$ 의 상한이다. $`U_{\sigma^2}`$ = 50 %, $`U_\mu`$ = 3 % 이면 −1.496 %p 가 $\Delta D$ 의 목표치이다. 이때 $D^{(p)}$ 는 2.948 − 1.496 ≈ 1.45 %p 이하가 된다.
+- 각 칸의 $`U_{\sigma^2}`$ 와 $`U_\mu`$ 가 정확도 목표치이고, 칸의 값은 모든 웨이퍼가 그 목표치를 지킬 때 보장되는 $\Delta D$ 의 상한이다. $`U_{\sigma^2}`$ = 50 %, $`U_\mu`$ = 3 % 이면 −1.496 %p 가 $\Delta D$ 의 목표치이다. 이때 $D^{(p)}$ 는 2.948 − 1.496 ≈ 1.45 %p 이하가 된다. 🌳
 - 상한이 0 이 되는 $`U_{\sigma^2}`$ 는 $`U_\mu`$ = 0, 1, 2, 3, 4, 5 % 에서 각각 89.5, 88.4, 87.2, 86.0, 84.7, 83.4 % 이다. 모든 웨이퍼의 분산 RPE 크기를 이 값보다 작게 맞추면 상한이 음수이므로 개선이 보장된다. 이 값이 개선을 보장하는 가장 느슨한 정확도 목표치이다.
 - 상한이 0 이라는 것은 $\Delta D$ = 0 이 아니라 $\Delta D \le 0$ 이라는 뜻이다. $`U_\mu`$ = 0 % 일 때 $`U_{\sigma^2}`$ = 89.5 % 를 식 (29) 에 넣으면 $(1 - \sqrt{1 - 0.895}) \times 4.36 - 2.948 \approx 0$ %p 이다.
 - $`U_\mu`$ 를 0 % 에서 5 % 로 늘려도 이 경계는 6.1 %p 만 낮아진다. 개선의 보장은 주로 분산 RPE 의 최대값으로 정해진다.
