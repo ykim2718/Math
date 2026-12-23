@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 125 | Created: 2026-12-19 | Updated: 2026-12-23 19:36 UTC<br>
-1315 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
+Version 126 | Created: 2026-12-19 | Updated: 2026-12-23 19:40 UTC<br>
+1316 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -683,6 +683,7 @@ Table 12. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 | Baseline | 0.03                          | 0.25                             | No                 | 0.8059         |
 | Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
 
+- The $D^{(m)}$ column is the $q$ quantile ([Eq. (12)](#eq-12), $q = 0.95$) of the NU APE $\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$ over the wafers.
 - The Proposed Model is within both bounds. Eq. (23) guarantees $D^{(p)} \le 0.5$ %p, and the actual $D^{(p)}$ is 0.2254 %p. The largest magnitude of its variance RPE, 0.1664, is also within $B_{\sigma^2} = 0.2001$, so Eq. (33) gives $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p, and the actual $\Delta D$ is -0.5805 %p.
 - Putting the unrounded $`B_{\sigma^2}`$ directly into Eq. (35) gives $D^{(p)} \le 0.4804$ %p and $\Delta D \le 0.4804 - 0.8059 = -0.3255$ %p, smaller bounds than 0.5 %p of Eq. (23) and -0.3059 %p of Eq. (33).
 - Eq. (37) starts directly from $T = 0.5$ %p. With $t = 0.5 / 3.9 = 0.1282$, the over-prediction value is $0.98^2 \times (1 + t)^2 - 1 = 0.2224$ and the under-prediction value is $1 - 1.02^2 \times (1 - t)^2 = 0.2093$. The smaller one, $`B_{\sigma^2,\mathrm{max}} = 0.2093`$, is larger than 0.2001 of Eq. (28).
