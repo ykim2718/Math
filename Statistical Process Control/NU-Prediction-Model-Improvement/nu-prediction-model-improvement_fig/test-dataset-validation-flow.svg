@@ -59,7 +59,7 @@ text{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",Arial,sans
 <g class="c-gray">
 <rect x="60" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
 <text class="th" x="195" y="482" text-anchor="middle" dominant-baseline="central">ΔD, R  Eq. (13), (14)</text>
-<text class="ts" x="195" y="502" text-anchor="middle" dominant-baseline="central">−0.3928 %p, 49.60 %</text>
+<text class="ts" x="195" y="502" text-anchor="middle" dominant-baseline="central">−0.3928 %p, 49.6 %</text>
 </g>
 <g class="c-gray">
 <rect x="350" y="464" width="270" height="56" rx="8" stroke-width="0.5"/>
