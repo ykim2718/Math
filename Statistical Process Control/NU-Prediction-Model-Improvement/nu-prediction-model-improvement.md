@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 50 | Created: 2026-12-19 | Updated: 2026-12-22 11:54 CST<br>
-1143 lines | Reading: ~140 min | Understanding: ~8 h (senior science and engineering undergraduate)<br>
+Version 51 | Created: 2026-12-19 | Updated: 2026-12-23 05:36 UTC<br>
+1143 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -715,7 +715,7 @@ Setting the right-hand side of Eq. (29) equal to $T$ and solving for $\varepsilo
 -\left( 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 \varepsilon_\sigma + \varepsilon_\sigma^2 \hspace{19em} (B9)
 ```
 
-- Eq. (B9): $(1 \pm \varepsilon_\sigma)^2 - 1$. The smaller of the two end sizes is Eq. (32).
+- Eq. (B9): The left end is $(1 - \varepsilon_\sigma)^2 - 1$ and the right end is $(1 + \varepsilon_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 \varepsilon_\sigma - \varepsilon_\sigma^2$, which is $`\varepsilon_{\sigma^2}`$ in Eq. (32).
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
