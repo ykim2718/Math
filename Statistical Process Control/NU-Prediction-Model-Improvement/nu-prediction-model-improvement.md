@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 78 | Created: 2026-12-19 | Updated: 2026-12-23 07:50 UTC<br>
+Version 79 | Created: 2026-12-19 | Updated: 2026-12-23 07:53 UTC<br>
 1207 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -711,7 +711,7 @@ Multiplying Eqs. (B4) and (B5) by $NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma
 
 ### B.4 Error Bound
 
-Eq. (29) is obtained by first deriving Eq. (30), the upper bound on $D^{(m)}$, and then using that bound as $T$ in Eq. (34).
+Eq. (29) is obtained by first deriving Eq. (B9), the upper bound on $D^{(m)}$, and then using that bound as $T$ in Eq. (34).
 
 If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$, the size of the numerator of Eq. (18) does not exceed the following.
 
@@ -763,7 +763,7 @@ Let the Proposed Model keep $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$ and $`\l
 -U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B11)
 ```
 
-- Eq. (B11): Eq. (32) is solved as $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$, and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ is put in. The equality on the left is Eq. (B10), and the inequality on the right comes from $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$. Keeping the variance RPE within $`U_{\sigma^2}`$ therefore also keeps the standard deviation RPE within $U_\sigma$, so Eq. (30) applies.
+- Eq. (B11): Eq. (32) is solved as $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$, and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ is put in. The equality on the left is Eq. (B10), and the inequality on the right comes from $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$. Keeping the variance RPE within $`U_{\sigma^2}`$ therefore also keeps the standard deviation RPE within $U_\sigma$, so Eq. (B9) applies.
 
 <a id="eq-b12"></a>
 
@@ -771,7 +771,7 @@ Let the Proposed Model keep $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$ and $`\l
 T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
 ```
 
-- Eq. (B12): Eq. (31) is solved for $T$, and Eq. (B10) is put in. This $T$ equals the right-hand side of Eq. (30), so $D^{(p)} \le T$.
+- Eq. (B12): Eq. (31) is solved for $T$, and Eq. (B10) is put in. This $T$ equals the right-hand side of Eq. (B9), so $D^{(p)} \le T$.
 
 If $D^{(p)} \le T$, Eq. (34) gives $\Delta D \le T - D^{(b)}$. Putting in Eq. (B12) yields Eq. (B13) below, which is Eq. (29).
 
