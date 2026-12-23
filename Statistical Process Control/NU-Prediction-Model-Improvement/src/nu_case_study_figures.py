@@ -9,7 +9,7 @@ Figures:
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
 """
 __author__ = 'yRocket'
-__version__ = "0.1.0+20261220"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.1.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -90,7 +90,7 @@ def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib
     ax.set_ylim(0, d_b * 1.15)
     ax.grid(alpha=0.3)
     ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.2f}", fontsize=FONT_SIZE)
-    ax.set_xlabel(r'Std. dev. relative prediction error reduction rate $R_\sigma$ (%)')
+    ax.set_xlabel(r'Std. dev. RPE reduction rate $R_\sigma$ (%)')
     ax.set_ylabel(f"$D^{{(p)}}$ at P{Q * 100:.0f} (%p)")
     ax.legend(loc='lower left', fontsize=FONT_SIZE * 0.85)
     fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
