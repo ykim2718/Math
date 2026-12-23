@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 199 | Created: 2026-12-17 | Updated: 2026-12-23 17:06 UTC<br>
-총 1252 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 200 | Created: 2026-12-17 | Updated: 2026-12-23 17:09 UTC<br>
+총 1253 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -477,7 +477,8 @@ D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\math
 e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (30)
 ```
 
-식 (30) 을 풀면 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 이고, $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$ 이면 $`e_{\sigma,i}^{(m)}`$ 의 범위는 부호에 따라 아래 두 부등식이다. 과대예측 ($`e_{\sigma,i}^{(m)} \gt 0`$) 의 범위는 식 (31) 이다.
+식 (30) 을 풀면 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 이고, $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$ 이면 $`e_{\sigma,i}^{(m)}`$ 의 범위는 부호에 따라 아래 두 부등식이다.<br>
+과대예측 (Over-Prediction) ($`e_{\sigma,i}^{(m)} \gt 0`$) 의 범위는 식 (31) 이다.
 
 <a id="eq-31"></a>
 
@@ -485,7 +486,7 @@ e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em
 0 \lt e_{\sigma,i}^{(m)} \le \sqrt{1 + U_{\sigma^2}} - 1 \hspace{19em} (31)
 ```
 
-과소예측 ($`e_{\sigma,i}^{(m)} \lt 0`$) 의 범위는 식 (32) 이다. 예측 표준편차는 0 이상이므로 $`e_{\sigma,i}^{(m)} \ge -1`$ 이다.
+과소예측 (Under-Prediction) ($`e_{\sigma,i}^{(m)} \lt 0`$) 의 범위는 식 (32) 이다. 예측 표준편차는 0 이상이므로 $`e_{\sigma,i}^{(m)} \ge -1`$ 이다.
 
 <a id="eq-32"></a>
 
