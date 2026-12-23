@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 203 | Created: 2026-12-17 | Updated: 2026-12-23 17:17 UTC<br>
-총 1253 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 204 | Created: 2026-12-17 | Updated: 2026-12-23 17:21 UTC<br>
+총 1254 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -133,10 +133,11 @@ NU 예측오차에서 개선 판정까지의 계층은 아래 Fig 2 이다.
 <img src="nu-prediction-model-improvement_fig/fig2.svg" width="606" style="max-width: 100%;" alt="Fig 2">
 
 <a id="fig-2"></a>
-Fig 2. Hierarchy from the wafer-level error to the factor decomposition
+Fig 2. Hierarchy from the wafer-level error to the factor decomposition and the upper bounds
 
 - 앞 세 단계는 한 단계 내려갈 때마다 값의 수가 줄고 각 카드 맨 아래 줄의 정보를 잃는 요약 단계이다.
 - Factor decomposition 은 $D^{(m)}$ 와 $R$ 에서 구할 수 없고, wafer 별 RPE 로 만든 가상 조합 (Table 4) 의 $D_{uv}$ 에서 구한다. 그 효과는 가상 조합의 수학적 효과이며 인과적 효과가 아니다 ([꼭지 4](#4-assumptions)).
+- NU Upper Bound ([6.6](#66-nu-upper-bound)) 는 $D^{(m)}$ 의 상한이고, NU Improvement Upper Bound ([6.7](#67-nu-improvement-upper-bound)) 는 $\Delta D$ 의 상한이다. 둘은 요약 단계가 아니며, RPE 크기의 상한 $B_\mu$, $B_\sigma$ 와 실측 NU 의 $q$ 분위수로 구한다. NU Improvement Upper Bound 에는 $D^{(b)}$ 도 필요하다.
 
 ### 5.1 Comparison
 
