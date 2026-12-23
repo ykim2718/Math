@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 202 | Created: 2026-12-17 | Updated: 2026-12-23 17:14 UTC<br>
+Version 203 | Created: 2026-12-17 | Updated: 2026-12-23 17:17 UTC<br>
 총 1253 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -73,7 +73,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (23)](#eq-23)).
     - 표준편차 RPE 에 대한 민감도의 크기를 평균 두께 RPE 에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([6.5](#65-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
-3. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $U_\mu$, $U_{\sigma^2}$ 이내로 맞추면, NU APE $q$ 분위수 변화량은 $(U_\sigma + U_\mu) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다. $U_\sigma$ 는 $U_{\sigma^2}$ 로 정해지는 표준편차 RPE 크기의 상한이다 ([6.7](#67-nu-improvement-upper-bound), [식 (33)](#eq-33), [식 (36)](#eq-36)).
+3. Proposed Model 의 평균 두께와 분산 RPE 를 모든 wafer 에서 각각 $B_\mu$, $B_{\sigma^2}$ 이내로 맞추면, NU APE $q$ 분위수 변화량은 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱하고 Baseline Model 의 NU APE $q$ 분위수를 뺀 값을 넘지 않는다. $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해지는 표준편차 RPE 크기의 상한이다 ([6.7](#67-nu-improvement-upper-bound), [식 (33)](#eq-33), [식 (36)](#eq-36)).
     - 이 상한이 음수이면 Proposed Model 의 개선이 보장된다 ([6.7](#67-nu-improvement-upper-bound)).
 
 ## 3. Notation
@@ -97,8 +97,8 @@ Table 1. Symbols
 | $\hat{\sigma}_i^{(m)}$       | 예측 두께 표준편차, $\hat{\sigma}_i^{(m)} \ge 0$                 | length | $S_{\sigma,i}$               | 표준편차 RPE 에 대한 민감도                                | %p   |
 | $NU_{i,\mathrm{true}}$       | 실측 NU, $NU_{i,\mathrm{true}} \gt 0$                            | %      | $I_{\mathrm{combined}}$      | 전체 개선 효과, $I_{\mathrm{combined}} \le D^{(b)}$        | %p   |
 | $e_{\sigma^2,i}^{(m)}$       | 분산 RPE, $e_{\sigma^2,i}^{(m)} \ge -1$                          | -      | $I_{\mathrm{interaction}}$   | 상호작용 효과                                              | %p   |
-| $U_\mu$                      | 모든 wafer 에서 평균 두께 RPE 크기의 상한, $0 \le U_\mu \lt 1$   | -      | $U_\sigma$                   | 모든 wafer 에서 표준편차 RPE 크기의 상한, $U_\sigma \ge 0$ | -    |
-| $U_{\sigma^2}$               | 모든 wafer 에서 분산 RPE 크기의 상한, $U_{\sigma^2} \ge 0$       | -      | $T$                          | NU APE $q$ 분위수의 목표 최대값, $T \ge 0$                 | %p   |
+| $B_\mu$                      | 모든 wafer 에서 평균 두께 RPE 크기의 상한, $0 \le B_\mu \lt 1$   | -      | $B_\sigma$                   | 모든 wafer 에서 표준편차 RPE 크기의 상한, $B_\sigma \ge 0$ | -    |
+| $B_{\sigma^2}$               | 모든 wafer 에서 분산 RPE 크기의 상한, $B_{\sigma^2} \ge 0$       | -      | $T$                          | NU APE $q$ 분위수의 목표 최대값, $T \ge 0$                 | %p   |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.3](#a3-symbol-pronunciation) 에 있다.
 
@@ -456,20 +456,20 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 
 #### What
 
-**Model $m$ 의 평균 두께와 표준편차 RPE 의 크기에 상한 $U_\mu$, $U_\sigma$ 를 두면, NU APE $q$ 분위수 $D^{(m)}$ 의 상한은 식 (29) 의 우변이다.** 이 문서는 이 상한을 NU Upper Bound 라 부른다.
+**Model $m$ 의 평균 두께와 표준편차 RPE 의 크기에 상한 $B_\mu$, $B_\sigma$ 를 두면, NU APE $q$ 분위수 $D^{(m)}$ 의 상한은 식 (29) 의 우변이다.** 이 문서는 이 상한을 NU Upper Bound 라 부른다.
 
 <a id="eq-29"></a>
 
 ```math
-D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)\ \text{🌳}
+D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)\ \text{🌳}
 ```
 
-- 식 (29) 는 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$, $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 일 때 성립한다. 두 상한의 범위는 $0 \le U_\mu \lt 1$, $U_\sigma \ge 0$ 이다.
+- 식 (29) 는 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$, $`\lvert e_{\sigma,i}^{(m)} \rvert \le B_\sigma`$ 일 때 성립한다. 두 상한의 범위는 $0 \le B_\mu \lt 1$, $B_\sigma \ge 0$ 이다.
 - 필요한 data 는 실측 NU 의 $q$ 분위수뿐이다. 따라서 model 을 만들기 전에 $D^{(m)}$ 의 상한을 구할 수 있다.
 
 #### How
 
-식 (29) 의 유도는 [Appendix B.4](#b4-error-bound) 에 있다. 표준편차 대신 분산 RPE 의 크기에 상한 $`U_{\sigma^2}`$ 를 두면, $U_\sigma$ 는 $`U_{\sigma^2}`$ 에서 구한다. 분산 RPE 는 표준편차 RPE 로 아래처럼 정의한다.
+식 (29) 의 유도는 [Appendix B.4](#b4-error-bound) 에 있다. 표준편차 대신 분산 RPE 의 크기에 상한 $`B_{\sigma^2}`$ 를 두면, $B_\sigma$ 는 $`B_{\sigma^2}`$ 에서 구한다. 분산 RPE 는 표준편차 RPE 로 아래처럼 정의한다.
 
 <a id="eq-30"></a>
 
@@ -477,13 +477,13 @@ D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\math
 e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (30)
 ```
 
-식 (30) 을 풀면 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 이고, $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$ 이면 $`e_{\sigma,i}^{(m)}`$ 의 범위는 부호에 따라 아래 두 부등식이다.<br>
+식 (30) 을 풀면 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 이고, $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le B_{\sigma^2}`$ 이면 $`e_{\sigma,i}^{(m)}`$ 의 범위는 부호에 따라 아래 두 부등식이다.<br>
 과대예측 (Over-Prediction) ($`e_{\sigma,i}^{(m)} \gt 0`$) 의 범위는 식 (31) 이다.
 
 <a id="eq-31"></a>
 
 ```math
-0 \lt e_{\sigma,i}^{(m)} \le \sqrt{1 + U_{\sigma^2}} - 1 \hspace{19em} (31)
+0 \lt e_{\sigma,i}^{(m)} \le \sqrt{1 + B_{\sigma^2}} - 1 \hspace{19em} (31)
 ```
 
 과소예측 (Under-Prediction) ($`e_{\sigma,i}^{(m)} \lt 0`$) 의 범위는 식 (32) 이다. 예측 표준편차는 0 이상이므로 $`e_{\sigma,i}^{(m)} \ge -1`$ 이다.
@@ -492,63 +492,63 @@ e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em
 
 ```math
 \begin{cases}
-\sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(m)} \lt 0 & 0 \le U_{\sigma^2} \le 1 \\
--1 \le e_{\sigma,i}^{(m)} \lt 0 & U_{\sigma^2} \gt 1
+\sqrt{1 - B_{\sigma^2}} - 1 \le e_{\sigma,i}^{(m)} \lt 0 & 0 \le B_{\sigma^2} \le 1 \\
+-1 \le e_{\sigma,i}^{(m)} \lt 0 & B_{\sigma^2} \gt 1
 \end{cases}
 \hspace{19em} (32)
 ```
 
-식 (31) 의 위쪽 끝값과 식 (32) 의 아래쪽 끝값의 크기를 견주어 큰 쪽이 $U_\sigma$ 이다. $`U_{\sigma^2} \le 3`$ 이면 과소예측의 크기가, $`U_{\sigma^2} \gt 3`$ 이면 과대예측의 크기가 $U_\sigma$ 이며, $`U_{\sigma^2} = 3`$ 에서 두 크기는 1 로 같다.
+식 (31) 의 위쪽 끝값과 식 (32) 의 아래쪽 끝값의 크기를 견주어 큰 쪽이 $B_\sigma$ 이다. $`B_{\sigma^2} \le 3`$ 이면 과소예측의 크기가, $`B_{\sigma^2} \gt 3`$ 이면 과대예측의 크기가 $B_\sigma$ 이며, $`B_{\sigma^2} = 3`$ 에서 두 크기는 1 로 같다.
 
 <a id="eq-33"></a>
 
 ```math
-U_\sigma =
+B_\sigma =
 \begin{cases}
-1 - \sqrt{1 - U_{\sigma^2}} & 0 \le U_{\sigma^2} \le 1 \\
-1 & 1 \lt U_{\sigma^2} \le 3 \\
-\sqrt{1 + U_{\sigma^2}} - 1 & U_{\sigma^2} \gt 3
+1 - \sqrt{1 - B_{\sigma^2}} & 0 \le B_{\sigma^2} \le 1 \\
+1 & 1 \lt B_{\sigma^2} \le 3 \\
+\sqrt{1 + B_{\sigma^2}} - 1 & B_{\sigma^2} \gt 3
 \end{cases}
 \hspace{19em} (33)
 ```
 
-반대로 목표 최대값 $T$ 를 먼저 정하면, NU Upper Bound 를 $T$ 와 같게 두고 $U_\sigma$ 에 대해 푼다.
+반대로 목표 최대값 $T$ 를 먼저 정하면, NU Upper Bound 를 $T$ 와 같게 두고 $B_\sigma$ 에 대해 푼다.
 
 <a id="eq-34"></a>
 
 ```math
-U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{19em} (34)
+B_\sigma = \frac{T\, (1 - B_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - B_\mu \hspace{19em} (34)
 ```
 
-$0 \le U_\sigma \le 1$ 일 때, 식 (30) 에 $`e_{\sigma,i}^{(m)} = -U_\sigma`$ 를 넣은 값의 크기를 분산 RPE 의 상한으로 둔다.
+$0 \le B_\sigma \le 1$ 일 때, 식 (30) 에 $`e_{\sigma,i}^{(m)} = -B_\sigma`$ 를 넣은 값의 크기를 분산 RPE 의 상한으로 둔다.
 
 <a id="eq-35"></a>
 
 ```math
-U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (35)
+B_{\sigma^2} = 2 B_\sigma - B_\sigma^2 \hspace{19em} (35)
 ```
 
 #### Interpretation
 
-- $U_\mu$ 나 $U_\sigma$ 를 줄이면 NU Upper Bound 가 작아진다. 둘 다 0 이면 NU Upper Bound 는 0 이다.
-- $U_\sigma \ge 1$ 이면 NU Upper Bound 는 실측 NU 의 $q$ 분위수 이상이다.
-- 식 (34) 의 $U_\sigma$ 가 음수이면, 그 $U_\mu$ 로는 $D^{(m)} \le T$ 를 보장할 수 없다.
-- 식 (35) 에서 조건 $`0 \le U_{\sigma^2} \le 1`$ 은 $0 \le U_\sigma \le 1$ 과 같다. 표준편차 RPE 의 상한 $U_\sigma$ 는 예측 표준편차를 실측 표준편차의 $(1 - U_\sigma)$ 배와 $(1 + U_\sigma)$ 배 사이로 제한한다. $U_\sigma = 0$ 이면 예측 표준편차가 실측 표준편차와 같아야 하고, $U_\sigma = 0.5$ 이면 0.5 배에서 1.5 배, $U_\sigma = 1$ 이면 0 에서 2 배까지 허용된다.
-- $U_\sigma \gt 1$ 이면 식 (35) 를 쓸 수 없다. $U_\sigma = 1.5$ 를 식 (35) 에 넣으면 $U_\sigma = 0.5$ 와 같은 0.75 가 나오지만, 식 (33) 에서 $`U_{\sigma^2} = 0.75`$ 의 $U_\sigma$ 는 0.5 이다.
+- $B_\mu$ 나 $B_\sigma$ 를 줄이면 NU Upper Bound 가 작아진다. 둘 다 0 이면 NU Upper Bound 는 0 이다.
+- $B_\sigma \ge 1$ 이면 NU Upper Bound 는 실측 NU 의 $q$ 분위수 이상이다.
+- 식 (34) 의 $B_\sigma$ 가 음수이면, 그 $B_\mu$ 로는 $D^{(m)} \le T$ 를 보장할 수 없다.
+- 식 (35) 에서 조건 $`0 \le B_{\sigma^2} \le 1`$ 은 $0 \le B_\sigma \le 1$ 과 같다. 표준편차 RPE 의 상한 $B_\sigma$ 는 예측 표준편차를 실측 표준편차의 $(1 - B_\sigma)$ 배와 $(1 + B_\sigma)$ 배 사이로 제한한다. $B_\sigma = 0$ 이면 예측 표준편차가 실측 표준편차와 같아야 하고, $B_\sigma = 0.5$ 이면 0.5 배에서 1.5 배, $B_\sigma = 1$ 이면 0 에서 2 배까지 허용된다.
+- $B_\sigma \gt 1$ 이면 식 (35) 를 쓸 수 없다. $B_\sigma = 1.5$ 를 식 (35) 에 넣으면 $B_\sigma = 0.5$ 와 같은 0.75 가 나오지만, 식 (33) 에서 $`B_{\sigma^2} = 0.75`$ 의 $B_\sigma$ 는 0.5 이다.
 
 ### 6.7 NU Improvement Upper Bound
 
 #### What
 
-**Proposed Model 의 평균 두께와 분산 RPE 의 크기에 상한 $U_\mu$, $`U_{\sigma^2}`$ 를 두면, NU APE $q$ 분위수 변화량 $\Delta D$ 의 상한은 식 (36) 의 우변이다.** 이 상한은 Proposed Model 의 NU Upper Bound 에서 $D^{(b)}$ 를 뺀 값이다. 이 문서는 이 상한을 NU Improvement Upper Bound 라 부르며, 이 상한이 음수이면 Proposed Model 의 개선이 보장된다. 식 (36) 의 $U_\sigma$ 는 $`U_{\sigma^2}`$ 에서 식 (33) 으로 구한다.
+**Proposed Model 의 평균 두께와 분산 RPE 의 크기에 상한 $B_\mu$, $`B_{\sigma^2}`$ 를 두면, NU APE $q$ 분위수 변화량 $\Delta D$ 의 상한은 식 (36) 의 우변이다.** 이 상한은 Proposed Model 의 NU Upper Bound 에서 $D^{(b)}$ 를 뺀 값이다. 이 문서는 이 상한을 NU Improvement Upper Bound 라 부르며, 이 상한이 음수이면 Proposed Model 의 개선이 보장된다. 식 (36) 의 $B_\sigma$ 는 $`B_{\sigma^2}`$ 에서 식 (33) 으로 구한다.
 
 <a id="eq-36"></a>
 
 ```math
-\Delta D \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (36)\ \text{🌳}
+\Delta D \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (36)\ \text{🌳}
 ```
 
-- 식 (36) 은 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$, $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 일 때 성립한다. 두 상한의 범위는 $0 \le U_\mu \lt 1$, $`U_{\sigma^2} \ge 0`$ 이다.
+- 식 (36) 은 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le B_\mu`$, $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le B_{\sigma^2}`$ 일 때 성립한다. 두 상한의 범위는 $0 \le B_\mu \lt 1$, $`B_{\sigma^2} \ge 0`$ 이다.
 - 필요한 data 는 실측 NU 의 $q$ 분위수와 Baseline Model 의 $D^{(b)}$ 이다. 따라서 Proposed Model 을 만들기 전에 $\Delta D$ 의 상한을 구할 수 있다.
 
 #### How
@@ -566,9 +566,9 @@ Proposed Model 의 NU Upper Bound 를 $T$ 로 두면 식 (29) 로 $D^{(p)} \le T
 #### Interpretation
 
 - 식 (36) 은 충분조건이므로, 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다. Simulated test dataset 으로 확인한 결과는 [Appendix E.6](#e6-numerical-check-of-the-nu-improvement-upper-bound) 에 있다.
-- $U_\mu$ 나 $`U_{\sigma^2}`$ 를 줄이면 우변이 작아진다. 둘 다 0 이면 우변은 $-D^{(b)}$ 이다.
-- 우변이 0 이 되는 $`U_{\sigma^2}`$ 는 식 (34) 의 $T$ 에 $D^{(b)}$ 를 넣어 구한 $U_\sigma$ 로 정한다. $0 \le U_\sigma \le 1$ 이면 식 (35) 로 바꾼 값이고, $U_\sigma \gt 1$ 이면 $(1 + U_\sigma)^2 - 1$ 이며, $U_\sigma \lt 0$ 이면 없다. $U_\mu$ 를 그대로 두고 $`U_{\sigma^2}`$ 를 이보다 작게 하면 개선이 보장된다.
-- $`U_{\sigma^2} \gt 1`$ 이면 $U_\sigma \ge 1$ 이므로, 우변은 실측 NU 의 $q$ 분위수에서 $D^{(b)}$ 를 뺀 값 이상이다. 실측 NU 의 $q$ 분위수가 $D^{(b)}$ 이상이면 우변이 음수가 되지 않아 개선을 보장할 수 없다.
+- $B_\mu$ 나 $`B_{\sigma^2}`$ 를 줄이면 우변이 작아진다. 둘 다 0 이면 우변은 $-D^{(b)}$ 이다.
+- 우변이 0 이 되는 $`B_{\sigma^2}`$ 는 식 (34) 의 $T$ 에 $D^{(b)}$ 를 넣어 구한 $B_\sigma$ 로 정한다. $0 \le B_\sigma \le 1$ 이면 식 (35) 로 바꾼 값이고, $B_\sigma \gt 1$ 이면 $(1 + B_\sigma)^2 - 1$ 이며, $B_\sigma \lt 0$ 이면 없다. $B_\mu$ 를 그대로 두고 $`B_{\sigma^2}`$ 를 이보다 작게 하면 개선이 보장된다.
+- $`B_{\sigma^2} \gt 1`$ 이면 $B_\sigma \ge 1$ 이므로, 우변은 실측 NU 의 $q$ 분위수에서 $D^{(b)}$ 를 뺀 값 이상이다. 실측 NU 의 $q$ 분위수가 $D^{(b)}$ 이상이면 우변이 음수가 되지 않아 개선을 보장할 수 없다.
 
 ## 7. Worked Example
 
@@ -625,16 +625,16 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit RPE)
 
 - Wafer 1 은 NU 를 과대예측하므로 평균 두께 RPE 에 더 민감하다.
 
-Table 7 의 실측 NU 에서 목표 $T = 0.5$ %p 를 보장하는 정확도 사양을 구한다. 실측 NU 의 $Q_{0.95}$ 는 정렬한 넷째 값 3.5 % 와 다섯째 값 4.0 % 사이를 0.8 로 보간한 3.9 % 이다. $U_\mu = 0.02$ 이면 식 (34) 로 $U_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$ 이고, 식 (35) 로 $U_{\sigma^2} = 0.2001$ 이다.
+Table 7 의 실측 NU 에서 목표 $T = 0.5$ %p 를 보장하는 정확도 사양을 구한다. 실측 NU 의 $Q_{0.95}$ 는 정렬한 넷째 값 3.5 % 와 다섯째 값 4.0 % 사이를 0.8 로 보간한 3.9 % 이다. $B_\mu = 0.02$ 이면 식 (34) 로 $B_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$ 이고, 식 (35) 로 $B_{\sigma^2} = 0.2001$ 이다.
 
-Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0.1056$)
+Table 11. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0.1056$)
 
 | Model    | Max $\lvert e_{\mu,i} \rvert$ | Max $\lvert e_{\sigma,i} \rvert$ | Within both bounds | $D^{(m)}$ (%p) |
 | :------: | :---------------------------: | :------------------------------: | :----------------: | :------------: |
 | Baseline | 0.03                          | 0.25                             | No                 | 0.8059         |
 | Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
 
-- Proposed Model 은 두 상한 안에 있다. 식 (29) 로 $D^{(p)} \le 0.5$ %p 가 보장되고, 실제 $D^{(p)}$ 는 0.2254 %p 이다. 분산 RPE 의 최대 크기도 0.1664 로 $U_{\sigma^2} = 0.2001$ 이내이므로, 식 (36) 으로 $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p 이고 실제 $\Delta D$ 는 -0.5805 %p 이다.
+- Proposed Model 은 두 상한 안에 있다. 식 (29) 로 $D^{(p)} \le 0.5$ %p 가 보장되고, 실제 $D^{(p)}$ 는 0.2254 %p 이다. 분산 RPE 의 최대 크기도 0.1664 로 $B_{\sigma^2} = 0.2001$ 이내이므로, 식 (36) 으로 $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p 이고 실제 $\Delta D$ 는 -0.5805 %p 이다.
 - Baseline Model 은 표준편차 RPE 가 상한을 넘으며, $D^{(b)}$ 는 0.8059 %p 로 목표보다 크다.
 
 ## 8. Application
@@ -682,9 +682,9 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 ### A.3 Symbol Pronunciation
 
 - $\hat{y}$: 영어로 "y hat", 한국어로 "와이 햇" 이라 읽는다.
-- $U_\mu$: 영어로 "U mu", 한국어로 "유 뮤" 라 읽는다.
-- $U_\sigma$: 영어로 "U sigma", 한국어로 "유 시그마" 라 읽는다.
-- $U_{\sigma^2}$: 영어로 "U sigma squared", 한국어로 "유 시그마 제곱" 이라 읽는다.
+- $B_\mu$: 영어로 "B mu", 한국어로 "비 뮤" 라 읽는다.
+- $B_\sigma$: 영어로 "B sigma", 한국어로 "비 시그마" 라 읽는다.
+- $B_{\sigma^2}$: 영어로 "B sigma squared", 한국어로 "비 시그마 제곱" 이라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
 - $\partial$: 영어로 "partial", 한국어로 "편미분" 이라 읽는다.
 - $\phi$: 영어로 "phi", 한국어로 "파이" 라 읽는다.
@@ -758,12 +758,12 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 식 (36) 은 $D^{(m)}$ 의 상한인 식 (B9) 를 먼저 구하고, 그 상한을 식 (37) 의 $T$ 로 써서 얻는다.
 
-$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
+$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le B_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
 
 <a id="eq-b6"></a>
 
 ```math
-\left| e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)} \right| \le \left| e_{\sigma,i}^{(m)} \right| + \left| e_{\mu,i}^{(m)} \right| \le U_\sigma + U_\mu \hspace{19em} (B6)
+\left| e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)} \right| \le \left| e_{\sigma,i}^{(m)} \right| + \left| e_{\mu,i}^{(m)} \right| \le B_\sigma + B_\mu \hspace{19em} (B6)
 ```
 
 - 식 (B6): 삼각부등식이다.
@@ -771,15 +771,15 @@ $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ 이고 $`\max_i \lvert e_{\si
 <a id="eq-b7"></a>
 
 ```math
-1 + e_{\mu,i}^{(m)} \ge 1 - U_\mu \gt 0 \hspace{19em} (B7)
+1 + e_{\mu,i}^{(m)} \ge 1 - B_\mu \gt 0 \hspace{19em} (B7)
 ```
 
-- 식 (B7): $`e_{\mu,i}^{(m)} \ge -U_\mu`$ 이고 $U_\mu \lt 1$ 이다.
+- 식 (B7): $`e_{\mu,i}^{(m)} \ge -B_\mu`$ 이고 $B_\mu \lt 1$ 이다.
 
 <a id="eq-b8"></a>
 
 ```math
-E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{U_\sigma + U_\mu}{1 - U_\mu} \hspace{19em} (B8)
+E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{B_\sigma + B_\mu}{1 - B_\mu} \hspace{19em} (B8)
 ```
 
 - 식 (B8): 식 (18) 의 분자에 식 (B6) 을, 분모에 식 (B7) 을 넣었다.
@@ -789,34 +789,34 @@ E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{U_\sigma + U_\mu}{1 - U_\mu} \hspace{
 <a id="eq-b9"></a>
 
 ```math
-D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B9)
+D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B9)
 ```
 
-Model $m$ 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$, $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$ 를 지키고 $0 \le U_\mu \lt 1$, $`U_{\sigma^2} \ge 0`$ 이라고 둔다.
+Model $m$ 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$, $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le B_{\sigma^2}`$ 를 지키고 $0 \le B_\mu \lt 1$, $`B_{\sigma^2} \ge 0`$ 이라고 둔다.
 
 <a id="eq-b10"></a>
 
 ```math
-\sqrt{\max(1 - U_{\sigma^2},\, 0)} - 1 \le e_{\sigma,i}^{(m)} \le \sqrt{1 + U_{\sigma^2}} - 1 \hspace{19em} (B10)
+\sqrt{\max(1 - B_{\sigma^2},\, 0)} - 1 \le e_{\sigma,i}^{(m)} \le \sqrt{1 + B_{\sigma^2}} - 1 \hspace{19em} (B10)
 ```
 
-- 식 (B10): 식 (30) 을 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 로 풀고 $`-U_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \le U_{\sigma^2}`$ 와 $`e_{\sigma^2,i}^{(m)} \ge -1`$ 을 넣었다.
+- 식 (B10): 식 (30) 을 $`e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}} - 1`$ 로 풀고 $`-B_{\sigma^2} \le e_{\sigma^2,i}^{(m)} \le B_{\sigma^2}`$ 와 $`e_{\sigma^2,i}^{(m)} \ge -1`$ 을 넣었다.
 
 <a id="eq-b11"></a>
 
 ```math
-\left| e_{\sigma,i}^{(m)} \right| \le \max \left\lbrace 1 - \sqrt{\max(1 - U_{\sigma^2},\, 0)},\ \sqrt{1 + U_{\sigma^2}} - 1 \right\rbrace = U_\sigma \hspace{19em} (B11)
+\left| e_{\sigma,i}^{(m)} \right| \le \max \left\lbrace 1 - \sqrt{\max(1 - B_{\sigma^2},\, 0)},\ \sqrt{1 + B_{\sigma^2}} - 1 \right\rbrace = B_\sigma \hspace{19em} (B11)
 ```
 
-- 식 (B11): 식 (B10) 의 두 한계 가운데 크기가 큰 값이 $U_\sigma$ 이며, 아래 세 경우로 나누면 식 (33) 이다. 따라서 분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $U_\sigma$ 도 지켜져, 식 (B9) 를 쓸 수 있다.
-    - $`U_{\sigma^2} \le 1`$: $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$ 이므로 $`1 - \sqrt{1 - U_{\sigma^2}}`$ 이다.
-    - $`1 \lt U_{\sigma^2} \le 3`$: $`\sqrt{1 + U_{\sigma^2}} - 1 \le 1`$ 이므로 1 이다.
-    - $`U_{\sigma^2} \gt 3`$: $`\sqrt{1 + U_{\sigma^2}} - 1 \gt 1`$ 이므로 $`\sqrt{1 + U_{\sigma^2}} - 1`$ 이다.
+- 식 (B11): 식 (B10) 의 두 한계 가운데 크기가 큰 값이 $B_\sigma$ 이며, 아래 세 경우로 나누면 식 (33) 이다. 따라서 분산 RPE 의 상한 $`B_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $B_\sigma$ 도 지켜져, 식 (B9) 를 쓸 수 있다.
+    - $`B_{\sigma^2} \le 1`$: $`\sqrt{1 + B_{\sigma^2}} + \sqrt{1 - B_{\sigma^2}} \le 2`$ 이므로 $`1 - \sqrt{1 - B_{\sigma^2}}`$ 이다.
+    - $`1 \lt B_{\sigma^2} \le 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1 \le 1`$ 이므로 1 이다.
+    - $`B_{\sigma^2} \gt 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1 \gt 1`$ 이므로 $`\sqrt{1 + B_{\sigma^2}} - 1`$ 이다.
 
 <a id="eq-b12"></a>
 
 ```math
-T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
+T = \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
 ```
 
 - 식 (B12): 식 (34) 를 $T$ 에 대해 풀었다. 이 $T$ 는 식 (B9) 의 우변인 NU Upper Bound 와 같으므로 $D^{(p)} \le T$ 이다.
@@ -826,7 +826,7 @@ $D^{(p)} \le T$ 이면 식 (37) 로 $\Delta D \le T - D^{(b)}$ 이다. 여기에
 <a id="eq-b13"></a>
 
 ```math
-\Delta D \le T - D^{(b)} = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (B13)
+\Delta D \le T - D^{(b)} = \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (B13)
 ```
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
@@ -1151,31 +1151,31 @@ Fig E2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 
 E.5 의 test dataset 에서 실제 $\Delta D$ 는 모든 $R_\sigma$ 에서 식 (36) 의 상한보다 작다. 식 (36) 은 [Appendix B.4](#b4-error-bound) 에서 유도한 식이며, 여기서는 그 식을 simulated test dataset 으로 확인한다.
 
-두 상한 $U_\mu$, $U_{\sigma^2}$ 는 식 (36) 의 조건을 만족하는 가장 작은 값인, Proposed Model 의 RPE 크기의 최댓값으로 둔다. 평균 두께 RPE 는 식 (E1) 로 고정되므로 $U_\mu$ 는 $R_\sigma$ 와 무관하고, $U_{\sigma^2}$ 는 식 (30) 에 식 (E3) 을 넣은 값이다.
+두 상한 $B_\mu$, $B_{\sigma^2}$ 는 식 (36) 의 조건을 만족하는 가장 작은 값인, Proposed Model 의 RPE 크기의 최댓값으로 둔다. 평균 두께 RPE 는 식 (E1) 로 고정되므로 $B_\mu$ 는 $R_\sigma$ 와 무관하고, $B_{\sigma^2}$ 는 식 (30) 에 식 (E3) 을 넣은 값이다.
 
 <a id="eq-e15"></a>
 
 ```math
-U_\mu = \max_i \left| e_{\mu,i} \right| \hspace{19em} (E15)
+B_\mu = \max_i \left| e_{\mu,i} \right| \hspace{19em} (E15)
 ```
 
 <a id="eq-e16"></a>
 
 ```math
-U_{\sigma^2} = \max_i \left| \left( 1 + (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \right)^2 - 1 \right| \hspace{19em} (E16)
+B_{\sigma^2} = \max_i \left| \left( 1 + (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \right)^2 - 1 \right| \hspace{19em} (E16)
 ```
 
 이 test dataset 은 식 (36) 의 조건을 모두 만족한다.
 
-- 식 (E15) 와 식 (E16) 은 모든 wafer 의 최댓값이므로, $`\lvert e_{\mu,i} \rvert \le U_\mu`$ 와 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 는 모든 wafer 에서 성립한다.
-- $U_\mu = 0.1113$ 은 $0 \le U_\mu \lt 1$ 을 만족한다.
-- $`U_{\sigma^2}`$ 는 $R_\sigma = 0$ 에서 0.5720, $R_\sigma = 100$ % 에서 0 이므로 $`U_{\sigma^2} \ge 0`$ 을 만족한다. 1 이하이므로 식 (33) 에서 $`U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}`$ 이다.
+- 식 (E15) 와 식 (E16) 은 모든 wafer 의 최댓값이므로, $`\lvert e_{\mu,i} \rvert \le B_\mu`$ 와 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le B_{\sigma^2}`$ 는 모든 wafer 에서 성립한다.
+- $B_\mu = 0.1113$ 은 $0 \le B_\mu \lt 1$ 을 만족한다.
+- $`B_{\sigma^2}`$ 는 $R_\sigma = 0$ 에서 0.5720, $R_\sigma = 100$ % 에서 0 이므로 $`B_{\sigma^2} \ge 0`$ 을 만족한다. 1 이하이므로 식 (33) 에서 $`B_\sigma = 1 - \sqrt{1 - B_{\sigma^2}}`$ 이다.
 
 Fig E1 의 wafer 에서 실측 NU 의 $Q_{0.95}$ 는 3.897 %, $D^{(b)}$ 는 0.792 %p 이다. 이 값으로 식 (36) 의 우변과 실제 $\Delta D$ 를 구하면 아래 Table E3 이다.
 
-Table E3. NU Improvement Upper Bound and actual $\Delta D$ at $q = 0.95$ ($U_\mu = 0.1113$)
+Table E3. NU Improvement Upper Bound and actual $\Delta D$ at $q = 0.95$ ($B_\mu = 0.1113$)
 
-| $R_\sigma$ (%) | $U_{\sigma^2}$ | Upper bound (%p) | Actual $\Delta D$ (%p) |
+| $R_\sigma$ (%) | $B_{\sigma^2}$ | Upper bound (%p) | Actual $\Delta D$ (%p) |
 | :------------: | :------------: | :--------------: | :--------------------: |
 | 0              | 0.5720         | 1.213            | 0.000                  |
 | 25             | 0.4514         | 0.834            | -0.219                 |
@@ -1194,9 +1194,9 @@ Fig E3. NU Improvement Upper Bound and actual $\Delta D$ over the reduction rate
 
 - 상한은 $R_\sigma$ 가 80.0 % 이상일 때 음수이며, 이 구간에서는 실제 $\Delta D$ 를 구하지 않아도 개선이 보장된다.
 - $R_\sigma$ 가 80 % 보다 작으면 상한은 0 이상이지만, $R_\sigma \gt 0$ 에서 실제 $\Delta D$ 는 음수이다. 식 (36) 은 충분조건이기 때문이다 ([6.7](#67-nu-improvement-upper-bound)).
-- Seed 1 에서 1000 까지의 test dataset 1000 개에서 $R_\sigma$ 를 1 % 간격으로 바꾼 101,000 개 점 모두에서 식 (36) 이 성립하며, 상한과 실제 $\Delta D$ 의 차이는 가장 작을 때 0.056 %p 이다. 이 dataset 들에서 $U_\mu$ 는 최대 0.178, $`U_{\sigma^2}`$ 는 최대 0.816 으로 식 (36) 의 조건을 만족한다.
+- Seed 1 에서 1000 까지의 test dataset 1000 개에서 $R_\sigma$ 를 1 % 간격으로 바꾼 101,000 개 점 모두에서 식 (36) 이 성립하며, 상한과 실제 $\Delta D$ 의 차이는 가장 작을 때 0.056 %p 이다. 이 dataset 들에서 $B_\mu$ 는 최대 0.178, $`B_{\sigma^2}`$ 는 최대 0.816 으로 식 (36) 의 조건을 만족한다.
 
-상한이 실제 $\Delta D$ 보다 큰 이유는, 상한이 모든 wafer 의 RPE 가 동시에 $U_\mu$, $U_\sigma$ 만큼 크고 상쇄되지 않는 경우의 값이기 때문이다. 실제 $D^{(p)}$ 에 식 (B6), 식 (B7), 식 (B9) 의 부등식을 차례로 적용하여 커진 값은 아래 Table E4 이다.
+상한이 실제 $\Delta D$ 보다 큰 이유는, 상한이 모든 wafer 의 RPE 가 동시에 $B_\mu$, $B_\sigma$ 만큼 크고 상쇄되지 않는 경우의 값이기 때문이다. 실제 $D^{(p)}$ 에 식 (B6), 식 (B7), 식 (B9) 의 부등식을 차례로 적용하여 커진 값은 아래 Table E4 이다.
 
 Table E4. Gap between the NU Improvement Upper Bound and actual $\Delta D$ by replacement step (%p)
 
@@ -1210,9 +1210,9 @@ Table E4. Gap between the NU Improvement Upper Bound and actual $\Delta D$ by re
 | 100            | 0.000                       | 0.011                 | 0.224                         | 0.235 |
 
 - **Sign cancellation**: 실제 오차에는 $`\lvert e_{\sigma,i}^{(p)} - e_{\mu,i} \rvert`$ 가 들어가지만, 식 (B6) 은 이를 $`\lvert e_{\sigma,i}^{(p)} \rvert + \lvert e_{\mu,i} \rvert`$ 로 바꾼다. Wafer 의 84 % 에서 $`e_{\sigma,i}^{(b)}`$ 와 $`e_{\mu,i}`$ 의 부호가 같아, 실제 오차에서는 두 RPE 가 서로 상쇄된다.
-- **Denominator**: 식 (B7) 은 $`1 + e_{\mu,i}`$ 를 $1 - U_\mu$ 로 바꾼다.
-- **Maximum over wafers**: 식 (B9) 는 모든 wafer 의 RPE 를 $U_\mu$, $U_\sigma$ 로 두고, 여기에 실측 NU 의 $Q_q$ 를 곱한다. $R_\sigma = 0$ 에서 차이의 68 % 이다.
-- $R_\sigma$ 가 커지면 $U_\sigma$ 가 줄어 차이도 작아진다. 부등식을 적용하는 순서를 바꾸면 단계별 값은 달라지지만 차이의 합은 같다. 반올림 때문에 세 값의 합은 Gap 과 0.001 %p 다를 수 있다.
+- **Denominator**: 식 (B7) 은 $`1 + e_{\mu,i}`$ 를 $1 - B_\mu$ 로 바꾼다.
+- **Maximum over wafers**: 식 (B9) 는 모든 wafer 의 RPE 를 $B_\mu$, $B_\sigma$ 로 두고, 여기에 실측 NU 의 $Q_q$ 를 곱한다. $R_\sigma = 0$ 에서 차이의 68 % 이다.
+- $R_\sigma$ 가 커지면 $B_\sigma$ 가 줄어 차이도 작아진다. 부등식을 적용하는 순서를 바꾸면 단계별 값은 달라지지만 차이의 합은 같다. 반올림 때문에 세 값의 합은 Gap 과 0.001 %p 다를 수 있다.
 - Table E3, Fig E3, Table E4 와 1000 개 dataset 의 확인은 E.5 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 를 같은 명령으로 실행하여 얻는다.
 
 ## Appendix F. Theoretical Limitations
