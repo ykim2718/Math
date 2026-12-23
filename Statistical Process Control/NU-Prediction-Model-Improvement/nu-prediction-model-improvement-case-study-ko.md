@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 85 | Created: 2026-12-19 | Updated: 2026-12-23 07:37 UTC<br>
-총 530 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 86 | Created: 2026-12-19 | Updated: 2026-12-23 07:39 UTC<br>
+총 532 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -58,6 +58,8 @@ Version 85 | Created: 2026-12-19 | Updated: 2026-12-23 07:37 UTC<br>
     - 각 모델의 대표 NU APE 를 참값 기준 Shapley 분해로 나누면 $R$ 의 대부분이 $\sigma$ 기여이다 (P95: $R$ 40.5 % = $\sigma$ 38.0 %p + $\mu$ 2.4 %p, 평균: 53.7 % = 51.3 %p + 2.5 %p) ([꼭지 8](#8-effect-of-sigma-improvement-on-r), [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6)).
     - 식 [(E3)](nu-prediction-model-improvement-ko.md#eq-e3) [[1](#ref-1)] 의 비례 가정 $`e^{(p)}_\sigma = (1-R_\sigma)e^{(b)}_\sigma`$ 은 이 데이터에서 성립하지 않으며 ($`e_\sigma`$ 상관 −0.38), Fig E2 의 등가 $`R_\sigma`$ (40.0 %) 는 실측 $\sigma$ 개선율 (P95 25.4 %) 과 다르다 ([6.4](#64-fig-e2-1-p95-measured-baseline-errors-with-eq-e1-and-e3), [6.5](#65-impact-when-the-proportional-assumption-of-eq-e3-fails)).
 4. 이 데이터의 실측 NU 의 P95 (4.36 %) 를 [[1](#ref-1)] 식 (30) 에 넣으면, P95 NU APE 목표 $T$ = 1.0 %p 와 $\mu$ RPE 상한 1 % 에서 모든 웨이퍼의 $\sigma$ RPE 상한은 21.7 % 이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (30)](nu-prediction-model-improvement-ko.md#eq-30)).
+    - $\mu$ RPE 상한 1 % 에서 P95 $\Delta D$ 의 상한은 분산 RPE 상한 80 % 이면 −0.469 %p, 90 % 이면 +0.108 %p 이고, 88.4 % 에서 0 이 된다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data), [[1](#ref-1)] [식 (34)](nu-prediction-model-improvement-ko.md#eq-34)).
+    - 이 데이터의 Proposed 는 분산 RPE 크기의 최대값이 189.7 % 로 100 % 를 넘어 식 (34) 를 쓸 수 없다. 실측 $\Delta D$ 는 −1.193 %p 로 개선이다 ([꼭지 9](#9-nu-accuracy-target-from-the-measured-data)).
 
 ## 3. Notation
 
