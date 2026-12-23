@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 55 | Created: 2026-12-19 | Updated: 2026-12-23 05:44 UTC<br>
+Version 56 | Created: 2026-12-19 | Updated: 2026-12-23 05:49 UTC<br>
 1144 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -462,7 +462,7 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 
 #### How
 
-If $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ on every wafer, $D^{(m)}$ does not exceed the bound below. Here $`0 \le \varepsilon_\mu \lt 1`$ and $`\varepsilon_\sigma \ge 0`$. The derivation is in [Appendix B.4](#b4-error-bound).
+If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$, $D^{(m)}$ does not exceed the bound below. Here $\max_i$ is the maximum over all wafers, with $`0 \le \varepsilon_\mu \lt 1`$ and $`\varepsilon_\sigma \ge 0`$. The derivation is in [Appendix B.4](#b4-error-bound).
 
 <a id="eq-29"></a>
 
@@ -675,7 +675,7 @@ Multiplying Eqs. (B4) and (B5) by $NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma
 
 ### B.4 Error Bound
 
-If $`\lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ on every wafer, the size of the numerator of Eq. (18) does not exceed the following.
+If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$, the size of the numerator of Eq. (18) does not exceed the following.
 
 <a id="eq-b6"></a>
 
