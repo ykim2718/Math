@@ -11,24 +11,28 @@ of numpy ('linear', Hyndman-Fan type 7).
 Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 5   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
+    Table 6   P90 and P95 improvement rates of the stdev and variance errors
     Table 7   NU Improvement Bound (Eq. (29) of [1]) by U_(sigma^2), its U_sigma by Eq. (33), and U_mu,
               and the U_(sigma^2) at which it is 0
     Table 8   conditions of the bound checked on the Proposed
     Table 9   gap between the bound and the actual Delta D by replacement step, Eqs. (B6), (B7), (B9), (B10) of [1]
     Table 10  wafers with the largest abs(e_sigma^2) of the Proposed
+    Tables 11, 12, 13  over-prediction of sigma: dispersion, by sigma^ range, by split
     Table 14  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
               and R split into the sigma and mu contributions (%p) of Eq. (C6) of [1]
     Table 15  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
+    Table 16  P95 and P99 D^(p) of the recalibration methods (LOOCV)
     Table 19  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 9.1)
     Table 20  conditions and bound of the Proposed before and after the recalibration (section 9.2)
     Table D1  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
 
 Changelog:
+    0.12.0  Tables 6, 11, 12, 13 and 16: error improvement rates, sigma over-prediction and recalibration methods
     0.11.0  Tables 10, 11, 12 and 22: conditions, gap and wafers of the NU Improvement Bound
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.11.4+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.12.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -38,7 +42,7 @@ import sys
 import numpy as np
 
 __all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'loocv_recalibration', 'linearity_check', 'error_bound', 'target_from_bound',
-           'change_bound', 'break_even_variance', 'bound_check', 'report']
+           'change_bound', 'break_even_variance', 'bound_check', 'over_prediction_tables', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
@@ -46,6 +50,9 @@ BASELINE_SIGMA: float = 8.714   # 1.412 % (median of the per-wafer train NU) x B
 QUANTILES: tuple = (0.50, 0.75, 0.90, 0.95, 0.99, 'mean')
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
 U_MU_BOUND_STEPS: tuple = (0.0, 0.01, 0.02, 0.03, 0.04, 0.05)   # U_mu of Table 7
+SPLITS: dict = {70: 15, 80: 22, 90: 7}   # wafers of each split, in the order of the dataset
+SIGMA_EDGES: tuple = (0.0, 12.0, 20.0, np.inf)   # sigma^ ranges of Table 12
+HIGH_NU_WAFERS: int = 11   # wafers of the highest measured NU (section 8.3)
 TOP_WAFERS: int = 6   # rows of Table 10
 U_VARIANCE_STEPS: tuple = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)   # variance RPE bound U_(sigma^2) (Table 7)
 
@@ -198,6 +205,62 @@ def label(q=None) -> str:
     return '평균' if q == 'mean' else f'{q:.2f}'
 
 
+def loocv_error(data: dict = None, fit=None, groups: np.ndarray = None) -> np.ndarray:
+    """Return the NU APE of the Proposed after a LOOCV correction; fit(sigma^, sigma) returns the correcting function."""
+    if data is None or fit is None or groups is None:
+        raise ValueError('data, fit and groups are all required.')
+    hat, sigma = data['p'][1], data['t'][1]
+    corrected = np.empty_like(hat)
+    for i in range(hat.size):
+        keep = groups == groups[i]
+        keep[i] = False
+        corrected[i] = fit(hat[keep], sigma[keep])(hat[i])
+    return np.abs(100.0 * corrected / data['p'][0] - data['nu'])
+
+
+def over_prediction_tables(data: dict = None) -> list:
+    """Return the lines of Tables 6, 11, 12, 13 and 16."""
+    sigma, base, hat, nu = data['t'][1], data['b'][1], data['p'][1], data['nu']
+    if sum(SPLITS.values()) != sigma.size:
+        raise ValueError(f"SPLITS does not match the dataset: {SPLITS=}, {sigma.size=}")
+    split = np.repeat(list(SPLITS), list(SPLITS.values()))
+    e, error = 100.0 * (hat / sigma - 1.0), np.abs(100.0 * hat / data['p'][0] - nu)
+    lines = ['', 'Table 6. P90 and P95 improvement rates of stdev and variance errors', '']
+    kinds = {'stdev RPE': lambda x: 100.0 * np.abs(x / sigma - 1.0), 'stdev APE': lambda x: np.abs(x - sigma),
+             'variance RPE': lambda x: 100.0 * np.abs(x ** 2 / sigma ** 2 - 1.0), 'variance APE': lambda x: np.abs(x ** 2 - sigma ** 2)}
+    for name, kind in kinds.items():
+        for q in (0.90, 0.95):
+            b, p = summarize(kind(base), q), summarize(kind(hat), q)
+            lines.append(f'{name} P{100 * q:.0f}: {b:.2f} -> {p:.2f}, {100 * (1 - p / b):.1f} %')
+    slope, intercept = np.polyfit(hat, sigma, 1)
+    lines += ['', 'Table 11. Dispersion of predicted and measured sigma', '',
+              f'mean {hat.mean():.2f} / {sigma.mean():.2f} = {hat.mean() / sigma.mean():.2f}, '
+              f'SD {hat.std(ddof=1):.2f} / {sigma.std(ddof=1):.2f} = {hat.std() / sigma.std():.2f}, '
+              f'sigma = {intercept:.2f} + {slope:.3f} sigma^',
+              f'in-sample P95 D^(p) {summarize(np.abs(100 * (intercept + slope * hat) / data["p"][0] - nu), 0.95):.3f}, '
+              f'slope without the largest sigma^ {np.polyfit(np.delete(hat, hat.argmax()), np.delete(sigma, hat.argmax()), 1)[0]:.3f}',
+              '', 'Table 12. Bias by sigma^ range', '']
+    for low, high in zip(SIGMA_EDGES[:-1], SIGMA_EDGES[1:]):
+        k = (hat >= low) & (hat < high)
+        lines.append(f'{low:.0f}-{high:.0f}: n {k.sum()}, e_sigma {e[k].mean():+.1f} %, sigma^ - sigma {(hat - sigma)[k].mean():+.2f}')
+    lines += ['', 'Table 13. Bias and dispersion by split', '']
+    for name, k in [(s, split == s) for s in SPLITS] + [('all', split > 0)]:
+        lines.append(f'{name}: over-predicted {(e[k] > 0).sum()}/{k.sum()}, e_sigma {e[k].mean():+.1f} %, SD ratio {hat[k].std() / sigma[k].std():.2f}, '
+                     f'slope {np.polyfit(hat[k], sigma[k], 1)[0]:.2f}, P95 {summarize(error[k], 0.95):.3f} %p')
+    order = np.argsort(-nu)
+    lines.append(f'mean e_sigma of the {HIGH_NU_WAFERS} wafers of the highest NU {e[order[:HIGH_NU_WAFERS]].mean():+.1f} %, '
+                 f'of the others {e[order[HIGH_NU_WAFERS:]].mean():+.1f} %')
+    lines += ['', 'Table 16. Recalibration methods (LOOCV)', '']
+    everything = np.zeros_like(split)
+    methods = {'linear': (lambda x, y: np.poly1d(np.polyfit(x, y, 1)), everything),
+               'linear by split': (lambda x, y: np.poly1d(np.polyfit(x, y, 1)), split),
+               'ratio k = median(sigma / sigma^)': (lambda x, y: np.poly1d([np.median(y / x), 0.0]), everything)}
+    for name, (fit, groups) in methods.items():
+        corrected = loocv_error(data, fit, groups)
+        lines.append(f'{name}: P95 {summarize(corrected, 0.95):.3f}, P99 {summarize(corrected, 0.99):.3f}')
+    return lines
+
+
 def report(data: dict = None) -> str:
     """Return the tables as markdown text."""
     lines = []
@@ -286,6 +349,7 @@ def report(data: dict = None) -> str:
     top = np.argsort(-np.abs(after['e_variance']))[0]
     lines.append(f"recalibrated maximum: {data['wafer'][top]} e_sigma^2 {100 * after['e_variance'][top]:+.1f} %, "
                  f"e_sigma {100 * after['e_sigma'][top]:+.1f} %")
+    lines += over_prediction_tables(data)
     return '\n'.join(lines)
 
 
