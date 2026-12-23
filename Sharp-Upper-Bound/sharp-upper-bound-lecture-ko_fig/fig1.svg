@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="492" viewBox="0 0 606 492" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<title>Upper bound, supremum, maximum 의 관계</title>
+<desc>가장 작은 upper bound 가 supremum 이고, supremum 에 닿으면 maximum 이다.</desc>
+<rect width="606" height="492" fill="#ffffff"/>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Upper bound, supremum, maximum 의 관계</text>
+<rect x="16.0" y="54.0" width="574.0" height="72.0" rx="14" fill="#f8fafc"/>
+<text x="303.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle">Upper bound</text>
+<text x="303.0" y="108.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle"><tspan font-style="italic">S</tspan> 의 모든 <tspan font-style="italic">x</tspan> 에서 <tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>) ≤ <tspan font-style="italic">C</tspan></text>
+<text x="303.0" y="158.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">C</tspan> 를 더 줄일 수 있는가?</text>
+<text x="118.0" y="184.0" font-size="14" fill="#4f46e5" font-weight="600" text-anchor="end">예</text>
+<line x1="130.0" y1="170.0" x2="130.0" y2="190.0" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M126.0 185.0 L130.0 190.0 L134.0 185.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="408.0" y="184.0" font-size="14" fill="#4f46e5" font-weight="600" text-anchor="start">아니오</text>
+<line x1="396.0" y1="170.0" x2="396.0" y2="190.0" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M392.0 185.0 L396.0 190.0 L400.0 185.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16.0" y="202.0" width="180.0" height="82.0" rx="14" fill="#f8fafc"/>
+<text x="106.0" y="234.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle">Upper bound 일 뿐</text>
+<text x="106.0" y="260.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">supremum 보다 크다</text>
+<rect x="210.0" y="202.0" width="380.0" height="82.0" rx="14" fill="#4f46e5"/>
+<text x="400.0" y="234.0" font-size="18" fill="#ffffff" font-weight="600" text-anchor="middle">Supremum = sharp upper bound</text>
+<text x="400.0" y="260.0" font-size="13" fill="#e0e7ff" font-weight="400" text-anchor="middle">가장 작은 upper bound (least upper bound)</text>
+<text x="400.0" y="316.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>) = <tspan font-style="italic">C</tspan> 인 <tspan font-style="italic">x</tspan> 가 <tspan font-style="italic">S</tspan> 안에 있는가?</text>
+<text x="289.0" y="342.0" font-size="14" fill="#4f46e5" font-weight="600" text-anchor="end">예</text>
+<line x1="301.0" y1="328.0" x2="301.0" y2="348.0" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M297.0 343.0 L301.0 348.0 L305.0 343.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="511.0" y="342.0" font-size="14" fill="#4f46e5" font-weight="600" text-anchor="start">아니오</text>
+<line x1="499.0" y1="328.0" x2="499.0" y2="348.0" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M495.0 343.0 L499.0 348.0 L503.0 343.0" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="210.0" y="360.0" width="183.0" height="112.0" rx="14" fill="#f8fafc"/>
+<text x="301.0" y="392.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle">Maximum</text>
+<line x1="230.0" y1="406.0" x2="373.0" y2="406.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="301.0" y="430.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan><tspan dy="-5" font-size="10">*</tspan><tspan dy="5">&#8203;</tspan>) = <tspan font-style="italic">C</tspan></text>
+<text x="301.0" y="454.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">supremum 에 닿는다</text>
+<rect x="407.0" y="360.0" width="183.0" height="112.0" rx="14" fill="#f8fafc"/>
+<text x="498.0" y="392.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle">Maximum 없음</text>
+<line x1="427.0" y1="406.0" x2="570.0" y2="406.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="498.0" y="430.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>) &lt; <tspan font-style="italic">C</tspan></text>
+<text x="498.0" y="454.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">supremum 에 닿지 않는다</text>
+</svg>
