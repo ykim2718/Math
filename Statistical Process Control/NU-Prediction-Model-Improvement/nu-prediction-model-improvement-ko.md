@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 228 | Created: 2026-12-17 | Updated: 2026-12-23 19:40 UTC<br>
-총 1316 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
+Version 229 | Created: 2026-12-17 | Updated: 2026-12-23 22:09 UTC<br>
+총 1291 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -42,8 +42,6 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [E.4 Common Error Ratio](#e4-common-error-ratio)
     - [E.5 Wafer-Dependent Error Ratio](#e5-wafer-dependent-error-ratio)
     - [E.6 Numerical Check of the Guaranteed Minimum Improvement](#e6-numerical-check-of-the-guaranteed-minimum-improvement)
-- [Appendix F. Theoretical Limitations](#appendix-f-theoretical-limitations)
-    - [F.1 Improvement Factor Decomposition](#f1-improvement-factor-decomposition)
 
 ## 1. Purpose
 
@@ -403,7 +401,6 @@ e_{\sigma,i}^{(m)} = e_{\mu,i}^{(m)} \quad \Rightarrow \quad E_i^{(m)} = 0 \hspa
 ```
 
 - 식 (22) 의 상쇄는 평균 두께와 표준편차를 모두 틀리게 예측해도 일어나므로, $D^{(m)}$ 가 작다고 두 성분의 예측이 정확한 것은 아니다.
-- 요인 분해의 이론적 한계는 [Appendix F.1](#f1-improvement-factor-decomposition) 에 있다.
 
 ### 6.5 NU Upper Bound
 
@@ -1292,25 +1289,3 @@ Table E4. Gap between the upper bound on $\Delta D$ and actual $\Delta D$ by rep
 - **Maximum over wafers**: 식 (B7) 은 모든 wafer 의 RPE 를 $B_\mu$, $B_\sigma$ 로 두고, 여기에 실측 NU 의 $Q_q$ 를 곱한다. $R_\sigma = 0$ 에서 차이의 68.35 % 이다.
 - $R_\sigma$ 가 커지면 $B_\sigma$ 가 줄어 차이도 작아진다. 부등식을 적용하는 순서를 바꾸면 단계별 값은 달라지지만 차이의 합은 같다. 반올림 때문에 세 값의 합은 Gap 과 마지막 자리가 다를 수 있다.
 - Table E3, Fig E3, Table E4 와 1000 개 dataset 의 확인은 E.5 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 를 같은 명령으로 실행하여 얻는다.
-
-## Appendix F. Theoretical Limitations
-
-### F.1 Improvement Factor Decomposition
-
-[6.4](#64-improvement-factor-decomposition) 의 요인 분해가 갖는 이론적·수학적 한계는 아래이다.
-
-Table F1. Theoretical limitations of the improvement factor decomposition
-
-| No. | Limitation | Mathematical content |
-| :-: | :-- | :-- |
-| 1 | 경로 의존성 | $`I_\mu = D_{00} - D_{10}`$ 은 단계적 분해의 한 경로이며, 다른 경로의 $`D_{01} - D_{11}`$ 과 일반적으로 다르다. 두 값의 차이가 $`I_{\mathrm{interaction}}`$ 이므로, 상호작용 효과가 0 일 때만 같다. |
-| 2 | 상호작용의 인과적 비식별성과 요인별 배분의 비유일성 | $`I_{\mathrm{interaction}} = D_{10} + D_{01} - D_{00} - D_{11}`$ 이므로, 네 조합의 값이 주어지면 상호작용 효과는 하나로 계산된다. 그러나 가상 조합으로 구한 값이어서 두 요인의 인과적 상호작용은 식별되지 않는다. 이 효과를 두 요인에 배분하는 규칙 (Shapley 는 반씩) 은 공리의 선택이며 유일하지 않다. |
-| 3 | $`F`$ 의 비가법성 | $`F_i(a, c) = NU_{i,\mathrm{true}} \lvert c - a \rvert / (1 + a)`$ 는 절대값 때문에 $`a`$ 와 $`c`$ 에 대해 가법 분리되지 않고, $`a`$ 는 분모에도 있다. 그러므로 wafer 수준에서도 상호작용이 0 이 아닐 수 있다. |
-| 4 | 비평활성 | $`c = a`$ 에서 $`F_i`$ 는 미분할 수 없고, 한 요인을 개선해도 $`\lvert c - a \rvert`$ 가 커지는 wafer 에서는 오차가 커질 수 있다 ([꼭지 7](#7-worked-example) 에서 wafer 1 의 Case 10). 그러므로 $`I_\mu \lt 0`$ 또는 $`I_\sigma \lt 0`$ 일 수 있다. |
-| 5 | $`Q_q`$ 의 비선형성 | 분위수는 합에 대해 가법적이지 않아, $`Q_q(X + Y)`$ 와 $`Q_q(X) + Q_q(Y)`$ 는 일반적으로 다르다. 조합마다 순서통계량을 정하는 wafer 가 바뀔 수 있으므로, wafer 수준의 분해가 대표값 수준으로 옮겨지지 않는다. |
-| 6 | $`Q_q`$ 의 불연속적 민감도 | 순위가 바뀌는 점에서 $`D_{uv}`$ 는 오차에 대해 연속이지만 미분 불가능할 수 있다. 미분 불가능한 점에서는 오차 변화에 대한 $`I_\mu`$ 와 $`I_\sigma`$ 의 변화율이 갑자기 바뀔 수 있다. |
-| 7 | 반사실 조합의 정의역 | Case 10 과 01 의 $`(e_{\mu,i}^{(p)}, e_{\sigma,i}^{(b)})`$ 는 어떤 model 이 실제로 만든 점이 아니다. 두 RPE 가 서로 상관되면 이 점은 실현 가능한 집합 밖에 있을 수 있다. |
-| 8 | 요인 선택 의존성 | $`I_\mu`$ 와 $`I_\sigma`$ 는 평균 두께와 표준편차를 두 요인으로 골라 얻은 값이다. NU 를 정하는 다른 두 양, 예를 들어 표준편차와 NU 를 요인으로 고르면 가상 조합이 달라져 효과도 달라진다. 두 요인을 그대로 두고 오차를 RPE, 차이 $`(\hat{\mu} - \mu, \hat{\sigma} - \sigma)`$, 로그비 $`(\ln (\hat{\mu} / \mu), \ln (\hat{\sigma} / \sigma))`$ 가운데 무엇으로 적는지는 두 효과를 바꾸지 않는다. 단 로그비는 $`\hat{\sigma}_i \gt 0`$ 인 경우에만 쓸 수 있다. |
-| 9 | 2 요인 투영 | NU 는 $`\sigma`$ 와 $`\mu`$ 만의 함수이므로 공간 profile 의 정보는 $`\sigma`$ 하나로 줄어든다. 같은 $`\sigma`$ 를 갖는 서로 다른 profile 오차는 구별되지 않는다. |
-
-- $`\hat{\sigma}_i \gt 0`$ 일 때 NU 예측오차를 로그비로 정의하면 $`\ln (NU_{i,\mathrm{pred}} / NU_{i,\mathrm{true}}) = \ln (1 + e_{\sigma,i}) - \ln (1 + e_{\mu,i})`$ 로 가법 분리되므로, 절대값을 씌우기 전의 wafer 별 값에는 상호작용이 없다.
