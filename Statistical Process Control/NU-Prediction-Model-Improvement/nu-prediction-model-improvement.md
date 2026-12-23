@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 121 | Created: 2026-12-19 | Updated: 2026-12-23 18:40 UTC<br>
-1292 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 122 | Created: 2026-12-19 | Updated: 2026-12-23 19:20 UTC<br>
+1315 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -17,6 +17,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 Guaranteed Minimum Improvement](#66-guaranteed-minimum-improvement)
 - [7. Worked Example](#7-worked-example)
+    - [7.1 Model Improvement](#71-model-improvement)
+    - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
+    - [7.3 NU Upper Bound and Guaranteed Minimum Improvement](#73-nu-upper-bound-and-guaranteed-minimum-improvement)
 - [8. Application](#8-application)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
@@ -606,7 +609,11 @@ Table 7. Guaranteed Minimum Improvement
 
 ## 7. Worked Example
 
-The purpose of this example is to carry out the three Goals of [Section 1](#1-purpose) from start to finish on a small data set. It judges the improvement of the Proposed Model by the NU APE $q$ quantile, splits that improvement into the effects of the factors, and then checks with the NU Upper Bound and the Guaranteed Minimum Improvement whether the target and the improvement are guaranteed.
+The purpose of this example is to work through the three Goals of [Section 1](#1-purpose) on a small data set. The numbers below are those of the Goals.
+
+1. Judge the improvement of the Proposed Model by the NU APE $q$ quantile ([7.1](#71-model-improvement)).
+2. Split that improvement into the effects of the Between-Wafer factor, the Within-Wafer factor and their interaction, and compare them ([7.2](#72-improvement-factor-decomposition)).
+3. Check with the NU Upper Bound and the Guaranteed Minimum Improvement whether the target maximum and the improvement are guaranteed ([7.3](#73-nu-upper-bound-and-guaranteed-minimum-improvement)).
 
 Five wafers ($M = 5$) and $q = 0.95$ follow the calculation of Section 6. The RPEs are values chosen to show the calculation, and the P95 of five wafers illustrates the procedure; it is not a statistically stable model evaluation.
 
@@ -636,24 +643,40 @@ Table 9. NU APEs of the four cases (%p)
 - For $Q_{0.95}$, the equation of [Section 3](#3-notation) gives $h = (5 - 1) \times 0.95 + 1 = 4.8$, so the quantile interpolates 0.8 of the way from the fourth to the fifth sorted value: $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p.
 - $E_{00,1}$ is $3.0 \times \lvert 0.20 - 0.02 \rvert / 1.02 = 0.5294$ %p.
 
-The last row of Table 9 gives the quantities of Sections 6.3 and 6.4 in Table 10 below.
+### 7.1 Model Improvement
+
+The NU APE $q$ quantile falls by 72.0 %, from 0.8059 to 0.2254 %p, so $\Delta D \lt 0$ and by Table 3 the Proposed Model is improved.
+
+Case 00 is the Baseline Model and Case 11 the Proposed Model, so $D^{(b)} = D_{00}$ and $D^{(p)} = D_{11}$. These two values of Table 9 give $\Delta D$ and $R$ of Section 6.3 in Table 10 below.
 
 Table 10. Model improvement of the example (%p except $R$)
 
-| Quantity                 | Value   | Quantity                   | Value   |
-| :----------------------: | :-----: | :------------------------: | :-----: |
-| $D^{(b)}$  | 0.8059  | $I_\mu$                    | 0.0277  |
-| $D^{(p)}$  | 0.2254  | $I_\sigma$                 | 0.5586  |
-| $\Delta D$ | -0.5805 | $I_{\mathrm{combined}}$    | 0.5805  |
-| $R$ (%)    | 72.0    | $I_{\mathrm{interaction}}$ | -0.0058 |
+| $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R$ (%) |
+| :-------: | :-------: | :--------: | :-----: |
+| 0.8059    | 0.2254    | -0.5805    | 72.0    |
 
-- $\Delta D \lt 0$, so by Table 3 the Proposed Model is improved.
-- $I_\sigma$ is about 20 times $I_\mu$, so most of the improvement on these data is the effect of the Within-Wafer factor.
+### 7.2 Improvement Factor Decomposition
+
+Most of the improvement is the effect of the Within-Wafer factor: $I_\sigma$ is 0.5586 %p, about 20 times the 0.0277 %p of $I_\mu$.
+
+The four $D_{uv}$ in the last row of Table 9 give the effects of Section 6.4 in Table 11 below.
+
+Table 11. Factor effects of the example (%p)
+
+| $I_\mu$ | $I_\sigma$ | $I_{\mathrm{interaction}}$ | $I_{\mathrm{combined}}$ |
+| :-----: | :--------: | :------------------------: | :---------------------: |
+| 0.0277  | 0.5586     | -0.0058                    | 0.5805                  |
+
+- The three effects add up to $I_{\mathrm{combined}}$: $0.0277 + 0.5586 - 0.0058 = 0.5805$ %p.
 - Wafer 4's error drops from 0.8750 to 0.8317 %p in Case 10, where only the Between-Wafer factor changes, while those of wafers 1, 2, 3 and 5 rise. Wafer 1 has $e_{\sigma,1} - e_{\mu,1} = 0.18$ in the Baseline, and in Case 10, where $e_{\mu,1}$ drops from 0.02 to 0.01, that difference grows to 0.19.
+
+### 7.3 NU Upper Bound and Guaranteed Minimum Improvement
+
+Both the target maximum $T = 0.5$ %p and the improvement are guaranteed: the Proposed Model is within the two RPE bounds, and $`I_{\mathrm{min}}`$ is positive at 0.3059 %p.
 
 The accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 8. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $B_\mu = 0.02$, the largest $B_\sigma$ by Eq. (27) is $0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (28) gives $`B_{\sigma^2,\mathrm{max}} = 0.200122\ldots`$, which rounds to 0.2001. The calculations below use the unrounded value. $B_\sigma$ and $`B_{\sigma^2}`$ are set to these largest values. $B_\mu = 0.02$ is within $T / (A_q + T) = 0.5 / 4.4 = 0.1136$, so a $B_\sigma$ that satisfies Eq. (27) exists.
 
-Table 11. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0.1056$)
+Table 12. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0.1056$)
 
 | Model    | Max $\lvert e_{\mu,i} \rvert$ | Max $\lvert e_{\sigma,i} \rvert$ | Within both bounds | $D^{(m)}$ (%p) |
 | :------: | :---------------------------: | :------------------------------: | :----------------: | :------------: |
@@ -665,9 +688,9 @@ Table 11. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 - Eq. (37) starts directly from $T = 0.5$ %p. With $t = 0.5 / 3.9 = 0.1282$, the over-prediction value is $0.98^2 \times 1.1282^2 - 1 = 0.2224$ and the under-prediction value is $1 - 1.02^2 \times 0.8718^2 = 0.2093$. The smaller one, $`B_{\sigma^2,\mathrm{max}} = 0.2093`$, is larger than 0.2001 of Eq. (28).
 - The Baseline Model exceeds both bounds: its largest mean thickness RPE size, 0.03, is above $B_\mu = 0.02$, and its largest standard deviation RPE size, 0.25, is above $B_\sigma = 0.1056$. $D^{(b)}$ is 0.8059 %p, above the target.
 
-Table 12 below takes each of the two NU Upper Bounds above as $A$, with $`I_{\mathrm{min}}`$ from Eq. (30) and the lower bound of $R$ from Eq. (32).
+Table 13 below takes each of the two NU Upper Bounds above as $A$, with $`I_{\mathrm{min}}`$ from Eq. (30) and the lower bound of $R$ from Eq. (32).
 
-Table 12. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
+Table 13. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 
 | NU Upper Bound | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
 | :------------: | :------: | :---------------------: | :--------------------: |
@@ -675,7 +698,7 @@ Table 12. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 | Eq. (35)       | 0.4804   | 0.3255                  | 40.4                   |
 
 - Both values of $`I_{\mathrm{min}}`$ are positive, so by Table 7 the improvement of the Proposed Model is guaranteed.
-- The actual $`I_{\mathrm{combined}}`$ is 0.5805 %p and the actual $R$ is 72.0 % (Table 10), both above the two lower bounds.
+- The actual $`I_{\mathrm{combined}}`$ is 0.5805 %p (Table 11) and the actual $R$ is 72.0 % (Table 10), both above the two lower bounds.
 - $A$ of Eq. (35) is smaller, which makes its $`I_{\mathrm{min}}`$ larger by 0.0196 %p.
 
 ## 8. Application

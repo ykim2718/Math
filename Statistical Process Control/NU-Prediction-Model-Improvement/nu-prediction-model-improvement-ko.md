@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 223 | Created: 2026-12-17 | Updated: 2026-12-23 18:40 UTC<br>
-총 1292 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 224 | Created: 2026-12-17 | Updated: 2026-12-23 19:20 UTC<br>
+총 1315 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -17,6 +17,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 Guaranteed Minimum Improvement](#66-guaranteed-minimum-improvement)
 - [7. Worked Example](#7-worked-example)
+    - [7.1 Model Improvement](#71-model-improvement)
+    - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
+    - [7.3 NU Upper Bound and Guaranteed Minimum Improvement](#73-nu-upper-bound-and-guaranteed-minimum-improvement)
 - [8. Application](#8-application)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
@@ -606,7 +609,11 @@ Table 7. Guaranteed Minimum Improvement
 
 ## 7. Worked Example
 
-이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 세 Goal 을 작은 data 로 처음부터 끝까지 계산해 보이는 것이다. Proposed Model 의 개선을 NU APE $q$ 분위수로 판정하고, 그 개선을 요인별 효과로 나눈 뒤, NU Upper Bound 와 Guaranteed Minimum Improvement 로 목표 최대값과 개선이 보장되는지 확인한다.
+이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 세 Goal 을 작은 data 로 계산해 보이는 것이다. 번호는 Goal 의 번호와 같다.
+
+1. Proposed Model 의 개선을 NU APE $q$ 분위수로 판정한다 ([7.1](#71-model-improvement)).
+2. 그 개선을 Between-Wafer 요인, Within-Wafer 요인, 상호작용의 효과로 나누어 견준다 ([7.2](#72-improvement-factor-decomposition)).
+3. NU Upper Bound 와 Guaranteed Minimum Improvement 로, 목표 최대값과 개선이 보장되는지 확인한다 ([7.3](#73-nu-upper-bound-and-guaranteed-minimum-improvement)).
 
 Wafer 다섯 개 ($M = 5$) 와 $q = 0.95$ 로 꼭지 6 의 계산을 따라간다. RPE 는 계산을 보이려고 정한 값이며, 5 개 wafer 의 P95 는 계산 절차의 예로 통계적으로 안정된 model 평가가 아니다.
 
@@ -636,24 +643,40 @@ Table 9. NU APEs of the four cases (%p)
 - $Q_{0.95}$ 는 [꼭지 3](#3-notation) 의 식에서 $h = (5 - 1) \times 0.95 + 1 = 4.8$ 이므로, 정렬한 넷째 값과 다섯째 값 사이를 0.8 로 보간한다. $D_{00} = 0.5294 + 0.8 \times (0.8750 - 0.5294) = 0.8059$ %p 이다.
 - $E_{00,1}$ 은 $3.0 \times \lvert 0.20 - 0.02 \rvert / 1.02 = 0.5294$ %p 이다.
 
-Table 9 의 마지막 행으로 꼭지 6.3 과 6.4 의 값을 구하면 아래 Table 10 이다.
+### 7.1 Model Improvement
+
+NU APE $q$ 분위수가 0.8059 %p 에서 0.2254 %p 로 72.0 % 줄어 $\Delta D \lt 0$ 이므로, Table 3 에서 Proposed Model 은 개선이다.
+
+Case 00 은 Baseline Model, Case 11 은 Proposed Model 이므로 $D^{(b)} = D_{00}$, $D^{(p)} = D_{11}$ 이다. Table 9 의 두 값으로 꼭지 6.3 의 $\Delta D$ 와 $R$ 을 구하면 아래 Table 10 이다.
 
 Table 10. Model improvement of the example (%p except $R$)
 
-| Quantity                 | Value   | Quantity                   | Value   |
-| :----------------------: | :-----: | :------------------------: | :-----: |
-| $D^{(b)}$  | 0.8059  | $I_\mu$                    | 0.0277  |
-| $D^{(p)}$  | 0.2254  | $I_\sigma$                 | 0.5586  |
-| $\Delta D$ | -0.5805 | $I_{\mathrm{combined}}$    | 0.5805  |
-| $R$ (%)    | 72.0    | $I_{\mathrm{interaction}}$ | -0.0058 |
+| $D^{(b)}$ | $D^{(p)}$ | $\Delta D$ | $R$ (%) |
+| :-------: | :-------: | :--------: | :-----: |
+| 0.8059    | 0.2254    | -0.5805    | 72.0    |
 
-- $\Delta D \lt 0$ 이므로 Table 3 에서 Proposed Model 은 개선이다.
-- $I_\sigma$ 가 $I_\mu$ 의 약 20 배이므로, 이 data 에서 개선의 대부분은 Within-Wafer 요인의 효과이다.
+### 7.2 Improvement Factor Decomposition
+
+개선의 대부분은 Within-Wafer 요인의 효과이다. $I_\sigma$ 는 0.5586 %p 로 $I_\mu$ 0.0277 %p 의 약 20 배이다.
+
+Table 9 의 마지막 행에 있는 네 $D_{uv}$ 로 꼭지 6.4 의 효과를 구하면 아래 Table 11 이다.
+
+Table 11. Factor effects of the example (%p)
+
+| $I_\mu$ | $I_\sigma$ | $I_{\mathrm{interaction}}$ | $I_{\mathrm{combined}}$ |
+| :-----: | :--------: | :------------------------: | :---------------------: |
+| 0.0277  | 0.5586     | -0.0058                    | 0.5805                  |
+
+- 세 효과의 합 $0.0277 + 0.5586 - 0.0058 = 0.5805$ %p 는 $I_{\mathrm{combined}}$ 와 같다.
 - Wafer 4 는 Between-Wafer 요인만 바꾼 Case 10 에서 오차가 0.8750 에서 0.8317 %p 로 줄지만, wafer 1, 2, 3, 5 는 늘어난다. Wafer 1 은 Baseline 에서 $e_{\sigma,1} - e_{\mu,1} = 0.18$ 이고, $e_{\mu,1}$ 을 0.02 에서 0.01 로 줄인 Case 10 에서는 그 차이가 0.19 로 커진다.
+
+### 7.3 NU Upper Bound and Guaranteed Minimum Improvement
+
+목표 최대값 $T = 0.5$ %p 와 개선이 모두 보장된다. Proposed Model 은 두 RPE 상한 안에 있고, $`I_{\mathrm{min}}`$ 은 0.3059 %p 로 양수이다.
 
 Table 8 의 실측 NU 에서 목표 $T = 0.5$ %p 를 보장하는 정확도 사양을 구한다. 실측 NU 의 $Q_{0.95}$ 는 정렬한 넷째 값 3.5 % 와 다섯째 값 4.0 % 사이를 0.8 로 보간한 3.9 % 이다. $B_\mu = 0.02$ 이면 식 (27) 로 $B_\sigma$ 의 최댓값은 $0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$ 이고, 식 (28) 로 $`B_{\sigma^2,\mathrm{max}} = 0.200122\ldots`$, 반올림하여 0.2001 이다. 뒤의 계산에는 반올림 전의 값을 쓴다. $B_\sigma$ 와 $`B_{\sigma^2}`$ 를 이 최댓값으로 둔다. $B_\mu = 0.02$ 는 $T / (A_q + T) = 0.5 / 4.4 = 0.1136$ 이하이므로, 식 (27) 을 만족하는 $B_\sigma$ 가 있다.
 
-Table 11. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0.1056$)
+Table 12. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0.1056$)
 
 | Model    | Max $\lvert e_{\mu,i} \rvert$ | Max $\lvert e_{\sigma,i} \rvert$ | Within both bounds | $D^{(m)}$ (%p) |
 | :------: | :---------------------------: | :------------------------------: | :----------------: | :------------: |
@@ -665,9 +688,9 @@ Table 11. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 - 식 (37) 로 $T = 0.5$ %p 에서 직접 구하면 $t = 0.5 / 3.9 = 0.1282$ 이고, 과대예측의 값은 $0.98^2 \times 1.1282^2 - 1 = 0.2224$, 과소예측의 값은 $1 - 1.02^2 \times 0.8718^2 = 0.2093$ 이다. 작은 쪽인 $`B_{\sigma^2,\mathrm{max}} = 0.2093`$ 은 식 (28) 의 0.2001 보다 크다.
 - Baseline Model 은 두 상한을 모두 넘는다. 평균 두께 RPE 의 최대 크기 0.03 은 $B_\mu = 0.02$ 보다, 표준편차 RPE 의 최대 크기 0.25 는 $B_\sigma = 0.1056$ 보다 크다. $D^{(b)}$ 는 0.8059 %p 로 목표보다 크다.
 
-위의 두 NU Upper Bound 를 $A$ 로 두고, 식 (30) 으로 $`I_{\mathrm{min}}`$ 을, 식 (32) 로 $R$ 의 하한을 구하면 아래 Table 12 이다.
+위의 두 NU Upper Bound 를 $A$ 로 두고, 식 (30) 으로 $`I_{\mathrm{min}}`$ 을, 식 (32) 로 $R$ 의 하한을 구하면 아래 Table 13 이다.
 
-Table 12. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
+Table 13. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 
 | NU Upper Bound | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
 | :------------: | :------: | :---------------------: | :--------------------: |
@@ -675,7 +698,7 @@ Table 12. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 | Eq. (35)       | 0.4804   | 0.3255                  | 40.4                   |
 
 - 두 $`I_{\mathrm{min}}`$ 이 모두 양수이므로, Table 7 에서 Proposed Model 의 개선이 보장된다.
-- 실제 $`I_{\mathrm{combined}}`$ 는 0.5805 %p, 실제 $R$ 는 72.0 % 로 (Table 10) 두 하한보다 크다.
+- 실제 $`I_{\mathrm{combined}}`$ 는 0.5805 %p (Table 11), 실제 $R$ 는 72.0 % 로 (Table 10) 두 하한보다 크다.
 - 식 (35) 의 $A$ 가 더 작으므로 $`I_{\mathrm{min}}`$ 은 0.0196 %p 더 크다.
 
 ## 8. Application
