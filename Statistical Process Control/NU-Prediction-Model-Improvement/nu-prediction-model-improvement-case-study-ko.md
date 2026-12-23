@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 142 | Created: 2026-12-19 | Updated: 2026-12-23 23:36 UTC<br>
-총 554 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 143 | Created: 2026-12-19 | Updated: 2026-12-23 23:42 UTC<br>
+총 544 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -174,26 +174,16 @@ Table 7. Schema of the data sets (one row per test wafer, $i$ = 1, …, 44)
 | `p1`–`p13` | float | length | 파일. 13 점 실측 두께 |
 | `pred_p1`–`pred_p13` | float | length | 파일. 13 점 Proposed 예측 두께 |
 | split | integer | - | 파일에 없다. 웨이퍼의 차례로 정한다: 70 (1–15), 80 (16–37), 90 (38–44) |
-| $`{\lbrace \mu_i \rbrace}_{i=1}^{44}`$ | float | length | `p1`–`p13` 의 평균 |
-| $`{\lbrace \sigma_i \rbrace}_{i=1}^{44}`$ | float | length | `p1`–`p13` 의 표본 표준편차 (ddof = 1) |
 | $`{\lbrace \hat{\mu}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 617.1 (Table 6) |
-| $`{\lbrace \hat{\sigma}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 8.714 (Table 6) |
-| $`{\lbrace \hat{\mu}_i^{(p)} \rbrace}_{i=1}^{44}`$ | float | length | `pred_p1`–`pred_p13` 의 평균 |
-| $`{\lbrace \hat{\sigma}_i^{(p)} \rbrace}_{i=1}^{44}`$ | float | length | `pred_p1`–`pred_p13` 의 표본 표준편차 (ddof = 1) |
-| $`{\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{44}`$ | float | % | $`\sigma_i / \mu_i`$ |
-| $`{\lbrace NU_{i,\mathrm{pred}}^{(m)} \rbrace}_{i=1}^{44}`$ | float | % | $`\hat{\sigma}_i^{(m)} / \hat{\mu}_i^{(m)}`$ |
-| $`{\lbrace E_i^{(m)} \rbrace}_{i=1}^{44}`$ | float | %p | $`\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}}\rvert`$ |
-| $`{\lbrace e_{\mu,i}^{(m)} \rbrace}_{i=1}^{44}`$ | float | - | $`\hat{\mu}_i^{(m)}/\mu_i - 1`$ |
-| $`{\lbrace e_{\sigma,i}^{(m)} \rbrace}_{i=1}^{44}`$ | float | - | $`\hat{\sigma}_i^{(m)}/\sigma_i - 1`$ |
-| $`{\lbrace e_{\sigma^2,i}^{(m)} \rbrace}_{i=1}^{44}`$ | float | - | $`(1+e_{\sigma,i}^{(m)})^2 - 1`$ |
+| $`{\lbrace NU_{i,\mathrm{pred}}^{(b)} \rbrace}_{i=1}^{44}`$ | float | % | 상수 1.412 (Table 6) |
 
-- 데이터셋마다 값은 44 개이다. $(m)$ 이 있는 데이터셋은 Baseline $(b)$ 와 Proposed $(p)$ 에 하나씩 있다.
+- 이 문서의 다른 값은 모두 이 표의 값으로 계산한다. $`\mu_i`$, $`\sigma_i`$ 는 `p1`–`p13` 의 평균과 표본 표준편차이고, $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ 는 `pred_p1`–`pred_p13` 의 평균과 표본 표준편차이다 (ddof = 1). 그 밖의 정의는 Table 4, 5 에 있다.
 
 ## 6. Factors of the NU Accuracy
 
 NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다.
 
-- **Input**: $`\mu_i`$, $`\sigma_i`$, $`\hat{\mu}_i^{(m)}`$, $`\hat{\sigma}_i^{(m)}`$ (Table 7)
+- **Input**: $`\mu_i`$, $`\sigma_i`$, $`\hat{\mu}_i^{(m)}`$, $`\hat{\sigma}_i^{(m)}`$ ([꼭지 5](#5-dataset))
 - **Output**: P95 $D^{(p)}$ 중 $\sigma$ 기여의 비율 0.9765, $`\hat{\sigma}_i^{(p)}`$ 의 평균 비 1.131 과 표준편차 비 1.501
 
 ### 6.1 RPE of $\mu$ and $\sigma$
@@ -402,7 +392,7 @@ Fig 2. Upper bound on $\Delta D$ over $`B_{\sigma^2}`$ and actual $\Delta D$ of 
 
 Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었으나, 꼬리의 개선은 웨이퍼 44 장만으로 확정할 수 없다.
 
-- **Input**: 두 모델의 $`E_i^{(m)}`$ (Table 7)
+- **Input**: 두 모델의 $`E_i^{(m)}`$ (Table 5)
 - **Output**: P95 $R$ = 0.4048, $R$ 중 $\sigma$ 기여 0.9396
 
 ### 9.1 $D^{(m)}$ vs $q$ (%p)
