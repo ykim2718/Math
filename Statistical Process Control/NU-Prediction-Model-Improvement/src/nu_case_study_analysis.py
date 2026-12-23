@@ -30,7 +30,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.11.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.11.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -51,7 +51,7 @@ U_MU_STEPS: tuple = (0.0, 0.01, 0.02, 0.03)
 TARGETS: tuple = (1.5, 1.0, 0.5, 0.3)   # NU target T (%p)
 U_SIGMA_GIVEN: tuple = (0.50, 0.30)   # U_sigma from which T is solved backward (Table 9)
 TOP_WAFERS: int = 6   # rows of Table 12
-U_VARIANCE_STEPS: tuple = (0.2, 0.4, 0.6, 0.8, 0.9, 1.0)   # variance RPE bound U_(sigma^2) (Table 7)
+U_VARIANCE_STEPS: tuple = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)   # variance RPE bound U_(sigma^2) (Table 7)
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
