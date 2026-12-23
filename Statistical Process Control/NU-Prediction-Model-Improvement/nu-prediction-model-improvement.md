@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 59 | Created: 2026-12-19 | Updated: 2026-12-23 06:10 UTC<br>
+Version 60 | Created: 2026-12-19 | Updated: 2026-12-23 06:11 UTC<br>
 1144 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -75,32 +75,32 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - The magnitude of the sensitivity to the standard deviation relative prediction error divided by that of the sensitivity to the mean thickness relative prediction error equals the true NU divided by the predicted NU ([6.5](#65-sensitivity), [Eq. (28)](#eq-28)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation relative prediction error further does not always reduce the $q$ quantile of the NU absolute prediction errors ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. The Proposed Model is the candidate with the smallest $q$ quantile of the NU absolute prediction errors among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose $q$ quantile of the NU absolute prediction errors is smaller than that of the Baseline Model ([Appendix D.3](#d3-constrained-optimization)).
-4. If the mean thickness and standard deviation relative prediction errors of every wafer are kept within $\varepsilon_\mu$ and $\varepsilon_\sigma$, the $q$ quantile of the NU absolute prediction errors does not exceed $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ times the $q$ quantile of the true NU ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [Eq. (29)](#eq-29)).
+4. If the mean thickness and standard deviation relative prediction errors of every wafer are kept within $U_\mu$ and $U_\sigma$, the $q$ quantile of the NU absolute prediction errors does not exceed $(U_\sigma + U_\mu) / (1 - U_\mu)$ times the $q$ quantile of the true NU ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [Eq. (29)](#eq-29)).
     - As a result, the allowed range of the standard deviation relative prediction error that guarantees a target maximum $T$ for the $q$ quantile of the NU absolute prediction errors is set by the $q$ quantile of the true NU alone ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [Eq. (30)](#eq-30)).
 
 ## 3. Notation
 
 Table 1. Symbols
 
-| Symbol                       | Meaning                                                                                                                 | Unit   | Symbol                       | Meaning                                                                                                                 | Unit |
-| :--------------------------: | :---------------------------------------------------------------------------------------------------------------------: | :----: | :--------------------------: | :---------------------------------------------------------------------------------------------------------------------: | :--: |
-| $M$                          | number of sample wafers, $M \ge 1$                                                                                      | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | predicted NU, $NU_{i,\mathrm{pred}}^{(m)} \ge 0$                                                                        | %    |
-| $N$                          | number of measurement sites per wafer, $N \ge 2$                                                                        | -      | $E_i^{(m)}$                  | NU absolute prediction error, $E_i^{(m)} \ge 0$                                                                         | %p   |
-| $i$                          | wafer index, $1 \le i \le M$                                                                                            | -      | $q$                          | probability of the quantile, $0 \le q \le 1$                                                                            | -    |
-| $j$                          | measurement site index, $1 \le j \le N$                                                                                 | -      | $Q_q$                        | $q$th quantile operator                                                                                                 | -    |
-| $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model                                                                                              | -      | $D^{(m)}$                    | $q$ quantile of the NU absolute prediction errors, $D^{(m)} \ge 0$                                                      | %p   |
-| $y_{ij}$                     | measured deposition thickness                                                                                           | length | $\Delta D$                   | change of the $q$ quantile of the NU absolute prediction errors, $\Delta D \ge -D^{(b)}$                                | %p   |
-| $\hat{y}_{ij}^{(m)}$         | predicted deposition thickness                                                                                          | length | $R$                          | reduction rate of the $q$ quantile of the NU absolute prediction errors, $R \le 1$                                      | -    |
-| $\mu_i$                      | measured mean thickness, $\mu_i \gt 0$                                                                                  | length | $e_{\mu,i}^{(m)}$            | mean thickness relative prediction error, $e_{\mu,i}^{(m)} \gt -1$                                                      | -    |
-| $\hat{\mu}_i^{(m)}$          | predicted mean thickness, $\hat{\mu}_i^{(m)} \gt 0$                                                                     | length | $e_{\sigma,i}^{(m)}$         | standard deviation relative prediction error, $e_{\sigma,i}^{(m)} \ge -1$                                               | -    |
-| $s_{ij}$                     | measured spatial variation component                                                                                    | length | $I_\mu$                      | Between-Wafer improvement effect, $I_\mu \le D^{(b)}$                                                                   | %p   |
-| $\hat{s}_{ij}^{(m)}$         | predicted spatial variation component                                                                                   | length | $I_\sigma$                   | Within-Wafer improvement effect, $I_\sigma \le D^{(b)}$                                                                 | %p   |
-| $\sigma_i$                   | measured thickness standard deviation, $\sigma_i \gt 0$                                                                 | length | $S_{\mu,i}$                  | sensitivity to the mean thickness relative prediction error                                                             | %p   |
-| $\hat{\sigma}_i^{(m)}$       | predicted thickness standard deviation, $\hat{\sigma}_i^{(m)} \ge 0$                                                    | length | $S_{\sigma,i}$               | sensitivity to the standard deviation relative prediction error                                                         | %p   |
-| $NU_{i,\mathrm{true}}$       | true NU, $NU_{i,\mathrm{true}} \gt 0$                                                                                   | %      | $I_{\mathrm{combined}}$      | combined improvement effect, $I_{\mathrm{combined}} \le D^{(b)}$                                                        | %p   |
-| $e_{\sigma^2,i}^{(m)}$       | variance relative prediction error, $e_{\sigma^2,i}^{(m)} \ge -1$                                                       | -      | $I_{\mathrm{interaction}}$   | interaction effect                                                                                                      | %p   |
-| $\varepsilon_\mu$            | upper bound on the size of the mean thickness relative prediction error over all wafers, $0 \le \varepsilon_\mu \lt 1$  | -      | $\varepsilon_\sigma$         | upper bound on the size of the standard deviation relative prediction error over all wafers, $\varepsilon_\sigma \ge 0$ | -    |
-| $\varepsilon_{\sigma^2}$     | upper bound on the size of the variance relative prediction error over all wafers, $0 \le \varepsilon_{\sigma^2} \le 1$ | -      | $T$                          | target maximum of the $q$ quantile of the NU absolute prediction errors, $T \ge 0$                                      | %p   |
+| Symbol                       | Meaning                                                                                                       | Unit   | Symbol                       | Meaning                                                                                                       | Unit |
+| :--------------------------: | :-----------------------------------------------------------------------------------------------------------: | :----: | :--------------------------: | :-----------------------------------------------------------------------------------------------------------: | :--: |
+| $M$                          | number of sample wafers, $M \ge 1$                                                                            | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | predicted NU, $NU_{i,\mathrm{pred}}^{(m)} \ge 0$                                                              | %    |
+| $N$                          | number of measurement sites per wafer, $N \ge 2$                                                              | -      | $E_i^{(m)}$                  | NU absolute prediction error, $E_i^{(m)} \ge 0$                                                               | %p   |
+| $i$                          | wafer index, $1 \le i \le M$                                                                                  | -      | $q$                          | probability of the quantile, $0 \le q \le 1$                                                                  | -    |
+| $j$                          | measurement site index, $1 \le j \le N$                                                                       | -      | $Q_q$                        | $q$th quantile operator                                                                                       | -    |
+| $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model                                                                                    | -      | $D^{(m)}$                    | $q$ quantile of the NU absolute prediction errors, $D^{(m)} \ge 0$                                            | %p   |
+| $y_{ij}$                     | measured deposition thickness                                                                                 | length | $\Delta D$                   | change of the $q$ quantile of the NU absolute prediction errors, $\Delta D \ge -D^{(b)}$                      | %p   |
+| $\hat{y}_{ij}^{(m)}$         | predicted deposition thickness                                                                                | length | $R$                          | reduction rate of the $q$ quantile of the NU absolute prediction errors, $R \le 1$                            | -    |
+| $\mu_i$                      | measured mean thickness, $\mu_i \gt 0$                                                                        | length | $e_{\mu,i}^{(m)}$            | mean thickness relative prediction error, $e_{\mu,i}^{(m)} \gt -1$                                            | -    |
+| $\hat{\mu}_i^{(m)}$          | predicted mean thickness, $\hat{\mu}_i^{(m)} \gt 0$                                                           | length | $e_{\sigma,i}^{(m)}$         | standard deviation relative prediction error, $e_{\sigma,i}^{(m)} \ge -1$                                     | -    |
+| $s_{ij}$                     | measured spatial variation component                                                                          | length | $I_\mu$                      | Between-Wafer improvement effect, $I_\mu \le D^{(b)}$                                                         | %p   |
+| $\hat{s}_{ij}^{(m)}$         | predicted spatial variation component                                                                         | length | $I_\sigma$                   | Within-Wafer improvement effect, $I_\sigma \le D^{(b)}$                                                       | %p   |
+| $\sigma_i$                   | measured thickness standard deviation, $\sigma_i \gt 0$                                                       | length | $S_{\mu,i}$                  | sensitivity to the mean thickness relative prediction error                                                   | %p   |
+| $\hat{\sigma}_i^{(m)}$       | predicted thickness standard deviation, $\hat{\sigma}_i^{(m)} \ge 0$                                          | length | $S_{\sigma,i}$               | sensitivity to the standard deviation relative prediction error                                               | %p   |
+| $NU_{i,\mathrm{true}}$       | true NU, $NU_{i,\mathrm{true}} \gt 0$                                                                         | %      | $I_{\mathrm{combined}}$      | combined improvement effect, $I_{\mathrm{combined}} \le D^{(b)}$                                              | %p   |
+| $e_{\sigma^2,i}^{(m)}$       | variance relative prediction error, $e_{\sigma^2,i}^{(m)} \ge -1$                                             | -      | $I_{\mathrm{interaction}}$   | interaction effect                                                                                            | %p   |
+| $U_\mu$                      | upper bound on the size of the mean thickness relative prediction error over all wafers, $0 \le U_\mu \lt 1$  | -      | $U_\sigma$                   | upper bound on the size of the standard deviation relative prediction error over all wafers, $U_\sigma \ge 0$ | -    |
+| $U_{\sigma^2}$               | upper bound on the size of the variance relative prediction error over all wafers, $0 \le U_{\sigma^2} \le 1$ | -      | $T$                          | target maximum of the $q$ quantile of the NU absolute prediction errors, $T \ge 0$                            | %p   |
 
 $Q_q$ is the quantile operator that maps $M$ values to one value, and every other symbol is a scalar. NU and its errors are computed as ratios in the equations and written in % and %p, multiplied by 100, in the tables and numbers. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A.2](#a2-symbol-pronunciation).
 
@@ -462,20 +462,20 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 
 #### How
 
-If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$, $D^{(m)}$ does not exceed the bound below. Here $\max_i$ is the maximum over all wafers, with $`0 \le \varepsilon_\mu \lt 1`$ and $`\varepsilon_\sigma \ge 0`$. The derivation is in [Appendix B.4](#b4-error-bound).
+If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$, $D^{(m)}$ does not exceed the bound below. Here $\max_i$ is the maximum over all wafers, with $`0 \le U_\mu \lt 1`$ and $`U_\sigma \ge 0`$. The derivation is in [Appendix B.4](#b4-error-bound).
 
 <a id="eq-29"></a>
 
 ```math
-D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
 ```
 
-Setting the right-hand side of Eq. (29) equal to $T$ and solving gives the largest $\varepsilon_\sigma$ that guarantees $D^{(m)} \le T$ for a given $\varepsilon_\mu$.
+Setting the right-hand side of Eq. (29) equal to $T$ and solving gives the largest $U_\sigma$ that guarantees $D^{(m)} \le T$ for a given $U_\mu$.
 
 <a id="eq-30"></a>
 
 ```math
-\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{19em} (30)\ \text{📌}
+U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{19em} (30)\ \text{📌}
 ```
 
 The same condition is written for the variance with the variance relative prediction error.
@@ -486,20 +486,20 @@ The same condition is written for the variance with the variance relative predic
 e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (31)
 ```
 
-The largest $\varepsilon_{\sigma^2}$ for which $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le \varepsilon_{\sigma^2}`$ gives $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ is below.
+The largest $U_{\sigma^2}$ for which $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$ gives $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is below.
 
 <a id="eq-32"></a>
 
 ```math
-\varepsilon_{\sigma^2} = 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{19em} (32)\ \text{📌}
+U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 ```
 
 #### Interpretation
 
 - Eq. (29) is a sufficient condition over all wafers. The actual $D^{(m)}$ can be smaller than the bound.
-- If $\varepsilon_\sigma$ of Eq. (30) is negative, that $\varepsilon_\mu$ cannot guarantee the target maximum $T$ through Eq. (29).
-- A 0.01 increase of $\varepsilon_\mu$ reduces $\varepsilon_\sigma$ of Eq. (30) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
-- The range of Eq. (32) has equal widths above and below. The range of the variance relative prediction error equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ is wider above, at $2 \varepsilon_\sigma + \varepsilon_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
+- If $U_\sigma$ of Eq. (30) is negative, that $U_\mu$ cannot guarantee the target maximum $T$ through Eq. (29).
+- A 0.01 increase of $U_\mu$ reduces $U_\sigma$ of Eq. (30) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
+- The range of Eq. (32) has equal widths above and below. The range of the variance relative prediction error equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is wider above, at $2 U_\sigma + U_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
 - Eq. (30) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
 
 ## 7. Worked Example
@@ -557,9 +557,9 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 
 - Wafer 1 over-predicts NU, so its error is more sensitive to the mean thickness relative prediction error.
 
-For Goal 4, the accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 7. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $\varepsilon_\mu = 0.02$, Eq. (30) gives $\varepsilon_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (32) gives $\varepsilon_{\sigma^2} = 0.2001$.
+For Goal 4, the accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 7. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4.0 %. With $U_\mu = 0.02$, Eq. (30) gives $U_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (32) gives $U_{\sigma^2} = 0.2001$.
 
-Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\varepsilon_\sigma = 0.1056$)
+Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0.1056$)
 
 | Model    | Max $\lvert e_{\mu,i} \rvert$ | Max $\lvert e_{\sigma,i} \rvert$ | Within both bounds | $D^{(m)}$ (%p) |
 | :------: | :---------------------------: | :------------------------------: | :----------------: | :------------: |
@@ -675,12 +675,12 @@ Multiplying Eqs. (B4) and (B5) by $NU_{i,\mathrm{true}}\, \mathrm{sgn}(e_{\sigma
 
 ### B.4 Error Bound
 
-If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$, the size of the numerator of Eq. (18) does not exceed the following.
+If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$, the size of the numerator of Eq. (18) does not exceed the following.
 
 <a id="eq-b6"></a>
 
 ```math
-\left| e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)} \right| \le \left| e_{\sigma,i}^{(m)} \right| + \left| e_{\mu,i}^{(m)} \right| \le \varepsilon_\sigma + \varepsilon_\mu \hspace{19em} (B6)
+\left| e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)} \right| \le \left| e_{\sigma,i}^{(m)} \right| + \left| e_{\mu,i}^{(m)} \right| \le U_\sigma + U_\mu \hspace{19em} (B6)
 ```
 
 - Eq. (B6): the triangle inequality.
@@ -688,15 +688,15 @@ If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ and $`\max_i \lv
 <a id="eq-b7"></a>
 
 ```math
-1 + e_{\mu,i}^{(m)} \ge 1 - \varepsilon_\mu \gt 0 \hspace{19em} (B7)
+1 + e_{\mu,i}^{(m)} \ge 1 - U_\mu \gt 0 \hspace{19em} (B7)
 ```
 
-- Eq. (B7): $`e_{\mu,i}^{(m)} \ge -\varepsilon_\mu`$ and $\varepsilon_\mu \lt 1$.
+- Eq. (B7): $`e_{\mu,i}^{(m)} \ge -U_\mu`$ and $U_\mu \lt 1$.
 
 <a id="eq-b8"></a>
 
 ```math
-E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu} \hspace{19em} (B8)
+E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{U_\sigma + U_\mu}{1 - U_\mu} \hspace{19em} (B8)
 ```
 
 - Eq. (B8): Eq. (B6) in the numerator and Eq. (B7) in the denominator of Eq. (18).
@@ -704,19 +704,19 @@ E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{\varepsilon_\sigma + \varepsilon_\mu}
 If no wafer value increases, $Q_q$ does not increase. Applying $Q_q$ to both sides of Eq. (B8) and taking the common factor of the right-hand side out of $Q_q$ by positive homogeneity ([Appendix E.4](#e4-common-error-ratio)), Eq. (29) holds.
 
 ```math
-D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
 ```
 
-Setting the right-hand side of Eq. (29) equal to $T$ and solving for $\varepsilon_\sigma$ gives Eq. (30). Substituting $`e_{\sigma,i}^{(m)} = \pm \varepsilon_\sigma`$ into Eq. (31), the range equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ is below.
+Setting the right-hand side of Eq. (29) equal to $T$ and solving for $U_\sigma$ gives Eq. (30). Substituting $`e_{\sigma,i}^{(m)} = \pm U_\sigma`$ into Eq. (31), the range equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is below.
 
 <a id="eq-b9"></a>
 
 ```math
--\left( 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 \varepsilon_\sigma + \varepsilon_\sigma^2 \hspace{19em} (B9)\ \text{📌}
+-\left( 2 U_\sigma - U_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 U_\sigma + U_\sigma^2 \hspace{19em} (B9)\ \text{📌}
 ```
 
-- Eq. (B9): The left end is $(1 - \varepsilon_\sigma)^2 - 1$ and the right end is $(1 + \varepsilon_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 \varepsilon_\sigma - \varepsilon_\sigma^2$, which is $`\varepsilon_{\sigma^2}`$ in Eq. (32).
-- Both ends of Eq. (B9) are functions of $\varepsilon_\sigma$, not of the standard deviation $\sigma_i$. Because $\varepsilon_\sigma$ bounds the size of the standard deviation relative prediction error on every wafer, fixing it gives every wafer the same two ends, whatever its $\sigma_i$. For $\varepsilon_\sigma = 0.5$ the ends are $-0.75$ and $1.25$.
+- Eq. (B9): The left end is $(1 - U_\sigma)^2 - 1$ and the right end is $(1 + U_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 U_\sigma - U_\sigma^2$, which is $`U_{\sigma^2}`$ in Eq. (32).
+- Both ends of Eq. (B9) are functions of $U_\sigma$, not of the standard deviation $\sigma_i$. Because $U_\sigma$ bounds the size of the standard deviation relative prediction error on every wafer, fixing it gives every wafer the same two ends, whatever its $\sigma_i$. For $U_\sigma = 0.5$ the ends are $-0.75$ and $1.25$.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 

@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 161 | Created: 2026-12-17 | Updated: 2026-12-23 06:10 UTC<br>
+Version 162 | Created: 2026-12-17 | Updated: 2026-12-23 06:11 UTC<br>
 총 1144 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -75,32 +75,32 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 표준편차 상대예측오차에 대한 민감도의 크기를 평균 두께 상대예측오차에 대한 민감도의 크기로 나눈 값은 실측 NU 를 예측 NU 로 나눈 값과 같다 ([6.5](#65-sensitivity), [식 (28)](#eq-28)).
     - Within-Wafer 요인만 개선할 때, 표준편차 상대예측오차를 더 줄여도 NU 절대예측오차 $q$ 분위수가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. Proposed Model 은 Between-Wafer 와 Within-Wafer 예측 손실이 모두 Baseline Model 이하이고 NU 절대예측오차 $q$ 분위수가 Baseline Model 보다 작은 후보 가운데 NU 절대예측오차 $q$ 분위수가 가장 작은 것으로 고른다 ([Appendix D.3](#d3-constrained-optimization)).
-4. 모든 wafer 의 평균 두께와 표준편차 상대예측오차를 각각 $\varepsilon_\mu$, $\varepsilon_\sigma$ 이내로 맞추면, NU 절대예측오차 $q$ 분위수는 $(\varepsilon_\sigma + \varepsilon_\mu) / (1 - \varepsilon_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (29)](#eq-29)).
+4. 모든 wafer 의 평균 두께와 표준편차 상대예측오차를 각각 $U_\mu$, $U_\sigma$ 이내로 맞추면, NU 절대예측오차 $q$ 분위수는 $(U_\sigma + U_\mu) / (1 - U_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 값을 넘지 않는다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (29)](#eq-29)).
     - 그 결과 NU 절대예측오차 $q$ 분위수의 목표 최대값 $T$ 를 보장하는 표준편차 상대예측오차의 허용 범위는 실측 NU 의 $q$ 분위수 하나로 정해진다 ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-absolute-prediction-error-quantile), [식 (30)](#eq-30)).
 
 ## 3. Notation
 
 Table 1. Symbols
 
-| Symbol                       | Meaning                                                                             | Unit   | Symbol                       | Meaning                                                                       | Unit |
-| :--------------------------: | :---------------------------------------------------------------------------------: | :----: | :--------------------------: | :---------------------------------------------------------------------------: | :--: |
-| $M$                          | sample wafer 수, $M \ge 1$                                                          | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | 예측 NU, $NU_{i,\mathrm{pred}}^{(m)} \ge 0$                                   | %    |
-| $N$                          | wafer 당 측정 위치 수, $N \ge 2$                                                    | -      | $E_i^{(m)}$                  | NU 절대예측오차, $E_i^{(m)} \ge 0$                                            | %p   |
-| $i$                          | wafer index, $1 \le i \le M$                                                        | -      | $q$                          | 분위수의 확률, $0 \le q \le 1$                                                | -    |
-| $j$                          | 측정 위치 index, $1 \le j \le N$                                                    | -      | $Q_q$                        | $q$ 분위수 연산자                                                             | -    |
-| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model                                                        | -      | $D^{(m)}$                    | NU 절대예측오차 $q$ 분위수, $D^{(m)} \ge 0$                                   | %p   |
-| $y_{ij}$                     | 실측 증착두께                                                                       | length | $\Delta D$                   | NU 절대예측오차 $q$ 분위수 변화량, $\Delta D \ge -D^{(b)}$                    | %p   |
-| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                                                                       | length | $R$                          | NU 절대예측오차 $q$ 분위수 감소율, $R \le 1$                                  | -    |
-| $\mu_i$                      | 실측 평균 두께, $\mu_i \gt 0$                                                       | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차, $e_{\mu,i}^{(m)} \gt -1$                              | -    |
-| $\hat{\mu}_i^{(m)}$          | 예측 평균 두께, $\hat{\mu}_i^{(m)} \gt 0$                                           | length | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차, $e_{\sigma,i}^{(m)} \ge -1$                            | -    |
-| $s_{ij}$                     | 실측 공간 변동 성분                                                                 | length | $I_\mu$                      | Between-Wafer 개선 효과, $I_\mu \le D^{(b)}$                                  | %p   |
-| $\hat{s}_{ij}^{(m)}$         | 예측 공간 변동 성분                                                                 | length | $I_\sigma$                   | Within-Wafer 개선 효과, $I_\sigma \le D^{(b)}$                                | %p   |
-| $\sigma_i$                   | 실측 두께 표준편차, $\sigma_i \gt 0$                                                | length | $S_{\mu,i}$                  | 평균 두께 상대예측오차에 대한 민감도                                          | %p   |
-| $\hat{\sigma}_i^{(m)}$       | 예측 두께 표준편차, $\hat{\sigma}_i^{(m)} \ge 0$                                    | length | $S_{\sigma,i}$               | 표준편차 상대예측오차에 대한 민감도                                           | %p   |
-| $NU_{i,\mathrm{true}}$       | 실측 NU, $NU_{i,\mathrm{true}} \gt 0$                                               | %      | $I_{\mathrm{combined}}$      | 전체 개선 효과, $I_{\mathrm{combined}} \le D^{(b)}$                           | %p   |
-| $e_{\sigma^2,i}^{(m)}$       | 분산 상대예측오차, $e_{\sigma^2,i}^{(m)} \ge -1$                                    | -      | $I_{\mathrm{interaction}}$   | 상호작용 효과                                                                 | %p   |
-| $\varepsilon_\mu$            | 모든 wafer 에서 평균 두께 상대예측오차 크기의 상한, $0 \le \varepsilon_\mu \lt 1$   | -      | $\varepsilon_\sigma$         | 모든 wafer 에서 표준편차 상대예측오차 크기의 상한, $\varepsilon_\sigma \ge 0$ | -    |
-| $\varepsilon_{\sigma^2}$     | 모든 wafer 에서 분산 상대예측오차 크기의 상한, $0 \le \varepsilon_{\sigma^2} \le 1$ | -      | $T$                          | NU 절대예측오차 $q$ 분위수의 목표 최대값, $T \ge 0$                           | %p   |
+| Symbol                       | Meaning                                                                   | Unit   | Symbol                       | Meaning                                                             | Unit |
+| :--------------------------: | :-----------------------------------------------------------------------: | :----: | :--------------------------: | :-----------------------------------------------------------------: | :--: |
+| $M$                          | sample wafer 수, $M \ge 1$                                                | -      | $NU_{i,\mathrm{pred}}^{(m)}$ | 예측 NU, $NU_{i,\mathrm{pred}}^{(m)} \ge 0$                         | %    |
+| $N$                          | wafer 당 측정 위치 수, $N \ge 2$                                          | -      | $E_i^{(m)}$                  | NU 절대예측오차, $E_i^{(m)} \ge 0$                                  | %p   |
+| $i$                          | wafer index, $1 \le i \le M$                                              | -      | $q$                          | 분위수의 확률, $0 \le q \le 1$                                      | -    |
+| $j$                          | 측정 위치 index, $1 \le j \le N$                                          | -      | $Q_q$                        | $q$ 분위수 연산자                                                   | -    |
+| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model                                              | -      | $D^{(m)}$                    | NU 절대예측오차 $q$ 분위수, $D^{(m)} \ge 0$                         | %p   |
+| $y_{ij}$                     | 실측 증착두께                                                             | length | $\Delta D$                   | NU 절대예측오차 $q$ 분위수 변화량, $\Delta D \ge -D^{(b)}$          | %p   |
+| $\hat{y}_{ij}^{(m)}$         | 예측 증착두께                                                             | length | $R$                          | NU 절대예측오차 $q$ 분위수 감소율, $R \le 1$                        | -    |
+| $\mu_i$                      | 실측 평균 두께, $\mu_i \gt 0$                                             | length | $e_{\mu,i}^{(m)}$            | 평균 두께 상대예측오차, $e_{\mu,i}^{(m)} \gt -1$                    | -    |
+| $\hat{\mu}_i^{(m)}$          | 예측 평균 두께, $\hat{\mu}_i^{(m)} \gt 0$                                 | length | $e_{\sigma,i}^{(m)}$         | 표준편차 상대예측오차, $e_{\sigma,i}^{(m)} \ge -1$                  | -    |
+| $s_{ij}$                     | 실측 공간 변동 성분                                                       | length | $I_\mu$                      | Between-Wafer 개선 효과, $I_\mu \le D^{(b)}$                        | %p   |
+| $\hat{s}_{ij}^{(m)}$         | 예측 공간 변동 성분                                                       | length | $I_\sigma$                   | Within-Wafer 개선 효과, $I_\sigma \le D^{(b)}$                      | %p   |
+| $\sigma_i$                   | 실측 두께 표준편차, $\sigma_i \gt 0$                                      | length | $S_{\mu,i}$                  | 평균 두께 상대예측오차에 대한 민감도                                | %p   |
+| $\hat{\sigma}_i^{(m)}$       | 예측 두께 표준편차, $\hat{\sigma}_i^{(m)} \ge 0$                          | length | $S_{\sigma,i}$               | 표준편차 상대예측오차에 대한 민감도                                 | %p   |
+| $NU_{i,\mathrm{true}}$       | 실측 NU, $NU_{i,\mathrm{true}} \gt 0$                                     | %      | $I_{\mathrm{combined}}$      | 전체 개선 효과, $I_{\mathrm{combined}} \le D^{(b)}$                 | %p   |
+| $e_{\sigma^2,i}^{(m)}$       | 분산 상대예측오차, $e_{\sigma^2,i}^{(m)} \ge -1$                          | -      | $I_{\mathrm{interaction}}$   | 상호작용 효과                                                       | %p   |
+| $U_\mu$                      | 모든 wafer 에서 평균 두께 상대예측오차 크기의 상한, $0 \le U_\mu \lt 1$   | -      | $U_\sigma$                   | 모든 wafer 에서 표준편차 상대예측오차 크기의 상한, $U_\sigma \ge 0$ | -    |
+| $U_{\sigma^2}$               | 모든 wafer 에서 분산 상대예측오차 크기의 상한, $0 \le U_{\sigma^2} \le 1$ | -      | $T$                          | NU 절대예측오차 $q$ 분위수의 목표 최대값, $T \ge 0$                 | %p   |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.2](#a2-symbol-pronunciation) 에 있다.
 
@@ -462,20 +462,20 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 
 #### How
 
-$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, $D^{(m)}$ 는 아래 상한을 넘지 않는다. 여기서 $\max_i$ 는 모든 wafer 에서 구한 최대값이며, $`0 \le \varepsilon_\mu \lt 1`$ 이고 $`\varepsilon_\sigma \ge 0`$ 이다. 유도는 [Appendix B.4](#b4-error-bound) 에 있다.
+$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 이면, $D^{(m)}$ 는 아래 상한을 넘지 않는다. 여기서 $\max_i$ 는 모든 wafer 에서 구한 최대값이며, $`0 \le U_\mu \lt 1`$ 이고 $`U_\sigma \ge 0`$ 이다. 유도는 [Appendix B.4](#b4-error-bound) 에 있다.
 
 <a id="eq-29"></a>
 
 ```math
-D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
 ```
 
-식 (29) 의 우변을 $T$ 와 같게 두고 풀면, 주어진 $\varepsilon_\mu$ 에서 $D^{(m)} \le T$ 를 보장하는 가장 큰 $\varepsilon_\sigma$ 이다.
+식 (29) 의 우변을 $T$ 와 같게 두고 풀면, 주어진 $U_\mu$ 에서 $D^{(m)} \le T$ 를 보장하는 가장 큰 $U_\sigma$ 이다.
 
 <a id="eq-30"></a>
 
 ```math
-\varepsilon_\sigma = \frac{T\, (1 - \varepsilon_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - \varepsilon_\mu \hspace{19em} (30)\ \text{📌}
+U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{19em} (30)\ \text{📌}
 ```
 
 같은 조건을 분산으로 적으려면 분산 상대예측오차를 쓴다.
@@ -486,20 +486,20 @@ D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q
 e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (31)
 ```
 
-$`\lvert e_{\sigma^2,i}^{(m)} \rvert \le \varepsilon_{\sigma^2}`$ 이면 $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이 되는 가장 큰 $\varepsilon_{\sigma^2}$ 는 아래이다.
+$`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$ 이면 $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 이 되는 가장 큰 $U_{\sigma^2}$ 는 아래이다.
 
 <a id="eq-32"></a>
 
 ```math
-\varepsilon_{\sigma^2} = 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \hspace{19em} (32)\ \text{📌}
+U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 ```
 
 #### Interpretation
 
 - 식 (29) 는 모든 wafer 에 대한 충분조건이다. 실제 $D^{(m)}$ 는 상한보다 작을 수 있다.
-- 식 (30) 의 $\varepsilon_\sigma$ 가 음수이면, 그 $\varepsilon_\mu$ 로는 목표 최대값 $T$ 를 식 (29) 로 보장할 수 없다.
-- $\varepsilon_\mu$ 가 0.01 커지면 식 (30) 의 $\varepsilon_\sigma$ 는 $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$ 만큼 줄어든다.
-- 식 (32) 의 범위는 위아래 폭이 같다. $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 와 동치인 분산 상대예측오차의 범위는 위쪽 폭이 $2 \varepsilon_\sigma + \varepsilon_\sigma^2$ 로 더 넓다 ([Appendix B.4](#b4-error-bound)).
+- 식 (30) 의 $U_\sigma$ 가 음수이면, 그 $U_\mu$ 로는 목표 최대값 $T$ 를 식 (29) 로 보장할 수 없다.
+- $U_\mu$ 가 0.01 커지면 식 (30) 의 $U_\sigma$ 는 $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$ 만큼 줄어든다.
+- 식 (32) 의 범위는 위아래 폭이 같다. $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 와 동치인 분산 상대예측오차의 범위는 위쪽 폭이 $2 U_\sigma + U_\sigma^2$ 로 더 넓다 ([Appendix B.4](#b4-error-bound)).
 - 식 (30) 에 필요한 데이터는 실측 NU 의 $q$ 분위수 하나이다. 따라서 model 을 만들기 전에 정확도 사양을 정할 수 있다.
 
 ## 7. Worked Example
@@ -557,9 +557,9 @@ Table 10. Sensitivity of wafer 1 for the Baseline Model (%p per unit relative er
 
 - Wafer 1 은 NU 를 과대예측하므로 평균 두께 상대예측오차에 더 민감하다.
 
-Goal 4 의 계산으로, Table 7 의 실측 NU 에서 목표 $T = 0.5$ %p 를 보장하는 정확도 사양을 구한다. 실측 NU 의 $Q_{0.95}$ 는 정렬한 넷째 값 3.5 % 와 다섯째 값 4.0 % 사이를 0.8 로 보간한 3.9 % 이다. $\varepsilon_\mu = 0.02$ 이면 식 (30) 으로 $\varepsilon_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$ 이고, 식 (32) 로 $\varepsilon_{\sigma^2} = 0.2001$ 이다.
+Goal 4 의 계산으로, Table 7 의 실측 NU 에서 목표 $T = 0.5$ %p 를 보장하는 정확도 사양을 구한다. 실측 NU 의 $Q_{0.95}$ 는 정렬한 넷째 값 3.5 % 와 다섯째 값 4.0 % 사이를 0.8 로 보간한 3.9 % 이다. $U_\mu = 0.02$ 이면 식 (30) 으로 $U_\sigma = 0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$ 이고, 식 (32) 로 $U_{\sigma^2} = 0.2001$ 이다.
 
-Table 11. Error bound check of the example models ($\varepsilon_\mu = 0.02$, $\varepsilon_\sigma = 0.1056$)
+Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0.1056$)
 
 | Model    | Max $\lvert e_{\mu,i} \rvert$ | Max $\lvert e_{\sigma,i} \rvert$ | Within both bounds | $D^{(m)}$ (%p) |
 | :------: | :---------------------------: | :------------------------------: | :----------------: | :------------: |
@@ -675,12 +675,12 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 ### B.4 Error Bound
 
-$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
+$`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
 
 <a id="eq-b6"></a>
 
 ```math
-\left| e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)} \right| \le \left| e_{\sigma,i}^{(m)} \right| + \left| e_{\mu,i}^{(m)} \right| \le \varepsilon_\sigma + \varepsilon_\mu \hspace{19em} (B6)
+\left| e_{\sigma,i}^{(m)} - e_{\mu,i}^{(m)} \right| \le \left| e_{\sigma,i}^{(m)} \right| + \left| e_{\mu,i}^{(m)} \right| \le U_\sigma + U_\mu \hspace{19em} (B6)
 ```
 
 - 식 (B6): 삼각부등식이다.
@@ -688,15 +688,15 @@ $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le \varepsilon_\mu`$ 이고 $`\max_i \lv
 <a id="eq-b7"></a>
 
 ```math
-1 + e_{\mu,i}^{(m)} \ge 1 - \varepsilon_\mu \gt 0 \hspace{19em} (B7)
+1 + e_{\mu,i}^{(m)} \ge 1 - U_\mu \gt 0 \hspace{19em} (B7)
 ```
 
-- 식 (B7): $`e_{\mu,i}^{(m)} \ge -\varepsilon_\mu`$ 이고 $\varepsilon_\mu \lt 1$ 이다.
+- 식 (B7): $`e_{\mu,i}^{(m)} \ge -U_\mu`$ 이고 $U_\mu \lt 1$ 이다.
 
 <a id="eq-b8"></a>
 
 ```math
-E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu} \hspace{19em} (B8)
+E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{U_\sigma + U_\mu}{1 - U_\mu} \hspace{19em} (B8)
 ```
 
 - 식 (B8): 식 (18) 의 분자에 식 (B6) 을, 분모에 식 (B7) 을 넣었다.
@@ -704,19 +704,19 @@ E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{\varepsilon_\sigma + \varepsilon_\mu}
 모든 wafer 에서 값이 커지지 않으면 $Q_q$ 도 커지지 않는다. 식 (B8) 의 양변에 $Q_q$ 를 쓰고, 우변의 공통 배수를 양의 동차성 ([Appendix E.4](#e4-common-error-ratio)) 으로 $Q_q$ 밖으로 꺼낸다. 따라서 식 (29) 가 성립한다.
 
 ```math
-D^{(m)} \le \frac{\varepsilon_\sigma + \varepsilon_\mu}{1 - \varepsilon_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
 ```
 
-식 (29) 의 우변을 $T$ 와 같게 두고 $\varepsilon_\sigma$ 에 대해 풀면 식 (30) 이다. 식 (31) 에 $`e_{\sigma,i}^{(m)} = \pm \varepsilon_\sigma`$ 를 넣으면 $`\lvert e_{\sigma,i}^{(m)} \rvert \le \varepsilon_\sigma`$ 와 동치인 범위는 아래이다.
+식 (29) 의 우변을 $T$ 와 같게 두고 $U_\sigma$ 에 대해 풀면 식 (30) 이다. 식 (31) 에 $`e_{\sigma,i}^{(m)} = \pm U_\sigma`$ 를 넣으면 $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 와 동치인 범위는 아래이다.
 
 <a id="eq-b9"></a>
 
 ```math
--\left( 2 \varepsilon_\sigma - \varepsilon_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 \varepsilon_\sigma + \varepsilon_\sigma^2 \hspace{19em} (B9)\ \text{📌}
+-\left( 2 U_\sigma - U_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 U_\sigma + U_\sigma^2 \hspace{19em} (B9)\ \text{📌}
 ```
 
-- 식 (B9): 왼쪽 끝은 $(1 - \varepsilon_\sigma)^2 - 1$, 오른쪽 끝은 $(1 + \varepsilon_\sigma)^2 - 1$ 이다. 절대값은 왼쪽 끝이 더 작고, 그 값 $2 \varepsilon_\sigma - \varepsilon_\sigma^2$ 가 식 (32) 의 $`\varepsilon_{\sigma^2}`$ 이다.
-- 식 (B9) 의 두 끝은 표준편차 $\sigma_i$ 가 아니라 $\varepsilon_\sigma$ 의 함수이다. $\varepsilon_\sigma$ 는 모든 wafer 에서 표준편차 상대예측오차 크기의 상한이므로, $\varepsilon_\sigma$ 를 정하면 두 끝은 $\sigma_i$ 의 값과 무관하게 모든 wafer 에서 같다. $\varepsilon_\sigma = 0.5$ 이면 두 끝은 $-0.75$ 와 $1.25$ 이다.
+- 식 (B9): 왼쪽 끝은 $(1 - U_\sigma)^2 - 1$, 오른쪽 끝은 $(1 + U_\sigma)^2 - 1$ 이다. 절대값은 왼쪽 끝이 더 작고, 그 값 $2 U_\sigma - U_\sigma^2$ 가 식 (32) 의 $`U_{\sigma^2}`$ 이다.
+- 식 (B9) 의 두 끝은 표준편차 $\sigma_i$ 가 아니라 $U_\sigma$ 의 함수이다. $U_\sigma$ 는 모든 wafer 에서 표준편차 상대예측오차 크기의 상한이므로, $U_\sigma$ 를 정하면 두 끝은 $\sigma_i$ 의 값과 무관하게 모든 wafer 에서 같다. $U_\sigma = 0.5$ 이면 두 끝은 $-0.75$ 와 $1.25$ 이다.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
