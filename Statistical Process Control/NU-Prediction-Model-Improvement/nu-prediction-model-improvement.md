@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 99 | Created: 2026-12-19 | Updated: 2026-12-23 17:12 UTC<br>
+Version 100 | Created: 2026-12-19 | Updated: 2026-12-23 17:14 UTC<br>
 1253 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -15,8 +15,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.3 NU APE Quantile and Model Improvement](#63-nu-ape-quantile-and-model-improvement)
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 Sensitivity](#65-sensitivity)
-    - [6.6 NU Bound](#66-nu-bound)
-    - [6.7 NU Improvement Bound and Allowed RPE Ranges](#67-nu-improvement-bound-and-allowed-rpe-ranges)
+    - [6.6 NU Upper Bound](#66-nu-upper-bound)
+    - [6.7 NU Improvement Upper Bound](#67-nu-improvement-upper-bound)
 - [7. Worked Example](#7-worked-example)
 - [8. Application](#8-application)
 - [References](#references)
@@ -34,13 +34,13 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.1 Definition](#d1-definition)
     - [D.2 Relationship with the NU Arithmetic Mean](#d2-relationship-with-the-nu-arithmetic-mean)
     - [D.3 Application to Model Evaluation](#d3-application-to-model-evaluation)
-- [Appendix E. Within-Wafer Improvement: NU APE Quantile and NU Improvement Bound](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-bound)
+- [Appendix E. Within-Wafer Improvement: NU APE Quantile and NU Improvement Upper Bound](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-upper-bound)
     - [E.1 Notation and Assumptions](#e1-notation-and-assumptions)
     - [E.2 Standard Deviation Prediction Error Reduction](#e2-standard-deviation-prediction-error-reduction)
     - [E.3 Wafer-Level NU APE and Its Quantile](#e3-wafer-level-nu-ape-and-its-quantile)
     - [E.4 Common Error Ratio](#e4-common-error-ratio)
     - [E.5 Wafer-Dependent Error Ratio](#e5-wafer-dependent-error-ratio)
-    - [E.6 Numerical Check of the NU Improvement Bound](#e6-numerical-check-of-the-nu-improvement-bound)
+    - [E.6 Numerical Check of the NU Improvement Upper Bound](#e6-numerical-check-of-the-nu-improvement-upper-bound)
 - [Appendix F. Theoretical Limitations](#appendix-f-theoretical-limitations)
     - [F.1 Improvement Factor Decomposition](#f1-improvement-factor-decomposition)
     - [F.2 Sensitivity](#f2-sensitivity)
@@ -73,8 +73,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - On a wafer where the two RPEs are equal, the NU APE is 0 and the two errors cancel each other ([6.4](#64-improvement-factor-decomposition), [Eq. (23)](#eq-23)).
     - The magnitude of the sensitivity to the standard deviation RPE divided by that of the sensitivity to the mean thickness RPE equals the true NU divided by the predicted NU ([6.5](#65-sensitivity), [Eq. (28)](#eq-28)).
     - When only the Within-Wafer factor is improved, reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
-3. If the mean thickness and variance RPEs of the Proposed Model are kept within $U_\mu$ and $U_{\sigma^2}$ on every wafer, the change of the $q$ quantile of the NU APEs does not exceed $(U_\sigma + U_\mu) / (1 - U_\mu)$ times the $q$ quantile of the true NU minus the $q$ quantile of the NU APEs of the Baseline Model. $U_\sigma$ is the upper bound on the size of the standard deviation RPE, set by $U_{\sigma^2}$ ([6.7](#67-nu-improvement-bound-and-allowed-rpe-ranges), [Eq. (33)](#eq-33), [Eq. (36)](#eq-36)).
-    - When this bound is negative, the improvement of the Proposed Model is guaranteed ([6.7](#67-nu-improvement-bound-and-allowed-rpe-ranges)).
+3. If the mean thickness and variance RPEs of the Proposed Model are kept within $U_\mu$ and $U_{\sigma^2}$ on every wafer, the change of the $q$ quantile of the NU APEs does not exceed $(U_\sigma + U_\mu) / (1 - U_\mu)$ times the $q$ quantile of the true NU minus the $q$ quantile of the NU APEs of the Baseline Model. $U_\sigma$ is the upper bound on the size of the standard deviation RPE, set by $U_{\sigma^2}$ ([6.7](#67-nu-improvement-upper-bound), [Eq. (33)](#eq-33), [Eq. (36)](#eq-36)).
+    - When this bound is negative, the improvement of the Proposed Model is guaranteed ([6.7](#67-nu-improvement-upper-bound)).
 
 ## 3. Notation
 
@@ -452,11 +452,11 @@ When the predicted standard deviation is positive ($e_{\sigma,i} \gt -1$), the r
 - The sensitivity is the local slope at the current error point and is not the size of the error that can actually be removed.
 - The theoretical limitations of the sensitivity are in [Appendix F.2](#f2-sensitivity).
 
-### 6.6 NU Bound
+### 6.6 NU Upper Bound
 
 #### What
 
-**With upper bounds $U_\mu$ and $U_\sigma$ on the size of the mean thickness and standard deviation RPEs of model $m$, the right-hand side of Eq. (29) is the upper bound on $D^{(m)}$, the $q$ quantile of the NU APEs.** This document calls this bound the NU Bound.
+**With upper bounds $U_\mu$ and $U_\sigma$ on the size of the mean thickness and standard deviation RPEs of model $m$, the right-hand side of Eq. (29) is the upper bound on $D^{(m)}$, the $q$ quantile of the NU APEs.** This document calls this bound the NU Upper Bound.
 
 <a id="eq-29"></a>
 
@@ -512,7 +512,7 @@ U_\sigma =
 \hspace{19em} (33)
 ```
 
-When a target maximum $T$ is fixed first, the NU Bound is set equal to $T$ and solved for $U_\sigma$.
+When a target maximum $T$ is fixed first, the NU Upper Bound is set equal to $T$ and solved for $U_\sigma$.
 
 <a id="eq-34"></a>
 
@@ -530,17 +530,17 @@ U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (35)
 
 #### Interpretation
 
-- Reducing $U_\mu$ or $U_\sigma$ lowers the NU Bound. When both are 0, the NU Bound is 0.
-- For $U_\sigma \ge 1$, the NU Bound is at least the $q$ quantile of the true NU.
+- Reducing $U_\mu$ or $U_\sigma$ lowers the NU Upper Bound. When both are 0, the NU Upper Bound is 0.
+- For $U_\sigma \ge 1$, the NU Upper Bound is at least the $q$ quantile of the true NU.
 - If $U_\sigma$ of Eq. (34) is negative, $D^{(m)} \le T$ cannot be guaranteed at that $U_\mu$.
 - In Eq. (35), the condition $`0 \le U_{\sigma^2} \le 1`$ is the same as $0 \le U_\sigma \le 1$. The bound $U_\sigma$ on the standard deviation RPE limits the predicted standard deviation to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured one. At $U_\sigma = 0$ the two must be equal, at $U_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $U_\sigma = 1$ it is 0 to 2 times.
 - For $U_\sigma \gt 1$, Eq. (35) cannot be used. Putting $U_\sigma = 1.5$ into Eq. (35) gives 0.75, the same as $U_\sigma = 0.5$, but Eq. (33) gives $U_\sigma = 0.5$ for $`U_{\sigma^2} = 0.75`$.
 
-### 6.7 NU Improvement Bound and Allowed RPE Ranges
+### 6.7 NU Improvement Upper Bound
 
 #### What
 
-**With upper bounds $U_\mu$ and $`U_{\sigma^2}`$ on the size of the mean thickness and variance RPEs of the Proposed Model, the right-hand side of Eq. (36) is the upper bound on $\Delta D$, the change of the $q$ quantile of the NU APEs.** This bound is the NU Bound of the Proposed Model minus $D^{(b)}$. This document calls it the NU Improvement Bound. If it is negative, the improvement of the Proposed Model is guaranteed. $U_\sigma$ in Eq. (36) comes from $`U_{\sigma^2}`$ by Eq. (33).
+**With upper bounds $U_\mu$ and $`U_{\sigma^2}`$ on the size of the mean thickness and variance RPEs of the Proposed Model, the right-hand side of Eq. (36) is the upper bound on $\Delta D$, the change of the $q$ quantile of the NU APEs.** This bound is the NU Upper Bound of the Proposed Model minus $D^{(b)}$. This document calls it the NU Improvement Upper Bound. If it is negative, the improvement of the Proposed Model is guaranteed. $U_\sigma$ in Eq. (36) comes from $`U_{\sigma^2}`$ by Eq. (33).
 
 <a id="eq-36"></a>
 
@@ -561,11 +561,11 @@ The target condition $D^{(p)} \le T$ is written with $\Delta D$ of Eq. (14).
 D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (37)
 ```
 
-With the NU Bound of the Proposed Model as $T$, Eq. (29) gives $D^{(p)} \le T$, so putting the right-hand side of Eq. (29) into $T$ of Eq. (37) yields Eq. (36). The derivation is in [Appendix B.4](#b4-error-bound).
+With the NU Upper Bound of the Proposed Model as $T$, Eq. (29) gives $D^{(p)} \le T$, so putting the right-hand side of Eq. (29) into $T$ of Eq. (37) yields Eq. (36). The derivation is in [Appendix B.4](#b4-error-bound).
 
 #### Interpretation
 
-- Eq. (36) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive. The numerical check is in [Appendix E.6](#e6-numerical-check-of-the-nu-improvement-bound).
+- Eq. (36) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive. The numerical check is in [Appendix E.6](#e6-numerical-check-of-the-nu-improvement-upper-bound).
 - Reducing $U_\mu$ or $`U_{\sigma^2}`$ lowers the right-hand side. When both are 0, it equals $-D^{(b)}$.
 - The $`U_{\sigma^2}`$ at which the right-hand side is 0 comes from the $U_\sigma$ that Eq. (34) gives for $T = D^{(b)}$. It is the value converted by Eq. (35) for $0 \le U_\sigma \le 1$ and $(1 + U_\sigma)^2 - 1$ for $U_\sigma \gt 1$, and it does not exist for $U_\sigma \lt 0$. At the same $U_\mu$, any smaller $`U_{\sigma^2}`$ guarantees improvement.
 - For $`U_{\sigma^2} \gt 1`$, $U_\sigma \ge 1$, so the right-hand side is at least the $q$ quantile of the true NU minus $D^{(b)}$. When that quantile is not below $D^{(b)}$, the right-hand side cannot be negative, and improvement cannot be guaranteed.
@@ -640,9 +640,9 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 ## 8. Application
 
 - Use this method when the predictions of both models are available at the same measurement sites of the same sample wafers ([Section 4](#4-assumptions)).
-- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-bound).
+- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-nu-improvement-upper-bound).
 - The effects of the factor combinations are effects of virtual combinations ([Section 4](#4-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
-- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target maximum for the $q$ quantile of the NU APEs with Eq. (34) and Eq. (35) ([6.6](#66-nu-bound)).
+- When only the true NU is available and no model exists yet, set the accuracy specification that guarantees a target maximum for the $q$ quantile of the NU APEs with Eq. (34) and Eq. (35) ([6.6](#66-nu-upper-bound)).
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
@@ -664,8 +664,8 @@ Table 11. Error bound check of the example models ($U_\mu = 0.02$, $U_\sigma = 0
 - **Baseline Model**: the prediction model fixed as the reference of the comparison.
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
 - **NU**: The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
-- **NU Bound**: the right-hand side of Eq. (29). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document.
-- **NU Improvement Bound**: the right-hand side of Eq. (36). It is the upper bound of the change $\Delta D$ of the $q$ quantile of the NU APEs, and the name is given by this document.
+- **NU Improvement Upper Bound**: the right-hand side of Eq. (36). It is the upper bound of the change $\Delta D$ of the $q$ quantile of the NU APEs, and the name is given by this document.
+- **NU Upper Bound**: the right-hand side of Eq. (29). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document.
 - **Proposed Model**: the prediction model compared with the Baseline Model.
 - **RPE**: the difference of the predicted value minus the measured value, divided by the measured value.
 - **sgn**: sign function. The function that gives 1 for a positive number, 0 for 0 and -1 for a negative number.
@@ -819,7 +819,7 @@ Let model $m$ keep $`\lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ and $`\lvert e_{\
 T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
 ```
 
-- Eq. (B12): Eq. (34) is solved for $T$. This $T$ equals the NU Bound, the right-hand side of Eq. (B9), so $D^{(p)} \le T$.
+- Eq. (B12): Eq. (34) is solved for $T$. This $T$ equals the NU Upper Bound, the right-hand side of Eq. (B9), so $D^{(p)} \le T$.
 
 If $D^{(p)} \le T$, Eq. (37) gives $\Delta D \le T - D^{(b)}$. Putting in Eq. (B12) yields Eq. (B13) below, which is Eq. (36).
 
@@ -972,7 +972,7 @@ E_{\mathrm{NU,rep}}^{(m)} := \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{r
 - $E_{\mathrm{NU,rep}}^{(m)}$ needs no wafer-level NU; it uses the mean of the wafer mean thicknesses and the mean of the wafer standard deviations.
 - It compares after summing, so it is a different metric from $D^{(m)}$ of Eq. (13) ([5.1](#51-comparison)).
 
-## Appendix E. Within-Wafer Improvement: NU APE Quantile and NU Improvement Bound
+## Appendix E. Within-Wafer Improvement: NU APE Quantile and NU Improvement Upper Bound
 
 In a virtual scenario where only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation RPE and the improvement of the $q$ quantile of the NU APEs $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$, and checks Eq. (36) numerically on a test dataset of the same scenario.
 
@@ -1147,7 +1147,7 @@ Fig E2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - The values of Fig E1 and Fig E2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
 - The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig E1 and Fig E2 for the same settings.
 
-### E.6 Numerical Check of the NU Improvement Bound
+### E.6 Numerical Check of the NU Improvement Upper Bound
 
 On the test dataset of E.5, the actual $\Delta D$ is below the upper bound of Eq. (36) at every $R_\sigma$. Eq. (36) is derived in [Appendix B.4](#b4-error-bound), and this section confirms it numerically.
 
@@ -1173,7 +1173,7 @@ This test dataset satisfies every condition of Eq. (36).
 
 For the wafers of Fig E1, $Q_{0.95}$ of the true NU is 3.897 % and $D^{(b)}$ is 0.792 %p. The right-hand side of Eq. (36) and the actual $\Delta D$ computed from them are in Table E3 below.
 
-Table E3. NU Improvement Bound and actual $\Delta D$ at $q = 0.95$ ($U_\mu = 0.1113$)
+Table E3. NU Improvement Upper Bound and actual $\Delta D$ at $q = 0.95$ ($U_\mu = 0.1113$)
 
 | $R_\sigma$ (%) | $U_{\sigma^2}$ | Upper bound (%p) | Actual $\Delta D$ (%p) |
 | :------------: | :------------: | :--------------: | :--------------------: |
@@ -1190,15 +1190,15 @@ Plotting the two values over $R_\sigma$ gives Fig E3 below.
 
 <img src="nu-prediction-model-improvement_fig/delta-d-upper-bound.svg" width="700" style="max-width: 100%;" alt="Fig E3">
 
-Fig E3. NU Improvement Bound and actual $\Delta D$ over the reduction rate $R_\sigma$
+Fig E3. NU Improvement Upper Bound and actual $\Delta D$ over the reduction rate $R_\sigma$
 
 - The bound is negative when $R_\sigma$ is 80.0 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$.
-- Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because Eq. (36) is a sufficient condition ([6.7](#67-nu-improvement-bound-and-allowed-rpe-ranges)).
+- Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because Eq. (36) is a sufficient condition ([6.7](#67-nu-improvement-upper-bound)).
 - On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, Eq. (36) holds at all 101,000 points, and the smallest gap between the bound and the actual $\Delta D$ is 0.056 %p. Across these datasets $U_\mu$ is at most 0.178 and $`U_{\sigma^2}`$ at most 0.816, within the conditions of Eq. (36).
 
 The bound is larger than the actual $\Delta D$ because it is the value when the RPEs of every wafer are as large as $U_\mu$ and $U_\sigma$ at once without cancelling. Table E4 below gives the increase from applying the inequalities of Eq. (B6), Eq. (B7) and Eq. (B9) in turn to the actual $D^{(p)}$.
 
-Table E4. Gap between the NU Improvement Bound and actual $\Delta D$ by replacement step (%p)
+Table E4. Gap between the NU Improvement Upper Bound and actual $\Delta D$ by replacement step (%p)
 
 | $R_\sigma$ (%) | Sign cancellation, Eq. (B6) | Denominator, Eq. (B7) | Maximum over wafers, Eq. (B9) | Gap   |
 | :------------: | :-------------------------: | :-------------------: | :---------------------------: | :---: |
