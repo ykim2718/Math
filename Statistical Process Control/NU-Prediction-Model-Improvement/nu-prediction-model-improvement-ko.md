@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 197 | Created: 2026-12-17 | Updated: 2026-12-23 09:59 UTC<br>
+Version 198 | Created: 2026-12-17 | Updated: 2026-12-23 10:04 UTC<br>
 총 1237 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -461,7 +461,7 @@ $e_{\sigma,i} = e_{\mu,i}$ 에서는 절대값 함수의 특성상 미분할 수
 <a id="eq-29"></a>
 
 ```math
-D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)\ \text{🌳}
 ```
 
 - 식 (29) 는 모든 wafer 에서 $`\lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$, $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 일 때 성립한다. 두 상한의 범위는 $0 \le U_\mu \lt 1$, $U_\sigma \ge 0$ 이다.
