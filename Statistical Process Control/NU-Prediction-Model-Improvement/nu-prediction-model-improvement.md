@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 71 | Created: 2026-12-19 | Updated: 2026-12-23 07:05 UTC<br>
-1182 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 72 | Created: 2026-12-19 | Updated: 2026-12-23 07:12 UTC<br>
+1183 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -79,6 +79,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 3. The Proposed Model is the candidate with the smallest $q$ quantile of the NU APEs among those whose Between-Wafer and Within-Wafer prediction losses are both no larger than those of the Baseline Model and whose $q$ quantile of the NU APEs is smaller than that of the Baseline Model ([Appendix D.3](#d3-constrained-optimization)).
 4. If the mean thickness and standard deviation RPEs of every wafer are kept within $U_\mu$ and $U_\sigma$, the $q$ quantile of the NU APEs does not exceed $(U_\sigma + U_\mu) / (1 - U_\mu)$ times the $q$ quantile of the true NU ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (29)](#eq-29)).
     - As a result, the allowed range of the standard deviation RPE that guarantees a target maximum $T$ for the $q$ quantile of the NU APEs is set by the $q$ quantile of the true NU alone ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (30)](#eq-30)).
+    - If the mean thickness and variance RPEs of the Proposed Model are kept within $U_\mu$ and $U_{\sigma^2}$ ($U_{\sigma^2} \le 1$) on every wafer, the change of the $q$ quantile of the NU APEs does not exceed $\left( 1 - \sqrt{1 - U_{\sigma^2}} + U_\mu \right) / (1 - U_\mu)$ times the $q$ quantile of the true NU minus the $q$ quantile of the NU APEs of the Baseline Model ([6.6](#66-allowed-ranges-for-the-target-maximum-of-the-nu-ape-quantile), [Eq. (34)](#eq-34)).
 
 ## 3. Notation
 
