@@ -87,11 +87,12 @@ function mulberry32(a) {                       // seeded PRNG: a sample stays fi
 function sampleWafers(m, muM, muS, sgM, sgS) { // test dataset NU_true ~ U[2, 4] %, baseline relative errors normal
   const rand = mulberry32(seed);
   const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+  const rpe = (mean, sd) => { let x; do { x = mean + sd * gauss(); } while (x <= -1); return x; }; // redraw an RPE of -1 or less
   const w = { nu: [], emu: [], esg: [] };
   for (let i = 0; i < m; i++) {
     w.nu.push(2 + 2 * rand());
-    w.emu.push(Math.max(-0.99, muM + muS * gauss()));
-    w.esg.push(sgM + sgS * gauss());
+    w.emu.push(rpe(muM, muS));
+    w.esg.push(rpe(sgM, sgS));
   }
   return w;
 }

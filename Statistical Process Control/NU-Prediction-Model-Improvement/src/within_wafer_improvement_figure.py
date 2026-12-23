@@ -3,22 +3,23 @@
 R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved (Appendix E).
 
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (E1)),
-e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD). Each wafer follows eq. (E4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
+e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (E4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
 and the wafers are summarized by Q_q of eq. (E5) with the linear interpolation of Appendix A (numpy 'linear').
 D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (E14) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 
-The second figure checks the upper bound of Delta D, eq. (31), on the same wafers (Appendix E.6). B_mu and B_(sigma^2) are the
+The second figure checks the numerical implementation of the upper bound of Delta D, eq. (31), on the same wafers (Appendix E.6). B_mu and B_(sigma^2) are the
 largest |e_mu,i| and |e_sigma^2,i| of the wafers at each R_sigma, eqs. (E15) and (E16). The check is repeated on
 CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
+    0.5.0  an RPE of -1 or less is redrawn, so the predicted mean and standard deviation stay positive
     0.4.0  upper bound of Delta D for any U_(sigma^2) >= 0, eqs. (29), (30) of the renumbered document
     0.3.0  split of the gap between the bound and Delta D into three replacements (Table E4)
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.4.5+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -29,7 +30,7 @@ from matplotlib import pyplot as plt
 from matplotlib.colors import TABLEAU_COLORS
 from matplotlib.transforms import Bbox
 
-__all__ = ['sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'content_bbox', 'save_smaller', 'draw_figure',
+__all__ = ['sample_rpe', 'sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'content_bbox', 'save_smaller', 'draw_figure',
            'bound_curve', 'gap_parts', 'check_bound', 'draw_bound_figure']
 
 FIGSIZE: tuple = (8.0, 5.5)
@@ -54,16 +55,27 @@ CHECK_GRID: int = 101
 TOLERANCE: float = 1e-12              # floating-point tolerance of the inequality, fraction
 
 
+def sample_rpe(rng: np.random.Generator = None, mean: float = None, sd: float = None, size: int = None) -> np.ndarray:
+    """Return size RPEs from N(mean, sd^2), redrawing every value of -1 or less until it exceeds -1."""
+    if any(value is None for value in (rng, mean, sd, size)):
+        raise ValueError('rng, mean, sd and size are all required.')
+    if mean <= -1:
+        raise ValueError(f"mean must exceed -1: {mean=}")
+    values = rng.normal(mean, sd, size=size)
+    while np.any(values <= -1):
+        outside = values <= -1
+        values[outside] = rng.normal(mean, sd, size=int(outside.sum()))
+    return values
+
+
 def sample_wafers(m: int = None, seed: int = None) -> tuple:
     """Return (nu_true, e_mu, e_sigma_b), each of length m, sampled with the given seed."""
     if m is None or seed is None:
         raise ValueError('m and seed are both required.')
     rng = np.random.default_rng(seed)
     nu_true = rng.uniform(*NU_RANGE, size=m)
-    e_mu = rng.normal(MU_MEAN, MU_SD, size=m)
-    e_sigma_b = rng.normal(SIGMA_MEAN, SIGMA_SD, size=m)
-    if np.any(e_mu <= -1):
-        raise ValueError('every e_mu must exceed -1 so that the predicted mean is positive.')
+    e_mu = sample_rpe(rng=rng, mean=MU_MEAN, sd=MU_SD, size=m)
+    e_sigma_b = sample_rpe(rng=rng, mean=SIGMA_MEAN, sd=SIGMA_SD, size=m)
     return nu_true, e_mu, e_sigma_b
 
 
@@ -238,7 +250,7 @@ def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color='gray', linestyle='--', linewidth=1.5)
-    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label='NU Improvement Upper Bound, Eq. (31)')
+    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label=r'Upper bound on $\Delta D$, Eq. (31)')
     ax.plot(c['r_grid'] * 100, c['delta'] * 100, color=COLORS[2], linewidth=2.5, label=r'Actual $\Delta D$')
     ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.1f} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.45),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,

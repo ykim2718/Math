@@ -4,7 +4,7 @@
 Figures:
     case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (13) of [1] (section 9.1)
     case-study-e-sigma-by-wafer.svg  e_sigma^(b) and e_sigma^(p) of every wafer, Eq. (17) of [1] (section 6.1)
-    case-study-bound-vs-b-variance.svg  NU Improvement Upper Bound, Eq. (31) of [1], over B_(sigma^2) at the measured B_mu, with its
+    case-study-bound-vs-b-variance.svg  upper bound on Delta D, Eq. (31) of [1], over B_(sigma^2) at the measured B_mu, with its
                                  value for the Proposed and the actual Delta D of the Proposed before and after the linear recalibration (section 8.3)
     case-study-d-vs-r-sigma.svg  P95 D^(p)(R_sigma) from the measured Baseline errors with Eqs. (E1), (E3) of [1],
                                  with the measured D^(p), its equivalent R_sigma and R*_sigma of Eq. (E11) (Appendix C)
@@ -18,7 +18,7 @@ Changelog:
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.5.6+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.7+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -110,7 +110,7 @@ def draw_e_sigma_by_wafer(data: dict = None, folder: pathlib.Path = None) -> pat
 
 
 def draw_bound_vs_b_variance(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw the NU Improvement Upper Bound over B_(sigma^2) at the measured B_mu and the actual Delta D of the Proposed."""
+    """Draw the upper bound on Delta D over B_(sigma^2) at the measured B_mu and the actual Delta D of the Proposed."""
     before, after = bound_check(data, Q), bound_check(data, Q, sigma=loocv_recalibration(data)[0])
     if max(before['b_variance'], after['b_variance']) > B_VARIANCE_MAX:
         raise ValueError(f"a variance RPE is outside the figure: {before['b_variance']=}, {after['b_variance']=}")
@@ -119,7 +119,7 @@ def draw_bound_vs_b_variance(data: dict = None, folder: pathlib.Path = None) -> 
     bound = [change_bound(nu=data['nu'], q=Q, b_variance=x, b_mu=b_mu, d_baseline=d_b) for x in u]
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color=BASELINE_COLOR, linestyle='--', linewidth=1.5)
-    ax.plot(100 * u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"NU Improvement Upper Bound, $B_\\mu$ = {100 * b_mu:.2f} %")
+    ax.plot(100 * u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"Upper bound on $\\Delta D$, $B_\\mu$ = {100 * b_mu:.2f} %")
     ax.plot(100 * before['break_even'], 0, 'o', color=PROPOSED_COLOR, markersize=8,
             label=f"Bound = 0 at $B_{{\\sigma^2}}$ = {100 * before['break_even']:.1f} %")
     ax.plot(100 * before['b_variance'], before['bound'], 's', color=PROPOSED_COLOR, markersize=9,

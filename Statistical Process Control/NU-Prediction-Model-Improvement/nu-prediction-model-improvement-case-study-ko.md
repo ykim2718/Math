@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 121 | Created: 2026-12-19 | Updated: 2026-12-23 17:51 UTC<br>
-총 704 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 122 | Created: 2026-12-19 | Updated: 2026-12-23 17:53 UTC<br>
+총 705 줄 | 읽기 약 50 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -17,7 +17,7 @@ Version 121 | Created: 2026-12-19 | Updated: 2026-12-23 17:51 UTC<br>
     - [7.2 Linear Recalibration of $\sigma$](#72-linear-recalibration-of-sigma)
 - [8. NU Accuracy Target by the Two Upper Bounds](#8-nu-accuracy-target-by-the-two-upper-bounds)
     - [8.1 NU Upper Bound and Allowed RPE Range](#81-nu-upper-bound-and-allowed-rpe-range)
-    - [8.2 NU Improvement Upper Bound](#82-nu-improvement-upper-bound)
+    - [8.2 Guaranteed Minimum Improvement](#82-guaranteed-minimum-improvement)
     - [8.3 Condition Check of the Proposed Model](#83-condition-check-of-the-proposed-model)
     - [8.4 Gap between the Bound and the Actual Change](#84-gap-between-the-bound-and-the-actual-change)
     - [8.5 Bounds after the Recalibration](#85-bounds-after-the-recalibration)
@@ -46,9 +46,9 @@ Version 121 | Created: 2026-12-19 | Updated: 2026-12-23 17:51 UTC<br>
 
 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
 2. 파악된 요인의 개선방향을 제시한다.
-3. [[1](#ref-1)] 의 NU Upper Bound 와 NU Improvement Upper Bound 로, 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
+3. [[1](#ref-1)] 의 NU Upper Bound 와 Guaranteed Minimum Improvement 로, 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
     - NU Upper Bound 로 P95 NU APE 를 목표 최대값 이내로 보장하는 RPE 의 허용 범위를 정한다.
-    - NU Improvement Upper Bound 로 Baseline 모델 대비 P95 개선을 보장하는 RPE 의 허용 범위를 정하고, Proposed 모델이 이 범위를 만족하는지 판정한다.
+    - Guaranteed Minimum Improvement 로 Baseline 모델 대비 P95 개선을 보장하는 RPE 의 허용 범위를 정하고, Proposed 모델이 이 범위를 만족하는지 판정한다.
 4. Baseline 모델 대비 Proposed 모델의 개선요인을 비교한다.
 
 **Non-Goal**:<br>
@@ -62,13 +62,13 @@ Version 121 | Created: 2026-12-19 | Updated: 2026-12-23 17:51 UTC<br>
 2. 개선방향은 $\hat\sigma$ 의 편향과 과대 산포를 바로잡는 것이다 ([7.2](#72-linear-recalibration-of-sigma)).
     - $\sigma$ 선형 재보정만으로 P95 $D^{(p)}$ 가 1.754 → 0.777 %p (LOOCV, $R$ 73.7 %) 로 줄어든다 ([7.2](#72-linear-recalibration-of-sigma)).
     - 계수를 test 데이터로 추정했으므로 독립 데이터로 검증해야 한다 ([8.5](#85-bounds-after-the-recalibration)).
-3. 정확도 목표치는 NU Upper Bound 와 NU Improvement Upper Bound 로 정한 RPE 의 허용 범위이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
+3. 정확도 목표치는 NU Upper Bound 와 Guaranteed Minimum Improvement 로 정한 RPE 의 허용 범위이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
     - NU Upper Bound 로 구하면, P95 NU APE 를 1.5 %p 이하로 보장하는 $\sigma$ RPE 의 상한은 $\mu$ RPE 상한 3 % 에서 30.4 % 이다 ([8.1](#81-nu-upper-bound-and-allowed-rpe-range)).
-    - NU Improvement Upper Bound 로 구하면, P95 개선을 보장하는 분산 RPE 의 상한은 $\mu$ RPE 상한 1 % 에서 88.4 % 미만이다 ([8.2](#82-nu-improvement-upper-bound)).
-    - $`B_{\sigma^2}`$ = 50 %, $`B_\mu`$ = 3 % 이면 −1.496 %p 가 $\Delta D$ 의 목표치이다. 이때 NU Upper Bound 는 2.948 − 1.496 ≈ 1.45 %p 이므로, $D^{(p)}$ 는 1.45 %p 이하가 된다 ([8.2](#82-nu-improvement-upper-bound)).
-    - Proposed 는 P95 개선을 보장하는 목표치를 만족하지 못한다. 웨이퍼 44 장 중 3 장의 분산 RPE 크기가 100 % 를 넘어 최대값이 189.7 % 이고, NU Upper Bound 는 4.544 %p 로 $D^{(b)}$ = 2.948 %p 보다 크므로 NU Improvement Upper Bound 는 +1.596 %p 로 양수이다. 그래서 실측으로는 개선이지만 보장된 개선은 아니다 ([8.3](#83-condition-check-of-the-proposed-model)).
-    - Proposed 의 NU Improvement Upper Bound 와 실측 $\Delta D$ 의 차이 2.790 %p 가운데 52 % 는 모든 웨이퍼의 RPE 를 최대값으로 둔 데서, 48 % 는 분산 RPE 의 상한을 표준편차 RPE 의 상한으로 바꾼 데서 생긴다 ([8.4](#84-gap-between-the-bound-and-the-actual-change)).
-    - $\sigma$ 선형 재보정 뒤에는 최대값이 86.3 % 로 줄어 Proposed 의 $\mu$ RPE 최대값 2.07 % 에서의 목표치 87.1 % 를 만족하고, NU Improvement Upper Bound 는 −0.050 %p 이다 ([8.5](#85-bounds-after-the-recalibration)).
+    - Guaranteed Minimum Improvement 로 구하면, P95 개선을 보장하는 분산 RPE 의 상한은 $\mu$ RPE 상한 1 % 에서 88.4 % 미만이다 ([8.2](#82-guaranteed-minimum-improvement)).
+    - $`B_{\sigma^2}`$ = 50 %, $`B_\mu`$ = 3 % 이면 −1.496 %p 가 $\Delta D$ 의 목표치이다. 이때 NU Upper Bound 는 2.948 − 1.496 ≈ 1.45 %p 이므로, $D^{(p)}$ 는 1.45 %p 이하가 된다 ([8.2](#82-guaranteed-minimum-improvement)).
+    - Proposed 는 P95 개선을 보장하는 목표치를 만족하지 못한다. 웨이퍼 44 장 중 3 장의 분산 RPE 크기가 100 % 를 넘어 최대값이 189.7 % 이고, NU Upper Bound 는 4.544 %p 로 $D^{(b)}$ = 2.948 %p 보다 크므로 Guaranteed Minimum Improvement 는 −1.596 %p 로 음수이다. 그래서 실측으로는 개선이지만 보장된 개선은 아니다 ([8.3](#83-condition-check-of-the-proposed-model)).
+    - Proposed 에서 $\Delta D$ 의 상한과 실측 $\Delta D$ 의 차이 2.790 %p 가운데 52 % 는 모든 웨이퍼의 RPE 를 최대값으로 둔 데서, 48 % 는 분산 RPE 의 상한을 표준편차 RPE 의 상한으로 바꾼 데서 생긴다 ([8.4](#84-gap-between-the-bound-and-the-actual-change)).
+    - $\sigma$ 선형 재보정 뒤에는 최대값이 86.3 % 로 줄어 Proposed 의 $\mu$ RPE 최대값 2.07 % 에서의 목표치 87.1 % 를 만족하고, Guaranteed Minimum Improvement 는 +0.050 %p 이다 ([8.5](#85-bounds-after-the-recalibration)).
 4. Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
     - P95 NU APE 는 2.948 → 1.754 %p ($\Delta D$ = −1.193 %p, $R$ = 40.5 %) 이다. $R$ 의 95 % CI (−0.7 – 74.2 %) 는 0 을 포함한다 ([9.1](#91-dm-vs-q-p)).
     - P95 $R$ 40.5 % 는 $\sigma$ 기여 38.0 %p 와 $\mu$ 기여 2.4 %p 로 나뉜다 ([9.3](#93-sigma-and-mu-contributions-to-r)).
@@ -94,12 +94,13 @@ Table 1. Symbols
 | $`E_i`$, $`E_i^{(m)}`$ | 웨이퍼 $i$ 의 NU APE, 모델 $m$ 의 $`E_i`$ (Table 2), $`E_i \ge 0`$ | %p |
 | $q$ | percentile 의 확률, $0 \le q \le 1$ | - |
 | $`Q_q`$ | $q$ percentile | - |
+| $`U_q`$ | 실측 NU 의 $`Q_q`$ | % |
 | $D^{(m)}$, $D^{(b)}$, $D^{(p)}$ | 모델 $m$ 의 대표 NU APE (Table 2), $D^{(m)} \ge 0$ | %p |
 | $\Delta D$ | 대표 NU APE 변화량 (Table 2), $\Delta D \ge -D^{(b)}$ | %p |
 | $R$ | 대표 NU APE 감소율 (Table 2), $R \le 100$ % | % |
 | $T$ | 대표 NU APE 의 목표 최대값, $T \ge 0$ | %p |
 | NU Upper Bound | [[1](#ref-1)] 식 [(24)](nu-prediction-model-improvement-ko.md#eq-24) 의 우변. $D^{(m)}$ 의 상한이며, $`B_\mu`$, $`B_\sigma`$, 실측 NU 의 $`Q_q`$ 로 정해진다 | %p |
-| NU Improvement Upper Bound | [[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31) 의 우변. NU Upper Bound 에서 $D^{(b)}$ 를 뺀 값으로, $\Delta D$ 의 상한이다. $`B_\mu`$, $`B_{\sigma^2}`$, 실측 NU 의 $`Q_q`$, $D^{(b)}$ 로 정해지고, 음수이면 개선이 보장된다 | %p |
+| Guaranteed Minimum Improvement | [[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31) 의 우변인 $\Delta D$ 의 상한에서 부호를 바꾼 값. $D^{(b)}$ 에서 NU Upper Bound 를 뺀 값으로, RPE 상한을 만족하는 모델이 보장하는 최소 개선량이다. $`B_\mu`$, $`B_{\sigma^2}`$, 실측 NU 의 $`Q_q`$, $D^{(b)}$ 로 정해지고, 양수이면 개선이 보장된다 | %p |
 | $`B_\mu`$ | 모든 웨이퍼에서 평균 두께 RPE 크기의 상한, $`0 \le B_\mu \lt 1`$ | - |
 | $`B_\sigma`$ | 모든 웨이퍼에서 두께 표준편차 RPE 크기의 상한, $`B_\sigma \ge 0`$ | - |
 | $`B_{\sigma^2}`$ | 모든 웨이퍼에서 두께 분산 RPE 크기의 상한, $`B_{\sigma^2} \ge 0`$ | - |
@@ -134,7 +135,7 @@ Table 2. Definitions
 - 실측 $\mu$, $\sigma$ 는 웨이퍼마다 13 점 실측 두께의 평균과 표본 표준편차 (ddof = 1) 이다.
 - $D^{(m)}$ 은 두 모델의 $`E_i`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 2).
 - Proposed 의 $`B_\mu`$, $`B_\sigma`$, $`B_{\sigma^2}`$ 는 test 웨이퍼 44 장에서 RPE 크기의 최대값으로 둔다. 모든 웨이퍼가 지키는 상한 가운데 가장 작은 값이기 때문이다. 이렇게 구한 $\Delta D$ 의 상한은 이 44 장에 대한 값이며, 새 웨이퍼의 RPE 가 이 최대값을 넘으면 성립하지 않는다 ([8.3](#83-condition-check-of-the-proposed-model)).
-- NU Upper Bound 와 NU Improvement Upper Bound 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
+- NU Upper Bound 와 Guaranteed Minimum Improvement 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
 - $R$ 의 95 % CI 는 웨이퍼 44 장을 복원추출하는 paired bootstrap 으로 구하므로, 웨이퍼를 서로 독립으로 본다. 웨이퍼 사이에 lot 또는 split 단위의 의존성이 있으면 이 CI 는 좁게 나온다. 그 경우 lot 또는 split 단위로 재표본추출해야 한다 ([9.1](#91-dm-vs-q-p)).
 - Shapley 기여 $\phi$ 는 참값을 기준으로 한 평가함수 $D$ 에 대한 수학적 기여이며, 그 요인만 바꾼 실제 모델의 인과 효과는 아니다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
 - $\sigma$ 선형 재보정은 보정 데이터의 $\hat\sigma$ 범위 (5.6–55.7) 안에서 $E[\sigma \mid \hat\sigma] = a + b\,\hat\sigma$ 를 가정하며, 이 문서의 계수는 test 44 장으로 추정했다 ([7.2](#72-linear-recalibration-of-sigma)).
@@ -329,17 +330,17 @@ Table 14. P95 $D^{(p)}$ and $R$ before and after the recalibration
 
 ## 8. NU Accuracy Target by the Two Upper Bounds
 
-정확도 목표치는 목표 최대값 $T$ 를 보장하는 RPE 의 허용 범위와, Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 두 가지이다. 이 데이터에서 P95 개선을 보장하는 목표치는 $\mu$ RPE 상한 1 % 에서 분산 RPE 88.4 % 미만이고, Proposed 의 $\mu$ RPE 최대값 2.07 % 에서는 87.1 % 미만이다. Proposed 는 $\sigma$ 를 크게 과대예측한 웨이퍼 3 장 때문에 87.1 % 를 만족하지 못하지만, $\sigma$ 선형 재보정 뒤에는 만족한다. 식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-nu-improvement-upper-bound), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
+정확도 목표치는 목표 최대값 $T$ 를 보장하는 RPE 의 허용 범위와, Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 두 가지이다. 이 데이터에서 P95 개선을 보장하는 목표치는 $\mu$ RPE 상한 1 % 에서 분산 RPE 88.4 % 미만이고, Proposed 의 $\mu$ RPE 최대값 2.07 % 에서는 87.1 % 미만이다. Proposed 는 $\sigma$ 를 크게 과대예측한 웨이퍼 3 장 때문에 87.1 % 를 만족하지 못하지만, $\sigma$ 선형 재보정 뒤에는 만족한다. 식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-guaranteed-minimum-improvement), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
 
 ### 8.1 NU Upper Bound and Allowed RPE Range
 
 모든 웨이퍼의 $\mu$ RPE 와 $\sigma$ RPE 의 크기를 각각 $`B_\mu`$, $`B_\sigma`$ 이내로 맞추면, P95 $D^{(m)}$ 는 [[1](#ref-1)] 식 [(24)](nu-prediction-model-improvement-ko.md#eq-24) 의 우변인 NU Upper Bound 를 넘지 않는다.
 
 ```math
-D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{6em} \text{[1] (24)}
+D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q \hspace{6em} \text{[1] (24)}
 ```
 
-입력은 실측 NU 의 $`Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ = 4.36 % 뿐이다. 목표 최대값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 로, 이에 해당하는 $`B_{\sigma^2}`$ 의 최댓값은 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 으로 구한다. 이 값이 아래 Table 15 이다.
+입력은 실측 NU 의 P95 인 $`U_{0.95}`$ = 4.36 % 뿐이다. 식은 평가 대상인 test 웨이퍼 44 장이 모두 정한 RPE 상한을 만족할 때 성립한다. 목표 최대값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 로, 이에 해당하는 $`B_{\sigma^2}`$ 의 최댓값은 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 으로 구한다. 이 값이 아래 Table 15 이다.
 
 Table 15. Allowed $`B_\sigma`$ and $`B_{\sigma^2}`$ that guarantee P95 $D^{(m)} \le T$ ([[1](#ref-1)] Eqs. [(29)](nu-prediction-model-improvement-ko.md#eq-29), [(30)](nu-prediction-model-improvement-ko.md#eq-30))
 
@@ -355,12 +356,12 @@ Table 15. Allowed $`B_\sigma`$ and $`B_{\sigma^2}`$ that guarantee P95 $D^{(m)} 
 - $T$ = 1.5 %p, $`B_\mu`$ = 3 % 이면 $`B_\sigma = 1.5 \times 0.97 / 4.36 - 0.03 \approx`$ 30.4 % 이고, $`B_{\sigma^2} = 2 \times 0.304 - 0.304^2 \approx`$ 51.5 % 이다. 모든 웨이퍼의 $\mu$ RPE 와 $\sigma$ RPE 의 크기가 각각 3 %, 30.4 % 이내이면 P95 NU APE 는 1.5 %p 이하이다.
 - Proposed 의 $\sigma$ RPE 크기의 최대값 70.2 % (Table 4) 는 표의 모든 $`B_\sigma`$ 보다 크다. 그러므로 Proposed 는 표의 어느 $T$ 도 보장하지 못한다.
 
-### 8.2 NU Improvement Upper Bound
+### 8.2 Guaranteed Minimum Improvement
 
-Proposed 의 NU Upper Bound 에서 $D^{(b)}$ 를 뺀 값이 [[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31) 의 우변인 NU Improvement Upper Bound 이며, P95 $\Delta D$ 는 이 값을 넘지 않는다. 이 값이 음수이면, 즉 NU Upper Bound 가 $D^{(b)}$ 보다 작으면 개선이 보장된다. $\sigma$ RPE 대신 분산 RPE 의 크기를 $`B_{\sigma^2}`$ 이내로 맞추며, $`B_\sigma`$ 는 $`B_{\sigma^2}`$ 에서 [[1](#ref-1)] 식 [(28)](nu-prediction-model-improvement-ko.md#eq-28) 로 구한다.
+Proposed 의 NU Upper Bound 에서 $D^{(b)}$ 를 뺀 값이 [[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31) 의 우변인 $\Delta D$ 의 상한이며, P95 $\Delta D$ 는 이 값을 넘지 않는다. 이 상한의 부호를 바꾼 값이 Guaranteed Minimum Improvement 이다. 상한이 음수이면, 즉 NU Upper Bound 가 $D^{(b)}$ 보다 작으면 Guaranteed Minimum Improvement 가 양수이므로, RPE 상한을 만족하는 모델의 개선이 보장된다. 모든 웨이퍼는 평가 대상인 test 웨이퍼 44 장이며, 미래에 생산할 웨이퍼의 개선은 보장하지 않는다. $\sigma$ RPE 대신 분산 RPE 의 크기를 $`B_{\sigma^2}`$ 이내로 맞추며, $`B_\sigma`$ 는 $`B_{\sigma^2}`$ 에서 [[1](#ref-1)] 식 [(28)](nu-prediction-model-improvement-ko.md#eq-28) 로 구한다.
 
 ```math
-\Delta D \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{6em} \text{[1] (31)}
+\Delta D \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, U_q - D^{(b)} \hspace{6em} \text{[1] (31)}
 ```
 
 입력은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range) 의 실측 NU 의 P95 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다.
@@ -368,7 +369,7 @@ Proposed 의 NU Upper Bound 에서 $D^{(b)}$ 를 뺀 값이 [[1](#ref-1)] 식 [(
 - Baseline 은 모든 웨이퍼의 NU 를 train 웨이퍼별 실측 NU 의 중앙값인 1.412 % 로 예측한다 (Table 3). 그러므로 $D^{(b)}$ 는 test 웨이퍼 44 장의 $`\lvert 1.412 - NU_{i,\mathrm{true}}\rvert`$ 에서 P95 이며, 2.948 %p 이다.
 - 1.412 % 도 실측 NU 에서 나온 값이므로, 정확도 목표치는 실측 NU 만으로 정해진다. Proposed 의 예측값은 쓰지 않으므로, 모델을 개발하기 전에 목표치를 정할 수 있다.
 
-Table 16. NU Improvement Upper Bound at P95 (%p) by $`B_{\sigma^2}`$ and $`B_\mu`$ ([[1](#ref-1)] Eq. [(31)](nu-prediction-model-improvement-ko.md#eq-31))
+Table 16. Upper bound on $\Delta D$ at P95 (%p) by $`B_{\sigma^2}`$ and $`B_\mu`$ ([[1](#ref-1)] Eq. [(31)](nu-prediction-model-improvement-ko.md#eq-31))
 
 | $`B_{\sigma^2}`$ | Under-prediction limit of $`e_\sigma`$ | Over-prediction limit of $`e_\sigma`$ | $`B_\mu`$ = 0 % | 1 % | 2 % | 3 % | 4 % | 5 % |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -387,7 +388,7 @@ Table 16. NU Improvement Upper Bound at P95 (%p) by $`B_{\sigma^2}`$ and $`B_\mu
     - 평균 두께 RPE 는 $`e_\mu = (\hat\mu - \mu)/\mu`$ 이다 (Table 2). $`e_\mu`$ 는 웨이퍼마다 하나씩 있고 부호가 있으며, $`B_\mu`$ 는 그 크기 $`\lvert e_\mu\rvert`$ 의 상한이다. 모든 웨이퍼에서 $`\lvert e_\mu\rvert \le B_\mu`$ 이고, 범위는 $`0 \le B_\mu \lt 1`$ 이다. $`B_\mu`$ = 1 % 이면 모든 웨이퍼에서 예측 평균 두께가 실측값의 ±1 % 안에 있다.
     - $`B_{\sigma^2}`$ 는 두께 분산 RPE 크기의 상한이다. 모든 웨이퍼에서 $`\lvert e_{\sigma^2}\rvert \le B_{\sigma^2}`$ 이고, 범위는 $`B_{\sigma^2} \ge 0`$ 이다. $`B_{\sigma^2}`$ = 80 % 이면 모든 웨이퍼에서 예측 분산이 실측값의 ±80 % 안에 있다.
 - 둘째 열과 셋째 열은 분산 RPE 의 크기가 $`B_{\sigma^2}`$ 이내일 때 $`e_\sigma`$ 의 과소예측 한계 $`\sqrt{1 - B_{\sigma^2}} - 1`$ 과 과대예측 한계 $`\sqrt{1 + B_{\sigma^2}} - 1`$ 이다 ([[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27), [(26)](nu-prediction-model-improvement-ko.md#eq-26)). $`B_{\sigma^2}`$ = 90 % 이면 모든 웨이퍼의 $`e_\sigma`$ 는 −68.4 % 와 +37.8 % 사이에 있다.
-- ✔ 는 두 한계 가운데 NU Improvement Upper Bound 의 $`B_\sigma`$ 로 쓴 쪽이다. 식 (28) 의 $`B_\sigma`$ 는 크기가 큰 쪽이며, Table 16 의 $`B_{\sigma^2}`$ 는 모두 100 % 이하이므로 모든 행에서 과소예측 한계의 크기 $`1 - \sqrt{1 - B_{\sigma^2}}`$ 이다.
+- ✔ 는 두 한계 가운데 $\Delta D$ 의 상한에 $`B_\sigma`$ 로 쓴 쪽이다. 식 (28) 의 $`B_\sigma`$ 는 크기가 큰 쪽이며, Table 16 의 $`B_{\sigma^2}`$ 는 모두 100 % 이하이므로 모든 행에서 과소예측 한계의 크기 $`1 - \sqrt{1 - B_{\sigma^2}}`$ 이다.
     - 한 행에서 과소예측 한계와 과대예측 한계가 번갈아 쓰이는 경우는 없다. 어느 쪽을 쓰는지는 $`B_{\sigma^2}`$ 만으로 정해지는데, 한 행의 $`B_{\sigma^2}`$ 는 하나이고, 열마다 바뀌는 $`B_\mu`$ 는 두 한계에 들어가지 않는다.
     - $`B_{\sigma^2}`$ 가 300 % 보다 작으면 과소예측 한계를, 300 % 보다 크면 과대예측 한계를 쓴다. 300 % 에서는 두 한계의 크기가 100 % 로 같다 (식 (28)).
     - 과소예측한 웨이퍼와 과대예측한 웨이퍼가 함께 있어도 ✔ 는 바뀌지 않는다. ✔ 는 실제 웨이퍼의 예측 방향이 아니라 크기가 더 큰 한계를 표시한다.
@@ -398,17 +399,17 @@ Table 16. NU Improvement Upper Bound at P95 (%p) by $`B_{\sigma^2}`$ and $`B_\mu
 
 ### 8.3 Condition Check of the Proposed Model
 
-Proposed 의 NU Upper Bound 는 4.544 %p 로 $D^{(b)}$ = 2.948 %p 보다 크다. NU Improvement Upper Bound 가 +1.596 %p 로 양수이므로, 개선이 보장되지 않는다.
+Proposed 의 NU Upper Bound 는 4.544 %p 로 $D^{(b)}$ = 2.948 %p 보다 크다. Guaranteed Minimum Improvement 가 −1.596 %p 로 음수이므로, 개선이 보장되지 않는다.
 
-Table 17. Conditions of the NU Improvement Upper Bound for the Proposed
+Table 17. Conditions of the Guaranteed Minimum Improvement for the Proposed
 
 | Condition | Value of the Proposed | Satisfied |
 | :-- | :-- | :--: |
 | $`0 \le B_\mu \lt 1`$ | $`B_\mu = \max_i \lvert e_{\mu,i}\rvert`$ = 2.07 % | 예 |
 | $`B_{\sigma^2} \ge 0`$ | $`B_{\sigma^2} = \max_i \lvert e_{\sigma^2,i}\rvert`$ = 189.7 % | 예 |
-| NU Improvement Upper Bound < 0 | +1.596 %p | 아니오 |
+| Guaranteed Minimum Improvement > 0 | −1.596 %p | 아니오 |
 
-- $`B_{\sigma^2}`$ = 189.7 % 는 100 % 와 300 % 사이이므로, [[1](#ref-1)] 식 [(28)](nu-prediction-model-improvement-ko.md#eq-28) 에서 $`B_\sigma`$ = 1 이다. $`B_\mu`$ = 2.07 % 와 함께 식 (24) 에 넣으면 NU Upper Bound 는 $(1 + 0.0207)/(1 - 0.0207) \times 4.36 \approx 4.544$ %p 이고, 여기서 $D^{(b)}$ 를 빼면 NU Improvement Upper Bound 는 4.544 − 2.948 = 1.596 %p 이다.
+- $`B_{\sigma^2}`$ = 189.7 % 는 100 % 와 300 % 사이이므로, [[1](#ref-1)] 식 [(28)](nu-prediction-model-improvement-ko.md#eq-28) 에서 $`B_\sigma`$ = 1 이다. $`B_\mu`$ = 2.07 % 와 함께 식 (24) 에 넣으면 NU Upper Bound 는 $(1 + 0.0207)/(1 - 0.0207) \times 4.36 \approx 4.544$ %p 이고, 여기서 $D^{(b)}$ 를 빼면 $\Delta D$ 의 상한은 4.544 − 2.948 = 1.596 %p 이다. 부호를 바꾼 Guaranteed Minimum Improvement 는 −1.596 %p 이다.
 - 실측 $D^{(p)}$ 는 1.754 %p 로 NU Upper Bound 4.544 %p 보다 작으므로, 식 (24) 가 성립한다.
 - $`B_{\sigma^2}`$ 가 100 % 를 넘으면 $`B_\sigma \ge 1`$ 이므로, $`B_\mu`$ = 0 이어도 상한은 4.360 − 2.948 = 1.412 %p 이상이다.
 - 분산 RPE 의 크기가 100 % 를 넘은 웨이퍼는 3 장이다. $`e_{\sigma^2} \ge -1`$ 이므로 과소예측으로는 100 % 를 넘을 수 없고, $\sigma$ 를 41.4 % ($`\sqrt{2} - 1`$) 보다 크게 과대예측한 웨이퍼만 100 % 를 넘는다.
@@ -420,17 +421,17 @@ Table 17. Conditions of the NU Improvement Upper Bound for the Proposed
 
 <img src="nu-prediction-model-improvement-case-study_fig/case-study-bound-vs-b-variance.svg" width="700" style="max-width: 100%;" alt="Fig 2">
 
-Fig 2. NU Improvement Upper Bound over $`B_{\sigma^2}`$ and actual $\Delta D$ of the Proposed before and after the recalibration
+Fig 2. Upper bound on $\Delta D$ over $`B_{\sigma^2}`$ and actual $\Delta D$ of the Proposed before and after the recalibration
 
-- 곡선은 $`B_\mu`$ = 2.07 % 의 NU Improvement Upper Bound 이다. $`B_{\sigma^2}`$ 가 100 % 에서 300 % 까지는 $`B_\sigma`$ = 1 이므로 상한이 일정하다.
+- 곡선은 $`B_\mu`$ = 2.07 % 에서 구한 $\Delta D$ 의 상한이다. $`B_{\sigma^2}`$ 가 100 % 에서 300 % 까지는 $`B_\sigma`$ = 1 이므로 상한이 일정하다.
 - 파란 ■ 는 Proposed 의 상한 +1.596 %p, 주황 ■ 는 실측 $\Delta D$ = −1.193 %p 이다. 실측으로는 개선이지만 상한이 양수이므로 이를 보장할 수 없다.
 - ◆ 는 $\sigma$ 선형 재보정 뒤의 Proposed 로, 상한이 0 이 되는 점보다 왼쪽에 있다 ([8.5](#85-bounds-after-the-recalibration)).
 
 ### 8.4 Gap between the Bound and the Actual Change
 
-Proposed 의 NU Improvement Upper Bound +1.596 %p 는 실측 $\Delta D$ = −1.193 %p 보다 2.790 %p 크다. 이 차이를 [[1](#ref-1)] [Appendix E.6](nu-prediction-model-improvement-ko.md#e6-numerical-check-of-the-nu-improvement-upper-bound) 의 방법으로 나누고, $`B_{\sigma^2}`$ 를 $`B_\sigma`$ 로 바꾸는 단계를 더하면 아래 Table 18 이다.
+Proposed 에서 $\Delta D$ 의 상한 +1.596 %p 는 실측 $\Delta D$ = −1.193 %p 보다 2.790 %p 크다. 이 차이를 [[1](#ref-1)] [Appendix E.6](nu-prediction-model-improvement-ko.md#e6-numerical-check-of-the-guaranteed-minimum-improvement) 의 방법으로 나누고, $`B_{\sigma^2}`$ 를 $`B_\sigma`$ 로 바꾸는 단계를 더하면 아래 Table 18 이다.
 
-Table 18. Gap between the NU Improvement Upper Bound and the actual $\Delta D$ of the Proposed by replacement step (%p)
+Table 18. Gap between the upper bound on $\Delta D$ and the actual $\Delta D$ of the Proposed by replacement step (%p)
 
 | Step | Equation of [[1](#ref-1)] | Increase |
 | :-- | :--: | :--: |
@@ -448,9 +449,9 @@ Table 18. Gap between the NU Improvement Upper Bound and the actual $\Delta D$ o
 
 ### 8.5 Bounds after the Recalibration
 
-$\sigma$ 선형 재보정 (LOOCV) 뒤에는 NU Upper Bound 가 2.898 %p 로 $D^{(b)}$ = 2.948 %p 보다 작다. NU Improvement Upper Bound 가 −0.050 %p 로 음수이므로, 이 44 장에서는 개선이 보장된다.
+$\sigma$ 선형 재보정 (LOOCV) 뒤에는 NU Upper Bound 가 2.898 %p 로 $D^{(b)}$ = 2.948 %p 보다 작다. Guaranteed Minimum Improvement 가 +0.050 %p 로 양수이므로, 이 44 장에서는 개선이 보장된다.
 
-Table 19. NU Upper Bound and NU Improvement Upper Bound of the Proposed before and after the recalibration (P95)
+Table 19. NU Upper Bound and Guaranteed Minimum Improvement of the Proposed before and after the recalibration (P95)
 
 | Quantity | Before | After (LOOCV) |
 | :-- | :--: | :--: |
@@ -459,7 +460,7 @@ Table 19. NU Upper Bound and NU Improvement Upper Bound of the Proposed before a
 | $`\max_i \lvert e_{\sigma^2,i}\rvert`$ | 189.7 % | 86.3 % |
 | 분산 RPE 크기가 100 % 를 넘은 웨이퍼 | 3 장 | 0 장 |
 | NU Upper Bound, 식 (24), (28) | 4.544 %p | 2.898 %p |
-| NU Improvement Upper Bound, 식 (31) | +1.596 %p | −0.050 %p |
+| Guaranteed Minimum Improvement, 식 (31) 의 부호를 바꾼 값 | −1.596 %p | +0.050 %p |
 | $`\max_i \lvert e_{\sigma,i}\rvert`$ 를 $`B_\sigma`$ 로 바로 쓴 NU Upper Bound, 식 (24) | 3.218 %p | 1.829 %p |
 | 위의 NU Upper Bound 에서 $D^{(b)}$ 를 뺀 상한, 식 (32) | +0.270 %p | −1.118 %p |
 | 실측 $D^{(p)}$ | 1.754 %p | 0.777 %p |
@@ -467,7 +468,7 @@ Table 19. NU Upper Bound and NU Improvement Upper Bound of the Proposed before a
 
 - 분산 RPE 의 최대값 86.3 % 는 상한이 0 이 되는 87.1 % 보다 0.8 %p 만 작다. 최대값이 0.8 %p 넘게 커지면 상한은 양수가 된다.
 - 재보정 뒤의 두 NU Upper Bound 가 1.068 %p 다른 이유는 식 (28) 의 환산이다. 최대값 86.3 % 는 $\sigma$ 를 36.5 % 과대예측한 웨이퍼 (20260127_0011) 의 값이지만, 식 (28) 은 이를 같은 크기의 음의 분산 RPE 로 보아 $`B_\sigma = 1 - \sqrt{1 - 0.863}`$ = 63.0 % 로 바꾼다. 실제 $\sigma$ RPE 크기의 최대값은 39.0 % 이다.
-- 그러므로 $\sigma$ RPE 의 최대값을 알고 있으면 이를 $`B_\sigma`$ 로 바로 쓴 NU Upper Bound 가 더 작고, 분산 RPE 의 사양만 있으면 식 (28) 로 $`B_\sigma`$ 를 구해 쓴다.
+- 그러므로 $\sigma$ RPE 의 최대값을 알고 있으면 이를 $`B_\sigma`$ 로 바로 쓴 NU Upper Bound 가 더 작고, 분산 RPE 의 사양만 있으면 식 (28) 로 $`B_\sigma`$ 를 구해 쓰거나, 이보다 작거나 같은 상한을 주는 [[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33) 에 $`B_{\sigma^2}`$ 를 바로 넣는다.
 - 재보정 뒤 RPE 크기의 최대값은 $\mu$ 2.07 %, $\sigma$ 39.0 % 이므로, $T$ = 2.0 %p 를 보장하는 $`B_\mu`$ = 3 %, $`B_\sigma`$ = 41.5 % (Table 15) 를 만족한다. 이 44 장에서 P95 NU APE 는 2.0 %p 이하로 보장된다.
 - 새 웨이퍼에서 개선을 보장하려면 test 와 분리한 validation set 으로 계수를 추정하고 (Table 12), 독립 데이터에서도 분산 RPE 의 최대값이 87.1 % 보다 작은지 확인해야 한다. 보정 데이터의 $\hat\sigma$ 범위 밖에서는 이 직선이 맞는지 확인되지 않았다.
 
