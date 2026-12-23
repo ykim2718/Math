@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 110 | Created: 2026-12-19 | Updated: 2026-12-23 09:47 UTC<br>
-총 626 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 111 | Created: 2026-12-19 | Updated: 2026-12-23 09:58 UTC<br>
+총 638 줄 | 읽기 약 40 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -190,6 +190,18 @@ Table 5. RPE of $\mu$ and $\sigma$ (%)
 - $\mu$ RPE 는 평균, 산포, 최대값이 모두 크게 줄었다.
 - $\sigma$ RPE 는 크기의 평균이 절반으로 줄었으나 최대값은 78.93 → 70.22 % 로 8.71 %p 줄어드는 데 그쳤고, 평균은 과소예측에서 과대예측으로 바뀌었다. 분산 RPE 의 최대값은 95.6 → 189.7 % 로 커졌다. NU Improvement Bound 는 이 최대값들로 정해진다 ([7.2](#72-condition-check-of-the-proposed-model)).
 
+웨이퍼마다의 $`e_\sigma`$ 는 아래 Fig 2 이다.
+
+<a id="fig-2"></a>
+
+<img src="nu-prediction-model-improvement-case-study_fig/case-study-e-sigma-by-wafer.svg" width="700" style="max-width: 100%;" alt="Fig 2">
+
+Fig 2. $`e_\sigma`$ of the Baseline and the Proposed by wafer ([[1](#ref-1)] Eq. [(17)](nu-prediction-model-improvement-ko.md#eq-17))
+
+- 웨이퍼는 Proposed 의 $`e_\sigma`$ 가 작은 것부터 놓았다.
+- Proposed 는 44 장 중 31 장이 과대예측이다. 크기의 최대값 70.2 % 는 맨 오른쪽 웨이퍼 20260127_0023 의 값이다.
+- Baseline 은 44 장 중 42 장이 과소예측이다.
+
 ### 6.3 P90 / P95 Stdev and Variance Improvement Rates
 
 Table 6. P90 and P95 improvement rates of stdev and variance errors
@@ -271,13 +283,13 @@ Table 8. Conditions of the NU Improvement Bound for the Proposed
 - 분산 RPE 의 크기가 100 % 를 넘은 웨이퍼는 3 장이다. $`e_{\sigma^2} \ge -1`$ 이므로 과소예측으로는 100 % 를 넘을 수 없고, $\sigma$ 를 41.4 % ($`\sqrt{2} - 1`$) 보다 크게 과대예측한 웨이퍼만 100 % 를 넘는다.
 - $`U_\mu`$ = 2.07 % 에서 상한이 0 이 되는 $`U_{\sigma^2}`$ 는 87.1 % 이다. 44 장 중 41 장은 이미 이 값보다 작으므로, 나머지 3 장이 개선의 보장을 막는다.
 
-상한과 실측 $\Delta D$ 를 함께 그리면 아래 Fig 2 이다.
+상한과 실측 $\Delta D$ 를 함께 그리면 아래 Fig 3 이다.
 
-<a id="fig-2"></a>
+<a id="fig-3"></a>
 
-<img src="nu-prediction-model-improvement-case-study_fig/case-study-bound-vs-u-variance.svg" width="700" style="max-width: 100%;" alt="Fig 2">
+<img src="nu-prediction-model-improvement-case-study_fig/case-study-bound-vs-u-variance.svg" width="700" style="max-width: 100%;" alt="Fig 3">
 
-Fig 2. NU Improvement Bound over $`U_{\sigma^2}`$ and actual $\Delta D$ of the Proposed before and after the recalibration
+Fig 3. NU Improvement Bound over $`U_{\sigma^2}`$ and actual $\Delta D$ of the Proposed before and after the recalibration
 
 - 곡선은 $`U_\mu`$ = 2.07 % 의 NU Improvement Bound 이다. $`U_{\sigma^2}`$ 가 100 % 에서 300 % 까지는 $`U_\sigma`$ = 1 이므로 상한이 일정하다.
 - 파란 ■ 는 Proposed 의 상한 +1.596 %p, 주황 ■ 는 실측 $\Delta D$ = −1.193 %p 이다. 실측으로는 개선이지만 상한이 양수이므로 이를 보장할 수 없다.
