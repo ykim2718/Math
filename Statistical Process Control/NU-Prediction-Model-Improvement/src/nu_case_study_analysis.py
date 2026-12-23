@@ -12,10 +12,10 @@ Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
     Table 5   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
     Table 6   P90 and P95 improvement rates of the stdev and variance errors
-    Table 7   NU Improvement Bound (Eq. (34) of [1]) by U_(sigma^2), its two limits of e_sigma (the larger size is U_sigma), and U_mu,
+    Table 7   NU Improvement Bound (Eq. (36) of [1]) by U_(sigma^2), its two limits of e_sigma (the larger size is U_sigma), and U_mu,
               and the U_(sigma^2) at which it is 0
     Table 8   conditions of the bound checked on the Proposed, and its bound
-    Table 9   gap between the bound and the actual Delta D by replacement step, Eqs. (B6), (B7), (B9), (31) of [1]
+    Table 9   gap between the bound and the actual Delta D by replacement step, Eqs. (B6), (B7), (B9), (33) of [1]
     Table 10  wafers with the largest abs(e_sigma^2) of the Proposed
     Tables 11, 12, 13  over-prediction of sigma: dispersion, by sigma^ range, by split
     Table 14  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
@@ -36,7 +36,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.16.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.16.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -137,7 +137,7 @@ def linearity_check(data: dict = None) -> dict:
 
 
 def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, u_mu: float = None) -> dict:
-    """Return the U_sigma, U_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (29), (32) and (33) of [1])."""
+    """Return the U_sigma, U_(sigma^2) on every wafer that guarantee D <= target, from Q_q of the measured NU (Eqs. (29), (34) and (35) of [1])."""
     u_sigma = target * (1.0 - u_mu) / summarize(nu, q) - u_mu
     return {'u_sigma': u_sigma, 'u_variance': 2.0 * u_sigma - u_sigma ** 2}
 
@@ -148,9 +148,9 @@ def target_from_bound(nu: np.ndarray = None, q: float = None, u_sigma: float = N
 
 
 def sigma_bound(u_variance: float = None) -> float:
-    """Return the U_sigma implied by any U_(sigma^2) >= 0 (Eq. (31) of [1])."""
+    """Return the U_sigma implied by any U_(sigma^2) >= 0 (Eq. (33) of [1])."""
     if u_variance is None or not u_variance >= 0.0:
-        raise ValueError(f"Eq. (31) needs u_variance >= 0: {u_variance=}")
+        raise ValueError(f"Eq. (33) needs u_variance >= 0: {u_variance=}")
     if u_variance <= 1.0:
         return float(1.0 - np.sqrt(1.0 - u_variance))
     return max(1.0, float(np.sqrt(1.0 + u_variance) - 1.0))
@@ -165,12 +165,12 @@ def sigma_limits(u_variance: float = None) -> tuple:
 
 def change_bound(nu: np.ndarray = None, q: float = None, u_variance: float = None, u_mu: float = None,
                  d_baseline: float = None) -> float:
-    """Return the NU Improvement Bound (%p), the upper bound on Delta D that U_(sigma^2) and U_mu guarantee (Eq. (34) of [1])."""
+    """Return the NU Improvement Bound (%p), the upper bound on Delta D that U_(sigma^2) and U_mu guarantee (Eq. (36) of [1])."""
     return target_from_bound(nu=nu, q=q, u_sigma=sigma_bound(u_variance), u_mu=u_mu) - d_baseline
 
 
 def break_even_variance(nu: np.ndarray = None, q: float = None, u_mu: float = None, d_baseline: float = None) -> float:
-    """Return the U_(sigma^2) at which the NU Improvement Bound (Eq. (34) of [1]) is 0, that is, T = D^(b) in Eq. (32)."""
+    """Return the U_(sigma^2) at which the NU Improvement Bound (Eq. (36) of [1]) is 0, that is, T = D^(b) in Eq. (34)."""
     bound = error_bound(nu=nu, q=q, target=d_baseline, u_mu=u_mu)
     if bound['u_sigma'] < 0.0:
         raise ValueError(f"no U_(sigma^2) >= 0 makes the bound 0: {bound['u_sigma']=}")
@@ -181,8 +181,8 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
     """Return the conditions, bounds and gap steps of the NU Improvement Bound for the Proposed; sigma overrides sigma^p.
 
     U_mu, U_sigma and U_(sigma^2) are the largest abs(e_mu), abs(e_sigma) and abs(e_sigma^2) of the wafers.
-    nu_bound is the NU Bound, Eq. (29) of [1], with U_sigma by Eq. (31); nu_bound_sigma uses the largest abs(e_sigma).
-    bound is the NU Improvement Bound, Eq. (34) of [1]; bound_sigma uses the largest abs(e_sigma) in Eqs. (29), (35).
+    nu_bound is the NU Bound, Eq. (29) of [1], with U_sigma by Eq. (33); nu_bound_sigma uses the largest abs(e_sigma).
+    bound is the NU Improvement Bound, Eq. (36) of [1]; bound_sigma uses the largest abs(e_sigma) in Eqs. (29), (37).
     """
     if data is None or q is None:
         raise ValueError('data and q are both required.')
@@ -191,7 +191,7 @@ def bound_check(data: dict = None, q: float = None, sigma: np.ndarray = None) ->
     e_variance = (1.0 + e_sigma) ** 2 - 1.0
     u_mu, u_sigma, u_variance = (float(np.abs(e).max()) for e in (e_mu, e_sigma, e_variance))
     if u_mu >= 1:
-        raise ValueError(f"Eqs. (29) and (34) need U_mu < 1: {u_mu=}")
+        raise ValueError(f"Eqs. (29) and (36) need U_mu < 1: {u_mu=}")
     d_b, d_p = representative_error(data, 'b', 'b', q), representative_error(data, 'p', 'p', q, sigma=sigma_p)
     size = nu * (np.abs(e_sigma) + np.abs(e_mu))
     steps = [d_p, summarize(size / (1.0 + e_mu), q), summarize(size / (1.0 - u_mu), q),
@@ -337,7 +337,7 @@ def report(data: dict = None) -> str:
     for name, value in cases.items():
         lines.append(f'| {name} | {value:.3f} | {100 * (1 - value / d_b[q]):.1f} % |')
     nu = data['nu']
-    lines += ['', f'Table 7. Upper bound on P95 Delta D (%p), Eq. (34) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
+    lines += ['', f'Table 7. Upper bound on P95 Delta D (%p), Eq. (36) of [1] (D^(b) {d_b[q]:.3f} %p)', '',
               '| U_(sigma^2) | Under-prediction limit of e_sigma | Over-prediction limit of e_sigma | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_BOUND_STEPS) + ' |',
               '|---|---|---|' + '---|' * len(U_MU_BOUND_STEPS)]
     for u in U_VARIANCE_STEPS:
@@ -345,7 +345,7 @@ def report(data: dict = None) -> str:
         limits = sigma_limits(u)
         used = [abs(x) == max(abs(y) for y in limits) for x in limits]
         if not np.isclose(max(abs(x) for x in limits), sigma_bound(u)):
-            raise ArithmeticError(f"Eqs. (B10) and (31) disagree: {u=}")
+            raise ArithmeticError(f"Eqs. (B10) and (33) disagree: {u=}")
         cells = ' | '.join(f"{100 * x:+.1f} %{' ✔' if mark else ''}" for x, mark in zip(limits, used))
         lines.append(f'| {100 * u:.0f} % | {cells} | ' + ' | '.join(f'{x:+.3f}' for x in bounds) + ' |')
     even = [break_even_variance(nu=nu, q=q, u_mu=m, d_baseline=d_b[q]) for m in U_MU_BOUND_STEPS]
@@ -354,11 +354,11 @@ def report(data: dict = None) -> str:
     lines += ['', 'Tables 8 and 20. Conditions of the NU Improvement Bound', '']
     for name, c in checks.items():
         lines.append(f"{name}: U_mu {100 * c['u_mu']:.2f} %, max abs(e_sigma) {100 * c['u_sigma']:.1f} %, "
-                     f"max abs(e_sigma^2) {100 * c['u_variance']:.1f} % ({c['above']} wafers above 100 %), U_sigma by Eq. (31) {100 * sigma_bound(c['u_variance']):.1f} %, "
-                     f"NU Bound by Eqs. (29), (31) {c['nu_bound']:.3f} %p, by Eq. (29) {c['nu_bound_sigma']:.3f} %p, Eq. (34) {c['bound']:+.3f} %p, "
-                     f"Eqs. (29), (35) {c['bound_sigma']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
+                     f"max abs(e_sigma^2) {100 * c['u_variance']:.1f} % ({c['above']} wafers above 100 %), U_sigma by Eq. (33) {100 * sigma_bound(c['u_variance']):.1f} %, "
+                     f"NU Bound by Eqs. (29), (33) {c['nu_bound']:.3f} %p, by Eq. (29) {c['nu_bound_sigma']:.3f} %p, Eq. (36) {c['bound']:+.3f} %p, "
+                     f"Eqs. (29), (37) {c['bound_sigma']:+.3f} %p, Delta D {c['delta']:+.3f} %p, D^(p) {c['d_p']:.3f} %p, "
                      f"break-even U_(sigma^2) {100 * c['break_even']:.1f} %")
-    lines += ['', 'Table 9. Gap by replacement step (%p): (B6), (B7), (B9), (31)', '']
+    lines += ['', 'Table 9. Gap by replacement step (%p): (B6), (B7), (B9), (33)', '']
     for name, c in checks.items():
         lines.append(f"{name}: " + ', '.join(f'{x:.3f}' for x in c['parts']) + f", gap {c['gap']:.3f}")
     lines += ['', 'Table 10. Wafers with the largest abs(e_sigma^2) of the Proposed', '',
