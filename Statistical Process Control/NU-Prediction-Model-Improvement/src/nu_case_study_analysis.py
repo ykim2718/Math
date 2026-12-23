@@ -10,18 +10,18 @@ of numpy ('linear', Hyndman-Fan type 7).
 
 Printed tables:
     Table 4   D^(b), D^(p), Delta D and R by q, with the 95 % CI of R from a paired bootstrap of the wafers
-    Table 5   relative errors e_mu, e_sigma of both models
+    Table 5   relative prediction errors (RPE) e_mu, e_sigma of both models
     Table 14  each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1],
               and R split into the sigma and mu contributions (%p) of Eq. (C6) of [1]
     Table 15  P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value or recalibrated
     Table 21  P95 D^(p) after the LOOCV linear recalibration sigma~ = a + b sigma^ (section 10.1)
     Table 22  linearity check of the recalibration: quadratic term, LOOCV of degree 1 and 2, binned residuals
-    Table 16  sigma error bound U_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
-    Table 17  variance error bounds U_(sigma^2) and equivalent ranges for U_mu = 0
+    Table 16  sigma RPE bound U_sigma on every wafer that guarantees P95 D <= T, from the measured NU alone
+    Table 17  variance RPE bounds U_(sigma^2) and equivalent ranges for U_mu = 0
               of Eq. (T3), for the targets T and for the T solved backward from a given U_sigma, and the exact range of e_sigma^2 that is equivalent to abs(e_sigma) <= U_sigma
 """
 __author__ = 'yRocket'
-__version__ = "0.9.0+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.9.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -156,7 +156,7 @@ def report(data: dict = None) -> str:
         lines.append(f'| {label(q)} | {d_b[q]:.3f} | {d_p[q]:.3f} | {d_p[q] - d_b[q]:+.3f} | '
                      f'{100 * (1 - d_p[q] / d_b[q]):.1f} % | {low:.1f} – {high:.1f} % |')
 
-    lines += ['', 'Table 5. Relative errors of mu and sigma (%)', '', '| item | Baseline | Proposed |', '|---|---|---|']
+    lines += ['', 'Table 5. RPE of mu and sigma (%)', '', '| item | Baseline | Proposed |', '|---|---|---|']
     e = {m: (100 * (data[m][0] / data['t'][0] - 1), 100 * (data[m][1] / data['t'][1] - 1)) for m in 'bp'}
     lines.append(f"| e_mu mean / sd | {e['b'][0].mean():+.2f} / {e['b'][0].std(ddof=0):.2f} | "
                  f"{e['p'][0].mean():+.2f} / {e['p'][0].std(ddof=0):.2f} |")
@@ -202,7 +202,7 @@ def report(data: dict = None) -> str:
               '| T | ' + ' | '.join(f'U_mu = {100 * m:.0f} %' for m in U_MU_STEPS) + ' |', '|---|' + '---|' * len(U_MU_STEPS)]
     for t in TARGETS:
         lines.append(f'| {t:.1f} | ' + ' | '.join(f"{100 * error_bound(nu, q, t, m)['u_sigma']:.1f} %" for m in U_MU_STEPS) + ' |')
-    lines += ['', 'Table 17. Variance error bounds for U_mu = 0', '',
+    lines += ['', 'Table 17. Variance RPE bounds for U_mu = 0', '',
               '| T | U_sigma | U_(sigma^2) | e_sigma^2 equivalent range |', '|---|---|---|---|']
     rows = [(t, f'{t:.1f}') for t in TARGETS]
     rows += [(t, f'{t:.2f}') for t in (target_from_bound(nu, q, u_sigma, 0.0) for u_sigma in U_SIGMA_GIVEN)]
