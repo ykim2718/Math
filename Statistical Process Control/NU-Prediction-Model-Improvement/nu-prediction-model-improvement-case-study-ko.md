@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 87 | Created: 2026-12-19 | Updated: 2026-12-23 07:44 UTC<br>
+Version 88 | Created: 2026-12-19 | Updated: 2026-12-23 07:47 UTC<br>
 총 532 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -339,7 +339,7 @@ Table 16. $\sigma$ RPE bound $`U_\sigma`$ on every wafer that guarantees P95 $D 
 | 0.5 | 11.5 % | 10.4 % | 9.2 % | 8.1 % |
 | 0.3 | 6.9 % | 5.8 % | 4.7 % | 3.7 % |
 
-Table 17. Variance RPE bounds for $`U_\mu`$ = 0 % ([[1](#ref-1)] Eq. [(33)](nu-prediction-model-improvement-ko.md#eq-33) and [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-error-bound))
+Table 17. Variance RPE bounds for $`U_\mu`$ = 0 % ([[1](#ref-1)] Eqs. [(32)](nu-prediction-model-improvement-ko.md#eq-32) and [(33)](nu-prediction-model-improvement-ko.md#eq-33))
 
 | $T$ (%p) | $`U_\sigma`$ | $`U_{\sigma^2}`$ | $`e_{\sigma^2}`$ 동치 범위 |
 | :--: | :--: | :--: | :--: |
@@ -351,7 +351,7 @@ Table 17. Variance RPE bounds for $`U_\mu`$ = 0 % ([[1](#ref-1)] Eq. [(33)](nu-p
 | 0.3 | 6.9 % | 13.3 % | −13.3 – +14.2 % |
 
 - $T$ = 2.18, 1.31 %p 의 두 행은 $`U_\sigma`$ = 50 %, 30 % 를 먼저 정하고 $T$ 를 거꾸로 구한 값이다. [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30) 의 우변에 $`U_\mu`$ = 0 을 넣으면 $`T = U_\sigma\, Q_{0.95}\lbrace NU_{i,\mathrm{true}}\rbrace`$ 이므로, 0.50 × 4.36 = 2.18 %p, 0.30 × 4.36 = 1.31 %p 이다.
-- $`e_{\sigma^2}`$ 동치 범위는 $`\lvert e_\sigma\rvert \le U_\sigma`$ 를 $`e_{\sigma^2}`$ 로 바꾸어 적은 범위이다. $`e_\sigma`$ 가 이 상한 안에 있는 웨이퍼와 $`e_{\sigma^2}`$ 가 동치 범위 안에 있는 웨이퍼는 같다. 두 끝은 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 에 $`e_\sigma = \pm U_\sigma`$ 를 넣은 값이다 ([[1](#ref-1)] 식 [(B9)](nu-prediction-model-improvement-ko.md#eq-b9)). $`U_\sigma`$ = 50 % 이면 $0.5^2 - 1$ = −75 % 와 $1.5^2 - 1$ = +125 % 이다.
+- $`e_{\sigma^2}`$ 동치 범위는 $`\lvert e_\sigma\rvert \le U_\sigma`$ 를 $`e_{\sigma^2}`$ 로 바꾸어 적은 범위이다. $`e_\sigma`$ 가 이 상한 안에 있는 웨이퍼와 $`e_{\sigma^2}`$ 가 동치 범위 안에 있는 웨이퍼는 같다. 두 끝은 $`e_{\sigma^2} = (1+e_\sigma)^2 - 1`$ 에 $`e_\sigma = \pm U_\sigma`$ 를 넣은 값이다 ([[1](#ref-1)] 식 [(32)](nu-prediction-model-improvement-ko.md#eq-32)). $`U_\sigma`$ = 50 % 이면 $0.5^2 - 1$ = −75 % 와 $1.5^2 - 1$ = +125 % 이다.
 
 분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 먼저 정하면, [[1](#ref-1)] 식 [(29)](nu-prediction-model-improvement-ko.md#eq-29) 로 P95 $\Delta D$ 의 상한을 구한다. 입력은 위의 4.36 % 와 P95 $D^{(b)}$ = 2.948 %p 이다.
 

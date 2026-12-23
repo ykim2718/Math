@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 178 | Created: 2026-12-17 | Updated: 2026-12-23 07:45 UTC<br>
-총 1217 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 179 | Created: 2026-12-17 | Updated: 2026-12-23 07:47 UTC<br>
+총 1203 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -711,6 +711,8 @@ $e_{\sigma,i} \ne e_{\mu,i}$ 이면 $\lvert x \rvert$ 의 미분이 $\mathrm{sgn
 
 ### B.4 Error Bound
 
+식 (29) 는 $D^{(m)}$ 의 상한인 식 (30) 을 먼저 구하고, 그 상한을 식 (34) 의 $T$ 로 써서 얻는다.
+
 $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ 이고 $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 이면, 식 (18) 의 분자의 크기는 아래를 넘지 않는다.
 
 <a id="eq-b6"></a>
@@ -743,53 +745,37 @@ E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{U_\sigma + U_\mu}{1 - U_\mu} \hspace{
 D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (30)
 ```
 
-식 (30) 의 우변을 $T$ 와 같게 두고 $U_\sigma$ 에 대해 풀면 식 (31) 이다. 식 (32) 에 $`e_{\sigma,i}^{(m)} = \pm U_\sigma`$ 를 넣으면 $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ 와 동치인 범위는 아래이다.
+Proposed Model 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$, $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 지키고 $0 \le U_\mu \lt 1$, $0 \le U_\sigma \le 1$ 이라고 둔다.
 
 <a id="eq-b9"></a>
 
 ```math
--\left( 2 U_\sigma - U_\sigma^2 \right) \le e_{\sigma^2,i}^{(m)} \le 2 U_\sigma + U_\sigma^2 \hspace{19em} (B9)
+1 - U_{\sigma^2} = \left( 1 - U_\sigma \right)^2 \quad \Rightarrow \quad U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}} \hspace{19em} (B9)
 ```
 
-- 식 (B9): 왼쪽 끝은 $(1 - U_\sigma)^2 - 1$, 오른쪽 끝은 $(1 + U_\sigma)^2 - 1$ 이다. 절대값은 왼쪽 끝이 더 작고, 그 값 $2 U_\sigma - U_\sigma^2$ 가 식 (33) 의 $`U_{\sigma^2}`$ 이다.
-- 식 (B9) 의 두 끝은 표준편차 $\sigma_i$ 가 아니라 $U_\sigma$ 의 함수이다. $U_\sigma$ 는 모든 wafer 에서 표준편차 RPE 크기의 상한이므로, $U_\sigma$ 를 정하면 두 끝은 $\sigma_i$ 의 값과 무관하게 모든 wafer 에서 같다. $U_\sigma = 0.5$ 이면 두 끝은 $-0.75$ 와 $1.25$ 이다.
-- 식 (31) 의 $U_\sigma$ 가 음수이면, 그 $U_\mu$ 로는 목표 최대값 $T$ 를 식 (30) 으로 보장할 수 없다.
-- $U_\mu$ 가 0.01 커지면 식 (31) 의 $U_\sigma$ 는 $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$ 만큼 줄어든다.
-- 식 (31) 에 필요한 데이터는 실측 NU 의 $q$ 분위수 하나이다. 따라서 model 을 만들기 전에 정확도 사양을 정할 수 있다.
-
-식 (34) 의 $T$ 를 $U_\mu$ 와 $`U_{\sigma^2}`$ 로 적으면 식 (29) 가 된다. Proposed Model 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$, $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 지키고 $0 \le U_\mu \lt 1$, $0 \le U_\sigma \le 1$ 이라고 둔다.
+- 식 (B9): 식 (33) 의 양변을 1 에서 뺀 뒤 제곱근을 구했다. $U_\sigma \le 1$ 이므로 $1 - U_\sigma \ge 0$ 이다.
 
 <a id="eq-b10"></a>
 
 ```math
-1 - U_{\sigma^2} = \left( 1 - U_\sigma \right)^2 \quad \Rightarrow \quad U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}} \hspace{19em} (B10)
+-U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B10)
 ```
 
-- 식 (B10): 식 (33) 의 양변을 1 에서 뺀 뒤 제곱근을 구했다. $U_\sigma \le 1$ 이므로 $1 - U_\sigma \ge 0$ 이다.
+- 식 (B10): 식 (32) 를 $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$ 로 풀고 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 넣었다. 왼쪽 등호는 식 (B9) 이고, 오른쪽 부등호는 $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$ 에서 나온다. 따라서 분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $U_\sigma$ 도 지켜져, 식 (30) 을 쓸 수 있다.
 
 <a id="eq-b11"></a>
 
 ```math
--U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B11)
+T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B11)
 ```
 
-- 식 (B11): 식 (32) 를 $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$ 로 풀고 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 넣었다. 왼쪽 등호는 식 (B10) 이고, 오른쪽 부등호는 $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$ 에서 나온다. 따라서 분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $U_\sigma$ 도 지켜져, 식 (30) 을 쓸 수 있다.
+- 식 (B11): 식 (31) 을 $T$ 에 대해 풀고 식 (B9) 를 넣었다. 이 $T$ 는 식 (30) 의 우변과 같으므로 $D^{(p)} \le T$ 이다.
 
-<a id="eq-b12"></a>
-
-```math
-T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
-```
-
-- 식 (B12): 식 (31) 을 $T$ 에 대해 풀고 식 (B10) 을 넣었다. 이 $T$ 는 식 (30) 의 우변과 같으므로 $D^{(p)} \le T$ 이다.
-
-$D^{(p)} \le T$ 이면 식 (34) 로 $\Delta D \le T - D^{(b)}$ 이다. 여기에 식 (B12) 를 넣으면 식 (29) 가 성립한다.
+$D^{(p)} \le T$ 이면 식 (34) 로 $\Delta D \le T - D^{(b)}$ 이다. 여기에 식 (B11) 을 넣으면 식 (29) 가 성립한다.
 
 ```math
 \Delta D \le T - D^{(b)} = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (29)
 ```
-
-- 식 (34) 의 $T - D^{(b)}$ 는 목표를 만족하는 $\Delta D$ 의 최대값이다. $T \lt D^{(b)}$ 이면, 목표를 만족하는 Proposed Model 은 반드시 $\Delta D \lt 0$ 이다.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
