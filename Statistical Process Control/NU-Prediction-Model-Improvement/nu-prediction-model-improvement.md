@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 73 | Created: 2026-12-19 | Updated: 2026-12-23 07:13 UTC<br>
-1218 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 74 | Created: 2026-12-19 | Updated: 2026-12-23 07:41 UTC<br>
+1220 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -462,51 +462,7 @@ The ratio of the magnitudes of the two sensitivities is the true NU divided by t
 
 #### What
 
-**The target is to keep the $q$ quantile of the NU APEs, $D^{(m)}$, at or below a target maximum $T$.** An upper bound on the size of the two RPEs of every wafer sets an upper bound on $D^{(m)}$ through the $q$ quantile of the true NU alone. Solving this bound for $T$ sets, from the true NU, the allowed range of the standard deviation RPE that guarantees $D^{(m)} \le T$.
-
-#### How
-
-If $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le U_\mu`$ and $`\max_i \lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$, $D^{(m)}$ does not exceed the bound below. Here $\max_i$ is the maximum over all wafers, with $`0 \le U_\mu \lt 1`$ and $`U_\sigma \ge 0`$. The derivation is in [Appendix B.4](#b4-error-bound).
-
-<a id="eq-29"></a>
-
-```math
-D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
-```
-
-Setting the right-hand side of Eq. (29) equal to $T$ and solving gives the largest $U_\sigma$ that guarantees $D^{(m)} \le T$ for a given $U_\mu$.
-
-<a id="eq-30"></a>
-
-```math
-U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{19em} (30)\ \text{📌}
-```
-
-The same condition is written for the variance with the variance RPE.
-
-<a id="eq-31"></a>
-
-```math
-e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (31)
-```
-
-The largest $U_{\sigma^2}$ for which $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le U_{\sigma^2}`$ gives $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is below.
-
-<a id="eq-32"></a>
-
-```math
-U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
-```
-
-Subtracting $D^{(b)}$ from both sides of the target condition $D^{(p)} \le T$ and using Eq. (14) gives the relation between $T$ and $\Delta D$ below.
-
-<a id="eq-33"></a>
-
-```math
-D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
-```
-
-For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$. Putting this into Eq. (30), solving for $T$ and substituting $T$ into Eq. (33) writes the upper bound on $\Delta D$ with the variance bound $U_{\sigma^2}$ ([Appendix B.5](#b5-upper-bound-on-the-change)).
+**With upper bounds $U_\mu$ and $`U_{\sigma^2}`$ on the size of the mean thickness and variance RPEs of the Proposed Model, Eq. (34) is the upper bound on $\Delta D$, the change of the $q$ quantile of the NU APEs.** If this bound is negative, the improvement of the Proposed Model is guaranteed.
 
 <a id="eq-34"></a>
 
@@ -514,21 +470,62 @@ For $0 \le U_\sigma \le 1$, solving Eq. (32) for $U_\sigma$ gives $U_\sigma = 1 
 \Delta D \le \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)\ \text{🌳}
 ```
 
-The condition $0 \le U_\sigma \le 1$ of Eq. (32) and Eq. (34) means that the upper bound on the size of the standard deviation RPE is between 0 % and 100 %.
+- Eq. (34) holds when $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ on every wafer. The two bounds lie in $0 \le U_\mu \lt 1$ and $`0 \le U_{\sigma^2} \le 1`$.
+- It needs only the $q$ quantile of the true NU and $D^{(b)}$ of the Baseline Model. The upper bound on $\Delta D$ is therefore available before the Proposed Model is built.
 
-- At $U_\sigma = 0$, the predicted standard deviation must equal the measured standard deviation on every wafer. At $U_\sigma = 1$, the predicted standard deviation may range from 0 to 2 times the measured standard deviation.
-- For $U_\sigma \lt 1$, the predicted standard deviation is limited to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured standard deviation. A smaller $U_\sigma$ narrows this range. At $U_\sigma = 0.5$ it is between 0.5 and 1.5 times, and Eq. (32) gives $U_{\sigma^2} = 0.75$.
-- For $U_\sigma \gt 1$, Eq. (32) cannot be used. Putting in $U_\sigma = 1.5$ gives 0.75, the same as $U_\sigma = 0.5$, so $U_{\sigma^2}$ does not determine a single $U_\sigma$.
+#### How
+
+Eq. (34) follows from the five equations below. The derivations are in [Appendix B.4](#b4-error-bound) and [Appendix B.5](#b5-upper-bound-on-the-change).
+
+If the sizes of the mean thickness and standard deviation RPEs stay within $U_\mu$ and $U_\sigma$ on every wafer, the upper bound on $D^{(m)}$ is below.
+
+<a id="eq-29"></a>
+
+```math
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (29)
+```
+
+This bound is set equal to a target maximum $T$ and solved for $U_\sigma$.
+
+<a id="eq-30"></a>
+
+```math
+U_\sigma = \frac{T\, (1 - U_\mu)}{Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right)} - U_\mu \hspace{19em} (30)\ \text{📌}
+```
+
+The variance RPE is defined from the standard deviation RPE.
+
+<a id="eq-31"></a>
+
+```math
+e_{\sigma^2,i}^{(m)} := \left( 1 + e_{\sigma,i}^{(m)} \right)^2 - 1 \hspace{19em} (31)
+```
+
+For $0 \le U_\sigma \le 1$, the bounds on the variance and standard deviation RPEs are related as below.
+
+<a id="eq-32"></a>
+
+```math
+U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
+```
+
+The target condition $D^{(p)} \le T$ is written with $\Delta D$ of Eq. (14).
+
+<a id="eq-33"></a>
+
+```math
+D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
+```
+
+Solving Eq. (32) gives $`U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}`$. Putting it into Eq. (30) yields $T$, and putting that $T$ into Eq. (33) yields Eq. (34).
 
 #### Interpretation
 
-- Eq. (29) is a sufficient condition over all wafers. The actual $D^{(m)}$ can be smaller than the bound.
-- If $U_\sigma$ of Eq. (30) is negative, that $U_\mu$ cannot guarantee the target maximum $T$ through Eq. (29).
-- A 0.01 increase of $U_\mu$ reduces $U_\sigma$ of Eq. (30) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
-- Eq. (30) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
-- The range of Eq. (32) has equal widths above and below. The range of the variance RPE equivalent to $`\lvert e_{\sigma,i}^{(m)} \rvert \le U_\sigma`$ is wider above, at $2 U_\sigma + U_\sigma^2$ ([Appendix B.4](#b4-error-bound)).
-- $T - D^{(b)}$ of Eq. (33) is the largest $\Delta D$ that meets the target. If $T \lt D^{(b)}$, a Proposed Model that meets the target always has $\Delta D \lt 0$.
-- Eq. (34) holds when the Proposed Model keeps the mean thickness RPE within $U_\mu$ and the variance RPE within $U_{\sigma^2}$ on every wafer. If the right-hand side is negative, $\Delta D \lt 0$ is guaranteed.
+- If the right-hand side of Eq. (34) is negative, $\Delta D \lt 0$ is guaranteed. Eq. (34) is a sufficient condition, so the actual $\Delta D$ can be negative even when the right-hand side is positive.
+- Reducing $U_\mu$ or $`U_{\sigma^2}`$ lowers the right-hand side. When both are 0, it equals $-D^{(b)}$.
+- To find the $`U_{\sigma^2}`$ at which the right-hand side is 0, put $D^{(b)}$ into $T$ of Eq. (30) to get $U_\sigma$ and convert it with Eq. (32). It exists only when that $U_\sigma$ is between 0 and 1. At the same $U_\mu$, any smaller $`U_{\sigma^2}`$ guarantees improvement.
+- The condition $`0 \le U_{\sigma^2} \le 1`$ is the same as $0 \le U_\sigma \le 1$, and it limits the predicted standard deviation to between $(1 - U_\sigma)$ and $(1 + U_\sigma)$ times the measured one. At $U_\sigma = 0$ the two must be equal, at $U_\sigma = 0.5$ the range is 0.5 to 1.5 times, and at $U_\sigma = 1$ it is 0 to 2 times.
+- For $U_\sigma \gt 1$, Eqs. (32) and (34) cannot be used. Putting $U_\sigma = 1.5$ into Eq. (32) gives 0.75, the same as $U_\sigma = 0.5$, so $`U_{\sigma^2}`$ does not determine a single $U_\sigma$.
 
 ## 7. Worked Example
 
@@ -757,6 +754,9 @@ Setting the right-hand side of Eq. (29) equal to $T$ and solving for $U_\sigma$ 
 
 - Eq. (B9): The left end is $(1 - U_\sigma)^2 - 1$ and the right end is $(1 + U_\sigma)^2 - 1$. The left end has the smaller absolute value, $2 U_\sigma - U_\sigma^2$, which is $`U_{\sigma^2}`$ in Eq. (32).
 - Both ends of Eq. (B9) are functions of $U_\sigma$, not of the standard deviation $\sigma_i$. Because $U_\sigma$ bounds the size of the standard deviation RPE on every wafer, fixing it gives every wafer the same two ends, whatever its $\sigma_i$. For $U_\sigma = 0.5$ the ends are $-0.75$ and $1.25$.
+- If $U_\sigma$ of Eq. (30) is negative, that $U_\mu$ cannot guarantee the target maximum $T$ through Eq. (29).
+- A 0.01 increase of $U_\mu$ reduces $U_\sigma$ of Eq. (30) by $`0.01 \left( 1 + T / Q_q(\lbrace NU_{i,\mathrm{true}} \rbrace) \right)`$.
+- Eq. (30) needs only the $q$ quantile of the true NU. The accuracy specification can therefore be set before a model is built.
 
 ### B.5 Upper Bound on the Change
 
@@ -791,6 +791,8 @@ If $D^{(p)} \le T$, Eq. (33) gives $\Delta D \le T - D^{(b)}$. Putting in Eq. (B
 ```math
 \Delta D \le T - D^{(b)} = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)
 ```
+
+- $T - D^{(b)}$ of Eq. (33) is the largest $\Delta D$ that meets the target. If $T \lt D^{(b)}$, a Proposed Model that meets the target always has $\Delta D \lt 0$.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
