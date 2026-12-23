@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 77 | Created: 2026-12-19 | Updated: 2026-12-23 07:47 UTC<br>
-1203 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 78 | Created: 2026-12-19 | Updated: 2026-12-23 07:50 UTC<br>
+1207 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -739,42 +739,46 @@ E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{U_\sigma + U_\mu}{1 - U_\mu} \hspace{
 
 - Eq. (B8): Eq. (B6) in the numerator and Eq. (B7) in the denominator of Eq. (18).
 
-If no wafer value increases, $Q_q$ does not increase. Applying $Q_q$ to both sides of Eq. (B8) and taking the common factor of the right-hand side out of $Q_q$ by positive homogeneity ([Appendix E.4](#e4-common-error-ratio)), Eq. (30) holds.
-
-```math
-D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (30)
-```
-
-Let the Proposed Model keep $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ on every wafer, with $0 \le U_\mu \lt 1$ and $0 \le U_\sigma \le 1$.
+If no wafer value increases, $Q_q$ does not increase. Applying $Q_q$ to both sides of Eq. (B8) and taking the common factor of the right-hand side out of $Q_q$ by positive homogeneity ([Appendix E.4](#e4-common-error-ratio)), Eq. (B9) below holds, which is Eq. (30).
 
 <a id="eq-b9"></a>
 
 ```math
-1 - U_{\sigma^2} = \left( 1 - U_\sigma \right)^2 \quad \Rightarrow \quad U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}} \hspace{19em} (B9)
+D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B9)
 ```
 
-- Eq. (B9): Both sides of Eq. (33) are subtracted from 1, and then the square root is taken. Because $U_\sigma \le 1$, $1 - U_\sigma \ge 0$.
+Let the Proposed Model keep $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$ and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ on every wafer, with $0 \le U_\mu \lt 1$ and $0 \le U_\sigma \le 1$.
 
 <a id="eq-b10"></a>
 
 ```math
--U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B10)
+1 - U_{\sigma^2} = \left( 1 - U_\sigma \right)^2 \quad \Rightarrow \quad U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}} \hspace{19em} (B10)
 ```
 
-- Eq. (B10): Eq. (32) is solved as $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$, and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ is put in. The equality on the left is Eq. (B9), and the inequality on the right comes from $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$. Keeping the variance RPE within $`U_{\sigma^2}`$ therefore also keeps the standard deviation RPE within $U_\sigma$, so Eq. (30) applies.
+- Eq. (B10): Both sides of Eq. (33) are subtracted from 1, and then the square root is taken. Because $U_\sigma \le 1$, $1 - U_\sigma \ge 0$.
 
 <a id="eq-b11"></a>
 
 ```math
-T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B11)
+-U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B11)
 ```
 
-- Eq. (B11): Eq. (31) is solved for $T$, and Eq. (B9) is put in. This $T$ equals the right-hand side of Eq. (30), so $D^{(p)} \le T$.
+- Eq. (B11): Eq. (32) is solved as $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$, and $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ is put in. The equality on the left is Eq. (B10), and the inequality on the right comes from $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$. Keeping the variance RPE within $`U_{\sigma^2}`$ therefore also keeps the standard deviation RPE within $U_\sigma$, so Eq. (30) applies.
 
-If $D^{(p)} \le T$, Eq. (34) gives $\Delta D \le T - D^{(b)}$. Putting in Eq. (B11) yields Eq. (29).
+<a id="eq-b12"></a>
 
 ```math
-\Delta D \le T - D^{(b)} = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (29)
+T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
+```
+
+- Eq. (B12): Eq. (31) is solved for $T$, and Eq. (B10) is put in. This $T$ equals the right-hand side of Eq. (30), so $D^{(p)} \le T$.
+
+If $D^{(p)} \le T$, Eq. (34) gives $\Delta D \le T - D^{(b)}$. Putting in Eq. (B12) yields Eq. (B13) below, which is Eq. (29).
+
+<a id="eq-b13"></a>
+
+```math
+\Delta D \le T - D^{(b)} = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (B13)
 ```
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
