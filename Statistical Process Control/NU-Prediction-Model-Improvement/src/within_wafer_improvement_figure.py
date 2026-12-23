@@ -19,7 +19,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.5.2+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -140,14 +140,14 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     ax.axhline(d_b, color='gray', linestyle='--', linewidth=1.5, label=r'Baseline $D^{(b)}$')
     ax.plot(s['r_grid'] * 100, d_curve, color=COLORS[2], linewidth=2.5, label=r'Proposed $D^{(p)}$')
     ax.plot(R_EXAMPLE * 100, d_ex, 'o', color='black', markersize=8)
-    ax.annotate(f"$R_\\sigma$ = {R_EXAMPLE * 100:g} %\nBaseline {d_b:#.4g} %p\nProposed {d_ex:#.4g} %p\n"
-                f"Change {d_ex - d_b:+#.4g} %p ({s['r_nu'] * 100:#.4g} %)",
+    ax.annotate(f"$R_\\sigma$ = {R_EXAMPLE * 100:g} %\nBaseline {d_b:.4g} %p\nProposed {d_ex:.4g} %p\n"
+                f"Change {d_ex - d_b:+.4g} %p ({s['r_nu'] * 100:.4g} %)",
                 xy=(R_EXAMPLE * 100, d_ex), xytext=(-170, -110), textcoords='offset points',
                 fontsize=FONT_SIZES['text_box'] * scale * 0.9,
                 bbox={'boxstyle': 'round', 'facecolor': 'white', 'edgecolor': 'gray'},
                 arrowprops={'arrowstyle': '->', 'color': 'gray'})
     # the arrow head touches the minimum of the Proposed line at R_sigma,q*
-    ax.annotate(rf"$R^*_{{\sigma,q}}$ = {r_opt * 100:.1f} %", xy=(r_opt * 100, d_opt), xytext=(r_opt * 100, d_opt + d_b * 0.15),
+    ax.annotate(rf"$R^*_{{\sigma,q}}$ = {r_opt * 100:.4g} %", xy=(r_opt * 100, d_opt), xytext=(r_opt * 100, d_opt + d_b * 0.15),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
                 arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5, 'shrinkB': 0})
     ax.set_xlim(0, 100)
@@ -252,7 +252,7 @@ def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
     ax.axhline(0, color='gray', linestyle='--', linewidth=1.5)
     ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label=r'Upper bound on $\Delta D$, Eq. (33)')
     ax.plot(c['r_grid'] * 100, c['delta'] * 100, color=COLORS[2], linewidth=2.5, label=r'Actual $\Delta D$')
-    ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.1f} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.45),
+    ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.4g} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.45),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
                 arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5, 'shrinkB': 0})
     ax.set_xlim(0, 100)
@@ -289,18 +289,18 @@ if __name__ == '__main__':
     saved = draw_figure(output_folder=arguments.output_folder)
     print(f"saved {saved}")
     table = bound_curve(wafers=sample_wafers(m=M, seed=SEED), q=Q, r_grid=np.array(R_TABLE))
-    print(f"B_mu {table['b_mu']:#.4g}, Q_q of NU_true {table['q_nu'] * 100:#.4g} %, D^(b) {table['d_b'] * 100:#.4g} %p")
+    print(f"B_mu {table['b_mu']:.4g}, Q_q of NU_true {table['q_nu'] * 100:.4g} %, D^(b) {table['d_b'] * 100:.4g} %p")
     for row in zip(table['r_grid'], table['b_variance'], table['bound'] * 100, table['delta'] * 100):
-        print('R_sigma {:.2f}  B_(sigma^2) {:#.4g}  bound {:+#.4g} %p  Delta D {:+#.4g} %p'.format(*row))
+        print('R_sigma {:.2f}  B_(sigma^2) {:.4g}  bound {:+.4g} %p  Delta D {:+.4g} %p'.format(*row))
     sample = sample_wafers(m=M, seed=SEED)
     print(f"e_mu and e_sigma_b of the same sign: {np.mean(sample[1] * sample[2] > 0) * 100:.0f} % of the wafers")
     for r in R_TABLE:
         p = {name: value * 100 for name, value in gap_parts(wafers=sample, q=Q, r_sigma=r).items()}
-        print(f"R_sigma {r:.2f}  cancellation {p['cancellation']:#.4g}  denominator {p['denominator']:#.4g}  "
-              f"maximum {p['maximum']:#.4g}  gap {p['gap']:#.4g} %p")
+        print(f"R_sigma {r:.2f}  cancellation {p['cancellation']:.4g}  denominator {p['denominator']:.4g}  "
+              f"maximum {p['maximum']:.4g}  gap {p['gap']:.4g} %p")
     saved, r_negative = draw_bound_figure(output_folder=arguments.output_folder)
-    print(f"bound < 0 from R_sigma = {r_negative * 100:.1f} %\nsaved {saved}")
+    print(f"bound < 0 from R_sigma = {r_negative * 100:.4g} %\nsaved {saved}")
     check = check_bound(seeds=range(1, CHECK_SEEDS + 1), m=M, q=Q)
     print(f"check: {check['datasets']} datasets, {check['points']} points, {check['violations']} violations, "
-          f"min gap {check['min_gap'] * 100:#.4g} %p, "
-          f"max B_mu {check['b_mu']:#.4g}, max B_(sigma^2) {check['b_variance']:#.4g}")
+          f"min gap {check['min_gap'] * 100:.4g} %p, "
+          f"max B_mu {check['b_mu']:.4g}, max B_(sigma^2) {check['b_variance']:.4g}")
