@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 168 | Created: 2026-12-17 | Updated: 2026-12-23 06:42 UTC<br>
+Version 169 | Created: 2026-12-17 | Updated: 2026-12-23 06:45 UTC<br>
 총 1166 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -500,7 +500,7 @@ U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 <a id="eq-33"></a>
 
 ```math
-D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
+D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)\ \text{🌳}
 ```
 
 #### Interpretation
