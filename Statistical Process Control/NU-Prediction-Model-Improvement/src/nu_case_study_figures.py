@@ -18,7 +18,7 @@ Changelog:
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.5.9+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.5.10+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -71,7 +71,7 @@ def draw_d_vs_q(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
     ax.plot(Q_GRID, d_b, color=BASELINE_COLOR, linestyle='--', linewidth=2, label=r'Baseline $D^{(b)}$')
     ax.plot(Q_GRID, d_p, color=PROPOSED_COLOR, linewidth=2, label=r'Proposed $D^{(p)}$')
     ax.plot([Q, Q], [b_q, p_q], 'o', color=MEASURED_COLOR, markersize=8,
-            label=f"q = {Q:.2f}: {b_q:.3f} → {p_q:.3f} %p ($R$ = {100 * (1 - p_q / b_q):.1f} %)")
+            label=f"q = {Q:.4g}: {b_q:.4g} → {p_q:.4g} %p ($R$ = {100 * (1 - p_q / b_q):.4g} %)")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, None)
     ax.grid(alpha=0.3)
@@ -89,7 +89,7 @@ def draw_e_sigma_by_wafer(data: dict = None, folder: pathlib.Path = None) -> pat
     order, rank = np.argsort(e_p), np.arange(1, e_p.size + 1)
 
     def legend_label(name: str, e: np.ndarray) -> str:
-        return f"{name} (mean {e.mean():+.1f} %, max $|e_\\sigma|$ {np.abs(e).max():.1f} %)".replace('-', '−')
+        return f"{name} (mean {e.mean():+.4g} %, max $|e_\\sigma|$ {np.abs(e).max():.4g} %)".replace('-', '−')
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color='black', linewidth=1)
@@ -119,18 +119,18 @@ def draw_bound_vs_b_variance(data: dict = None, folder: pathlib.Path = None) -> 
     bound = [change_bound(nu=data['nu'], q=Q, b_variance=x, b_mu=b_mu, d_baseline=d_b) for x in u]
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color=BASELINE_COLOR, linestyle='--', linewidth=1.5)
-    ax.plot(100 * u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"Upper bound on $\\Delta D$, $B_\\mu$ = {100 * b_mu:.2f} %")
+    ax.plot(100 * u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"Upper bound on $\\Delta D$, $B_\\mu$ = {100 * b_mu:.4g} %")
     ax.plot(100 * before['break_even'], 0, 'o', color=PROPOSED_COLOR, markersize=8,
-            label=f"Bound = 0 at $B_{{\\sigma^2}}$ = {100 * before['break_even']:.1f} %")
+            label=f"Bound = 0 at $B_{{\\sigma^2}}$ = {100 * before['break_even']:.4g} %")
     ax.plot(100 * before['b_variance'], before['bound'], 's', color=PROPOSED_COLOR, markersize=9,
-            label=f"Bound, Proposed ({before['bound']:+.3f} %p)")
+            label=f"Bound, Proposed ({before['bound']:+.4g} %p)")
     ax.plot(100 * before['b_variance'], before['delta'], 's', color=MEASURED_COLOR, markersize=9,
-            label=f"Actual $\\Delta D$, Proposed ({before['delta']:+.3f} %p)")
+            label=f"Actual $\\Delta D$, Proposed ({before['delta']:+.4g} %p)")
     ax.plot(100 * after['b_variance'], after['delta'], 'D', color=RECALIBRATED_COLOR, markersize=8,
-            label=f"Actual $\\Delta D$, recalibrated ({after['delta']:+.3f} %p)")
+            label=f"Actual $\\Delta D$, recalibrated ({after['delta']:+.4g} %p)")
     ax.set_xlim(0, 100 * B_VARIANCE_MAX)
     ax.grid(alpha=0.3)
-    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.2f}", fontsize=FONT_SIZE)
+    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.4g}", fontsize=FONT_SIZE)
     ax.set_xlabel(r'Largest variance RPE $B_{\sigma^2}$ (%)')
     ax.set_ylabel(r'$\Delta D$ (%p)')
     ax.legend(loc='lower right', fontsize=FONT_SIZE * 0.8)
@@ -145,23 +145,23 @@ def draw_d_vs_r_sigma(data: dict = None, folder: pathlib.Path = None) -> pathlib
     k_opt = int(np.argmin(curve))
     k_eq = int(np.argmin(np.abs(curve[:k_opt + 1] - d_p)))
     fig, ax = plt.subplots(figsize=FIGSIZE)
-    ax.axhline(d_b, color=BASELINE_COLOR, linestyle='--', linewidth=1.5, label=f"Baseline $D^{{(b)}}$ = {d_b:.3f} %p")
-    ax.axhline(d_p, color=MEASURED_COLOR, linestyle=':', linewidth=2, label=f"Proposed measured $D^{{(p)}}$ = {d_p:.3f} %p")
+    ax.axhline(d_b, color=BASELINE_COLOR, linestyle='--', linewidth=1.5, label=f"Baseline $D^{{(b)}}$ = {d_b:.4g} %p")
+    ax.axhline(d_p, color=MEASURED_COLOR, linestyle=':', linewidth=2, label=f"Proposed measured $D^{{(p)}}$ = {d_p:.4g} %p")
     ax.plot(R_GRID * 100, curve, color=PROPOSED_COLOR, linewidth=2, label=r'$D^{(p)}(R_\sigma)$ by (E1), (E3)')
     ax.plot(R_GRID[k_eq] * 100, curve[k_eq], 'D', color=MEASURED_COLOR, markersize=8,
-            label=f"Equivalent $R_\\sigma$ = {R_GRID[k_eq] * 100:.1f} %")
+            label=f"Equivalent $R_\\sigma$ = {R_GRID[k_eq] * 100:.4g} %")
     ax.plot(R_GRID[k_opt] * 100, curve[k_opt], 'o', color=PROPOSED_COLOR, markersize=9,
-            label=f"$R^*_\\sigma$ = {R_GRID[k_opt] * 100:.1f} %, $D^{{(p)}}$ = {curve[k_opt]:.3f} %p (E11)")
+            label=f"$R^*_\\sigma$ = {R_GRID[k_opt] * 100:.4g} %, $D^{{(p)}}$ = {curve[k_opt]:.4g} %p (E11)")
     ax.set_xlim(0, 100)
     ax.set_ylim(0, d_b * 1.15)
     ax.grid(alpha=0.3)
-    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.2f}", fontsize=FONT_SIZE)
+    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.4g}", fontsize=FONT_SIZE)
     ax.set_xlabel(r'Std. dev. RPE reduction rate $R_\sigma$ (%)')
     ax.set_ylabel(f"$D^{{(p)}}$ at P{Q * 100:.0f} (%p)")
     ax.legend(loc='lower left', fontsize=FONT_SIZE * 0.85)
     fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
-    print(f"D^(b) {d_b:.3f}, D^(p) {d_p:.3f}, D^(p)(100 %) {curve[-1]:.3f}, equivalent R_sigma {R_GRID[k_eq] * 100:.1f} %, "
-          f"R*_sigma {R_GRID[k_opt] * 100:.1f} % with D^(p) {curve[k_opt]:.3f}")
+    print(f"D^(b) {d_b:.4g}, D^(p) {d_p:.4g}, D^(p)(100 %) {curve[-1]:.4g}, equivalent R_sigma {R_GRID[k_eq] * 100:.4g} %, "
+          f"R*_sigma {R_GRID[k_opt] * 100:.4g} % with D^(p) {curve[k_opt]:.4g}")
     return save(fig, folder / 'case-study-d-vs-r-sigma.svg')
 
 
