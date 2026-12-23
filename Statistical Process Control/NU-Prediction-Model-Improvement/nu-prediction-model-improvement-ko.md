@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 174 | Created: 2026-12-17 | Updated: 2026-12-23 07:12 UTC<br>
-총 1183 줄 | 읽기 약 80 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 175 | Created: 2026-12-17 | Updated: 2026-12-23 07:13 UTC<br>
+총 1218 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -28,6 +28,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Sensitivity](#b3-sensitivity)
     - [B.4 Error Bound](#b4-error-bound)
+    - [B.5 Upper Bound on the Change](#b5-upper-bound-on-the-change)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Model Improvement Optimization](#appendix-d-model-improvement-optimization)
     - [D.1 Objective Function](#d1-objective-function)
@@ -505,7 +506,7 @@ U_{\sigma^2} = 2 U_\sigma - U_\sigma^2 \hspace{19em} (32)\ \text{📌}
 D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (33)
 ```
 
-$0 \le U_\sigma \le 1$ 일 때 식 (32) 를 $U_\sigma$ 에 대해 풀면 $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$ 이다. 이를 식 (30) 에 넣고 $T$ 에 대해 푼 다음 식 (33) 에 넣으면, $\Delta D$ 의 상한은 분산의 상한 $U_{\sigma^2}$ 로 적힌다.
+$0 \le U_\sigma \le 1$ 일 때 식 (32) 를 $U_\sigma$ 에 대해 풀면 $U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}}$ 이다. 이를 식 (30) 에 넣고 $T$ 에 대해 푼 다음 식 (33) 에 넣으면, $\Delta D$ 의 상한은 분산의 상한 $U_{\sigma^2}$ 로 적힌다 ([Appendix B.5](#b5-upper-bound-on-the-change)).
 
 <a id="eq-34"></a>
 
@@ -756,6 +757,40 @@ D^{(m)} \le \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\math
 
 - 식 (B9): 왼쪽 끝은 $(1 - U_\sigma)^2 - 1$, 오른쪽 끝은 $(1 + U_\sigma)^2 - 1$ 이다. 절대값은 왼쪽 끝이 더 작고, 그 값 $2 U_\sigma - U_\sigma^2$ 가 식 (32) 의 $`U_{\sigma^2}`$ 이다.
 - 식 (B9) 의 두 끝은 표준편차 $\sigma_i$ 가 아니라 $U_\sigma$ 의 함수이다. $U_\sigma$ 는 모든 wafer 에서 표준편차 RPE 크기의 상한이므로, $U_\sigma$ 를 정하면 두 끝은 $\sigma_i$ 의 값과 무관하게 모든 wafer 에서 같다. $U_\sigma = 0.5$ 이면 두 끝은 $-0.75$ 와 $1.25$ 이다.
+
+### B.5 Upper Bound on the Change
+
+식 (33) 의 $T$ 를 $U_\mu$ 와 $`U_{\sigma^2}`$ 로 적으면 식 (34) 가 된다. Proposed Model 이 모든 wafer 에서 $`\lvert e_{\mu,i}^{(p)} \rvert \le U_\mu`$, $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 지키고 $0 \le U_\mu \lt 1$, $0 \le U_\sigma \le 1$ 이라고 둔다.
+
+<a id="eq-b10"></a>
+
+```math
+1 - U_{\sigma^2} = \left( 1 - U_\sigma \right)^2 \quad \Rightarrow \quad U_\sigma = 1 - \sqrt{1 - U_{\sigma^2}} \hspace{19em} (B10)
+```
+
+- 식 (B10): 식 (32) 의 양변을 1 에서 뺀 뒤 제곱근을 구했다. $U_\sigma \le 1$ 이므로 $1 - U_\sigma \ge 0$ 이다.
+
+<a id="eq-b11"></a>
+
+```math
+-U_\sigma = \sqrt{1 - U_{\sigma^2}} - 1 \le e_{\sigma,i}^{(p)} \le \sqrt{1 + U_{\sigma^2}} - 1 \le U_\sigma \hspace{19em} (B11)
+```
+
+- 식 (B11): 식 (31) 을 $`e_{\sigma,i}^{(p)} = \sqrt{1 + e_{\sigma^2,i}^{(p)}} - 1`$ 로 풀고 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le U_{\sigma^2}`$ 를 넣었다. 왼쪽 등호는 식 (B10) 이고, 오른쪽 부등호는 $`\sqrt{1 + U_{\sigma^2}} + \sqrt{1 - U_{\sigma^2}} \le 2`$ 에서 나온다. 따라서 분산 RPE 의 상한 $`U_{\sigma^2}`$ 를 지키면 표준편차 RPE 의 상한 $U_\sigma$ 도 지켜져, 식 (29) 를 쓸 수 있다.
+
+<a id="eq-b12"></a>
+
+```math
+T = \frac{U_\sigma + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) \hspace{19em} (B12)
+```
+
+- 식 (B12): 식 (30) 을 $T$ 에 대해 풀고 식 (B10) 을 넣었다. 이 $T$ 는 식 (29) 의 우변과 같으므로 $D^{(p)} \le T$ 이다.
+
+$D^{(p)} \le T$ 이면 식 (33) 으로 $\Delta D \le T - D^{(b)}$ 이다. 여기에 식 (B12) 를 넣으면 식 (34) 가 성립한다.
+
+```math
+\Delta D \le T - D^{(b)} = \frac{1 - \sqrt{1 - U_{\sigma^2}} + U_\mu}{1 - U_\mu}\, Q_q \left( {\lbrace NU_{i,\mathrm{true}} \rbrace}_{i=1}^{M} \right) - D^{(b)} \hspace{19em} (34)
+```
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
