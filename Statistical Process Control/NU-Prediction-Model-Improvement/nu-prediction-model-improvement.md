@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 139 | Created: 2026-12-19 | Updated: 2026-12-24 09:42 UTC<br>
+Version 140 | Created: 2026-12-19 | Updated: 2026-12-24 09:43 UTC<br>
 1130 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -959,10 +959,10 @@ Eq. (B12) gives $`E_i^{(p)} \le A_{\sigma^2,i}`$, so $`D^{(p)} \le A_{\sigma^2}`
 
 Table B1. Upper bound on the NU APE divided by $`NU_{i,\mathrm{true}}`$ ($`B_{\mu,i} = 0.02`$)
 
-| $`e_{\sigma,i}^{(p)}`$ | $`B_{\sigma,i}`$ | $`B_{\sigma^2,i}`$ | Value from the standard deviation RPE | Value from the variance RPE | GMI from the variance RPE |
-| :--------------------: | :--------------: | :----------------: | :-----------------------------------: | :-------------------------: | :-----------------------: |
-| -0.1                   | 0.1              | 0.19               | 0.1224                                | 0.1176                      | larger                    |
-| 0.1                    | 0.1              | 0.21               | 0.1224                                | 0.1286                      | smaller                   |
+| $`e_{\sigma,i}^{(p)}`$ | $`B_{\sigma,i}`$ | $`B_{\sigma^2,i}`$ | Value from the standard deviation RPE | Value from the variance RPE | Result                                                    |
+| :--------------------: | :--------------: | :----------------: | :-----------------------------------: | :-------------------------: | :-------------------------------------------------------: |
+| -0.1                   | 0.1              | 0.19               | 0.1224                                | 0.1176                      | $`I_{\mathrm{min},\sigma^2} \gt I_{\mathrm{min},\sigma}`$ |
+| 0.1                    | 0.1              | 0.21               | 0.1224                                | 0.1286                      | $`I_{\mathrm{min},\sigma^2} \lt I_{\mathrm{min},\sigma}`$ |
 
 - The two values are the right-hand and left-hand sides of Eq. (B15). When every wafer has the same bounds, $A$ is this value times $A_q$, so the smaller value gives the larger GMI.
 - On a wafer whose standard deviation is under-predicted, $`B_{\sigma,i}`$ from Eq. (26) equals the size of the standard deviation RPE, so Eq. (B15) holds.

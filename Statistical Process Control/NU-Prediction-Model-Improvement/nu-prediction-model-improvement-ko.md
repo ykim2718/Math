@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 241 | Created: 2026-12-17 | Updated: 2026-12-24 09:42 UTC<br>
+Version 242 | Created: 2026-12-17 | Updated: 2026-12-24 09:43 UTC<br>
 총 1130 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -959,10 +959,10 @@ I_{\mathrm{min},\sigma^2} := D^{(b)} - A_{\sigma^2} \ge D^{(b)} - A_\sigma = I_{
 
 Table B1. Upper bound on the NU APE divided by $`NU_{i,\mathrm{true}}`$ ($`B_{\mu,i} = 0.02`$)
 
-| $`e_{\sigma,i}^{(p)}`$ | $`B_{\sigma,i}`$ | $`B_{\sigma^2,i}`$ | Value from the standard deviation RPE | Value from the variance RPE | GMI from the variance RPE |
-| :--------------------: | :--------------: | :----------------: | :-----------------------------------: | :-------------------------: | :-----------------------: |
-| -0.1                   | 0.1              | 0.19               | 0.1224                                | 0.1176                      | 더 큼                     |
-| 0.1                    | 0.1              | 0.21               | 0.1224                                | 0.1286                      | 더 작음                   |
+| $`e_{\sigma,i}^{(p)}`$ | $`B_{\sigma,i}`$ | $`B_{\sigma^2,i}`$ | Value from the standard deviation RPE | Value from the variance RPE | Result                                                    |
+| :--------------------: | :--------------: | :----------------: | :-----------------------------------: | :-------------------------: | :-------------------------------------------------------: |
+| -0.1                   | 0.1              | 0.19               | 0.1224                                | 0.1176                      | $`I_{\mathrm{min},\sigma^2} \gt I_{\mathrm{min},\sigma}`$ |
+| 0.1                    | 0.1              | 0.21               | 0.1224                                | 0.1286                      | $`I_{\mathrm{min},\sigma^2} \lt I_{\mathrm{min},\sigma}`$ |
 
 - 두 값은 식 (B15) 의 우변과 좌변이다. 모든 wafer 의 상한이 같으면 $A$ 는 이 값에 $A_q$ 를 곱한 값이므로, 이 값이 작은 쪽의 GMI 가 크다.
 - 표준편차를 과소예측한 wafer 에서는 식 (26) 으로 구한 $`B_{\sigma,i}`$ 가 표준편차 RPE 의 크기와 같으므로 식 (B15) 가 성립한다.
