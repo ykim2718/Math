@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 195 | Created: 2026-12-19 | Updated: 2026-12-24 08:16 UTC<br>
+Version 196 | Created: 2026-12-19 | Updated: 2026-12-24 09:28 UTC<br>
 총 355 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -272,7 +272,7 @@ Table 10. NU accuracy targets at P95
 | :--: | :-- | :--: | :--: | :--: | :--: |
 | 1 | $T$ = 1.0 %p | 0.03 | 0.1925 | 1.0 이하 | 1.948 |
 | 2 | Baseline ($T$ = 2.948 %p) | 0.03 | 0.6258 | 2.948 이하 | 0 |
-| 3 | Proposed | $`B_{\mu,i} = \lvert e_{\mu,i}^{(p)} \rvert`$ | $`B_{\sigma,i} = \lvert e_{\sigma,i}^{(p)} \rvert`$ | 1.754 이하 | 1.193 |
+| 3 | Proposed ($T$ = 1.754 %p) | $`B_{\mu,i} = \lvert e_{\mu,i}^{(p)} \rvert`$ | $`B_{\sigma,i} = \lvert e_{\sigma,i}^{(p)} \rvert`$ | 1.754 이하 | 1.193 |
 
 - Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 값이며, 모든 웨이퍼에 같은 상한을 둔 목표치이다. Case 3 은 목표치가 아니라, Proposed 의 웨이퍼별 RPE 크기를 상한으로 두고 구한 값이다.
 - Proposed 는 Case 2 의 상한을 웨이퍼 1 장에서 넘는다. 평균 두께 RPE 크기는 최댓값 0.02069 로 0.03 이내이고, 표준편차 RPE 크기는 한 장이 0.7022 로 0.6258 을 넘는다.

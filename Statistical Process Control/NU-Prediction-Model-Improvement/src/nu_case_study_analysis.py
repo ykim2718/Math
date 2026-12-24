@@ -44,7 +44,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.34.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.34.1+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -185,7 +185,7 @@ def report(data: dict = None) -> str:
         above = int(np.sum((np.abs(c['e_mu']) > CHECK_B_MU) | (np.abs(c['e_sigma']) > b_sigma)))
         lines.append(f'| {case} | {name} | {CHECK_B_MU:.4g} | {b_sigma:.4g} | {target:.4g} | {round(gmi, 9) + 0.0:.4g} |')
         notes.append(f'Case {case}: {above} Proposed wafers above the bounds')
-    lines.append(f"| 3 | Proposed | abs(e_mu,i) | abs(e_sigma,i) | {c['nu_bound']:.4g} | {c['gmi']:.4g} |")
+    lines.append(f"| 3 | Proposed (T = {c['nu_bound']:.4g}) | abs(e_mu,i) | abs(e_sigma,i) | {c['nu_bound']:.4g} | {c['gmi']:.4g} |")
     lines += ['', *notes, f"Proposed: max abs(e_mu) {np.abs(c['e_mu']).max():.4g}, max abs(e_sigma) {np.abs(c['e_sigma']).max():.4g}, "
                   f"D^(p) {c['d_p']:.4g} %p, D^(b) - D^(p) {c['reduction']:.4g} %p"]
     lines += ['', 'Proposed wafers with the largest A_i', '', '| Wafer | NU (%) | e_mu | e_sigma | A_i (%p) | E_i (%p) |', '|---|---|---|---|---|---|']
