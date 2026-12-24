@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 184 | Created: 2026-12-19 | Updated: 2026-12-24 07:13 UTC<br>
+Version 185 | Created: 2026-12-19 | Updated: 2026-12-24 07:14 UTC<br>
 총 345 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -269,7 +269,7 @@ Table 10. NU accuracy targets at P95
 
 - Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 값이다. Case 3 은 목표치가 아니라, Proposed 의 RPE 크기의 최댓값으로 구한 값이다.
 - Proposed 의 RPE 크기의 최댓값은 평균 두께 0.02069, 분산 1.897 이다. 44 장 중 3 장의 분산 RPE 크기가 0.8887 을 넘으므로, Proposed 는 Case 2 의 목표치를 만족하지 못한다.
-- Case 3 은 $`I_{\mathrm{min}} \lt 0`$ 이므로, 보장되는 P95 NU APE (4.36 %p 이하) 가 Case 2 의 Baseline (2.948 %p 이하) 보다 나쁘다. 즉 Proposed 의 개선은 보장되지 않는다. 다만 이 데이터에서 실제 P95 NU APE 는 2.948 에서 1.754 %p 로 줄었다 (Table 7).
+- Case 3 은 $`I_{\mathrm{min}} \lt 0`$ 이므로, 보장되는 P95 NU APE (4.36 %p 이하) 가 Case 2 의 Baseline (2.948 %p 이하) 보다 나쁘다. 즉 Proposed 의 개선은 보장되지 않는다. 다만 이 데이터에서 예측 NU 와 실측 NU 로 계산한 P95 NU APE 는 2.948 에서 1.754 %p 로 줄었다 (Table 7).
 
 ## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
 
