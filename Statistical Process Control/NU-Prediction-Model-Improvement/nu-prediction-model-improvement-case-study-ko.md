@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 197 | Created: 2026-12-19 | Updated: 2026-12-24 09:28 UTC<br>
-총 355 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 198 | Created: 2026-12-19 | Updated: 2026-12-24 09:47 UTC<br>
+총 358 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -279,6 +279,9 @@ Table 10. NU accuracy targets at P95
 - Case 3 의 $`I_{\mathrm{min}}`$ 은 1.193 %p 로 양수이므로, Proposed 는 test 웨이퍼 44 장에서 Baseline 대비 유리하다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었다 (Table 7).
 - Case 2 의 상한을 한 장이 넘어도 GMI 는 양수일 수 있다. 0.7022 는 그 웨이퍼의 $`A_i`$ 에만 들어가고, $A$ 는 $`A_i`$ 의 P95 이기 때문이다.
 - 이 데이터에서 $A$ 는 $D^{(p)}$ = 1.754 %p 와 같고, $`I_{\mathrm{min}}`$ 은 실제 감소량 2.948 − 1.754 ≈ 1.193 %p 와 같다. P95 를 정하는 두 웨이퍼의 $`A_i`$ (1.302, 1.834 %p) 가 $`E_i^{(p)}`$ 와 같기 때문이다. 두 웨이퍼는 $`e_{\mu,i}^{(p)} \lt 0`$, $`e_{\sigma,i}^{(p)} \gt 0`$ 이어서 두 RPE 가 NU APE 에서 서로 상쇄되지 않는다.
+- 분산 RPE 로 구한 값은 이 데이터에서 표준편차 RPE 로 구한 Case 3 보다 보수적이어서, Table 10 에는 표준편차 RPE 로 구한 값을 쓴다. 웨이퍼별 분산 RPE 크기를 상한으로 두고 [[1](#ref-1)] 식 [(B15)](nu-prediction-model-improvement-ko.md#eq-b15) 의 좌변으로 구하면 $A$ = 3.012 %p, $`I_{\mathrm{min}}`$ = −0.0639 %p 로, 개선이 보장되지 않는다.
+    - **원인**: 분산 RPE 의 크기만 상한으로 두면, 표준편차를 과대예측한 웨이퍼에도 같은 크기의 과소예측이 허용된다. 그래서 과대예측한 31 장은 모두 $`A_i`$ 가 Case 3 보다 크고, 과소예측한 13 장은 Case 3 보다 크지 않다.
+    - **적용 범위**: 분산 RPE 로 구한 값이 언제나 더 보수적인 것은 아니다. 같은 분산 RPE 의 상한에서 두 값을 구하면, 분산 RPE 로 직접 구한 $`I_{\mathrm{min}}`$ 이 표준편차 RPE 로 바꾸어 구한 값보다 크거나 같다 ([[1](#ref-1)] [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe)).
 - Case 3 의 상한은 이미 만든 Proposed 의 RPE 크기이므로, $`I_{\mathrm{min}}`$ 은 사전 보장이 아니라 계산의 확인이다 ([[1](#ref-1)] [6.6](nu-prediction-model-improvement-ko.md#66-gmi)).
 
 ## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
