@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 234 | Created: 2026-12-17 | Updated: 2026-12-24 08:29 UTC<br>
-총 1158 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 235 | Created: 2026-12-17 | Updated: 2026-12-24 08:33 UTC<br>
+총 1095 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -36,8 +36,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
     - [D.3 Wafer-Level NU APE and Its Quantile](#d3-wafer-level-nu-ape-and-its-quantile)
-    - [D.4 Common Error Ratio](#d4-common-error-ratio)
-    - [D.5 Wafer-Dependent Error Ratio](#d5-wafer-dependent-error-ratio)
+    - [D.4 Wafer-Dependent Error Ratio](#d4-wafer-dependent-error-ratio)
 
 ## 1. Purpose
 
@@ -66,7 +65,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측 (Over-Prediction) 과 과소예측 (Under-Prediction) 이 상쇄될 수 있으므로 개선 판정에 쓰지 않는다 ([5.1](#51-comparison)).
 2. NU APE 는 평균 두께 RPE 와 표준편차 RPE 의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
     - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (22)](#eq-22)).
-    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix D.4](#d4-common-error-ratio), [D.5](#d5-wafer-dependent-error-ratio)).
+    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix D.4](#d4-wafer-dependent-error-ratio)).
 3. 평균 두께와 표준편차 RPE 의 크기가 모든 wafer 에서 각각 $B_\mu$, $B_\sigma$ 이내이면, NU APE $q$ 분위수는 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 NU Upper Bound 를 넘지 않는다 ([6.5](#65-nu-upper-bound), [식 (23)](#eq-23)).
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
     - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [식 (35)](#eq-35), [식 (37)](#eq-37)).
@@ -281,7 +280,7 @@ Table 3. Model performance
 | 동일              | $= 0$                    | $= 0$             |
 | 악화              | $\gt 0$                  | $\lt 0$           |
 
-- $R$ 는 $q$ 에 따라 달라진다. Proposed Model 의 wafer 별 오차가 Baseline Model 의 오차에 모든 wafer 에서 같은 수를 곱한 값이면 $q$ 와 무관하다 ([Appendix D.4](#d4-common-error-ratio)).
+- $R$ 는 $q$ 에 따라 달라진다. Proposed Model 의 wafer 별 오차가 Baseline Model 의 오차에 모든 wafer 에서 같은 수를 곱한 값이면 $q$ 와 무관하다. $Q_q$ 의 양의 동차성 때문이다 ([Appendix B.3](#b3-error-bound)).
 - $D^{(b)} = 0$ 이면 $R$ 를 구할 수 없으므로 $\Delta D$ 만 쓴다.
 
 ### 6.4 Improvement Factor Decomposition
@@ -837,7 +836,7 @@ $`\max_i \lvert e_{\mu,i}^{(m)} \rvert \le B_\mu \lt 1`$ 이고 $`\max_i \lvert 
 E_i^{(m)} \le NU_{i,\mathrm{true}}\, \frac{B_\sigma + B_\mu}{1 - B_\mu} \hspace{19em} (B6)
 ```
 
-모든 wafer 에서 값이 커지지 않으면 $Q_q$ 도 커지지 않는다. 식 (B6) 의 양변에 $Q_q$ 를 쓰고, 우변의 공통 배수를 양의 동차성 ([Appendix D.4](#d4-common-error-ratio)) 으로 $Q_q$ 밖으로 꺼낸다. 따라서 아래 식 (B7) 이 성립하며, 이 식이 식 (23) 이다.
+모든 wafer 에서 값이 커지지 않으면 $Q_q$ 도 커지지 않는다. 식 (B6) 의 양변에 $Q_q$ 를 쓰고, 우변의 공통 배수를 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 으로 $Q_q$ 밖으로 꺼낸다. 따라서 아래 식 (B7) 이 성립하며, 이 식이 식 (23) 이다.
 
 <a id="eq-b7"></a>
 
@@ -993,7 +992,6 @@ Table D1. Symbols of Appendix D
 | $e_{\sigma,i}^{(p)}$  | wafer $i$ 의 Proposed 표준편차 RPE                      |
 | $R_\sigma$            | 표준편차 RPE 감소율 (모든 wafer 공통)                   |
 | $k_i$                 | wafer $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$ |
-| $R_\sigma^{\ast}$     | 공통 $k$ 에서 $D^{(p)}$ 를 최소화하는 $R_\sigma$        |
 | $R_{\sigma,i}^{\ast}$ | wafer $i$ 의 NU APE 를 최소화하는 $R_\sigma$            |
 | $R_{\sigma,q}^{\ast}$ | wafer 별 $k_i$ 에서 $D^{(p)}$ 를 최소화하는 $R_\sigma$  |
 | $m_\mu$               | Baseline Model 의 $e_{\mu,i}$ 분포의 평균               |
@@ -1011,7 +1009,7 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (D1)
 
 - 모든 wafer 에 같은 $R_\sigma$ 를 쓰는 가상 시나리오이며, 실제 model 에서 성립한다는 보장은 없다. Wafer 마다 감소율이 다르면 식 (D4) 에 wafer 별 감소율을 넣어 $Q_q$ 를 구한다.
 - 표준편차 RPE 는 반대 부호로 전환되지 않는다 ($0 \le R_\sigma \le 1$).
-- $D^{(b)} \gt 0$ 이다. $k_i$ 를 쓰는 D.4 와 D.5 에서는 $e_{\sigma,i}^{(b)} \ne 0$ 이다.
+- $D^{(b)} \gt 0$ 이다. $k_i$ 를 쓰는 D.4 에서는 $e_{\sigma,i}^{(b)} \ne 0$ 이다.
 - 표준편차의 예측 개선이 Within-Wafer 공간 변동 성분 전체의 예측 개선을 보장하지는 않는다.
 
 ### D.2 Standard Deviation Prediction Error Reduction
@@ -1064,83 +1062,22 @@ R = 1 - \frac{D(R_\sigma)}{D(0)} \hspace{19em} (D7)
 
 $E_i^{(b)} = E_i(0)$, $E_i^{(p)} = E_i(R_\sigma)$ 이며, $e_{\sigma,i}^{(b)} = 0$ 인 wafer 도 포함한다.
 
-### D.4 Common Error Ratio
+### D.4 Wafer-Dependent Error Ratio
 
-모든 wafer 에서 $k_i = k$ ($k \ne 1$) 이면 $e_{\mu,i} = k\, e_{\sigma,i}^{(b)}$ 이다. 이것을 식 (D4) 에 넣고 $E_i(R_\sigma)$ 를 $E_i(0)$ 로 나누면, 공통인 $NU_{i,\mathrm{true}}\, \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})$ 가 약분된다.
+$k_i$ 가 wafer 마다 다르면 최소점도 wafer 마다 다를 수 있다. $R_\sigma$ 의 범위가 $[0, 1]$ 이므로, 식 (D4) 에서 wafer $i$ 의 오차를 최소화하는 $R_\sigma$ 는 아래이다.
 
 <a id="eq-d8"></a>
 
 ```math
-E_i^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, E_i^{(b)} \hspace{19em} (D8)
-```
-
-모든 wafer 의 오차에 같은 수를 곱하므로, $Q_q$ 의 양의 동차성 $Q_q(cX) = c\, Q_q(X)$ ($c \ge 0$) 에 의해 아래이다.
-
-<a id="eq-d9"></a>
-
-```math
-D^{(p)} = \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|}\, D^{(b)} \hspace{19em} (D9)
-```
-
-<a id="eq-d10"></a>
-
-```math
-R = 1 - \frac{\left| 1 - R_\sigma - k \right|}{\left| 1 - k \right|} \hspace{19em} (D10)
-```
-
-식 (D10) 에 $q$ 가 없으므로 $R$ 는 $q$ 와 무관하다. 식 (D9) 의 $D^{(p)}$ 는 $R_\sigma$ 의 1 차 함수의 절대값이므로, $[0, 1]$ 에서 최소화하는 감소율은 아래이다.
-
-<a id="eq-d11"></a>
-
-```math
-R_\sigma^{\ast} = \min\left( 1, \max(0, 1 - k) \right) \hspace{19em} (D11)
-```
-
-Table D2. $D^{(p)}$ over $R_\sigma \in [0, 1]$ by $k$
-
-| Condition       | $D^{(p)}$                                   | $R_\sigma^{\ast}$ |
-| :-------------: | :-----------------------------------------: | :---------------: |
-| $k \le 0$       | 단조 감소                                   | 1                 |
-| $0 \lt k \lt 1$ | $R_\sigma = 1 - k$ 까지 감소 후 증가        | $1 - k$           |
-| $k \gt 1$       | 단조 증가                                   | 0                 |
-| $k = 1$         | $D^{(b)} = 0$ 에서 단조 증가, $R$ 정의 불가 | 0                 |
-
-$k = 1$ 은 D.1 의 가정 $D^{(b)} \gt 0$ 밖의 예외이다. 식 (D8) 에서 식 (D10) 까지는 쓸 수 없지만, 식 (D4) 가 $`E_i(R_\sigma) = NU_{i,\mathrm{true}}\, R_\sigma \lvert e_{\sigma,i}^{(b)} \rvert / (1 + e_{\mu,i})`$ 이므로 $D^{(p)}$ 는 $R_\sigma = 0$ 에서 가장 작다.
-
-$R_\sigma \gt R_\sigma^{\ast}$ 에서 $D^{(p)}$ 가 다시 커지는 것은 식 (D1) 로 $e_{\mu,i}$ 를 고정하여, 식 (22) 의 상쇄가 $R_\sigma^{\ast}$ 에서 가장 크고 그 뒤로 줄기 때문이다.
-
-특히 모든 wafer 에서 $e_{\mu,i} = 0$ ($k = 0$) 이면 아래이다.
-
-<a id="eq-d12"></a>
-
-```math
-\Delta D = -R_\sigma\, D^{(b)} \hspace{19em} (D12)
-```
-
-<a id="eq-d13"></a>
-
-```math
-R = R_\sigma \hspace{19em} (D13)
-```
-
-이때 표준편차 RPE 감소율과 NU APE $q$ 분위수 감소율이 같다.
-
-### D.5 Wafer-Dependent Error Ratio
-
-$k_i$ 가 wafer 마다 다르면 최소점도 wafer 마다 다를 수 있다. $R_\sigma$ 의 범위가 $[0, 1]$ 이므로, 식 (D4) 에서 wafer $i$ 의 오차를 최소화하는 $R_\sigma$ 는 아래이다.
-
-<a id="eq-d14"></a>
-
-```math
-R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (D14)
+R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (D8)
 ```
 
 최소 오차가 0 인 것은 $1 - k_i \in [0, 1]$ 인 wafer 뿐이다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않을 수 있고, $R$ 는 일반적으로 $R_\sigma$ 와 일치하지 않으며, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀌어 $R$ 와 최소점도 달라질 수 있다. 일반적인 단일 닫힌 식을 쓰기 어려우므로, 최소점은 아래로 정의하고 $R_\sigma$ 의 격자 탐색으로 근사한다.
 
-<a id="eq-d15"></a>
+<a id="eq-d9"></a>
 
 ```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D15)
+R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D9)
 ```
 
 그러므로 표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다. 가정한 분포로 만든 test dataset 에서 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig D1 이다.
@@ -1149,7 +1086,7 @@ R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p
 
 Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
-- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D15) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed Model 의 최소점이다.
+- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D9) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed Model 의 최소점이다.
 - Test dataset 은 wafer $i = 1, \dots, M$ ($M = 100$) 이며, 실측 NU 는 2 % 에서 4 % 까지의 균등분포 (seed 1) 에서 뽑는다.
 - Baseline Model 의 RPE 는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $X_i \sim$ 분포 는 wafer 마다 다른 값을 같은 분포에서 뽑는다는 표기이다.
 - 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 정규분포에서는 -1 이하의 값도 나올 수 있으므로, -1 이하인 RPE 는 -1 보다 큰 값이 나올 때까지 다시 뽑는다. 이 조건은 예측 평균 두께와 예측 표준편차를 양수로 유지한다.
