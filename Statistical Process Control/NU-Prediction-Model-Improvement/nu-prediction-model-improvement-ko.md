@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 246 | Created: 2026-12-17 | Updated: 2026-12-24 16:43 UTC<br>
-총 1255 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 247 | Created: 2026-12-17 | Updated: 2026-12-24 16:45 UTC<br>
+총 1263 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -1200,22 +1200,26 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 
 Table E1. Industry requirements and equipment specifications by process
 
-| Process       | NU (1σ)   | NU Definition                     | Application / Specification                                          | Reference                                    | 원문<br>확인 |
-| :-----------: | :-------: | :-------------------------------: | :------------------------------------------------------------------: | :------------------------------------------: | :----------: |
-| ALD           | < 1 %     |                                   | 일반적인 산업용 ALD 요구사항                                         | Chu, p. 242 [[5](#ref-5)]                    | ✕            |
-| ALD           | < 1 %     | $\frac{\sigma}{\mu} \times 100$ % | 산업계 일반 요구사항, Chu 인용                                       | Guzey et al. [[3](#ref-3)]                   | △            |
-| PVD           | ≤ 1 %     |                                   | 32 nm 이하 소자 공정 요구사항                                        | Applied Materials [[6](#ref-6)]              | △            |
-| PVD           | 0.5 %     |                                   | LEXIA-EX 장비 성능                                                   | Tokyo Electron, p. 81 [[7](#ref-7)]          | ○            |
-| PVD           | < 1 %     |                                   | 300 mm metal gate                                                    | Canon Anelva FC7100 [[8](#ref-8)]            | ✕            |
-| PVD           | < 2.5 %   |                                   | 300 mm WTi, thick Cu                                                 | Evatec CLUSTERLINE 300 [[9](#ref-9)]         | ○            |
-| PVD           | ≤ 5 %     | $\frac{\sigma}{\mu} \times 100$ % | Ti, Ni 장비 구매 요구사항                                            | National NanoFab Center [[10](#ref-10)]      | ✕            |
-| PECVD         | 1 %       |                                   | Typical performance                                                  | GSI UltraDep [[11](#ref-11)]                 | ✕            |
-| PECVD         | 2 %       |                                   | Guaranteed performance                                               | GSI UltraDep [[11](#ref-11)]                 | ✕            |
-| LPCVD         | 1 %       |                                   | Low-stress nitride                                                   | SPT AVP-8200 LSN [[12](#ref-12)]             | ○            |
-| LPCVD         | 2.5 %     |                                   | TEOS oxide                                                           | SPT AVP-8200 TEOS [[13](#ref-13)]            | ○            |
-| LPCVD         | 2.5 %     |                                   | In-situ doped polysilicon                                            | SPT AVP-8200 ISDP [[14](#ref-14)]            | ○            |
-| Not specified | < 1.333 % |                                   | Gate dielectric, EOT 허용치 < ±4 % (3σ) 를 3 으로 나눈 값            | ITRS, Tables FEP4a and FEP4b [[15](#ref-15)] | ○            |
-| Not specified | < 1.667 % |                                   | Flash interpoly dielectric, EOT 허용치 < ±5 % (3σ) 를 3 으로 나눈 값 | ITRS, Table FEP7 [[15](#ref-15)]             | ○            |
+| Process       | NU (1σ)   | NU<br>Definition | Application / Specification                                          | Reference                                    | Year | 원문<br>확인 |
+| :-----------: | :-------: | :--------------: | :------------------------------------------------------------------: | :------------------------------------------: | :--: | :----------: |
+| ALD           | < 1 %     |                  | 일반적인 산업용 ALD 요구사항                                         | Chu, p. 242 [[5](#ref-5)]                    | 2014 | ✕            |
+| ALD           | < 1 %     | 일치             | 산업계 일반 요구사항, Chu 인용                                       | Guzey et al. [[3](#ref-3)]                   | 2026 | △            |
+| PVD           | ≤ 1 %     |                  | 32 nm 이하 소자 공정 요구사항                                        | Applied Materials [[6](#ref-6)]              | 2015 | △            |
+| PVD           | 0.5 %     |                  | LEXIA-EX 장비 성능                                                   | Tokyo Electron, p. 81 [[7](#ref-7)]          | 2025 | ○            |
+| PVD           | < 1 %     |                  | 300 mm metal gate                                                    | Canon Anelva FC7100 [[8](#ref-8)]            |      | ✕            |
+| PVD           | < 2.5 %   |                  | 300 mm WTi, thick Cu                                                 | Evatec CLUSTERLINE 300 [[9](#ref-9)]         |      | ○            |
+| PVD           | ≤ 5 %     | 일치             | Ti, Ni 장비 구매 요구사항                                            | National NanoFab Center [[10](#ref-10)]      |      | ✕            |
+| PECVD         | 1 %       |                  | Typical performance                                                  | GSI UltraDep [[11](#ref-11)]                 |      | ✕            |
+| PECVD         | 2 %       |                  | Guaranteed performance                                               | GSI UltraDep [[11](#ref-11)]                 |      | ✕            |
+| LPCVD         | 1 %       |                  | Low-stress nitride                                                   | SPT AVP-8200 LSN [[12](#ref-12)]             |      | ○            |
+| LPCVD         | 2.5 %     |                  | TEOS oxide                                                           | SPT AVP-8200 TEOS [[13](#ref-13)]            |      | ○            |
+| LPCVD         | 2.5 %     |                  | In-situ doped polysilicon                                            | SPT AVP-8200 ISDP [[14](#ref-14)]            |      | ○            |
+| Not specified | < 1.333 % |                  | Gate dielectric, EOT 허용치 < ±4 % (3σ) 를 3 으로 나눈 값            | ITRS, Tables FEP4a and FEP4b [[15](#ref-15)] | 2007 | ○            |
+| Not specified | < 1.667 % |                  | Flash interpoly dielectric, EOT 허용치 < ±5 % (3σ) 를 3 으로 나눈 값 | ITRS, Table FEP7 [[15](#ref-15)]             | 2007 | ○            |
+
+원문 확인: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
+NU Definition: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
+Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했다는 뜻이다.
 
 값의 근거가 되는 원문은 공정별로 아래이다.
 
@@ -1232,14 +1236,18 @@ Table E1. Industry requirements and equipment specifications by process
 
 Table E2. Reported process performance by process
 
-| Process | NU (1σ)      | NU Definition                     | Film Material               | Reference                         | 원문<br>확인 |
-| :-----: | :----------: | :-------------------------------: | :-------------------------: | :-------------------------------: | :----------: |
-| ALD     | 0.7 %, 0.9 % | $\frac{\sigma}{\mu} \times 100$ % | ZnO                         | Guzey et al. [[3](#ref-3)]        | ✕            |
-| PVD     | 0.6 %        |                                   | AlScN                       | Doko et al. [[16](#ref-16)]       | ✕            |
-| RTCVD   | < 0.55 %     |                                   | Si<sub>3</sub>N<sub>4</sub> | Senzaki et al. [[17](#ref-17)]    | △            |
-| LPCVD   | 0.79 %       |                                   | Si<sub>3</sub>N<sub>4</sub> | Gumpher et al. [[18](#ref-18)]    | △            |
-| LPCVD   | 0.9 %        | $\frac{\sigma}{\mu} \times 100$ % | TEOS SiO<sub>2</sub>        | Harvard CNS, p. 3 [[19](#ref-19)] | ○            |
-| PECVD   | < 1 %        |                                   | SiN, 300 mm                 | Lin et al. [[20](#ref-20)]        | ✕            |
+| Process | NU (1σ)      | NU<br>Definition | Film Material               | Reference                         | Year | 원문<br>확인 |
+| :-----: | :----------: | :--------------: | :-------------------------: | :-------------------------------: | :--: | :----------: |
+| ALD     | 0.7 %, 0.9 % | 일치             | ZnO                         | Guzey et al. [[3](#ref-3)]        | 2026 | ✕            |
+| PVD     | 0.6 %        |                  | AlScN                       | Doko et al. [[16](#ref-16)]       | 2027 | ✕            |
+| RTCVD   | < 0.55 %     |                  | Si<sub>3</sub>N<sub>4</sub> | Senzaki et al. [[17](#ref-17)]    | 2001 | △            |
+| LPCVD   | 0.79 %       |                  | Si<sub>3</sub>N<sub>4</sub> | Gumpher et al. [[18](#ref-18)]    | 2003 | △            |
+| LPCVD   | 0.9 %        | 일치             | TEOS SiO<sub>2</sub>        | Harvard CNS, p. 3 [[19](#ref-19)] | 2013 | ○            |
+| PECVD   | < 1 %        |                  | SiN, 300 mm                 | Lin et al. [[20](#ref-20)]        | 2026 | ✕            |
+
+원문 확인: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
+NU Definition: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
+Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했다는 뜻이다.
 
 - **Gumpher et al.**: 0.79 % 는 7 주 동안의 장기 전체 두께 균일도이므로, 한 wafer 안의 변동만의 값이 아니다.
 - **Harvard CNS**: 0.9 % 는 증착 5 회에서 얻은 wafer 13 장의 평균이다.
