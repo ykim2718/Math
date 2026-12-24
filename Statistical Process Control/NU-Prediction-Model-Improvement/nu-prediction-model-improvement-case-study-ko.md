@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 158 | Created: 2026-12-19 | Updated: 2026-12-24 05:08 UTC<br>
+Version 159 | Created: 2026-12-19 | Updated: 2026-12-24 05:09 UTC<br>
 총 329 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -148,9 +148,9 @@ Table 6. Dataset
 
 | Item | Description |
 | :-- | :-- |
-| Test | 44 웨이퍼. 실측 $`\mu_i`$, $`\sigma_i`$, NU |
-| Training | Median baseline 으로 구한 값. 모든 웨이퍼에 같은 상수: $`\hat{\mu}_i^{(b)}`$ = 617.1, 예측 NU = 1.412 % (train 웨이퍼 97 장의 웨이퍼별 실측 NU 의 중앙값), $`\hat{\sigma}_i^{(b)}`$ = 1.412 % × $`\hat{\mu}_i^{(b)}`$ = 8.714 |
-| Proposed | 웨이퍼마다 예측한 $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$, 예측 NU = $`\hat{\sigma}_i^{(p)}/\hat{\mu}_i^{(p)}`$ |
+| Test dataset | 44 웨이퍼. 실측 $`\mu_i`$, $`\sigma_i`$, NU |
+| Baseline model | Median baseline. 모든 웨이퍼에 같은 상수: $`\hat{\mu}_i^{(b)}`$ = 617.1, 예측 NU = 1.412 % (train 웨이퍼 97 장의 웨이퍼별 실측 NU 의 중앙값), $`\hat{\sigma}_i^{(b)}`$ = 1.412 % × $`\hat{\mu}_i^{(b)}`$ = 8.714 |
+| Proposed model | 웨이퍼마다 예측한 $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$, 예측 NU = $`\hat{\sigma}_i^{(p)}/\hat{\mu}_i^{(p)}`$ |
 | 파일 | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv) (Table 7). 계산: [src/nu_case_study_analysis.py](src/nu_case_study_analysis.py) |
 
 Table 6 처럼 모든 웨이퍼에 같은 상수를 예측하는 모델을 Baseline 으로 삼는 것은 constant baseline (상수 예측 baseline) 이라 한다.
