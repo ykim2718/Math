@@ -18,6 +18,7 @@ Printed tables:
     R line    P95 R and its 95 % CI (paired bootstrap of the wafers)
 
 Changelog:
+    0.33.0  Table 10: Case 4, the Proposed by B_sigma and Eq. (23) of [1]
     0.32.0  Table 10: Case 3, the Proposed
     0.31.0  Table 9: largest B_sigma by T; Table 3 (input and output) removed; tables renumbered
     0.30.0  tables not used by the conclusions removed (B by T, upper bound on Delta D, shares of R by q); P95 only; tables renumbered
@@ -42,7 +43,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.32.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.33.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -200,10 +201,12 @@ def report(data: dict = None) -> str:
         lines.append(f'| {target:.1f} | {CHECK_B_MU:.4g} | {b_sigma:.4g} |')
     c = bound_check(data, q)
     limit = break_even_variance(nu=nu, q=q, b_mu=CHECK_B_MU, d_baseline=sb['D'])
+    bound_23 = (c['b_sigma'] + c['b_mu']) / (1.0 - c['b_mu']) * summarize(nu, q)  # Eq. (23) of [1]
     lines += ['', 'Table 10. NU accuracy targets at P95', '', '| Case | Target | B_mu | B_sigma | B_(sigma^2) | D^(p) (%p) | I_min (%p) |', '|---|---|---|---|---|---|---|',
               f"| 1 | T = {TARGET_T:.1f} | {CHECK_B_MU:.4g} | {error_bound(nu=nu, q=q, target=TARGET_T, b_mu=CHECK_B_MU)['b_sigma']:.4g} | - | {TARGET_T:.1f} | {sb['D'] - TARGET_T:.4g} |",
               f"| 2 | Baseline (T = {sb['D']:.4g}) | {CHECK_B_MU:.4g} | - | {limit:.4g} | {sb['D']:.4g} | {round(-change_bound(nu=nu, q=q, b_variance=limit, b_mu=CHECK_B_MU, d_baseline=sb['D']), 9) + 0.0:.4g} |",
-              f"| 3 | Proposed | {c['b_mu']:.4g} | - | {c['b_variance']:.4g} | {c['nu_bound']:.4g} | {-c['bound']:.4g} |"]
+              f"| 3 | Proposed | {c['b_mu']:.4g} | - | {c['b_variance']:.4g} | {c['nu_bound']:.4g} | {-c['bound']:.4g} |",
+              f"| 4 | Proposed | {c['b_mu']:.4g} | {c['b_sigma']:.4g} | - | {bound_23:.4g} | {sb['D'] - bound_23:.4g} |"]
     lines.append('')
     lines.append(f"Proposed: max abs(e_mu) <= {CHECK_B_MU:.4g} {c['b_mu'] <= CHECK_B_MU}, "
                  f"max abs(e_sigma^2) < {limit:.4g} {c['b_variance'] < limit} "
