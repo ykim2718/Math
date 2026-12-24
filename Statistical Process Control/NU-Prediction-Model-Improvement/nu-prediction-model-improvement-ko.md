@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 243 | Created: 2026-12-17 | Updated: 2026-12-24 16:14 UTC<br>
-총 1139 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 244 | Created: 2026-12-17 | Updated: 2026-12-24 16:29 UTC<br>
+총 1164 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -38,6 +38,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
     - [D.3 NU APE as a Function of the Reduction Rate](#d3-nu-ape-as-a-function-of-the-reduction-rate)
     - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
+- [Appendix E. NU Target Benchmarking](#appendix-e-nu-target-benchmarking)
 
 ## 1. Purpose
 
@@ -232,7 +233,9 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 200 mm wafer 의 박막 증착을 다룬 아래 두 문헌도 두께 NU 를 표준편차로 구한다.
 
 - Faraz et al. [[2](#ref-2)] 은 wafer 의 여러 위치에서 잰 두께의 표준편차를 평균 두께로 나눈 비를 두께 NU 로 정의하고 % 로 적으며, 이 정의는 식 (9) 와 같다.
-- Guzey et al. [[3](#ref-3)] 은 wafer 의 49 개 위치에서 잰 두께로 1σ NU 를 구한다.
+- Guzey et al. [[3](#ref-3)] 은 wafer 의 49 개 위치에서 잰 두께로 1σ NU 를 구하며, 1σ NU 를 두께 표준편차를 평균 두께로 나눈 값으로 정의한다. 이 정의도 식 (9) 와 같다.
+
+문헌에서 조사한 NU target 은 [Appendix E](#appendix-e-nu-target-benchmarking) 에 있다.
 
 > **Definition: NU APE**<br>
 > Model $m$ 의 wafer $i$ 에서 NU APE 는 예측 NU 와 실측 NU 의 차이의 절대값이다.
@@ -737,7 +740,11 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-3"></a>
 [3] Guzey, K., Brechmann, N., Najafidehaghani, E., Gemming, T., Kaban, I., Schmickler, M., Glauber, J.-P., Hoffmann, V., Rogalla, D., Pérez, N., Parala, H., Nielsch, K., Schall-Giesecke, A. L., Devi, A., & Boysen, N. (2026). [Tunable Texture in ZnO Thin Films on 200 mm Wafers: Comparative Study of Zn(DMP)<sub>2</sub> and Diethylzinc Precursors for ALD](https://doi.org/10.1021/acsaelm.6c00358). *ACS Applied Electronic Materials*, 8(12), 4992–5006.<br>
 <a id="ref-4"></a>
-[4] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
+[4] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.<br>
+<a id="ref-5"></a>
+[5] Chu, S. (2014). [ALD Machines](https://doi.org/10.1007/978-1-4614-8054-9_9). In C. S. Hwang (Ed.), *Atomic Layer Deposition for Semiconductors* (pp. 241–255). Springer.<br>
+<a id="ref-6"></a>
+[6] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.
 
 ---
 
@@ -749,6 +756,7 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **APE**: 예측값과 실측값의 차이의 절대값.
 - **Baseline Model**: 비교의 기준으로 고정한 예측 model.
 - **Between-Wafer**: wafer 사이의 변동. Wafer 마다 구한 평균 두께 $\mu_i$ 가 $i$ 에 따라 달라지는 성분.
+- **EOT**: 같은 단위 면적 정전용량을 갖는 SiO<sub>2</sub> 막의 두께.
 - **GMI**: 식 (30) 의 $`I_{\mathrm{min}} = D^{(b)} - A`$. Wafer 별로 정한 RPE 상한을 만족하는 Proposed Model 이 보장하는 전체 개선 효과 $`I_{\mathrm{combined}}`$ 의 하한이며, 이 문서에서 붙인 이름이다.
 - **NU**: 한 wafer 의 두께 표준편차를 평균 두께로 나눈 값. 백분율로 적을 때는 100 을 곱한다.
 - **NU Upper Bound**: 식 (23) 의 우변. NU APE $q$ 분위수 $D^{(m)}$ 의 상한이며, 이 문서에서 붙인 이름이다. 분산 RPE 의 상한에서 직접 구하면 식 (35) 의 우변이고, wafer 별 RPE 상한으로 구하면 식 (34) 의 $A$ 이다.
@@ -760,9 +768,12 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 
 ### A.2 Abbreviations
 
+- **ALD**: atomic layer deposition
 - **APC**: advanced process control
 - **APE**: absolute prediction error (절대예측오차)
+- **EOT**: equivalent oxide thickness
 - **GMI**: Guaranteed Minimum Improvement
+- **ITRS**: International Technology Roadmap for Semiconductors
 - **NU**: Non-Uniformity
 - **RPE**: relative prediction error (상대예측오차)
 
@@ -1137,3 +1148,17 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - Proposed Model 의 RPE 는 식 (D1) 과 식 (D3) 으로 구하므로, Fig D1 은 실제 model 의 검증이 아니라 가정한 개선 시나리오의 수치 결과이다.
 - Fig D1 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig D1 과 다르다.
+
+## Appendix E. NU Target Benchmarking
+
+**조사한 문헌에서 두께 NU 의 target 은 1 % 미만이거나, 3σ 허용치를 3 으로 나눈 값으로 1.333 % 와 1.667 % 미만이다.** 여기의 target 은 NU 자체의 목표 최대값이며, NU APE $q$ 분위수의 목표 최대값 $T$ 와 다른 값이다.
+
+- **1 %**: 1σ 로 적은 target 이며, 식 (9) 의 NU 와 바로 견줄 수 있다.
+    - "Industrial processes typically permit a one-sigma (1σ) nonuniformity of less than 1%, depending on the application. Here, the 1σ nonuniformity is defined as the standard deviation divided by the mean film thickness." Guzey et al. [[3](#ref-3)]
+    - "A typical one-sigma film thickness uniformity requirement for ALD is <1 %." Chu (Applied Materials Inc.), 9.1 Reactor Design Concepts [[5](#ref-5)]
+- **1.333 %**: ITRS 2007 의 gate dielectric 두께 허용치 $\lt \pm 4$ % (EOT, 3σ) 를 3 으로 나눈 값이다.
+    - "Thickness control EOT (% 3σ)", Table FEP4a 와 Table FEP4b [[6](#ref-6)]
+- **1.667 %**: ITRS 2007 의 flash interpoly dielectric 두께 허용치 $\lt \pm 5$ % (EOT, 3σ) 를 3 으로 나눈 값이다.
+    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[6](#ref-6)]
+
+ITRS 의 두 값은 이 문서에서 3 으로 나누어 구한 값이다. ITRS 의 두 표에는 허용치가 한 wafer 안의 변동인지 wafer 사이의 변동까지 포함하는지가 적혀 있지 않으므로, 식 (9) 의 NU 와 견줄 때는 참고값으로만 쓴다. 공정과 막에 관계없이 적용되는 하나의 NU target 은 조사에서 찾지 못했다.

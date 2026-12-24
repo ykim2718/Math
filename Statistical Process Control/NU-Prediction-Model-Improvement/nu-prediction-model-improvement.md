@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 141 | Created: 2026-12-19 | Updated: 2026-12-24 16:14 UTC<br>
-1139 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
+Version 142 | Created: 2026-12-19 | Updated: 2026-12-24 16:29 UTC<br>
+1164 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -38,6 +38,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
     - [D.3 NU APE as a Function of the Reduction Rate](#d3-nu-ape-as-a-function-of-the-reduction-rate)
     - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
+- [Appendix E. NU Target Benchmarking](#appendix-e-nu-target-benchmarking)
 
 ## 1. Purpose
 
@@ -232,7 +233,9 @@ The standard deviation is the population standard deviation divided by $N$. Divi
 Two papers on thin-film deposition on 200 mm wafers also compute the thickness NU from the standard deviation.
 
 - Faraz et al. [[2](#ref-2)] define the thickness NU as the ratio of the standard deviation of the thicknesses measured at several points across the wafer to their average, in percent. This definition is the same as Eq. (9).
-- Guzey et al. [[3](#ref-3)] compute the 1σ NU from the thicknesses measured at 49 points across the wafer.
+- Guzey et al. [[3](#ref-3)] compute the 1σ NU from the thicknesses measured at 49 points across the wafer, and define it as the standard deviation divided by the mean thickness. This definition is also the same as Eq. (9).
+
+NU targets surveyed in the literature are in [Appendix E](#appendix-e-nu-target-benchmarking).
 
 > **Definition: NU APE**<br>
 > The NU APE of model $m$ on wafer $i$ is the absolute difference between the predicted NU and the true NU.
@@ -737,7 +740,11 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-3"></a>
 [3] Guzey, K., Brechmann, N., Najafidehaghani, E., Gemming, T., Kaban, I., Schmickler, M., Glauber, J.-P., Hoffmann, V., Rogalla, D., Pérez, N., Parala, H., Nielsch, K., Schall-Giesecke, A. L., Devi, A., & Boysen, N. (2026). [Tunable Texture in ZnO Thin Films on 200 mm Wafers: Comparative Study of Zn(DMP)<sub>2</sub> and Diethylzinc Precursors for ALD](https://doi.org/10.1021/acsaelm.6c00358). *ACS Applied Electronic Materials*, 8(12), 4992–5006.<br>
 <a id="ref-4"></a>
-[4] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
+[4] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.<br>
+<a id="ref-5"></a>
+[5] Chu, S. (2014). [ALD Machines](https://doi.org/10.1007/978-1-4614-8054-9_9). In C. S. Hwang (Ed.), *Atomic Layer Deposition for Semiconductors* (pp. 241–255). Springer.<br>
+<a id="ref-6"></a>
+[6] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.
 
 ---
 
@@ -749,6 +756,7 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **APE**: the absolute difference between the predicted value and the measured value.
 - **Baseline Model**: the prediction model fixed as the reference of the comparison.
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
+- **EOT**: the thickness of a SiO<sub>2</sub> film with the same capacitance per unit area.
 - **GMI**: $`I_{\mathrm{min}} = D^{(b)} - A`$ of Eq. (30). It is the lower bound on the combined improvement effect $`I_{\mathrm{combined}}`$ guaranteed by a Proposed Model that satisfies the RPE bounds specified for each wafer, and the name is given by this document.
 - **NU**: The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
 - **NU Upper Bound**: the right-hand side of Eq. (23). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (35), and from wafer-wise RPE bounds it is $A$ of Eq. (34).
@@ -760,9 +768,12 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 
 ### A.2 Abbreviations
 
+- **ALD**: atomic layer deposition
 - **APC**: advanced process control
 - **APE**: absolute prediction error
+- **EOT**: equivalent oxide thickness
 - **GMI**: Guaranteed Minimum Improvement
+- **ITRS**: International Technology Roadmap for Semiconductors
 - **NU**: Non-Uniformity
 - **RPE**: relative prediction error
 
@@ -1137,3 +1148,17 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - The Proposed Model's RPEs follow Eqs. (D1) and (D3), so Fig D1 is a numerical result of the assumed improvement scenario, not a validation of an actual model.
 - Fig D1 is computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
 - The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig D1 for the same settings.
+
+## Appendix E. NU Target Benchmarking
+
+**In the surveyed literature, the target for the thickness NU is below 1 %, or below 1.333 % and 1.667 % when a 3σ tolerance is divided by 3.** The target here is a target maximum for NU itself, which differs from $T$, the target maximum of the NU APE $q$ quantile.
+
+- **1 %**: targets stated at 1σ, directly comparable with NU of Eq. (9).
+    - "Industrial processes typically permit a one-sigma (1σ) nonuniformity of less than 1%, depending on the application. Here, the 1σ nonuniformity is defined as the standard deviation divided by the mean film thickness." Guzey et al. [[3](#ref-3)]
+    - "A typical one-sigma film thickness uniformity requirement for ALD is <1 %." Chu (Applied Materials Inc.), 9.1 Reactor Design Concepts [[5](#ref-5)]
+- **1.333 %**: the ITRS 2007 gate dielectric thickness tolerance of $\lt \pm 4$ % (EOT, 3σ), divided by 3.
+    - "Thickness control EOT (% 3σ)", Table FEP4a and Table FEP4b [[6](#ref-6)]
+- **1.667 %**: the ITRS 2007 flash interpoly dielectric thickness tolerance of $\lt \pm 5$ % (EOT, 3σ), divided by 3.
+    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[6](#ref-6)]
+
+This document obtained the two ITRS values by dividing by 3. The ITRS tables do not state whether the tolerance covers the variation within one wafer only or also the variation between wafers, so the two values serve only as a reference for NU of Eq. (9). The survey found no single NU target that applies regardless of process and film.
