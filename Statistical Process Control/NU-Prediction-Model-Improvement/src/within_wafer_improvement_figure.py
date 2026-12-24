@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the reduction rate
 R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved
-(within-wafer-improvement.md). Eqs. (1) to (8) are those of within-wafer-improvement.md.
+(within-wafer-improvement-case-study.md). Eqs. (1) to (8) are those of within-wafer-improvement-case-study.md.
 
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (1)),
 e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (5), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
@@ -22,7 +22,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.6.4+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.6.5+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib

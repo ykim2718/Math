@@ -27,7 +27,7 @@
 <body>
 <div class="card">
   <h2>Within-Wafer Prediction Model Improvement Effect</h2>
-  <a class="doc" href="https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement-ko.md" target="_blank" rel="noopener">Open the markdown document</a>
+  <a class="doc" href="https://github.com/ykim2718/Math/blob/main/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study-ko.md" target="_blank" rel="noopener">Open the markdown document</a>
   <p class="note">Test dataset: M wafers with true values <code>NU_i,true ~ U[2, 4] %</code>.
      Baseline model: its prediction errors on the test dataset are <code>e_mu,i ~ N(m_mu, s_mu^2)</code> and <code>e_sigma,i^(b) ~ N(m_sigma, s_sigma^2)</code>.
      Proposed model: only the within-wafer prediction is improved, so it keeps each wafer's <code>e_mu,i</code> (eq. (1))
@@ -73,7 +73,7 @@
   <button id="reset">Reset to the Fig 1 settings: q 0.95, M 100, m_mu -3 %, s_mu 3 %, m_sigma -10 %, s_sigma 10 %, R_sigma 50 %</button>
 </div>
 <script>
-// settings of Fig 1 of within-wafer-improvement-ko.md (percentages except q and M)
+// settings of Fig 1 of within-wafer-improvement-case-study-ko.md (percentages except q and M)
 const DEFAULT = { q: 0.95, m: 100, muM: -3, muS: 3, sgM: -10, sgS: 10, r: 50 };
 const GRID = 201;
 
