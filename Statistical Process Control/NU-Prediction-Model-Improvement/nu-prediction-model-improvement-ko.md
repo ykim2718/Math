@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 239 | Created: 2026-12-17 | Updated: 2026-12-24 09:22 UTC<br>
-총 1077 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 240 | Created: 2026-12-17 | Updated: 2026-12-24 09:36 UTC<br>
+총 1106 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -31,6 +31,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.1 NU Prediction Error in the Relative Errors](#b1-nu-prediction-error-in-the-relative-errors)
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Error Bound](#b3-error-bound)
+    - [B.4 GMI Comparison: Variance RPE versus Standard Deviation RPE](#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile)
     - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
@@ -540,7 +541,7 @@ A_i := NU_{i,\mathrm{true}}\, \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hs
 A := Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \hspace{19em} (34)
 ```
 
-- 분산 RPE 의 상한을 wafer 마다 정했으면, 식 (26) 을 wafer 마다 써서 $`B_{\sigma,i}`$ 를 구한다.
+- 분산 RPE 의 상한을 wafer 마다 정했으면, 식 (26) 을 wafer 마다 써서 $`B_{\sigma,i}`$ 를 구한다. 두 RPE 로 구한 GMI 의 크기 비교는 [Appendix B.4](#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe) 에 있다.
 - 식 (23) 은 모든 wafer 의 상한을 $B_\mu$, $B_\sigma$ 로 같게 둔 경우이다. 모든 wafer 에서 $`B_{\mu,i} \le B_\mu`$, $`B_{\sigma,i} \le B_\sigma`$ 이면 $A$ 는 식 (23) 의 우변보다 작거나 같다.
 
 #### Interpretation
@@ -914,6 +915,34 @@ E_i^{(m)} = NU_{i,\mathrm{true}} \left| \frac{NU_{i,\mathrm{pred}}^{(m)}}{NU_{i,
 
 - $0 \le t \lt 1$ 이면 두 조건을 모두 만족해야 하므로, 두 우변 가운데 작은 쪽이 $`B_{\sigma^2,\mathrm{max}}`$ 이다. $t \ge 1$ 이면 식 (B14) 의 좌변은 1 을 넘지 않아 언제나 $t$ 이하이므로, 식 (B13) 만 남는다.
 - $`B_{\sigma^2} \ge 0`$ 이려면 식 (B13) 에서 $(1 - B_\mu)(1 + t) \ge 1$, 곧 $B_\mu \le t / (1 + t) = T / (A_q + T)$ 이어야 한다. 이때 $B_\mu \le t / (1 - t)$ 이므로 식 (B14) 의 우변도 0 이상이다.
+
+### B.4 GMI Comparison: Variance RPE versus Standard Deviation RPE
+
+**같은 분산 RPE 의 상한에서 구하면, 분산 RPE 로 직접 구한 GMI 는 표준편차 RPE 로 바꾸어 구한 GMI 보다 크거나 같다.** 두 상한을 각 RPE 의 크기로 따로 정하면 어느 쪽이 큰지는 정해지지 않는다.
+
+Wafer $i$ 에서 분산 RPE 의 상한을 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le B_{\sigma^2,i}`$ 로 정하고, 식 (26) 으로 $`B_{\sigma,i}`$ 를 구한다. 식 (B12) 와 식 (B7) 의 비교는 wafer 마다 성립하므로, 두 상한을 $`NU_{i,\mathrm{true}}`$ 로 나눈 값은 아래 식 (B15) 를 만족한다.
+
+<a id="eq-b15"></a>
+
+```math
+\max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2,i}}}{1 - B_{\mu,i}} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2,i},\, 0)}}{1 + B_{\mu,i}} \right\rbrace \le \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hspace{19em} (B15)
+```
+
+좌변은 분산 RPE 로 직접 구한 값이고, 우변은 식 (33) 의 $A_i$ 에 있는 값이다. 양변에 $`NU_{i,\mathrm{true}}`$ 를 곱하고 $Q_q$ 를 쓰면, 좌변으로 구한 $A$ 는 우변으로 구한 $A$ 보다 작거나 같다. $D^{(b)}$ 는 두 경우에 같으므로, 식 (30) 에서 좌변으로 구한 $`I_{\mathrm{min}}`$ 이 크거나 같다.
+
+- 식 (B15) 의 등호는 $`B_{\mu,i} = 0`$, $`B_{\sigma^2,i} = 0`$, $`B_{\sigma^2,i} \ge 3`$ 가운데 하나일 때 성립한다. 모든 wafer 에서 등호가 성립하면 두 GMI 는 같고, 등호가 성립하는 wafer 가 없으면 분산 RPE 로 구한 GMI 가 더 크다.
+- $`B_{\sigma,i}`$ 와 $`B_{\sigma^2,i}`$ 를 각 RPE 의 크기로 따로 정하면 식 (B15) 는 성립하지 않을 수 있다. 예는 아래 Table B1 이다.
+
+Table B1. Upper bound on the NU APE divided by $`NU_{i,\mathrm{true}}`$ ($`B_{\mu,i} = 0.02`$)
+
+| $`e_{\sigma,i}^{(p)}`$ | $`B_{\sigma,i}`$ | $`B_{\sigma^2,i}`$ | Value from the standard deviation RPE | Value from the variance RPE | GMI from the variance RPE |
+| :--------------------: | :--------------: | :----------------: | :-----------------------------------: | :-------------------------: | :-----------------------: |
+| -0.1                   | 0.1              | 0.19               | 0.1224                                | 0.1176                      | 더 큼                     |
+| 0.1                    | 0.1              | 0.21               | 0.1224                                | 0.1286                      | 더 작음                   |
+
+- 두 값은 식 (B15) 의 우변과 좌변이다. 모든 wafer 의 상한이 같으면 $A$ 는 이 값에 $A_q$ 를 곱한 값이므로, 이 값이 작은 쪽의 GMI 가 크다.
+- 표준편차를 과소예측한 wafer 에서는 식 (26) 으로 구한 $`B_{\sigma,i}`$ 가 표준편차 RPE 의 크기와 같으므로 식 (B15) 가 성립한다.
+- 표준편차를 과대예측한 wafer 에서는 식 (26) 으로 구한 $`B_{\sigma,i}`$ 가 표준편차 RPE 의 크기보다 클 수 있다. 분산 RPE 의 상한 0.21 은 같은 크기의 과소예측도 허용하기 때문이다.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 

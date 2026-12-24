@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 137 | Created: 2026-12-19 | Updated: 2026-12-24 09:22 UTC<br>
-1077 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 138 | Created: 2026-12-19 | Updated: 2026-12-24 09:36 UTC<br>
+1106 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -31,6 +31,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.1 NU Prediction Error in the Relative Errors](#b1-nu-prediction-error-in-the-relative-errors)
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Error Bound](#b3-error-bound)
+    - [B.4 GMI Comparison: Variance RPE versus Standard Deviation RPE](#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
 - [Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile)
     - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
@@ -540,7 +541,7 @@ A_i := NU_{i,\mathrm{true}}\, \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hs
 A := Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \hspace{19em} (34)
 ```
 
-- When the bound on the variance RPE is set wafer by wafer, Eq. (26) applied to each wafer gives $`B_{\sigma,i}`$.
+- When the bound on the variance RPE is set wafer by wafer, Eq. (26) applied to each wafer gives $`B_{\sigma,i}`$. The GMIs from the two RPEs are compared in [Appendix B.4](#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe).
 - Eq. (23) is the case where every wafer has the same bounds $B_\mu$ and $B_\sigma$. If $`B_{\mu,i} \le B_\mu`$ and $`B_{\sigma,i} \le B_\sigma`$ on every wafer, $A$ is smaller than or equal to the right-hand side of Eq. (23).
 
 #### Interpretation
@@ -914,6 +915,34 @@ Eq. (37) comes from keeping the right-hand side of Eq. (35) at or below $T$ and 
 
 - For $0 \le t \lt 1$ both conditions must hold, so $`B_{\sigma^2,\mathrm{max}}`$ is the smaller of the two right-hand sides. For $t \ge 1$ the left-hand side of Eq. (B14) does not exceed 1 and so is always at most $t$, which leaves only Eq. (B13).
 - $`B_{\sigma^2} \ge 0`$ in Eq. (B13) needs $(1 - B_\mu)(1 + t) \ge 1$, that is $B_\mu \le t / (1 + t) = T / (A_q + T)$. Then $B_\mu \le t / (1 - t)$ also holds, so the right-hand side of Eq. (B14) is at least 0 as well.
+
+### B.4 GMI Comparison: Variance RPE versus Standard Deviation RPE
+
+**From the same bound on the variance RPE, the GMI obtained directly from the variance RPE is larger than or equal to the GMI obtained by converting to the standard deviation RPE.** When the two bounds are set separately to the sizes of their own RPEs, neither GMI is always the larger.
+
+Set the bound on the variance RPE of wafer $i$ as $`\lvert e_{\sigma^2,i}^{(p)} \rvert \le B_{\sigma^2,i}`$ and obtain $`B_{\sigma,i}`$ from Eq. (26). The comparison of Eqs. (B12) and (B7) holds on each wafer, so the two bounds divided by $`NU_{i,\mathrm{true}}`$ satisfy Eq. (B15) below.
+
+<a id="eq-b15"></a>
+
+```math
+\max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2,i}}}{1 - B_{\mu,i}} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2,i},\, 0)}}{1 + B_{\mu,i}} \right\rbrace \le \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hspace{19em} (B15)
+```
+
+The left-hand side is the value obtained directly from the variance RPE, and the right-hand side is the value in $A_i$ of Eq. (33). Multiplying both sides by $`NU_{i,\mathrm{true}}`$ and applying $Q_q$, the $A$ from the left-hand side is smaller than or equal to the $A$ from the right-hand side. $D^{(b)}$ is the same in both cases, so by Eq. (30) the $`I_{\mathrm{min}}`$ from the left-hand side is larger or equal.
+
+- Eq. (B15) holds with equality when $`B_{\mu,i} = 0`$, $`B_{\sigma^2,i} = 0`$ or $`B_{\sigma^2,i} \ge 3`$. The two GMIs are equal if equality holds on every wafer, and the GMI from the variance RPE is larger if equality holds on no wafer.
+- Eq. (B15) may fail when $`B_{\sigma,i}`$ and $`B_{\sigma^2,i}`$ are set separately to the sizes of their own RPEs. Table B1 below gives an example.
+
+Table B1. Upper bound on the NU APE divided by $`NU_{i,\mathrm{true}}`$ ($`B_{\mu,i} = 0.02`$)
+
+| $`e_{\sigma,i}^{(p)}`$ | $`B_{\sigma,i}`$ | $`B_{\sigma^2,i}`$ | Value from the standard deviation RPE | Value from the variance RPE | GMI from the variance RPE |
+| :--------------------: | :--------------: | :----------------: | :-----------------------------------: | :-------------------------: | :-----------------------: |
+| -0.1                   | 0.1              | 0.19               | 0.1224                                | 0.1176                      | larger                    |
+| 0.1                    | 0.1              | 0.21               | 0.1224                                | 0.1286                      | smaller                   |
+
+- The two values are the right-hand and left-hand sides of Eq. (B15). When every wafer has the same bounds, $A$ is this value times $A_q$, so the smaller value gives the larger GMI.
+- On a wafer whose standard deviation is under-predicted, $`B_{\sigma,i}`$ from Eq. (26) equals the size of the standard deviation RPE, so Eq. (B15) holds.
+- On a wafer whose standard deviation is over-predicted, $`B_{\sigma,i}`$ from Eq. (26) can be larger than the size of the standard deviation RPE, because the bound 0.21 on the variance RPE also allows an under-prediction of the same size.
 
 ## Appendix C. Shapley Contributions of the Improvement Factors
 
