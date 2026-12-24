@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 260 | Created: 2026-12-17 | Updated: 2026-12-24 18:46 UTC<br>
+Version 261 | Created: 2026-12-17 | Updated: 2026-12-24 18:47 UTC<br>
 총 1642 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -67,7 +67,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측 (Over-Prediction) 과 과소예측 (Under-Prediction) 이 상쇄될 수 있으므로 개선 판정에 쓰지 않는다 ([5.1](#51-comparison)).
 2. NU APE 는 평균 두께 RPE 와 표준편차 RPE 의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
     - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (22)](#eq-22)).
-    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 (NU Prediction Model Improvement: Case Study of Within-Wafer Improvement: [Korean](within-wafer-improvement-ko.md#7-reduction-rate-minimizing-the-nu-ape-quantile), [English](within-wafer-improvement.md#7-reduction-rate-minimizing-the-nu-ape-quantile)).
+    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 (NU Prediction Model Improvement: Case Study of Within-Wafer Improvement: [Korean](within-wafer-improvement-case-study-ko.md#7-reduction-rate-minimizing-the-nu-ape-quantile), [English](within-wafer-improvement-case-study.md#7-reduction-rate-minimizing-the-nu-ape-quantile)).
 3. 평균 두께와 표준편차 RPE 의 크기가 모든 wafer 에서 각각 $B_\mu$, $B_\sigma$ 이내이면, NU APE $q$ 분위수는 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 NU Upper Bound 를 넘지 않는다 ([6.5](#65-nu-upper-bound), [식 (23)](#eq-23)).
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
     - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [식 (35)](#eq-35), [식 (37)](#eq-37)).
@@ -819,7 +819,7 @@ Table 16. $T(\kappa)$ and GMI of the example ($D^{(b)} = 0.8059$ %p)
 ## 8. Application
 
 - Model 의 개선을 판정하려면 두 model 의 예측과 실측을 같은 sample wafer 의 같은 측정 위치에서 얻어야 한다 ([꼭지 4](#4-assumptions)). 정확도 사양을 사전에 정할 때는 Proposed Model 의 예측이 필요 없다.
-- Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 NU Prediction Model Improvement: Case Study of Within-Wafer Improvement ([Korean](within-wafer-improvement-ko.md), [English](within-wafer-improvement.md)) 에 있다.
+- Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 NU Prediction Model Improvement: Case Study of Within-Wafer Improvement ([Korean](within-wafer-improvement-case-study-ko.md), [English](within-wafer-improvement-case-study.md)) 에 있다.
 - 요인 조합의 효과는 가상 조합의 효과이므로 ([꼭지 4](#4-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
 - 정확도 사양에 필요한 data 는 목표에 따라 다르다. NU APE $q$ 분위수의 목표 최대값을 보장하는 사양은 실측 NU 만으로 정하며, $B_\sigma$ 는 식 (27), $`B_{\sigma^2}`$ 는 식 (28) 또는 식 (37) 로 구한다 ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). 개선까지 보장하는 사양에는 Baseline Model 의 $D^{(b)}$ 도 필요하며, 보장하는 최소 개선량은 GMI 로 구한다 ([6.6](#66-guaranteed-minimum-improvement-gmi)).
 - 반도체 wafer 의 두께 예측 model 에 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
