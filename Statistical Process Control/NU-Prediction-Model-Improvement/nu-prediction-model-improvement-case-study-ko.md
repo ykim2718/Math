@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 212 | Created: 2026-12-19 | Updated: 2026-12-24 18:21 UTC<br>
-총 395 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 213 | Created: 2026-12-19 | Updated: 2026-12-24 18:26 UTC<br>
+총 413 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -101,6 +101,10 @@ Table 3. Symbols
 | $`A_i`$ | wafer $i$ 의 NU APE 상한, [[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), $`A_i \ge 0`$ | %p |
 | $A$ | wafer 별 상한으로 구한 Proposed Model 의 NU Upper Bound, [[1](#ref-1)] 식 [(34)](nu-prediction-model-improvement-ko.md#eq-34), $A \ge 0$ | %p |
 | $`I_{\mathrm{min}}`$ | GMI, $`I_{\mathrm{min}} = D^{(b)} - A`$, [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30), $`I_{\mathrm{min}} \le D^{(b)}`$. 양수이면 개선이 보장된다 | %p |
+| $`\bar{\hat{\sigma}}^{(p)}`$ | $`\hat{\sigma}_i^{(p)}`$ 의 wafer 평균, [[1](#ref-1)] 식 [(38)](nu-prediction-model-improvement-ko.md#eq-38) | length |
+| $`\kappa^{(p)}`$ | 현재 표준편차 비, [[1](#ref-1)] 식 [(39)](nu-prediction-model-improvement-ko.md#eq-39), $`\kappa^{(p)} \gt 0`$ | - |
+| $\kappa$ | 목표 표준편차 비, $`0 \le \kappa \le \kappa^{(p)}`$ | - |
+| $T(\kappa)$ | 표준편차 비가 $\kappa$ 일 때의 NU Upper Bound, [[1](#ref-1)] 식 [(41)](nu-prediction-model-improvement-ko.md#eq-41), $T(\kappa) \ge 0$ | %p |
 | $`D_\mu^{(m)}`$, $`D_\sigma^{(m)}`$ | 평균 두께 예측만, 표준편차 예측만 틀린 경우의 NU APE $q$ 분위수, [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2), $`D_\mu^{(m)} \ge 0`$, $`D_\sigma^{(m)} \ge 0`$ | %p |
 | $`\phi_\mu^{(m)}`$, $`\phi_\sigma^{(m)}`$ | $D^{(m)}$ 의 평균 두께, 표준편차 예측오차의 Shapley 기여, [[1](#ref-1)] 식 [(C3)](nu-prediction-model-improvement-ko.md#eq-c3), [(C4)](nu-prediction-model-improvement-ko.md#eq-c4) | %p |
 
@@ -205,11 +209,23 @@ Table 8 은 44 장 전체에서 예측 $`\hat{\sigma}_i^{(p)}`$ 의 분포와 �
 - **Input**: 평균 비 1.131, 표준편차 비 1.501 (Table 8)
 - **Output**: 개선방향, 곧 두 비를 1 에 가깝게 줄이는 것
 
-표준편차 비를 1.501 에서 1.1 까지 줄일 때 Proposed 의 $T$ 를 비교하면 아래 Table 9 이다.
+표준편차 비를 현재 값 $`\kappa^{(p)}`$ = 1.501 에서 $\kappa$ 로 줄일 때의 NU Upper Bound $T(\kappa)$ 는 [[1](#ref-1)] 의 [6.8](nu-prediction-model-improvement-ko.md#68-nu-accuracy-improvement) 로 구한다. 먼저 44 장의 $`\hat{\sigma}_i^{(p)}`$ 를 그 평균 $`\bar{\hat{\sigma}}^{(p)}`$ = 17.95 쪽으로 같은 비율로 좁힌 표준편차 RPE 를 식 [(40)](nu-prediction-model-improvement-ko.md#eq-40) 으로 구한다.
 
-Table 9. $T$ of the Proposed by the standard deviation ratio
+```math
+e_{\sigma,i}(\kappa) := \frac{1}{\sigma_i} \left[ \bar{\hat{\sigma}}^{(p)} + \frac{\kappa}{\kappa^{(p)}} \left( \sigma_i \left( 1 + e_{\sigma,i}^{(p)} \right) - \bar{\hat{\sigma}}^{(p)} \right) \right] - 1 \hspace{6em} \text{[1] (40)}
+```
 
-| Standard deviation ratio | $T$ (%p) | $`I_{\mathrm{min}}`$ (%p) |
+이 RPE 의 크기를 웨이퍼별 상한으로 두면 $T(\kappa)$ 는 식 [(41)](nu-prediction-model-improvement-ko.md#eq-41) 이다.
+
+```math
+T(\kappa) := Q_q \left( {\left\lbrace NU_{i,\mathrm{true}}\, \frac{\left| e_{\sigma,i}(\kappa) \right| + \left| e_{\mu,i}^{(p)} \right|}{1 - \left| e_{\mu,i}^{(p)} \right|} \right\rbrace}_{i=1}^{M} \right) \hspace{6em} \text{[1] (41)}
+```
+
+$q$ = 0.95 에서 $\kappa$ 를 1.1 까지 줄이며 비교하면 아래 Table 9 이다. $`I_{\mathrm{min}}`$ 은 $D^{(b)} - T(\kappa)$ 이다.
+
+Table 9. $T(\kappa)$ of the Proposed by the standard deviation ratio $\kappa$
+
+| Standard deviation ratio $\kappa$ | $T(\kappa)$ (%p) | $`I_{\mathrm{min}}`$ (%p) |
 | :--: | :--: | :--: |
 | 1.501 (현재) | 1.754 | 1.193 |
 | 1.4 | 1.613 | 1.335 |
@@ -218,8 +234,8 @@ Table 9. $T$ of the Proposed by the standard deviation ratio
 | 1.2 | 1.011 | 1.937 |
 | 1.1 | 0.8238 | 2.124 |
 
-- 표준편차 비를 줄이면 $T$ 가 작아진다. $T$ 는 [[1](#ref-1)] 식 [(34)](nu-prediction-model-improvement-ko.md#eq-34) 의 $A$ 이다.
-- 평균 비는 그대로 두고 44 장의 $`\hat{\sigma}_i^{(p)}`$ 를 그 평균 17.95 쪽으로 같은 비율로 좁혔다고 가정한 값이며, 이 가정은 모델의 개선 방법이 아니다.
+- 표준편차 비를 줄이면 $T(\kappa)$ 가 작아진다.
+- 평균 비 1.131 은 그대로 둔 가정이며, 모델의 개선 방법이 아니다.
 
 ## 8. NU Accuracy Target by NU Upper Bound and GMI
 
@@ -386,10 +402,12 @@ Table 13. NU accuracy improvement factors at P95
 ### A.3 Symbol Pronunciation
 
 - $\hat{\sigma}$: 영어로 "sigma hat", 한국어로 "시그마 햇" 이라 읽는다.
+- $\bar{\sigma}$: 영어로 "sigma bar", 한국어로 "시그마 바" 라 읽는다.
 - $`B_\mu`$: 영어로 "B mu", 한국어로 "비 뮤" 라 읽는다.
 - $`B_\sigma`$: 영어로 "B sigma", 한국어로 "비 시그마" 라 읽는다.
 - $`B_{\mu,i}`$: 영어로 "B mu sub i", 한국어로 "비 뮤 아이" 라 읽는다.
 - $`B_{\sigma,i}`$: 영어로 "B sigma sub i", 한국어로 "비 시그마 아이" 라 읽는다.
 - $\phi$: 영어로 "phi", 한국어로 "파이" 라 읽는다.
+- $\kappa$: 영어로 "kappa", 한국어로 "카파" 라 읽는다.
 - $\lvert x \rvert$: 영어로 "absolute value of x", 한국어로 "x 의 절대값" 이라 읽는다.
 - $\in$: 영어로 "element of", 한국어로 "속한다" 라 읽는다.

@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 256 | Created: 2026-12-17 | Updated: 2026-12-24 18:21 UTC<br>
-총 1647 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 257 | Created: 2026-12-17 | Updated: 2026-12-24 18:26 UTC<br>
+총 1706 줄 | 읽기 약 90 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -17,6 +17,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 Guaranteed Minimum Improvement (GMI)](#66-guaranteed-minimum-improvement-gmi)
     - [6.7 NU Upper Bound from the Variance RPE](#67-nu-upper-bound-from-the-variance-rpe)
+    - [6.8 NU Accuracy Improvement](#68-nu-accuracy-improvement)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
@@ -55,6 +56,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 3. 평균 두께 RPE 의 상한과, 표준편차 또는 분산 RPE 의 상한으로부터 NU APE $q$ 분위수의 상한인 NU Upper Bound 와, Proposed Model 이 보장하는 최소 개선량인 GMI 를 구한다.
     - NU Upper Bound 로 NU APE $q$ 분위수를 목표 최대값 이내로 보장하는 RPE 의 허용 범위를 정한다.
     - GMI 가 양수이면, wafer 별로 정한 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다고 판정한다.
+    - 과대 산포를 줄여 표준편차 비를 낮춘 조건의 NU Upper Bound 를 구한다.
 
 **Non-Goal**:
 
@@ -74,6 +76,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
     - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [식 (35)](#eq-35), [식 (37)](#eq-37)).
     - GMI 는 Baseline Model 의 NU APE $q$ 분위수에서, wafer 별 RPE 상한으로 구한 Proposed Model 의 NU Upper Bound 를 뺀 값이다. GMI 가 양수이면, 그 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다 ([6.6](#66-guaranteed-minimum-improvement-gmi), [식 (31)](#eq-31)).
+    - $\hat{\sigma}_i^{(p)}$ 를 평균 쪽으로 같은 비율로 좁혀 표준편차 비를 $\kappa$ 로 낮춘 가상 조건의 NU Upper Bound 는 $T(\kappa)$ 이다 ([6.8](#68-nu-accuracy-improvement), [식 (41)](#eq-41)).
 
 ## 3. Notation
 
@@ -101,6 +104,8 @@ Table 1. Symbols
 | $A$                          | wafer 별 상한으로 구한 Proposed Model 의 NU Upper Bound, $A \ge 0$ | %p     | $I_{\mathrm{min}}$           | GMI, $I_{\mathrm{min}} \le D^{(b)}$                                             | %p   |
 | $t$                          | 목표 최대값을 실측 NU 의 $q$ 분위수로 나눈 값 $T / A_q$, $t \ge 0$ | -      | $A_i$                        | wafer $i$ 의 NU APE 상한, $A_i \ge 0$                                           | %p   |
 | $B_{\mu,i}$                  | wafer $i$ 의 평균 두께 RPE 크기의 상한, $0 \le B_{\mu,i} \lt 1$    | -      | $B_{\sigma,i}$               | wafer $i$ 의 표준편차 RPE 크기의 상한, $B_{\sigma,i} \ge 0$                     | -    |
+| $\bar{\hat{\sigma}}^{(p)}$   | $\hat{\sigma}_i^{(p)}$ 의 wafer 평균, 식 (38)                | length | $\kappa^{(p)}$               | 현재 표준편차 비, 식 (39), $\kappa^{(p)} \gt 0$                               | -    |
+| $\kappa$                     | 목표 표준편차 비, $0 \le \kappa \le \kappa^{(p)}$               | -      | $T(\kappa)$                  | 표준편차 비가 $\kappa$ 일 때의 NU Upper Bound, 식 (41), $T(\kappa) \ge 0$       | %p   |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.3](#a3-symbol-pronunciation) 에 있다.
 
@@ -615,6 +620,57 @@ B_{\sigma^2,\mathrm{max}} =
 - $T$ 에 $D^{(b)}$ 를 넣으면 $D^{(p)} \le D^{(b)}$ 를 보장하는 공통 상한의 최댓값이다. 식 (23) 이면 식 (27) 과 식 (28) 로, 식 (35) 이면 식 (37) 로 구한다.
 - $`B_{\sigma^2} \ge 1`$ 이면 식 (23) 과 식 (35) 의 우변은 모두 $A_q$ 이상이다.
 
+### 6.8 NU Accuracy Improvement
+
+#### What
+
+**Proposed Model 의 과대 산포 (over-dispersion) 를 줄여 표준편차 비를 $\kappa$ 로 낮추면, NU Upper Bound 는 식 (41) 의 $T(\kappa)$ 이다.** 표준편차 비는 $M$ 개 wafer 에서 구한 $`\hat{\sigma}_i^{(p)}`$ 의 표준편차를 $`\sigma_i`$ 의 표준편차로 나눈 값이다. 현재 값은 식 (39) 의 $`\kappa^{(p)}`$ 이고, 1 보다 크면 과대 산포이다.
+
+- 모든 wafer 의 $`\hat{\sigma}_i^{(p)}`$ 를 그 평균 쪽으로 같은 비율 $`\kappa / \kappa^{(p)}`$ 로 좁힌다고 가정한다. $`\hat{\sigma}_i^{(p)}`$ 의 평균과 평균 두께 RPE 는 바뀌지 않는다.
+- 이 가정은 이 문서의 자체 제안이며 문헌 근거는 없다. $T(\kappa)$ 를 계산하기 위한 가상 조건이고, model 의 개선 방법이 아니다.
+- 범위는 $`\kappa^{(p)} \gt 0`$, $`0 \le \kappa \le \kappa^{(p)}`$, $`\lvert e_{\mu,i}^{(p)} \rvert \lt 1`$ 이며, $`\sigma_i`$ 는 모든 wafer 에서 같지는 않다.
+
+#### How
+
+$`\hat{\sigma}_i^{(p)}`$ 의 평균은 식 (38) 이다. 둘째 등호는 식 (16) 을 $`\hat{\sigma}_i^{(p)}`$ 에 대해 푼 것이다.
+
+<a id="eq-38"></a>
+
+```math
+\bar{\hat{\sigma}}^{(p)} := \frac{1}{M} \sum_{i=1}^{M} \hat{\sigma}_i^{(p)} = \frac{1}{M} \sum_{i=1}^{M} \sigma_i \left( 1 + e_{\sigma,i}^{(p)} \right) \hspace{19em} (38)
+```
+
+현재 표준편차 비는 식 (39) 이다. $\bar{\sigma}$ 는 $`\sigma_i`$ 의 평균이다.
+
+<a id="eq-39"></a>
+
+```math
+\kappa^{(p)} := \sqrt{\frac{\sum_{i=1}^{M} \left( \hat{\sigma}_i^{(p)} - \bar{\hat{\sigma}}^{(p)} \right)^2}{\sum_{i=1}^{M} \left( \sigma_i - \bar{\sigma} \right)^2}} \hspace{19em} (39)
+```
+
+$`\hat{\sigma}_i^{(p)}`$ 를 평균 쪽으로 $`\kappa / \kappa^{(p)}`$ 배로 좁힌 값을 식 (16) 에 넣으면, 표준편차 비가 $\kappa$ 일 때의 표준편차 RPE 는 식 (40) 이다.
+
+<a id="eq-40"></a>
+
+```math
+e_{\sigma,i}(\kappa) := \frac{1}{\sigma_i} \left[ \bar{\hat{\sigma}}^{(p)} + \frac{\kappa}{\kappa^{(p)}} \left( \sigma_i \left( 1 + e_{\sigma,i}^{(p)} \right) - \bar{\hat{\sigma}}^{(p)} \right) \right] - 1 \hspace{19em} (40)
+```
+
+식 (33) 의 $`B_{\sigma,i}`$ 와 $`B_{\mu,i}`$ 에 $`\lvert e_{\sigma,i}(\kappa) \rvert`$ 와 $`\lvert e_{\mu,i}^{(p)} \rvert`$ 를 넣고 식 (34) 로 $q$ 분위수를 구하면 식 (41) 이다.
+
+<a id="eq-41"></a>
+
+```math
+T(\kappa) := Q_q \left( {\left\lbrace NU_{i,\mathrm{true}}\, \frac{\left| e_{\sigma,i}(\kappa) \right| + \left| e_{\mu,i}^{(p)} \right|}{1 - \left| e_{\mu,i}^{(p)} \right|} \right\rbrace}_{i=1}^{M} \right) \hspace{19em} (41)\ \text{📌}
+```
+
+#### Interpretation
+
+- $T(\kappa)$ 는 표준편차 비가 $\kappa$ 인 조건에서 $D^{(p)}$ 의 상한이며, 목표 최대값 $T$ 로 쓸 수 있다. 이때 GMI 는 식 (30) 에서 $D^{(b)} - T(\kappa)$ 이다.
+- $`\kappa = \kappa^{(p)}`$ 이면 $T(\kappa)$ 는 Proposed Model 의 현재 RPE 크기를 wafer 별 상한으로 둔 $A$ 와 같다.
+- $\kappa$ 를 줄인다고 $T(\kappa)$ 가 늘 줄지는 않는다. $`\hat{\sigma}_i^{(p)}`$ 가 $`\sigma_i`$ 와 같고 평균과 다른 wafer 에서는, 평균 쪽으로 좁히면 표준편차 RPE 의 크기가 커진다.
+- $\kappa = 1$ 이어도 $`\hat{\sigma}_i^{(p)}`$ 의 평균과 $\bar{\sigma}$ 의 차이는 남으므로, $T(\kappa)$ 가 0 이 된다는 보장은 없다.
+
 ## 7. Worked Example
 
 이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 세 Goal 을 작은 data 로 계산해 보이는 것이다. 번호는 Goal 의 번호와 같다.
@@ -804,6 +860,7 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **GMI**: 식 (30) 의 $`I_{\mathrm{min}} = D^{(b)} - A`$. Wafer 별로 정한 RPE 상한을 만족하는 Proposed Model 이 보장하는 전체 개선 효과 $`I_{\mathrm{combined}}`$ 의 하한이며, 이 문서에서 붙인 이름이다.
 - **NU**: 한 wafer 의 두께 표준편차를 평균 두께로 나눈 값. 백분율로 적을 때는 100 을 곱한다.
 - **NU Upper Bound**: 식 (23) 의 우변. NU APE $q$ 분위수 $D^{(m)}$ 의 상한이며, 이 문서에서 붙인 이름이다. 분산 RPE 의 상한에서 직접 구하면 식 (35) 의 우변이고, wafer 별 RPE 상한으로 구하면 식 (34) 의 $A$ 이다.
+- **over-dispersion**: 과대 산포. Wafer 사이에서 구한 $`\hat{\sigma}_i^{(p)}`$ 의 표준편차가 $`\sigma_i`$ 의 표준편차보다 큰 상태, 곧 식 (39) 의 $`\kappa^{(p)} \gt 1`$.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model.
 - **RPE**: 예측값에서 실측값을 뺀 차이를 실측값으로 나눈 값.
 - **Shapley decomposition**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[4](#ref-4)]. 이 문서의 적용은 [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors) 에 있다.
@@ -831,11 +888,13 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 ### A.3 Symbol Pronunciation
 
 - $\hat{y}$: 영어로 "y hat", 한국어로 "와이 햇" 이라 읽는다.
+- $\bar{\sigma}$: 영어로 "sigma bar", 한국어로 "시그마 바" 라 읽는다.
 - $B_\mu$: 영어로 "B mu", 한국어로 "비 뮤" 라 읽는다.
 - $B_\sigma$: 영어로 "B sigma", 한국어로 "비 시그마" 라 읽는다.
 - $B_{\sigma^2}$: 영어로 "B sigma squared", 한국어로 "비 시그마 제곱" 이라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
 - $\phi$: 영어로 "phi", 한국어로 "파이" 라 읽는다.
+- $\kappa$: 영어로 "kappa", 한국어로 "카파" 라 읽는다.
 - $\lvert x \rvert$: 영어로 "absolute value of x", 한국어로 "x 의 절대값" 이라 읽는다.
 - $\in$: 영어로 "element of", 한국어로 "속한다" 라 읽는다.
 - $\Rightarrow$: 영어로 "implies", 한국어로 "이면" 이라 읽는다.

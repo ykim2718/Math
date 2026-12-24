@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 154 | Created: 2026-12-19 | Updated: 2026-12-24 18:21 UTC<br>
-1647 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
+Version 155 | Created: 2026-12-19 | Updated: 2026-12-24 18:26 UTC<br>
+1706 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -17,6 +17,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 Guaranteed Minimum Improvement (GMI)](#66-guaranteed-minimum-improvement-gmi)
     - [6.7 NU Upper Bound from the Variance RPE](#67-nu-upper-bound-from-the-variance-rpe)
+    - [6.8 NU Accuracy Improvement](#68-nu-accuracy-improvement)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
@@ -55,6 +56,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 3. From the upper bound on the mean thickness RPE and the upper bound on the standard deviation or variance RPE, obtain the NU Upper Bound, which limits the $q$ quantile of the NU APEs, and the GMI, the smallest improvement that the Proposed Model guarantees.
     - With the NU Upper Bound, set the allowed RPE range that guarantees a target maximum for the $q$ quantile of the NU APEs.
     - When the GMI is positive, judge that the improvement is guaranteed for a Proposed Model that satisfies the RPE bounds specified for each wafer.
+    - Obtain the NU Upper Bound under a lower standard deviation ratio, reached by reducing the over-dispersion.
 
 **Non-Goal**:
 
@@ -74,6 +76,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - The allowed range of $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (27)](#eq-27)).
     - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (26)](#eq-26)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal, and the largest $B_{\sigma^2}$ that guarantees a target maximum is also available directly ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [Eq. (35)](#eq-35), [Eq. (37)](#eq-37)).
     - The GMI is the $q$ quantile of the NU APEs of the Baseline Model minus the NU Upper Bound of the Proposed Model computed from wafer-wise RPE bounds. When it is positive, the improvement of a Proposed Model that satisfies those bounds is guaranteed ([6.6](#66-guaranteed-minimum-improvement-gmi), [Eq. (31)](#eq-31)).
+    - When every $\hat{\sigma}_i^{(p)}$ moves toward their mean by the same factor, a virtual condition that lowers the standard deviation ratio to $\kappa$, the NU Upper Bound is $T(\kappa)$ ([6.8](#68-nu-accuracy-improvement), [Eq. (41)](#eq-41)).
 
 ## 3. Notation
 
@@ -101,6 +104,8 @@ Table 1. Symbols
 | $A$                          | NU Upper Bound of the Proposed Model from wafer-wise bounds, $A \ge 0$                  | %p     | $I_{\mathrm{min}}$           | GMI, $I_{\mathrm{min}} \le D^{(b)}$                                                      | %p   |
 | $t$                          | target maximum divided by the $q$ quantile of the true NU, $T / A_q$, $t \ge 0$         | -      | $A_i$                        | upper bound on the NU APE of wafer $i$, $A_i \ge 0$                                      | %p   |
 | $B_{\mu,i}$                  | upper bound on the size of the mean thickness RPE of wafer $i$, $0 \le B_{\mu,i} \lt 1$ | -      | $B_{\sigma,i}$               | upper bound on the size of the standard deviation RPE of wafer $i$, $B_{\sigma,i} \ge 0$ | -    |
+| $\bar{\hat{\sigma}}^{(p)}$   | mean of $\hat{\sigma}_i^{(p)}$ over the wafers, Eq. (38)                                | length | $\kappa^{(p)}$               | current standard deviation ratio, Eq. (39), $\kappa^{(p)} \gt 0$                         | -    |
+| $\kappa$                     | target standard deviation ratio, $0 \le \kappa \le \kappa^{(p)}$                        | -      | $T(\kappa)$                  | NU Upper Bound at the standard deviation ratio $\kappa$, Eq. (41), $T(\kappa) \ge 0$     | %p   |
 
 $Q_q$ is the quantile operator that maps $M$ values to one value, and every other symbol is a scalar. NU and its errors are computed as ratios in the equations and written in % and %p, multiplied by 100, in the tables and numbers. A symbol with a hat or with the superscript $(m)$ is computed from the predictions of model $m$. How to read the special symbols is in [Appendix A.3](#a3-symbol-pronunciation).
 
@@ -615,6 +620,57 @@ B_{\sigma^2,\mathrm{max}} =
 - Setting $T = D^{(b)}$ gives the largest common bounds that guarantee $D^{(p)} \le D^{(b)}$, from Eqs. (27) and (28) for Eq. (23), or from Eq. (37) for Eq. (35).
 - For $`B_{\sigma^2} \ge 1`$, the right-hand sides of Eqs. (23) and (35) are both at least $A_q$.
 
+### 6.8 NU Accuracy Improvement
+
+#### What
+
+**When the over-dispersion of the Proposed Model is reduced so that its standard deviation ratio falls to $\kappa$, the NU Upper Bound is $T(\kappa)$ of Eq. (41).** The standard deviation ratio is the standard deviation of $`\hat{\sigma}_i^{(p)}`$ over the $M$ wafers divided by that of $`\sigma_i`$. Its current value is $`\kappa^{(p)}`$ of Eq. (39), and a value above 1 is over-dispersion.
+
+- Every $`\hat{\sigma}_i^{(p)}`$ is assumed to move toward their mean by the same factor $`\kappa / \kappa^{(p)}`$. The mean of $`\hat{\sigma}_i^{(p)}`$ and the mean thickness RPEs do not change.
+- This assumption is this document's own proposal and has no source in the literature. It is a virtual condition for computing $T(\kappa)$, not a method of improving a model.
+- The ranges are $`\kappa^{(p)} \gt 0`$, $`0 \le \kappa \le \kappa^{(p)}`$ and $`\lvert e_{\mu,i}^{(p)} \rvert \lt 1`$, and the $`\sigma_i`$ are not all equal.
+
+#### How
+
+Eq. (38) is the mean of $`\hat{\sigma}_i^{(p)}`$. Its second equality solves Eq. (16) for $`\hat{\sigma}_i^{(p)}`$.
+
+<a id="eq-38"></a>
+
+```math
+\bar{\hat{\sigma}}^{(p)} := \frac{1}{M} \sum_{i=1}^{M} \hat{\sigma}_i^{(p)} = \frac{1}{M} \sum_{i=1}^{M} \sigma_i \left( 1 + e_{\sigma,i}^{(p)} \right) \hspace{19em} (38)
+```
+
+Eq. (39) is the current standard deviation ratio, where $\bar{\sigma}$ is the mean of $`\sigma_i`$.
+
+<a id="eq-39"></a>
+
+```math
+\kappa^{(p)} := \sqrt{\frac{\sum_{i=1}^{M} \left( \hat{\sigma}_i^{(p)} - \bar{\hat{\sigma}}^{(p)} \right)^2}{\sum_{i=1}^{M} \left( \sigma_i - \bar{\sigma} \right)^2}} \hspace{19em} (39)
+```
+
+Scaling the distance of $`\hat{\sigma}_i^{(p)}`$ from the mean by $`\kappa / \kappa^{(p)}`$ and putting the result into Eq. (16) gives Eq. (40), the standard deviation RPE at the ratio $\kappa$.
+
+<a id="eq-40"></a>
+
+```math
+e_{\sigma,i}(\kappa) := \frac{1}{\sigma_i} \left[ \bar{\hat{\sigma}}^{(p)} + \frac{\kappa}{\kappa^{(p)}} \left( \sigma_i \left( 1 + e_{\sigma,i}^{(p)} \right) - \bar{\hat{\sigma}}^{(p)} \right) \right] - 1 \hspace{19em} (40)
+```
+
+With $`\lvert e_{\sigma,i}(\kappa) \rvert`$ and $`\lvert e_{\mu,i}^{(p)} \rvert`$ as $`B_{\sigma,i}`$ and $`B_{\mu,i}`$ in Eq. (33), the $q$ quantile of Eq. (34) becomes Eq. (41).
+
+<a id="eq-41"></a>
+
+```math
+T(\kappa) := Q_q \left( {\left\lbrace NU_{i,\mathrm{true}}\, \frac{\left| e_{\sigma,i}(\kappa) \right| + \left| e_{\mu,i}^{(p)} \right|}{1 - \left| e_{\mu,i}^{(p)} \right|} \right\rbrace}_{i=1}^{M} \right) \hspace{19em} (41)\ \text{📌}
+```
+
+#### Interpretation
+
+- $T(\kappa)$ is an upper bound on $D^{(p)}$ at the standard deviation ratio $\kappa$ and can serve as the target maximum $T$. The GMI is then $D^{(b)} - T(\kappa)$ by Eq. (30).
+- At $`\kappa = \kappa^{(p)}`$, $T(\kappa)$ equals $A$ with the current RPE sizes of the Proposed Model as the wafer-wise bounds.
+- A smaller $\kappa$ does not always give a smaller $T(\kappa)$. On a wafer where $`\hat{\sigma}_i^{(p)}`$ equals $`\sigma_i`$ but differs from the mean, moving toward the mean increases the size of the standard deviation RPE.
+- Even at $\kappa = 1$, the difference between the mean of $`\hat{\sigma}_i^{(p)}`$ and $\bar{\sigma}$ remains, so $T(\kappa)$ is not guaranteed to reach 0.
+
 ## 7. Worked Example
 
 The purpose of this example is to work through the three Goals of [Section 1](#1-purpose) on a small data set. The numbers below are those of the Goals.
@@ -804,6 +860,7 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **GMI**: $`I_{\mathrm{min}} = D^{(b)} - A`$ of Eq. (30). It is the lower bound on the combined improvement effect $`I_{\mathrm{combined}}`$ guaranteed by a Proposed Model that satisfies the RPE bounds specified for each wafer, and the name is given by this document.
 - **NU**: The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
 - **NU Upper Bound**: the right-hand side of Eq. (23). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (35), and from wafer-wise RPE bounds it is $A$ of Eq. (34).
+- **over-dispersion**: the state in which the standard deviation of $`\hat{\sigma}_i^{(p)}`$ over the wafers is larger than that of $`\sigma_i`$, that is, $`\kappa^{(p)} \gt 1`$ in Eq. (39).
 - **Proposed Model**: the prediction model compared with the Baseline Model.
 - **RPE**: the difference of the predicted value minus the measured value, divided by the measured value.
 - **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[4](#ref-4)]. Its use in this document is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
@@ -831,11 +888,13 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 ### A.3 Symbol Pronunciation
 
 - $\hat{y}$: read "y hat" in English and "와이 햇" in Korean.
+- $\bar{\sigma}$: read "sigma bar" in English and "시그마 바" in Korean.
 - $B_\mu$: read "B mu" in English and "비 뮤" in Korean.
 - $B_\sigma$: read "B sigma" in English and "비 시그마" in Korean.
 - $B_{\sigma^2}$: read "B sigma squared" in English and "비 시그마 제곱" in Korean.
 - $\sum$: read "sum" in English and "시그마" in Korean.
 - $\phi$: read "phi" in English and "파이" in Korean.
+- $\kappa$: read "kappa" in English and "카파" in Korean.
 - $\lvert x \rvert$: read "absolute value of x" in English and "x 의 절대값" in Korean.
 - $\in$: read "element of" in English and "속한다" in Korean.
 - $\Rightarrow$: read "implies" in English and "이면" in Korean.

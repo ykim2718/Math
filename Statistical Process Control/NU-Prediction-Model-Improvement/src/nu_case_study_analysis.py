@@ -49,7 +49,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.37.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.37.1+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -176,7 +176,7 @@ def over_prediction_table(data: dict = None) -> list:
 
 
 def dispersion_table(data: dict = None, q: float = None) -> list:
-    """Return the lines of Table 9: T = A of Eq. (34) and the GMI of Eq. (30) of [1] by the stdev ratio.
+    """Return the lines of Table 9: T(kappa) of Eq. (41) and the GMI of Eq. (30) of [1] by the stdev ratio.
 
     Every predicted sigma of the Proposed moves toward its mean over the wafers by the same factor, so the mean
     ratio of Table 8 stays the same. This is an assumption for the calculation, not a recalibration method.
