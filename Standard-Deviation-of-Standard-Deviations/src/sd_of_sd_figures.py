@@ -3,10 +3,11 @@
 Only the standard library is used. Run: python sd_of_sd_figures.py
 
 Changelog:
+    0.3.0  Fig 1 has dots twice as large; Fig 1 and Fig 5 use the seaborn pastel palette, Fig 5 in the colors of Fig 4.
     0.2.0  Fig 1 has larger dots and a pale lower box; Fig 4 and Fig 8 use the seaborn pastel palette.
     0.1.0  First version.
 """
-__version__ = "0.2.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.3.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import math
 import pathlib
@@ -14,7 +15,7 @@ import pathlib
 OUT = pathlib.Path(__file__).resolve().parents[1] / 'standard-deviation-of-standard-deviations-ko_fig'
 W, M = 606, 16
 INK, SUB, LINE, CARD, GRAY = '#0f172a', '#64748b', '#e2e8f0', '#f8fafc', '#94a3b8'
-MAIN, SOFT, PALE = '#4f46e5', '#a5b4fc', '#cbd5e1'
+MAIN = '#4f46e5'
 # seaborn.color_palette('pastel')
 PASTEL = {'blue': '#a1c9f4', 'orange': '#ffb482', 'green': '#8de5a1', 'purple': '#d0bbff', 'gray': '#cfcfcf'}
 PASTEL_SUB = '#334155'
@@ -116,20 +117,21 @@ def dot(x, y, color=MAIN):
 
 def fig1():
     b, w = [], (W - 2 * M - 3 * 14) / 4
-    for i in range(4):
+    dots = ((-.5, 0), (.5, 0), (-1, 1), (0, 1), (1, 1), (-.5, 2), (.5, 2))  # (offset, row); touching at a spacing of 28
+    for i, spacing in enumerate((28, 34, 40, 47)):
         x = M + i * (w + 14)
         cx = x + w / 2
-        b += [rect(x, 54, w, 130), text(cx, 82, f'Group {i + 1}', 16, bold=True, anchor='middle'),
-              line(x + 10, 139, x + w - 10, 139, GRAY)]
-        b += [f'<circle cx="{cx + v * (12 + 7.5 * i):.1f}" cy="{131 - (j % 3) * 15}" r="7" fill="{MAIN}"/>'
-              for j, v in enumerate([-1.4, -.8, -.4, 0, .4, .8, 1.4])]
-        b.append(text(cx, 169, sym(i + 1), 16, anchor='middle'))
-    b.append(arrow(W / 2, 190))
-    b.append(rect(M, 216, W - 2 * M, 92, '#e0e7ff'))
-    b.append(line(W / 2, 234, W / 2, 290, SOFT))
+        b += [rect(x, 54, w, 166), text(cx, 82, f'Group {i + 1}', 16, bold=True, anchor='middle'),
+              line(x + 10, 174, x + w - 10, 174, GRAY)]
+        b += [f'<circle cx="{cx + v * spacing:.1f}" cy="{159 - row * 24.5:.1f}" r="14" fill="{PASTEL["blue"]}"/>'
+              for v, row in dots]
+        b.append(text(cx, 204, sym(i + 1), 16, anchor='middle'))
+    b.append(arrow(W / 2, 226))
+    b.append(rect(M, 252, W - 2 * M, 92, PASTEL['blue']))
+    b.append(line(W / 2, 270, W / 2, 326, '#ffffff'))
     for cx, s, t in ((M + 143.5, BAR, '평균 산포 수준'), (W - M - 143.5, sym('σ'), '산포의 집단 간 변동성')):
-        b += [text(cx, 256, s, 20, INK, 'middle', True), text(cx, 284, t, 14, '#3730a3', 'middle')]
-    save(1, 324, '계층적 통계량', '집단마다 표준편차를 구하고, 그 표준편차들의 평균과 표준편차를 구한다.', b)
+        b += [text(cx, 292, s, 20, INK, 'middle', True), text(cx, 320, t, 14, PASTEL_SUB, 'middle')]
+    save(1, 360, '계층적 통계량', '집단마다 표준편차를 구하고, 그 표준편차들의 평균과 표준편차를 구한다.', b)
 
 
 def fig2():
@@ -189,17 +191,17 @@ CASES = (('System A', 2.0, 0.0, 0.0), ('System B', 2.0, sd(SYSTEM_B), 0.0), ('Sy
 
 def fig5():
     b, x = [], M
-    for c, s, wd in ((MAIN, BAR2, 60), (SOFT, sym('σ', '2'), 60), (PALE, sym('μ', '2'), 60)):
+    for c, s, wd in ((PASTEL['blue'], BAR2, 60), (PASTEL['orange'], sym('σ', '2'), 60), (PASTEL['green'], sym('μ', '2'), 60)):
         b += [rect(x, 56, 12, 12, c, 2), text(x + 18, 67, s, 14)]
         x += wd
     for k, (name, m, s, u) in enumerate(CASES):
         y, x, total = 88 + k * 62, 100.0, m * m + s * s + u * u
         b.append(text(M, y + 24, name, 14, bold=True))
-        for v, c, t in ((m * m, MAIN, '#ffffff'), (s * s, SOFT, INK), (u * u, PALE, INK)):
+        for v, c in ((m * m, PASTEL['blue']), (s * s, PASTEL['orange']), (u * u, PASTEL['green'])):
             wd = 380 * v / total
             if v:
                 b += [rect(x, y, wd - (2 if x + wd < 479 else 0), 38, c, 2),
-                      text(x + wd / 2, y + 24, f'{100 * v / total:.1f}%', 13, t, 'middle', True)]
+                      text(x + wd / 2, y + 24, f'{100 * v / total:.1f}%', 13, INK, 'middle', True)]
             x += wd
         b.append(text(W - M, y + 24, f'{sym("total", "2")} = {total:.2f}', 14, anchor='end'))
     save(5, 276, '전체 분산에 대한 세 성분의 기여도', '세 시스템의 전체 분산을 세 성분의 비율로 나눈 가로 막대.', b)

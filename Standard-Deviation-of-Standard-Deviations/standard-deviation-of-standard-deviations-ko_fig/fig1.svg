@@ -1,57 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="606" height="324" viewBox="0 0 606 324" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="360" viewBox="0 0 606 360" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
 <title>계층적 통계량</title>
 <desc>집단마다 표준편차를 구하고, 그 표준편차들의 평균과 표준편차를 구한다.</desc>
-<rect x="0.0" y="0.0" width="606.0" height="324.0" rx="0" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="606.0" height="360.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">계층적 통계량</text>
-<rect x="16.0" y="54.0" width="133.0" height="130.0" rx="14.0" fill="#f8fafc"/>
+<rect x="16.0" y="54.0" width="133.0" height="166.0" rx="14.0" fill="#f8fafc"/>
 <text x="82.5" y="82.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">Group 1</text>
-<line x1="26.0" y1="139.0" x2="139.0" y2="139.0" stroke="#94a3b8" stroke-width="1.0"/>
-<circle cx="65.7" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="72.9" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="77.7" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="82.5" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="87.3" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="92.1" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="99.3" cy="131" r="7" fill="#4f46e5"/>
-<text x="82.5" y="169.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">1</tspan><tspan dy="-4">​</tspan></text>
-<rect x="163.0" y="54.0" width="133.0" height="130.0" rx="14.0" fill="#f8fafc"/>
+<line x1="26.0" y1="174.0" x2="139.0" y2="174.0" stroke="#94a3b8" stroke-width="1.0"/>
+<circle cx="68.5" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="96.5" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="54.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="82.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="110.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="68.5" cy="110.0" r="14" fill="#a1c9f4"/>
+<circle cx="96.5" cy="110.0" r="14" fill="#a1c9f4"/>
+<text x="82.5" y="204.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">1</tspan><tspan dy="-4">​</tspan></text>
+<rect x="163.0" y="54.0" width="133.0" height="166.0" rx="14.0" fill="#f8fafc"/>
 <text x="229.5" y="82.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">Group 2</text>
-<line x1="173.0" y1="139.0" x2="286.0" y2="139.0" stroke="#94a3b8" stroke-width="1.0"/>
-<circle cx="202.2" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="213.9" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="221.7" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="229.5" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="237.3" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="245.1" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="256.8" cy="131" r="7" fill="#4f46e5"/>
-<text x="229.5" y="169.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">2</tspan><tspan dy="-4">​</tspan></text>
-<rect x="310.0" y="54.0" width="133.0" height="130.0" rx="14.0" fill="#f8fafc"/>
+<line x1="173.0" y1="174.0" x2="286.0" y2="174.0" stroke="#94a3b8" stroke-width="1.0"/>
+<circle cx="212.5" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="246.5" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="195.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="229.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="263.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="212.5" cy="110.0" r="14" fill="#a1c9f4"/>
+<circle cx="246.5" cy="110.0" r="14" fill="#a1c9f4"/>
+<text x="229.5" y="204.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">2</tspan><tspan dy="-4">​</tspan></text>
+<rect x="310.0" y="54.0" width="133.0" height="166.0" rx="14.0" fill="#f8fafc"/>
 <text x="376.5" y="82.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">Group 3</text>
-<line x1="320.0" y1="139.0" x2="433.0" y2="139.0" stroke="#94a3b8" stroke-width="1.0"/>
-<circle cx="338.7" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="354.9" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="365.7" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="376.5" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="387.3" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="398.1" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="414.3" cy="131" r="7" fill="#4f46e5"/>
-<text x="376.5" y="169.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">3</tspan><tspan dy="-4">​</tspan></text>
-<rect x="457.0" y="54.0" width="133.0" height="130.0" rx="14.0" fill="#f8fafc"/>
+<line x1="320.0" y1="174.0" x2="433.0" y2="174.0" stroke="#94a3b8" stroke-width="1.0"/>
+<circle cx="356.5" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="396.5" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="336.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="376.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="416.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="356.5" cy="110.0" r="14" fill="#a1c9f4"/>
+<circle cx="396.5" cy="110.0" r="14" fill="#a1c9f4"/>
+<text x="376.5" y="204.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">3</tspan><tspan dy="-4">​</tspan></text>
+<rect x="457.0" y="54.0" width="133.0" height="166.0" rx="14.0" fill="#f8fafc"/>
 <text x="523.5" y="82.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">Group 4</text>
-<line x1="467.0" y1="139.0" x2="580.0" y2="139.0" stroke="#94a3b8" stroke-width="1.0"/>
-<circle cx="475.2" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="495.9" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="509.7" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="523.5" cy="131" r="7" fill="#4f46e5"/>
-<circle cx="537.3" cy="116" r="7" fill="#4f46e5"/>
-<circle cx="551.1" cy="101" r="7" fill="#4f46e5"/>
-<circle cx="571.8" cy="131" r="7" fill="#4f46e5"/>
-<text x="523.5" y="169.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">4</tspan><tspan dy="-4">​</tspan></text>
-<path d="M303.0 190.0v20m-5 -5l5 5l5 -5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="16.0" y="216.0" width="574.0" height="92.0" rx="14.0" fill="#e0e7ff"/>
-<line x1="303.0" y1="234.0" x2="303.0" y2="290.0" stroke="#a5b4fc" stroke-width="1.0"/>
-<text x="159.5" y="256.0" font-size="20" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic" text-decoration="overline">σ</tspan></text>
-<text x="159.5" y="284.0" font-size="14" fill="#3730a3" font-weight="400" text-anchor="middle">평균 산포 수준</text>
-<text x="446.5" y="256.0" font-size="20" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
-<text x="446.5" y="284.0" font-size="14" fill="#3730a3" font-weight="400" text-anchor="middle">산포의 집단 간 변동성</text>
+<line x1="467.0" y1="174.0" x2="580.0" y2="174.0" stroke="#94a3b8" stroke-width="1.0"/>
+<circle cx="500.0" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="547.0" cy="159.0" r="14" fill="#a1c9f4"/>
+<circle cx="476.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="523.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="570.5" cy="134.5" r="14" fill="#a1c9f4"/>
+<circle cx="500.0" cy="110.0" r="14" fill="#a1c9f4"/>
+<circle cx="547.0" cy="110.0" r="14" fill="#a1c9f4"/>
+<text x="523.5" y="204.0" font-size="16" fill="#0f172a" font-weight="400" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">4</tspan><tspan dy="-4">​</tspan></text>
+<path d="M303.0 226.0v20m-5 -5l5 5l5 -5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16.0" y="252.0" width="574.0" height="92.0" rx="14.0" fill="#a1c9f4"/>
+<line x1="303.0" y1="270.0" x2="303.0" y2="326.0" stroke="#ffffff" stroke-width="1.0"/>
+<text x="159.5" y="292.0" font-size="20" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic" text-decoration="overline">σ</tspan></text>
+<text x="159.5" y="320.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">평균 산포 수준</text>
+<text x="446.5" y="292.0" font-size="20" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
+<text x="446.5" y="320.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">산포의 집단 간 변동성</text>
 </svg>
