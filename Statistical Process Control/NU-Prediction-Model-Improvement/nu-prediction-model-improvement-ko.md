@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 258 | Created: 2026-12-17 | Updated: 2026-12-24 18:33 UTC<br>
-총 1706 줄 | 읽기 약 90 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)
+Version 259 | Created: 2026-12-17 | Updated: 2026-12-24 18:41 UTC<br>
+총 1642 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -22,6 +22,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
     - [7.3 NU Upper Bound and GMI](#73-nu-upper-bound-and-gmi)
+    - [7.4 NU Accuracy Improvement](#74-nu-accuracy-improvement)
 - [8. Application](#8-application)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
@@ -34,14 +35,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.3 Error Bound](#b3-error-bound)
     - [B.4 GMI Comparison: Variance RPE versus Standard Deviation RPE](#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
-- [Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile)
-    - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
-    - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
-    - [D.3 NU APE as a Function of the Reduction Rate](#d3-nu-ape-as-a-function-of-the-reduction-rate)
-    - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
-- [Appendix E. NU Benchmarks](#appendix-e-nu-benchmarks)
-    - [E.1 Industry Requirements and Equipment Specifications](#e1-industry-requirements-and-equipment-specifications)
-    - [E.2 Reported Process Performance](#e2-reported-process-performance)
+- [Appendix D. NU Benchmarks](#appendix-d-nu-benchmarks)
+    - [D.1 Industry Requirements and Equipment Specifications](#d1-industry-requirements-and-equipment-specifications)
+    - [D.2 Reported Process Performance](#d2-reported-process-performance)
 
 ## 1. Purpose
 
@@ -71,7 +67,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측 (Over-Prediction) 과 과소예측 (Under-Prediction) 이 상쇄될 수 있으므로 개선 판정에 쓰지 않는다 ([5.1](#51-comparison)).
 2. NU APE 는 평균 두께 RPE 와 표준편차 RPE 의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
     - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (22)](#eq-22)).
-    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix D.4](#d4-reduction-rate-minimizing-the-nu-ape-quantile)).
+    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 (Effect of Within-Wafer Improvement on the NU APE Quantile: [Korean](within-wafer-improvement-ko.md#7-reduction-rate-minimizing-the-nu-ape-quantile), [English](within-wafer-improvement.md#7-reduction-rate-minimizing-the-nu-ape-quantile)).
 3. 평균 두께와 표준편차 RPE 의 크기가 모든 wafer 에서 각각 $B_\mu$, $B_\sigma$ 이내이면, NU APE $q$ 분위수는 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 NU Upper Bound 를 넘지 않는다 ([6.5](#65-nu-upper-bound), [식 (23)](#eq-23)).
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
     - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [식 (35)](#eq-35), [식 (37)](#eq-37)).
@@ -242,7 +238,7 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 - Faraz et al. [[2](#ref-2)] 은 wafer 의 여러 위치에서 잰 두께의 표준편차를 평균 두께로 나눈 비를 두께 NU 로 정의하고 % 로 적으며, 이 정의는 식 (9) 와 같다.
 - Guzey et al. [[3](#ref-3)] 은 wafer 의 49 개 위치에서 잰 두께로 1σ NU 를 구하며, 1σ NU 를 두께 표준편차를 평균 두께로 나눈 값으로 정의한다. 이 정의도 식 (9) 와 같다.
 
-문헌에서 조사한 NU target 은 [Appendix E](#appendix-e-nu-benchmarks) 에 있다.
+문헌에서 조사한 NU target 은 [Appendix D](#appendix-d-nu-benchmarks) 에 있다.
 
 > **Definition: NU APE**<br>
 > Model $m$ 의 wafer $i$ 에서 NU APE 는 예측 NU 와 실측 NU 의 차이의 절대값이다.
@@ -678,6 +674,7 @@ T(\kappa) := Q_q \left( {\left\lbrace NU_{i,\mathrm{true}}\, \frac{\left| e_{\si
 1. Proposed Model 의 개선을 NU APE $q$ 분위수로 판정한다 ([7.1](#71-model-improvement)).
 2. 그 개선을 Between-Wafer 요인, Within-Wafer 요인, 상호작용의 효과로 나누어 견준다 ([7.2](#72-improvement-factor-decomposition)).
 3. NU Upper Bound 와 GMI 로, 목표 최대값과 개선이 보장되는지 확인한다 ([7.3](#73-nu-upper-bound-and-gmi)).
+    - 과대 산포를 줄여 표준편차 비를 낮춘 조건의 NU Upper Bound 와 GMI 를 구한다 ([7.4](#74-nu-accuracy-improvement)).
 
 Wafer 다섯 개 ($M = 5$) 와 $q = 0.95$ 로 꼭지 6 의 계산을 따라간다. RPE 는 계산을 보이려고 정한 값이며, 5 개 wafer 의 P95 는 계산 절차의 예로 통계적으로 안정된 model 평가가 아니다.
 
@@ -781,10 +778,48 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - 실제 $`I_{\mathrm{combined}}`$ (Table 11) 와 $R$ (Table 10) 은 두 하한보다 크다.
 - 상한이 이미 만든 Proposed Model 의 RPE 크기이므로, Table 14 는 사전 보장이 아니라 계산의 확인이다.
 
+### 7.4 NU Accuracy Improvement
+
+과대 산포를 줄여 표준편차 비를 현재 1.162 에서 1 로 낮춘 조건에서, NU Upper Bound 는 0.3249 %p 에서 0.223 %p 로 줄고 GMI 는 0.481 %p 에서 0.5829 %p 로 커진다.
+
+Table 8 에는 NU 만 있으므로, 모든 wafer 의 실측 평균 두께를 100 nm 로 둔다. 그러면 실측 표준편차 (nm) 는 실측 NU (%) 와 같은 수이다. 식 (39) 부터 식 (41) 까지는 표준편차의 비만 쓰므로, 100 nm 대신 다른 공통 값을 두어도 결과는 같다.
+
+1. 예측 표준편차를 구한다. Wafer 1 은 $3 \times (1 + 0.05) = 3.15$ nm 이고, 식 (38) 로 구한 다섯 wafer 의 평균은 3.122 nm 이다. 실측 표준편차의 평균은 3 nm 이다.
+2. 식 (39) 로 현재 표준편차 비를 구한다. $\sqrt{3.376 / 2.5} = 1.162$ 로 1 보다 크므로 과대 산포이다.
+3. 식 (40) 에 $\kappa = 1$ 을 넣는다. Wafer 1 은 $(3.122 + (3.15 - 3.122) / 1.162) / 3 - 1 = 0.0487$ 이다.
+4. 식 (41) 의 중괄호 안의 값인 wafer 별 NU APE 상한을 구한다. Wafer 1 은 $3 \times (0.0487 + 0.01) / (1 - 0.01) = 0.1779$ %p 이다.
+
+다섯 wafer 의 값은 아래 Table 15 이다.
+
+Table 15. Standard deviation RPE and NU APE bound at $\kappa = 1$
+
+| $i$ | $\sigma_i$ (nm) | $\hat{\sigma}_i^{(p)}$ (nm) | $e_{\sigma,i}(1)$ | NU APE bound (%p) |
+| :-: | :-------------: | :-------------------------: | :----------------: | :---------------: |
+| 1   | 3               | 3.15                        | 0.0487             | 0.1779            |
+| 2   | 2.5             | 2.4                         | 0.0002656          | 0.0006639         |
+| 3   | 4               | 4.24                        | 0.02103            | 0.1675            |
+| 4   | 3.5             | 3.78                        | 0.05379            | 0.2255            |
+| 5   | 2               | 2.04                        | 0.09543            | 0.213             |
+
+$T(1)$ 은 마지막 열의 $Q_{0.95}$ 이며, 정렬한 넷째 값 0.213 과 다섯째 값 0.2255 사이를 0.8 로 보간한 0.223 %p 이다. 표준편차 비를 바꾸어 같은 계산을 하면 아래 Table 16 이다. GMI 는 $D^{(b)} - T(\kappa)$ 이다.
+
+Table 16. $T(\kappa)$ and GMI of the example ($D^{(b)} = 0.8059$ %p)
+
+| $\kappa$        | $T(\kappa)$ (%p) | GMI (%p) |
+| :-------------: | :--------------: | :------: |
+| 1.162 (current) | 0.3249           | 0.481    |
+| 1.1             | 0.2793           | 0.5266   |
+| 1               | 0.223            | 0.5829   |
+| 0.9             | 0.2807           | 0.5252   |
+
+- 현재 표준편차 비의 $T(\kappa)$ 는 Table 14 의 $A$ 와 같다.
+- 표준편차 비를 0.9 까지 줄이면 $T(\kappa)$ 는 다시 커진다. Wafer 5 의 예측 표준편차 2.04 nm 는 실측 2 nm 에 가깝지만 평균 3.122 nm 쪽으로 옮겨져, 표준편차 RPE 가 0.02 에서 0.142 로 커지기 때문이다.
+- 모든 wafer 의 예측 표준편차를 평균 쪽으로 같은 비율로 좁힌다는 가상 조건의 값이며, model 의 개선 방법이 아니다 ([6.8](#68-nu-accuracy-improvement-)).
+
 ## 8. Application
 
 - Model 의 개선을 판정하려면 두 model 의 예측과 실측을 같은 sample wafer 의 같은 측정 위치에서 얻어야 한다 ([꼭지 4](#4-assumptions)). 정확도 사양을 사전에 정할 때는 Proposed Model 의 예측이 필요 없다.
-- Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 [Appendix D](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile) 에 있다.
+- Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 Effect of Within-Wafer Improvement on the NU APE Quantile ([Korean](within-wafer-improvement-ko.md), [English](within-wafer-improvement.md)) 에 있다.
 - 요인 조합의 효과는 가상 조합의 효과이므로 ([꼭지 4](#4-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
 - 정확도 사양에 필요한 data 는 목표에 따라 다르다. NU APE $q$ 분위수의 목표 최대값을 보장하는 사양은 실측 NU 만으로 정하며, $B_\sigma$ 는 식 (27), $`B_{\sigma^2}`$ 는 식 (28) 또는 식 (37) 로 구한다 ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). 개선까지 보장하는 사양에는 Baseline Model 의 $D^{(b)}$ 도 필요하며, 보장하는 최소 개선량은 GMI 로 구한다 ([6.6](#66-guaranteed-minimum-improvement-gmi)).
 - 반도체 wafer 의 두께 예측 model 에 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
@@ -1160,106 +1195,7 @@ Table C1. Three quantities for the standard deviation factor
 | Model 간 오차 감소 기여 | $\phi_\sigma^{(b)} - \phi_\sigma^{(p)}$      | 식 (C6) 의 $\sigma$ 항의 분자                                                           |
 | 표준편차 오차 제거 효과 | $D^{(m)} - D_\mu^{(m)}$                      | 표준편차 오차만 0 으로 둔 가상 효과이며, 달성 가능하거나 최대인 개선량이 아니다         |
 
-## Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile
-
-Within-Wafer 예측 성능만 개선되는 가상 시나리오에서, 표준편차 RPE 의 감소율과 NU APE $q$ 분위수 $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$ 의 개선 사이의 관계를 정한다.
-
-### D.1 Notation and Assumptions
-
-Table D1. Symbols of Appendix D
-
-| Symbol                | Meaning                                                 |
-| :-------------------: | :-----------------------------------------------------: |
-| $e_{\mu,i}$           | wafer $i$ 의 평균 두께 RPE (두 model 공통)              |
-| $e_{\sigma,i}^{(b)}$  | wafer $i$ 의 Baseline 표준편차 RPE                      |
-| $e_{\sigma,i}^{(p)}$  | wafer $i$ 의 Proposed 표준편차 RPE                      |
-| $R_\sigma$            | 표준편차 RPE 감소율 (모든 wafer 공통)                   |
-| $k_i$                 | wafer $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$ |
-| $R_{\sigma,i}^{\ast}$ | wafer $i$ 의 NU APE 를 최소화하는 $R_\sigma$            |
-| $R_{\sigma,q}^{\ast}$ | wafer 별 $k_i$ 에서 $D^{(p)}$ 를 최소화하는 $R_\sigma$  |
-| $m_\mu$               | Baseline Model 의 $e_{\mu,i}$ 분포의 평균               |
-| $s_\mu$               | Baseline Model 의 $e_{\mu,i}$ 분포의 표준편차           |
-| $m_\sigma$            | Baseline Model 의 $e_{\sigma,i}^{(b)}$ 분포의 평균      |
-| $s_\sigma$            | Baseline Model 의 $e_{\sigma,i}^{(b)}$ 분포의 표준편차  |
-
-- 평균 두께 RPE 가 고정된 개선 시나리오를 가정한다.
-
-<a id="eq-d1"></a>
-
-```math
-e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (D1)
-```
-
-- 모든 wafer 에 같은 $R_\sigma$ 를 쓰는 가상 시나리오이며, 실제 model 에서 성립한다는 보장은 없다. Wafer 마다 감소율이 다르면 식 (D4) 에 wafer 별 감소율을 넣어 $Q_q$ 를 구한다.
-- 표준편차 RPE 는 반대 부호로 전환되지 않는다 ($0 \le R_\sigma \le 1$).
-- $D^{(b)} \gt 0$ 이다. $k_i$ 를 쓰는 D.4 에서는 $e_{\sigma,i}^{(b)} \ne 0$ 이다.
-- 표준편차의 예측 개선이 Within-Wafer 공간 변동 성분 전체의 예측 개선을 보장하지는 않는다.
-
-### D.2 Standard Deviation Prediction Error Reduction
-
-$e_{\sigma,i}^{(b)} \ne 0$ 인 wafer 에서 $R_\sigma$ 는 아래 감소율이다.
-
-<a id="eq-d2"></a>
-
-```math
-R_\sigma := 1 - \frac{\left| e_{\sigma,i}^{(p)} \right|}{\left| e_{\sigma,i}^{(b)} \right|} \hspace{19em} (D2)
-```
-
-표준편차 RPE 의 부호는 바뀌지 않으므로 ([D.1](#d1-notation-and-assumptions)), 식 (D2) 를 $e_{\sigma,i}^{(p)}$ 에 대해 풀면 아래이다. $e_{\sigma,i}^{(b)} = 0$ 인 wafer 에도 이 식을 써서 개선 시나리오를 정한다.
-
-<a id="eq-d3"></a>
-
-```math
-e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)}, \quad R_\sigma \in [0, 1] \hspace{19em} (D3)
-```
-
-$R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이고 식 (D1) 에 의해 평균 두께 RPE 도 같으므로, Proposed Model 과 Baseline Model 의 wafer 별 평균 두께, 표준편차, NU 예측값이 같다. 위치별 두께 profile $\hat{y}_{ij}^{(m)}$ 까지 같지는 않다.
-
-### D.3 NU APE as a Function of the Reduction Rate
-
-식 (17) 에 식 (D1) 과 식 (D3) 을 넣으면 wafer $i$ 의 NU APE 는 $R_\sigma$ 의 함수이다.
-
-<a id="eq-d4"></a>
-
-```math
-E_i(R_\sigma) = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
-```
-
-$E_i^{(b)} = E_i(0)$, $E_i^{(p)} = E_i(R_\sigma)$ 이며, $e_{\sigma,i}^{(b)} = 0$ 인 wafer 도 포함한다. $D^{(b)}$ 와 $D^{(p)}$ 는 두 값을 [식 (12)](#eq-12) 에 넣어 구한다.
-
-### D.4 Reduction Rate Minimizing the NU APE Quantile
-
-$k_i$ 가 wafer 마다 다르면 최소점도 wafer 마다 다를 수 있다. $R_\sigma$ 의 범위가 $[0, 1]$ 이므로, 식 (D4) 에서 wafer $i$ 의 오차를 최소화하는 $R_\sigma$ 는 아래이다.
-
-<a id="eq-d5"></a>
-
-```math
-R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (D5)
-```
-
-최소 오차가 0 인 것은 $1 - k_i \in [0, 1]$ 인 wafer 뿐이다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않을 수 있고, $R$ 는 일반적으로 $R_\sigma$ 와 일치하지 않으며, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀌어 $R$ 와 최소점도 달라질 수 있다. 일반적인 단일 닫힌 식을 쓰기 어려우므로, 최소점은 아래로 정의하고 $R_\sigma$ 의 격자 탐색으로 근사한다.
-
-<a id="eq-d6"></a>
-
-```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D6)
-```
-
-그러므로 표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다. 가정한 분포로 만든 test dataset 에서 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig D1 이다.
-
-<img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D1">
-
-Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
-
-- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D6) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed Model 의 최소점이다.
-- Test dataset 은 wafer $i = 1, \dots, M$ ($M = 100$) 이며, 실측 NU 는 2 % 에서 4 % 까지의 균등분포 (seed 1) 에서 뽑는다.
-- Baseline Model 의 RPE 는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $X_i \sim$ 분포 는 wafer 마다 다른 값을 같은 분포에서 뽑는다는 표기이다.
-- 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 정규분포에서는 -1 이하의 값도 나올 수 있으므로, -1 이하인 RPE 는 -1 보다 큰 값이 나올 때까지 다시 뽑는다. 이 조건은 예측 평균 두께와 예측 표준편차를 양수로 유지한다.
-- Proposed Model 의 RPE 는 식 (D1) 과 식 (D3) 으로 구하므로, Fig D1 은 실제 model 의 검증이 아니라 가정한 개선 시나리오의 수치 결과이다.
-- Fig D1 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
-- $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig D1 과 다르다.
-
-## Appendix E. NU Benchmarks
+## Appendix D. NU Benchmarks
 
 **조사한 문헌의 두께 NU (1σ) 는 요구사항과 장비 사양에서 0.5 % 부터 5 % 까지이고, 1 % 가 가장 자주 나온다.** PVD, CVD, ALD 공정의 박막 두께에 대한 WIWNU 를 공정별로 정리했다. 여기의 값은 NU 자체의 값이며, NU APE $q$ 분위수의 목표 최대값 $T$ 와 다른 값이다.
 
@@ -1267,11 +1203,11 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - **PVD**: 첨단 반도체 공정의 1 % 이하 요구사항과 0.5 % 수준의 상용 장비 성능이 있다.
 - **CVD**: 장비 사양은 재료와 공정에 따라 1 % 에서 2.5 % 이며, 1 % 미만의 공정 달성 사례가 있다. SiC epitaxy 의 두께 사양은 3 % 에서 5 % 이다.
 
-### E.1 Industry Requirements and Equipment Specifications
+### D.1 Industry Requirements and Equipment Specifications
 
-요구사항과 장비 사양은 아래 Table E1 이다.
+요구사항과 장비 사양은 아래 Table D1 이다.
 
-Table E1. Industry requirements and equipment specifications by process
+Table D1. Industry requirements and equipment specifications by process
 
 <table>
 <thead>
@@ -1582,11 +1518,11 @@ Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했�
     - "Thickness control EOT (% 3σ)", Table FEP4a 와 Table FEP4b [[22](#ref-22)]
     - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[22](#ref-22)]
 
-### E.2 Reported Process Performance
+### D.2 Reported Process Performance
 
-실제 공정에서 보고된 값은 아래 Table E2 이다.
+실제 공정에서 보고된 값은 아래 Table D2 이다.
 
-Table E2. Reported process performance by process
+Table D2. Reported process performance by process
 
 <table>
 <thead>
