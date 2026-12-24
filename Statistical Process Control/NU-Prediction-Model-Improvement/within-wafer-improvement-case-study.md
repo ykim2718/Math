@@ -1,9 +1,9 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 5 | Created: 2026-12-24 | Updated: 2026-12-24 18:55 UTC<br>
-203 lines | Reading: ~10 min | Understanding: ~1 h (senior science and engineering undergraduate)
+Version 6 | Created: 2026-12-24 | Updated: 2026-12-24 18:58 UTC<br>
+217 lines | Reading: ~10 min | Understanding: ~1 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
-- [2. Summary](#2-summary)
+- [2. Conclusion](#2-conclusion)
 - [3. Notation](#3-notation)
 - [4. Assumptions](#4-assumptions)
 - [5. Standard Deviation Prediction Error Reduction](#5-standard-deviation-prediction-error-reduction)
@@ -33,16 +33,30 @@ Version 5 | Created: 2026-12-24 | Updated: 2026-12-24 18:55 UTC<br>
 - Judging, splitting and bounding an NU prediction improvement, which NU Prediction Model Improvement [[1](#ref-1)] covers.
 - Validating an actual model.
 
-## 2. Summary
+## 2. Conclusion
 
 1. Reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Section 7](#7-reduction-rate-minimizing-the-nu-ape-quantile)).
     - On data from assumed distributions, the 95 % quantile of the NU APEs is 0.2322 %p at a reduction rate of 91.6 % and rises to 0.2529 %p at 100 % ([Fig 1](#fig-1)).
 2. The reduction rate that gives the smallest $q$ quantile of the NU APEs may depend on $q$, and a grid search approximates it ([Eq. (8)](#eq-8)).
     - On data from assumed distributions, a reduction rate of 91.6 % gives the smallest 95 % quantile of the NU APEs ([Fig 1](#fig-1)).
 
+Table 1 below gives the input and output values used in the conclusions, and [Section 8](#8-worked-example) has the calculation.
+
+Table 1. Input and output values of the conclusions
+
+| Input                  | Value     | Output                                        | Value     |
+| :--------------------: | :-------: | :-------------------------------------------: | :-------: |
+| $q$                    | 0.95      | $D^{(b)}$                                     | 0.7919 %p |
+| $M$                    | 100       | $R_{\sigma,q}^{\ast}$                         | 91.6 %    |
+| $NU_{i,\mathrm{true}}$ | U[2, 4] % | $D^{(p)}$ at $R_\sigma = R_{\sigma,q}^{\ast}$ | 0.2322 %p |
+| $m_\mu$                | -3 %      | $D^{(p)}$ at $R_\sigma = 100$ %               | 0.2529 %p |
+| $s_\mu$                | 3 %       | -                                             | -         |
+| $m_\sigma$             | -10 %     | -                                             | -         |
+| $s_\sigma$             | 10 %      | -                                             | -         |
+
 ## 3. Notation
 
-Table 1. Symbols
+Table 2. Symbols
 
 | Symbol                       | Meaning                                                                                        |
 | :--------------------------: | :--------------------------------------------------------------------------------------------: |

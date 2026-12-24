@@ -1,9 +1,9 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 264 | Created: 2026-12-24 | Updated: 2026-12-24 18:55 UTC<br>
-총 203 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 265 | Created: 2026-12-24 | Updated: 2026-12-24 18:58 UTC<br>
+총 217 줄 | 읽기 약 10 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
-- [2. Summary](#2-summary)
+- [2. Conclusion](#2-conclusion)
 - [3. Notation](#3-notation)
 - [4. Assumptions](#4-assumptions)
 - [5. Standard Deviation Prediction Error Reduction](#5-standard-deviation-prediction-error-reduction)
@@ -33,16 +33,30 @@ Version 264 | Created: 2026-12-24 | Updated: 2026-12-24 18:55 UTC<br>
 - NU 예측 개선의 판정, 요인 분해와 상한. 이 내용은 NU Prediction Model Improvement [[1](#ref-1)] 에 있다.
 - 실제 model 의 검증.
 
-## 2. Summary
+## 2. Conclusion
 
 1. 표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다 ([꼭지 7](#7-reduction-rate-minimizing-the-nu-ape-quantile)).
     - 가정한 분포의 data 에서 NU APE 95 % 분위수는 감소율 91.6 % 에서 0.2322 %p 이고, 감소율 100 % 에서는 0.2529 %p 로 더 크다 ([Fig 1](#fig-1)).
 2. NU APE $q$ 분위수를 가장 작게 하는 감소율은 $q$ 에 따라 다를 수 있으며, 격자 탐색으로 근사한다 ([식 (8)](#eq-8)).
     - 가정한 분포의 data 에서 NU APE 95 % 분위수를 가장 작게 하는 감소율은 91.6 % 이다 ([Fig 1](#fig-1)).
 
+결론에 쓴 input 과 output 의 값은 아래 Table 1 이고, 계산은 [꼭지 8](#8-worked-example) 에 있다.
+
+Table 1. Input and output values of the conclusions
+
+| Input                  | Value     | Output                                        | Value     |
+| :--------------------: | :-------: | :-------------------------------------------: | :-------: |
+| $q$                    | 0.95      | $D^{(b)}$                                     | 0.7919 %p |
+| $M$                    | 100       | $R_{\sigma,q}^{\ast}$                         | 91.6 %    |
+| $NU_{i,\mathrm{true}}$ | U[2, 4] % | $D^{(p)}$ at $R_\sigma = R_{\sigma,q}^{\ast}$ | 0.2322 %p |
+| $m_\mu$                | -3 %      | $D^{(p)}$ at $R_\sigma = 100$ %               | 0.2529 %p |
+| $s_\mu$                | 3 %       | -                                             | -         |
+| $m_\sigma$             | -10 %     | -                                             | -         |
+| $s_\sigma$             | 10 %      | -                                             | -         |
+
 ## 3. Notation
 
-Table 1. Symbols
+Table 2. Symbols
 
 | Symbol                       | Meaning                                                                            |
 | :--------------------------: | :--------------------------------------------------------------------------------: |
