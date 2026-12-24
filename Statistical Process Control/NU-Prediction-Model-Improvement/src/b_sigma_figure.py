@@ -5,7 +5,7 @@ B_sigma is 1 for every B_(sigma^2) from 1 to 3, so the inverse of eq. (26) is no
 B_(sigma^2) at B_sigma = 1 is 3, eq. (28).
 """
 __author__ = 'yRocket'
-__version__ = "0.0.1+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.2+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -13,7 +13,7 @@ import pathlib
 import numpy as np
 from matplotlib import pyplot as plt
 
-from within_wafer_improvement_figure import COLORS, FIGSIZE, FONT_SIZES, save_smaller
+from within_wafer_improvement_case_study_figure import COLORS, FIGSIZE, FONT_SIZES, save_smaller
 
 __all__ = ['sigma_bound', 'draw_sigma_bound']
 

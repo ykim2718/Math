@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 262 | Created: 2026-12-24 | Updated: 2026-12-24 18:49 UTC<br>
+Version 263 | Created: 2026-12-24 | Updated: 2026-12-24 18:54 UTC<br>
 총 198 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -160,7 +160,7 @@ Fig 1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate
 - Baseline Model 의 RPE 는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $X_i \sim$ 분포 는 wafer 마다 다른 값을 같은 분포에서 뽑는다는 표기이다.
 - 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 정규분포에서는 -1 이하의 값도 나올 수 있으므로, -1 이하인 RPE 는 -1 보다 큰 값이 나올 때까지 다시 뽑는다. 이 조건은 예측 평균 두께와 예측 표준편차를 양수로 유지한다.
 - Proposed Model 의 RPE 는 식 (1) 과 식 (3) 으로 구하므로, Fig 1 은 실제 model 의 검증이 아니라 가정한 개선 시나리오의 계산 결과이다.
-- Fig 1 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder within-wafer-improvement-case-study_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
+- Fig 1 은 같은 folder 의 [src/within_wafer_improvement_case_study_figure.py](src/within_wafer_improvement_case_study_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_case_study_figure.py --output-folder within-wafer-improvement-case-study_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 [within-wafer-improvement-case-study](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement-case-study.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig 1 과 다르다.
 
 ## References
