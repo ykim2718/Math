@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 161 | Created: 2026-12-19 | Updated: 2026-12-24 05:17 UTC<br>
-총 323 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 162 | Created: 2026-12-19 | Updated: 2026-12-24 05:24 UTC<br>
+총 329 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -221,6 +221,12 @@ Table 9. Largest $`B_\sigma`$ that guarantees P95 $D^{(m)} \le T$
 | 1.0 | 0.03 | $1.0 \times 0.97 / 4.36 - 0.03$ | 0.1925 |
 | 1.5 | 0.03 | $1.5 \times 0.97 / 4.36 - 0.03$ | 0.3037 |
 | 2.0 | 0.03 | $2.0 \times 0.97 / 4.36 - 0.03$ | 0.415 |
+
+Calculation 열은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27) 의 우변에 $`A_q`$ = 4.36 %, $`B_\mu`$ = 0.03 과 각 행의 $T$ 를 넣은 것이다. 0.97 은 $`1 - B_\mu`$ 이다.
+
+```math
+B_\sigma \le \frac{T\, (1 - B_\mu)}{A_q} - B_\mu \hspace{6em} \text{[1] (27)}
+```
 
 ### 8.2 Guaranteed Minimum Improvement and Allowed RPE Range
 
