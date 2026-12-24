@@ -10,14 +10,15 @@ of numpy ('linear', Hyndman-Fan type 7).
 
 Printed tables:
     Table 2   sigma and mu factors of the P95 improvement: phi^(b), phi^(p), their difference and the share of R
-    Table 3   shares of phi_sigma^(p), phi_mu^(p) in P95 D^(p) (the other outputs of Table 3 are in Tables 2, 9, 10, and the R line)
-    Table 8   each model's P95 D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
-    Table 9   mean and stdev of the predicted and measured sigma
+    Table 7   each model's P95 D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
+    Table 8   mean and stdev of the predicted and measured sigma
+    Table 9   largest B_sigma that guarantees P95 D^(m) <= T, Eq. (27) of [1]
     Table 10  accuracy targets: B_mu, B_sigma or B_(sigma^2) and the P95 D^(p) that they guarantee
     Table 11  repeats the reductions and the contributions of Table 2
     R line    P95 R and its 95 % CI (paired bootstrap of the wafers)
 
 Changelog:
+    0.31.0  Table 9: largest B_sigma by T; Table 3 (input and output) removed; tables renumbered
     0.30.0  tables not used by the conclusions removed (B by T, upper bound on Delta D, shares of R by q); P95 only; tables renumbered
     0.29.0  tables not used by the conclusions removed (RPE summary, true mu or sigma, bias by split); tables renumbered
     0.28.0  tables not used by the targets and the factors removed (target check, D^(m) by q, four cases)
@@ -40,7 +41,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.30.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.31.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -56,8 +57,9 @@ SITES: int = 13
 BASELINE_MU: float = 617.13
 BASELINE_SIGMA: float = 8.714   # 1.412 % (median of the per-wafer train NU) x BASELINE_MU
 Q: float = 0.95   # quantile probability of every table
+TARGET_STEPS: tuple = (0.5, 1.0, 1.5, 2.0)   # target T (%p) of Table 9
 TARGET_T: float = 1.5   # target T (%p) of Table 10
-CHECK_B_MU: float = 0.03   # B_mu of Table 10
+CHECK_B_MU: float = 0.03   # B_mu of Tables 9 and 10
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
@@ -165,9 +167,9 @@ def bootstrap_rate(data: dict = None, q=None, resamples: int = 10000, seed: int 
 
 
 def over_prediction_table(data: dict = None) -> list:
-    """Return the lines of Table 9."""
+    """Return the lines of Table 8."""
     sigma, hat = data['t'][1], data['p'][1]
-    lines = ['', 'Table 9. Dispersion of predicted and measured sigma', '',
+    lines = ['', 'Table 8. Dispersion of predicted and measured sigma', '',
               f'mean {hat.mean():.4g} / {sigma.mean():.4g} = {hat.mean() / sigma.mean():.4g}, '
               f'stdev {hat.std(ddof=1):.4g} / {sigma.std(ddof=1):.4g} = {hat.std() / sigma.std():.4g}']
     return lines
@@ -177,7 +179,7 @@ def report(data: dict = None) -> str:
     """Return the tables as markdown text."""
     q, nu = Q, data['nu']
     sb, sp = shapley_against_truth(data, 'b', q), shapley_against_truth(data, 'p', q)
-    lines = ['', "Table 8. Split of each model's P95 D^(m) into sigma and mu contributions (%p)", '',
+    lines = ['', "Table 7. Split of each model's P95 D^(m) into sigma and mu contributions (%p)", '',
              '| Model | D^(m) | phi_sigma^(m) | phi_mu^(m) |', '|---|---|---|---|']
     for name, x in {'Baseline': sb, 'Proposed': sp}.items():
         lines.append(f"| {name} | {x['D']:.4g} | {x['phi_sigma']:.4g} | {x['phi_mu']:.4g} |")
@@ -187,8 +189,14 @@ def report(data: dict = None) -> str:
     for name, k in {'sigma prediction': 'phi_sigma', 'mu prediction': 'phi_mu', 'total': 'D'}.items():
         lines.append(f"| {name} | {sb[k]:.4g} | {sp[k]:.4g} | {sb[k] - sp[k]:.4g} | {(sb[k] - sp[k]) / (sb['D'] - sp['D']):.4g} |")
     share = {k: sp[k] / sp['D'] for k in ('phi_sigma', 'phi_mu')}
-    lines += ['', f"Table 3. Shares of P95 D^(p): sigma {share['phi_sigma']:.4g}, mu {share['phi_mu']:.4g}"]
+    lines += ['', f"Shares of P95 D^(p): sigma {share['phi_sigma']:.4g}, mu {share['phi_mu']:.4g}"]
     lines += ['', f'P95 NU {summarize(nu, q):.4g} %']
+    lines += ['', 'Table 9. Largest B_sigma that guarantees P95 D^(m) <= T', '', '| T (%p) | B_mu | B_sigma |', '|---|---|---|']
+    for target in TARGET_STEPS:
+        b_sigma = error_bound(nu=nu, q=q, target=target, b_mu=CHECK_B_MU)['b_sigma']
+        if not b_sigma >= 0.0:
+            raise ValueError(f"Eq. (27) needs B_sigma >= 0: {target=}")
+        lines.append(f'| {target:.1f} | {CHECK_B_MU:.4g} | {b_sigma:.4g} |')
     c = bound_check(data, q)
     limit = break_even_variance(nu=nu, q=q, b_mu=CHECK_B_MU, d_baseline=sb['D'])
     lines += ['', 'Table 10. NU accuracy targets at P95', '', '| Target | B_mu | B_sigma | B_(sigma^2) | D^(p) (%p) |', '|---|---|---|---|---|',
