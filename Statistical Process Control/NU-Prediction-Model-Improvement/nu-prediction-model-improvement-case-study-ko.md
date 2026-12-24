@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 170 | Created: 2026-12-19 | Updated: 2026-12-24 06:30 UTC<br>
+Version 171 | Created: 2026-12-19 | Updated: 2026-12-24 06:36 UTC<br>
 총 339 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -199,7 +199,7 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
 정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와 ([§8.1](#81-nu-upper-bound-and-allowed-rpe-range)), Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 ([§8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range)) 두 가지이다.
 
 - **Input**:
-    - $`A_q`$ = 4.36 %
+    - $`A_q`$ = 4.36 % (test 웨이퍼 44 장의 실측 NU 의 P95)
     - $D^{(b)}$ = 2.948 %p (Table 7)
     - $T$ = 1.0 %p (목표값)
     - $`B_\mu`$ = 0.03 (목표값)
