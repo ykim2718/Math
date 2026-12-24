@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 160 | Created: 2026-12-19 | Updated: 2026-12-24 05:11 UTC<br>
-총 329 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 161 | Created: 2026-12-19 | Updated: 2026-12-24 05:17 UTC<br>
+총 323 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -67,24 +67,9 @@ Version 160 | Created: 2026-12-19 | Updated: 2026-12-24 05:11 UTC<br>
     | $\mu$ 예측 ($`\phi_\mu^{(m)}`$) | 0.1133 %p | 0.04122 %p | 0.07212 %p | 0.06043 |
     | 합계 ($D^{(m)}$) | 2.948 %p | 1.754 %p | 1.193 %p | 1 |
 
-결론마다의 input 과 output 은 아래 Table 3 이다. Input 은 test 웨이퍼 44 장의 실측값과 두 모델의 예측값에서 구하며 ([꼭지 5](#5-dataset)), $T$ = 1.5 %p 와 $`B_\mu`$ = 0.03 만 정한 값이다.
-
-Table 3. Input and output of each conclusion (P95)
-
-| Goal | Input | Output | Value |
-| :--: | :-- | :-- | :--: |
-| 1 | $`\mu_i`$, $`\sigma_i`$, $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ | $D^{(p)}$ 중 $\sigma$ 기여의 비율 $`\phi_\sigma^{(p)} / D^{(p)}`$ | 0.9765 |
-| 2 | $`\sigma_i`$, $`\hat{\sigma}_i^{(p)}`$ | $`\hat{\sigma}_i^{(p)}`$ 와 $`\sigma_i`$ 의 평균 비 (편향) | 1.131 |
-| 2 | $`\sigma_i`$, $`\hat{\sigma}_i^{(p)}`$ | $`\hat{\sigma}_i^{(p)}`$ 와 $`\sigma_i`$ 의 표준편차 비 (과대 산포) | 1.501 |
-| 3 | $`A_q`$ = 4.36 %, $T$ = 1.5 %p, $`B_\mu`$ = 0.03 | $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값 | 0.3037 |
-| 3 | $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p, $`B_\mu`$ = 0.03 | 개선을 보장하는 $`B_{\sigma^2}`$ 의 경계값 | 0.8887 |
-| 3 | $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p, Proposed 의 $`B_\mu`$ = 0.02069, $`B_{\sigma^2}`$ = 1.897 | Guaranteed Minimum Improvement $`I_{\mathrm{min}}`$ | −1.412 %p |
-| 4 | $D^{(b)}$ = 2.948 %p, $D^{(p)}$ = 1.754 %p | 감소율 $R$ | 0.4048 |
-| 4 | $`\phi_\sigma^{(b)}`$ = 2.834 %p, $`\phi_\sigma^{(p)}`$ = 1.713 %p | $R$ 중 $\sigma$ 기여 | 0.9396 |
-
 ## 3. Notation
 
-Table 4. Symbols
+Table 3. Symbols
 
 | Symbol | Meaning | Unit |
 | :--: | :-- | :--: |
@@ -97,15 +82,15 @@ Table 4. Symbols
 | $`\hat{\sigma}_i^{(m)}`$ | 예측 두께 표준편차, $`\hat{\sigma}_i^{(m)} \ge 0`$ | length |
 | $`NU_{i,\mathrm{true}}`$ | 실측 NU, $`\sigma_i / \mu_i`$, $`NU_{i,\mathrm{true}} \gt 0`$ | % |
 | $`NU_{i,\mathrm{pred}}^{(m)}`$ | 예측 NU, $`\hat{\sigma}_i^{(m)} / \hat{\mu}_i^{(m)}`$, $`NU_{i,\mathrm{pred}}^{(m)} \ge 0`$ | % |
-| $`E_i^{(m)}`$ | NU APE (Table 5), $`E_i^{(m)} \ge 0`$ | %p |
-| $`e_{\mu,i}^{(m)}`$ | 평균 두께 RPE (Table 5), $`e_{\mu,i}^{(m)} \gt -1`$ | - |
-| $`e_{\sigma,i}^{(m)}`$ | 표준편차 RPE (Table 5), $`e_{\sigma,i}^{(m)} \ge -1`$ | - |
+| $`E_i^{(m)}`$ | NU APE (Table 4), $`E_i^{(m)} \ge 0`$ | %p |
+| $`e_{\mu,i}^{(m)}`$ | 평균 두께 RPE (Table 4), $`e_{\mu,i}^{(m)} \gt -1`$ | - |
+| $`e_{\sigma,i}^{(m)}`$ | 표준편차 RPE (Table 4), $`e_{\sigma,i}^{(m)} \ge -1`$ | - |
 | $`e_{\sigma^2,i}^{(m)}`$ | 분산 RPE, [[1](#ref-1)] 식 [(24)](nu-prediction-model-improvement-ko.md#eq-24), $`e_{\sigma^2,i}^{(m)} \ge -1`$ | - |
 | $q$ | 분위수의 확률, $0 \le q \le 1$ | - |
 | $`Q_q`$ | $q$ 분위수 연산자 | - |
 | $`A_q`$ | 실측 NU 의 $q$ 분위수, $`A_q \gt 0`$ | % |
-| $D^{(m)}$ | NU APE $q$ 분위수 (Table 5), $D^{(m)} \ge 0$ | %p |
-| $R$ | NU APE $q$ 분위수 감소율 (Table 5), $R \le 1$ | - |
+| $D^{(m)}$ | NU APE $q$ 분위수 (Table 4), $D^{(m)} \ge 0$ | %p |
+| $R$ | NU APE $q$ 분위수 감소율 (Table 4), $R \le 1$ | - |
 | $T$ | NU APE $q$ 분위수의 목표 최댓값, $T \ge 0$ | %p |
 | $`B_\mu`$ | 모든 wafer 에서 평균 두께 RPE 크기의 상한, $`0 \le B_\mu \lt 1`$ | - |
 | $`B_\sigma`$ | 모든 wafer 에서 표준편차 RPE 크기의 상한, $`B_\sigma \ge 0`$ | - |
@@ -120,7 +105,7 @@ Table 4. Symbols
 - 첨자 없는 $\mu$ 와 $\sigma$ 는 값이 아니라 평균 두께 예측과 표준편차 예측이라는 두 요인의 이름이다.
 - 수식의 NU 는 비율로 계산하고, NU 와 NU 의 차이만 100 을 곱해 % 와 %p 로 적는다. 단위가 `-` 인 기호와 그 밖의 비율은 % 없이 소수로 적는다.
 
-Table 5. Definitions
+Table 4. Definitions
 
 | Symbol | Definition | Reference |
 | :-- | :-- | :-- |
@@ -134,8 +119,8 @@ Table 5. Definitions
 
 ## 4. Assumptions
 
-- 실측 $`\mu_i`$, $`\sigma_i`$ 는 웨이퍼마다 13 점 실측 두께의 평균과 표본 표준편차 (ddof = 1) 이다. 웨이퍼 44 장에 대한 표준편차 (Table 9) 도 ddof = 1 로 구한다.
-- $D^{(m)}$ 은 두 모델의 $`E_i^{(m)}`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 5).
+- 실측 $`\mu_i`$, $`\sigma_i`$ 는 웨이퍼마다 13 점 실측 두께의 평균과 표본 표준편차 (ddof = 1) 이다. 웨이퍼 44 장에 대한 표준편차 (Table 8) 도 ddof = 1 로 구한다.
+- $D^{(m)}$ 은 두 모델의 $`E_i^{(m)}`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 4).
 - Proposed 의 $`B_\mu`$, $`B_{\sigma^2}`$ 는 test 웨이퍼 44 장에서 RPE 크기의 최댓값으로 둔다. 모든 웨이퍼가 지키는 상한 가운데 가장 작은 값이기 때문이다. 이렇게 구한 $A$ 와 $`I_{\mathrm{min}}`$ 은 이 44 장에 대한 값이며, 사후에 계산한 값이므로 새 웨이퍼의 성능을 독립적으로 보장하지 않는다 ([8.3](#83-nu-accuracy-target)).
 - 값은 유효숫자 4 자리로 적고, 계산에는 반올림 전의 값을 쓴다. 그러므로 적힌 값으로 다시 계산하면 마지막 자리가 다를 수 있다.
 - NU Upper Bound 와 Guaranteed Minimum Improvement 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-nu-upper-bound-and-guaranteed-minimum-improvement)).
@@ -144,32 +129,32 @@ Table 5. Definitions
 
 ## 5. Dataset
 
-Table 6. Dataset
+Table 5. Dataset
 
 | Item | Description |
 | :-- | :-- |
 | Test&nbsp;dataset | 44 웨이퍼. 실측 $`\mu_i`$, $`\sigma_i`$, NU |
 | Baseline&nbsp;model | **Median baseline**. 모든 웨이퍼에 같은 상수: $`\hat{\mu}_i^{(b)}`$ = 617.1, 예측 NU = 1.412 % (train 웨이퍼 97&nbsp;장의 웨이퍼별 실측 NU 의 중앙값), $`\hat{\sigma}_i^{(b)}`$ = 1.412 % × $`\hat{\mu}_i^{(b)}`$ = 8.714 |
 | Proposed&nbsp;model | 웨이퍼마다 예측한 $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$, 예측 NU = $`\hat{\sigma}_i^{(p)}/\hat{\mu}_i^{(p)}`$ |
-| File | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv) (Table 7). 계산: [src/nu_case_study_analysis.py](src/nu_case_study_analysis.py) |
+| File | [data/test_actual_and_predictions.csv](data/test_actual_and_predictions.csv) (Table 6). 계산: [src/nu_case_study_analysis.py](src/nu_case_study_analysis.py) |
 
-Table 6 처럼 모든 웨이퍼에 같은 상수를 예측하는 모델을 Baseline 으로 삼는 것은 **constant baseline** (상수 예측 baseline) 이라 한다.
+Table 5 처럼 모든 웨이퍼에 같은 상수를 예측하는 모델을 Baseline 으로 삼는 것은 **constant baseline** (상수 예측 baseline) 이라 한다.
 
-- Table 6 의 예측 NU 1.412 % 는 train 웨이퍼별 실측 NU 의 중앙값이므로, 더 구체적으로는 **median baseline** 이다.
+- Table 5 의 예측 NU 1.412 % 는 train 웨이퍼별 실측 NU 의 중앙값이므로, 더 구체적으로는 **median baseline** 이다.
 - scikit-learn 에서는 이런 모델을 [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html) 라 부른다. 항상 train set 의 중앙값을 예측하는 것은 `strategy="median"` 이며, 용도는 실제 모델과 비교하는 "**simple baseline**" 이다. 🌳
 
-이 문서에 필요한 데이터셋의 schema 는 아래 Table 7 이다.
+이 문서에 필요한 데이터셋의 schema 는 아래 Table 6 이다.
 
-Table 7. Schema of the test data set (one row per wafer, $i$ = 1, …, 44)
+Table 6. Schema of the test data set (one row per wafer, $i$ = 1, …, 44)
 
 | Column or data set | Type | Unit | Source |
 | :-- | :--: | :--: | :-- |
 | `p1`–`p13` | float | length | 파일. 13 점 실측 두께 |
 | `pred_p1`–`pred_p13` | float | length | 파일. 13 점 Proposed 예측 두께 |
-| $`{\lbrace \hat{\mu}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 617.1 (Table 6) |
-| $`{\lbrace NU_{i,\mathrm{pred}}^{(b)} \rbrace}_{i=1}^{44}`$ | float | % | 상수 1.412 (Table 6) |
+| $`{\lbrace \hat{\mu}_i^{(b)} \rbrace}_{i=1}^{44}`$ | float | length | 상수 617.1 (Table 5) |
+| $`{\lbrace NU_{i,\mathrm{pred}}^{(b)} \rbrace}_{i=1}^{44}`$ | float | % | 상수 1.412 (Table 5) |
 
-- 이 문서의 다른 값은 모두 이 표의 값으로 계산한다. $`\mu_i`$, $`\sigma_i`$ 는 `p1`–`p13` 의 평균과 표본 표준편차이고, $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ 는 `pred_p1`–`pred_p13` 의 평균과 표본 표준편차이다. 그 밖의 정의는 Table 4, 5 에 있다.
+- 이 문서의 다른 값은 모두 이 표의 값으로 계산한다. $`\mu_i`$, $`\sigma_i`$ 는 `p1`–`p13` 의 평균과 표본 표준편차이고, $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ 는 `pred_p1`–`pred_p13` 의 평균과 표본 표준편차이다. 그 밖의 정의는 Table 3, 4 에 있다.
 
 ## 6. NU Accuracy Factors
 
@@ -180,9 +165,9 @@ NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다.
 
 ### 6.1 $\sigma$ and $\mu$ Contributions to the NU APE
 
-[[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5) 로 각 모델의 P95 $D^{(m)}$ 를 참값 기준의 $\sigma$ 기여 $`\phi_\sigma^{(m)}`$ 와 $\mu$ 기여 $`\phi_\mu^{(m)}`$ 로 나누면 아래 Table 8 이다.
+[[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1)–[(C5)](nu-prediction-model-improvement-ko.md#eq-c5) 로 각 모델의 P95 $D^{(m)}$ 를 참값 기준의 $\sigma$ 기여 $`\phi_\sigma^{(m)}`$ 와 $\mu$ 기여 $`\phi_\mu^{(m)}`$ 로 나누면 아래 Table 7 이다.
 
-Table 8. Split of each model's P95 $D^{(m)}$ into $\sigma$ and $\mu$ contributions (%p)
+Table 7. Split of each model's P95 $D^{(m)}$ into $\sigma$ and $\mu$ contributions (%p)
 
 | Model | $D^{(m)}$ | $`\phi_\sigma^{(m)}`$ | $`\phi_\mu^{(m)}`$ |
 | :--: | :--: | :--: | :--: |
@@ -195,7 +180,7 @@ Table 8. Split of each model's P95 $D^{(m)}$ into $\sigma$ and $\mu$ contributio
 
 Proposed 의 $`\hat{\sigma}_i^{(p)}`$ 에는 양의 편향 (평균 비 1.131) 과 과대 산포 (표준편차 비 1.501) 가 있다.
 
-Table 9. Dispersion of predicted and measured $`\sigma_i`$
+Table 8. Dispersion of predicted and measured $`\sigma_i`$
 
 | Quantity | $`\hat{\sigma}_i^{(p)}`$ | $`\sigma_i`$ (measured) | Ratio |
 | :-- | :--: | :--: | :--: |
@@ -206,7 +191,7 @@ Table 9. Dispersion of predicted and measured $`\sigma_i`$
 
 개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.
 
-- **Input**: 평균 비 1.131, 표준편차 비 1.501 (Table 9)
+- **Input**: 평균 비 1.131, 표준편차 비 1.501 (Table 8)
 - **Output**: 개선방향, 곧 두 비를 1 에 가깝게 줄이는 것
 
 ## 8. NU Accuracy Target by NU Upper Bound and Guaranteed Minimum Improvement
@@ -226,7 +211,16 @@ Table 9. Dispersion of predicted and measured $`\sigma_i`$
 D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, A_q \hspace{6em} \text{[1] (23)}
 ```
 
-목표 최댓값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27) 로 구한다. $T$ = 1.5 %p, $`B_\mu`$ = 0.03 이면 $`B_\sigma = 1.5 \times 0.97 / 4.36 - 0.03 \approx`$ 0.3037 이다.
+목표 최댓값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27) 로 구한다. $`B_\mu`$ = 0.03 일 때의 값은 아래 Table 9 이다.
+
+Table 9. Largest $`B_\sigma`$ that guarantees P95 $D^{(m)} \le T$
+
+| $T$ (%p) | $`B_\mu`$ | Calculation | Largest $`B_\sigma`$ |
+| :--: | :--: | :--: | :--: |
+| 0.5 | 0.03 | $0.5 \times 0.97 / 4.36 - 0.03$ | 0.08125 |
+| 1.0 | 0.03 | $1.0 \times 0.97 / 4.36 - 0.03$ | 0.1925 |
+| 1.5 | 0.03 | $1.5 \times 0.97 / 4.36 - 0.03$ | 0.3037 |
+| 2.0 | 0.03 | $2.0 \times 0.97 / 4.36 - 0.03$ | 0.415 |
 
 ### 8.2 Guaranteed Minimum Improvement and Allowed RPE Range
 
@@ -239,7 +233,7 @@ D^{(m)} \le A_q\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 
 이 우변이 $D^{(b)}$ 보다 작으면 RPE 상한을 만족하는 모델의 개선이 보장된다. 우변을 $D^{(b)}$ 와 같게 하는 $`B_{\sigma^2}`$ 를 Break-Even Variance RPE Bound 라 부르며, [[1](#ref-1)] 식 [(37)](nu-prediction-model-improvement-ko.md#eq-37) 의 $T$ 에 $D^{(b)}$ 를 넣은 $`B_{\sigma^2,\mathrm{max}}`$ 이다.
 
 - $D^{(b)}$ = 2.948 %p, $`B_\mu`$ = 0.03 이면 $`B_{\sigma^2,\mathrm{max}} = 1 - [(1 - 2.948/4.36) \times 1.03]^2 \approx`$ 0.8887 이다. 모든 웨이퍼의 분산 RPE 크기가 이 값보다 작으면 개선이 보장된다.
-- $D^{(b)}$ 는 Baseline 의 상수 예측 1.412 % (Table 6) 와 실측 NU 로 구한다. Proposed 의 예측값은 쓰지 않으므로, 목표치는 실측 NU 만으로 정해진다.
+- $D^{(b)}$ 는 Baseline 의 상수 예측 1.412 % (Table 5) 와 실측 NU 로 구한다. Proposed 의 예측값은 쓰지 않으므로, 목표치는 실측 NU 만으로 정해진다.
 
 ### 8.3 NU Accuracy Target
 
@@ -260,12 +254,12 @@ Table 10. NU accuracy targets at P95
 
 Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었으나, 꼬리의 개선은 웨이퍼 44 장만으로 확정할 수 없다.
 
-- **Input**: $D^{(m)}$, $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ (Table 8)
+- **Input**: $D^{(m)}$, $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ (Table 7)
 - **Output**: P95 $R$ = 0.4048, 개선요인 (Table 11)
 
 ### 9.1 $\sigma$ and $\mu$ Contributions to $R$
 
-$R$ 는 [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6) 으로 $\sigma$ 항과 $\mu$ 항으로 나뉜다. $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ 는 Table 8 의 값이다.
+$R$ 는 [[1](#ref-1)] 식 [(C6)](nu-prediction-model-improvement-ko.md#eq-c6) 으로 $\sigma$ 항과 $\mu$ 항으로 나뉜다. $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ 는 Table 7 의 값이다.
 
 ```math
 R = \underbrace{\frac{\phi_\sigma^{(b)} - \phi_\sigma^{(p)}}{D^{(b)}}}_{\sigma\ \text{term}} + \underbrace{\frac{\phi_\mu^{(b)} - \phi_\mu^{(p)}}{D^{(b)}}}_{\mu\ \text{term}} \hspace{10em} \text{[1] (C6)}
@@ -287,7 +281,7 @@ Table 11. NU accuracy improvement factors at P95
 | $\sigma$ 예측 | 1.121 | 0.9396 | 주된 개선요인 |
 | $\mu$ 예측 | 0.07212 | 0.06043 | 기여가 작다 |
 
-- 둘째 열은 Table 8 의 $`\phi_\sigma^{(b)} - \phi_\sigma^{(p)}`$ 와 $`\phi_\mu^{(b)} - \phi_\mu^{(p)}`$, 셋째 열은 [9.1](#91-sigma-and-mu-contributions-to-r) 의 값이다.
+- 둘째 열은 Table 7 의 $`\phi_\sigma^{(b)} - \phi_\sigma^{(p)}`$ 와 $`\phi_\mu^{(b)} - \phi_\mu^{(p)}`$, 셋째 열은 [9.1](#91-sigma-and-mu-contributions-to-r) 의 값이다.
 
 ## References
 
