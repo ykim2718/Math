@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 136 | Created: 2026-12-19 | Updated: 2026-12-24 08:50 UTC<br>
+Version 137 | Created: 2026-12-19 | Updated: 2026-12-24 09:22 UTC<br>
 1077 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -35,7 +35,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 - [Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile)
     - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
-    - [D.3 Wafer-Level NU APE and Its Quantile](#d3-wafer-level-nu-ape-and-its-quantile)
+    - [D.3 NU APE as a Function of the Reduction Rate](#d3-nu-ape-as-a-function-of-the-reduction-rate)
     - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
 
 ## 1. Purpose
@@ -503,7 +503,7 @@ D^{(p)} \le A \hspace{19em} (29)
 <a id="eq-30"></a>
 
 ```math
-I_{\mathrm{min}} := D^{(b)} - A \hspace{19em} (30)
+I_{\mathrm{min}} := D^{(b)} - A \hspace{19em} (30)\ \text{🌳}
 ```
 
 Eqs. (13) and (21) give $`I_{\mathrm{combined}} = D^{(b)} - D^{(p)}`$, so Eq. (29) leads to Eq. (31). Dividing it by $D^{(b)}$ gives Eq. (32), the lower bound on the reduction rate $R$.
@@ -511,7 +511,7 @@ Eqs. (13) and (21) give $`I_{\mathrm{combined}} = D^{(b)} - D^{(p)}`$, so Eq. (2
 <a id="eq-31"></a>
 
 ```math
-I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - A}_{I_{\mathrm{min}}} \hspace{19em} (31)\ \text{🌳}
+I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - A}_{I_{\mathrm{min}}} \hspace{19em} (31)
 ```
 
 <a id="eq-32"></a>
@@ -1032,7 +1032,7 @@ e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)}, \quad R_\sigma \in [0,
 
 At $R_\sigma = 0$, $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$, and by Eq. (D1) the mean thickness RPE is also the same, so the Proposed Model and the Baseline Model have the same wafer-level predictions of mean thickness, standard deviation and NU. The site-level thickness profiles $\hat{y}_{ij}^{(m)}$ need not be the same.
 
-### D.3 Wafer-Level NU APE and Its Quantile
+### D.3 NU APE as a Function of the Reduction Rate
 
 Substituting Eqs. (D1) and (D3) into Eq. (17) makes the NU APE of wafer $i$ a function of $R_\sigma$.
 

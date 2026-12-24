@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 238 | Created: 2026-12-17 | Updated: 2026-12-24 08:50 UTC<br>
+Version 239 | Created: 2026-12-17 | Updated: 2026-12-24 09:22 UTC<br>
 총 1077 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -35,7 +35,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 - [Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile)
     - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
-    - [D.3 Wafer-Level NU APE and Its Quantile](#d3-wafer-level-nu-ape-and-its-quantile)
+    - [D.3 NU APE as a Function of the Reduction Rate](#d3-nu-ape-as-a-function-of-the-reduction-rate)
     - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
 
 ## 1. Purpose
@@ -503,7 +503,7 @@ D^{(p)} \le A \hspace{19em} (29)
 <a id="eq-30"></a>
 
 ```math
-I_{\mathrm{min}} := D^{(b)} - A \hspace{19em} (30)
+I_{\mathrm{min}} := D^{(b)} - A \hspace{19em} (30)\ \text{🌳}
 ```
 
 식 (13) 과 식 (21) 에서 $`I_{\mathrm{combined}} = D^{(b)} - D^{(p)}`$ 이므로, 식 (29) 를 넣으면 식 (31) 이고, 이를 $D^{(b)}$ 로 나누면 감소율 $R$ 의 하한인 식 (32) 이다.
@@ -511,7 +511,7 @@ I_{\mathrm{min}} := D^{(b)} - A \hspace{19em} (30)
 <a id="eq-31"></a>
 
 ```math
-I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - A}_{I_{\mathrm{min}}} \hspace{19em} (31)\ \text{🌳}
+I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - A}_{I_{\mathrm{min}}} \hspace{19em} (31)
 ```
 
 <a id="eq-32"></a>
@@ -1032,7 +1032,7 @@ e_{\sigma,i}^{(p)} = (1 - R_\sigma)\, e_{\sigma,i}^{(b)}, \quad R_\sigma \in [0,
 
 $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이고 식 (D1) 에 의해 평균 두께 RPE 도 같으므로, Proposed Model 과 Baseline Model 의 wafer 별 평균 두께, 표준편차, NU 예측값이 같다. 위치별 두께 profile $\hat{y}_{ij}^{(m)}$ 까지 같지는 않다.
 
-### D.3 Wafer-Level NU APE and Its Quantile
+### D.3 NU APE as a Function of the Reduction Rate
 
 식 (17) 에 식 (D1) 과 식 (D3) 을 넣으면 wafer $i$ 의 NU APE 는 $R_\sigma$ 의 함수이다.
 
