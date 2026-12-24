@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 210 | Created: 2026-12-19 | Updated: 2026-12-24 10:16 UTC<br>
-총 396 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 211 | Created: 2026-12-19 | Updated: 2026-12-24 10:19 UTC<br>
+총 395 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -218,9 +218,8 @@ Table 9. $T$ of the Proposed by the standard deviation ratio
 | 1.2 | 1.011 | 1.937 |
 | 1.1 | 0.8238 | 2.124 |
 
-- 표준편차 비를 줄이면 $T$ 가 작아진다. 1.25 이면 $T$ 는 1.754 에서 1.184 %p 로, 1.1 이면 0.8238 %p 로 줄어든다.
-- $T$ 는 웨이퍼별 RPE 크기를 상한으로 두고 구한 $A$ 이다 ([[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), [(34)](nu-prediction-model-improvement-ko.md#eq-34)).
-- 평균 비 1.131 은 그대로 두고, 44 장의 $`\hat{\sigma}_i^{(p)}`$ 를 모두 그 평균 17.95 쪽으로 같은 비율로 좁혔다고 가정한 값이다. 이 가정은 $T$ 의 변화를 계산하기 위한 것이며, 모델의 개선 방법이 아니다.
+- 표준편차 비를 줄이면 $T$ 가 작아진다. $T$ 는 [[1](#ref-1)] 식 [(34)](nu-prediction-model-improvement-ko.md#eq-34) 의 $A$ 이다.
+- 평균 비는 그대로 두고 44 장의 $`\hat{\sigma}_i^{(p)}`$ 를 그 평균 17.95 쪽으로 같은 비율로 좁혔다고 가정한 값이며, 이 가정은 모델의 개선 방법이 아니다.
 
 ## 8. NU Accuracy Target by NU Upper Bound and GMI
 
