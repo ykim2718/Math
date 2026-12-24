@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 236 | Created: 2026-12-17 | Updated: 2026-12-24 08:39 UTC<br>
+Version 237 | Created: 2026-12-17 | Updated: 2026-12-24 08:41 UTC<br>
 총 1077 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -36,7 +36,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
     - [D.3 Wafer-Level NU APE and Its Quantile](#d3-wafer-level-nu-ape-and-its-quantile)
-    - [D.4 Wafer-Dependent Error Ratio](#d4-wafer-dependent-error-ratio)
+    - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
 
 ## 1. Purpose
 
@@ -65,7 +65,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 같은 wafer 끼리 짝짓지 않고 요약한 두 지표는 wafer 사이의 과대예측 (Over-Prediction) 과 과소예측 (Under-Prediction) 이 상쇄될 수 있으므로 개선 판정에 쓰지 않는다 ([5.1](#51-comparison)).
 2. NU APE 는 평균 두께 RPE 와 표준편차 RPE 의 결합 함수이며, 상호작용 효과를 잔여항으로 정의하므로 개선은 Between-Wafer 효과, Within-Wafer 효과, 상호작용 효과의 합으로 빠짐없이 나뉜다 ([6.4](#64-improvement-factor-decomposition), [Appendix B.1](#b1-nu-prediction-error-in-the-relative-errors)).
     - 두 RPE 가 같은 wafer 에서는 NU APE 가 0 이 되어, 두 오차가 서로 상쇄된다 ([6.4](#64-improvement-factor-decomposition), [식 (22)](#eq-22)).
-    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix D.4](#d4-wafer-dependent-error-ratio)).
+    - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix D.4](#d4-reduction-rate-minimizing-the-nu-ape-quantile)).
 3. 평균 두께와 표준편차 RPE 의 크기가 모든 wafer 에서 각각 $B_\mu$, $B_\sigma$ 이내이면, NU APE $q$ 분위수는 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 NU Upper Bound 를 넘지 않는다 ([6.5](#65-nu-upper-bound), [식 (23)](#eq-23)).
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
     - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [식 (35)](#eq-35), [식 (37)](#eq-37)).
@@ -1044,7 +1044,7 @@ E_i(R_\sigma) = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^
 
 $E_i^{(b)} = E_i(0)$, $E_i^{(p)} = E_i(R_\sigma)$ 이며, $e_{\sigma,i}^{(b)} = 0$ 인 wafer 도 포함한다. $D^{(b)}$ 와 $D^{(p)}$ 는 두 값을 [식 (12)](#eq-12) 에 넣어 구한다.
 
-### D.4 Wafer-Dependent Error Ratio
+### D.4 Reduction Rate Minimizing the NU APE Quantile
 
 $k_i$ 가 wafer 마다 다르면 최소점도 wafer 마다 다를 수 있다. $R_\sigma$ 의 범위가 $[0, 1]$ 이므로, 식 (D4) 에서 wafer $i$ 의 오차를 최소화하는 $R_\sigma$ 는 아래이다.
 
