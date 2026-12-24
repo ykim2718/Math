@@ -1,5 +1,5 @@
 # R2 in Excel and scikit-learn
-Version 7 | Created: 2026-12-22 | Updated: 2026-12-24 03:37 UTC<br>
+Version 8 | Created: 2026-12-22 | Updated: 2026-12-24 03:39 UTC<br>
 총 475 줄 | 읽기 약 30 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -290,12 +290,12 @@ Kvålseth 는 이처럼 서로 다른 R² 의 정의를 견주었다 [[4](#ref-4
 
 Table 7. Which value to use
 
-| Purpose                                    | Value                             | Excel                         | Python                           |
-| :----------------------------------------: | :-------------------------------: | :---------------------------: | :------------------------------: |
-| Feature 하나로 적합한 OLS 의 설명 비율     | $`R^2_{\mathrm{xl}}(y, x)`$       | `RSQ(y, x)`                   | `r2_score`                       |
-| Feature 여럿으로 적합한 OLS 의 설명 비율   | $`R^2_{\mathrm{xl}}(y, \hat{y})`$ | `RSQ(y, y_hat)`               | `r2_score`                       |
-| 새 data 에서 예측의 정확도                 | $`R^2_{\mathrm{sk}}`$             | `1-SUMXMY2(y,y_hat)/DEVSQ(y)` | `r2_score`                       |
-| 실제 값과 예측값의 선형 관계               | $`R^2_{\mathrm{xl}}(y, \hat{y})`$ | `RSQ(y, y_hat)`               | `np.corrcoef(y, y_hat)[0, 1]**2` |
+| #     | Purpose                                    | Value                             | Excel                         | Python                           |
+| :---: | :----------------------------------------: | :-------------------------------: | :---------------------------: | :------------------------------: |
+| 1     | Feature 하나로 적합한 OLS 의 설명 비율     | $`R^2_{\mathrm{xl}}(y, x)`$       | `RSQ(y, x)`                   | `r2_score`                       |
+| 2     | Feature 여럿으로 적합한 OLS 의 설명 비율   | $`R^2_{\mathrm{xl}}(y, \hat{y})`$ | `RSQ(y, y_hat)`               | `r2_score`                       |
+| 3     | 새 data 에서 예측의 정확도                 | $`R^2_{\mathrm{sk}}`$             | `1-SUMXMY2(y,y_hat)/DEVSQ(y)` | `r2_score`                       |
+| 4     | 실제 값과 예측값의 선형 관계               | $`R^2_{\mathrm{xl}}(y, \hat{y})`$ | `RSQ(y, y_hat)`               | `np.corrcoef(y, y_hat)[0, 1]**2` |
 
 - 첫 두 행의 OLS 에는 절편이 있다.
 - `SUMXMY2` 는 두 배열의 차이를 제곱해 더한 값 [[5](#ref-5)], `DEVSQ` 는 평균에서 벗어난 제곱합이다 [[6](#ref-6)]. 두 값은 식 (2) 의 SSE 와 식 (1) 의 SST 이다.
