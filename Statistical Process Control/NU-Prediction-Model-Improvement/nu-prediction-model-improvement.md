@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 138 | Created: 2026-12-19 | Updated: 2026-12-24 09:36 UTC<br>
-1106 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 139 | Created: 2026-12-19 | Updated: 2026-12-24 09:42 UTC<br>
+1130 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -928,7 +928,31 @@ Set the bound on the variance RPE of wafer $i$ as $`\lvert e_{\sigma^2,i}^{(p)} 
 \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2,i}}}{1 - B_{\mu,i}} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2,i},\, 0)}}{1 + B_{\mu,i}} \right\rbrace \le \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hspace{19em} (B15)
 ```
 
-The left-hand side is the value obtained directly from the variance RPE, and the right-hand side is the value in $A_i$ of Eq. (33). Multiplying both sides by $`NU_{i,\mathrm{true}}`$ and applying $Q_q$, the $A$ from the left-hand side is smaller than or equal to the $A$ from the right-hand side. $D^{(b)}$ is the same in both cases, so by Eq. (30) the $`I_{\mathrm{min}}`$ from the left-hand side is larger or equal.
+Multiplying both sides of Eq. (B15) by $`NU_{i,\mathrm{true}}`$ gives upper bounds on the NU APE of wafer $i$. The left-hand product is the bound obtained directly from the variance RPE, written $`A_{\sigma^2,i}`$, and the right-hand product is the bound from the standard deviation RPE, written $`A_{\sigma,i}`$. $`A_{\sigma,i}`$ is $A_i$ of Eq. (33).
+
+<a id="eq-b16"></a>
+
+```math
+A_{\sigma^2,i} \le A_{\sigma,i} \hspace{19em} (B16)
+```
+
+If no wafer value increases, $Q_q$ does not increase. Applying $Q_q$ to both sides of Eq. (B16) therefore gives Eq. (B17) below. $A_\sigma$ at the right end is $A$ of Eq. (34).
+
+<a id="eq-b17"></a>
+
+```math
+A_{\sigma^2} := Q_q \left( {\lbrace A_{\sigma^2,i} \rbrace}_{i=1}^{M} \right) \le Q_q \left( {\lbrace A_{\sigma,i} \rbrace}_{i=1}^{M} \right) = A_\sigma \hspace{19em} (B17)
+```
+
+$D^{(b)}$ is the same in both cases. Subtracting the two values of Eq. (B17) from $D^{(b)}$ reverses the inequality, and the two results are the respective GMIs. $`I_{\mathrm{min},\sigma}`$ at the right end is $`I_{\mathrm{min}}`$ of Eq. (30).
+
+<a id="eq-b18"></a>
+
+```math
+I_{\mathrm{min},\sigma^2} := D^{(b)} - A_{\sigma^2} \ge D^{(b)} - A_\sigma = I_{\mathrm{min},\sigma} \hspace{19em} (B18)
+```
+
+Eq. (B12) gives $`E_i^{(p)} \le A_{\sigma^2,i}`$, so $`D^{(p)} \le A_{\sigma^2}`$. $`I_{\mathrm{min},\sigma^2}`$ is therefore also a lower bound on $`I_{\mathrm{combined}}`$.
 
 - Eq. (B15) holds with equality when $`B_{\mu,i} = 0`$, $`B_{\sigma^2,i} = 0`$ or $`B_{\sigma^2,i} \ge 3`$. The two GMIs are equal if equality holds on every wafer, and the GMI from the variance RPE is larger if equality holds on no wafer.
 - Eq. (B15) may fail when $`B_{\sigma,i}`$ and $`B_{\sigma^2,i}`$ are set separately to the sizes of their own RPEs. Table B1 below gives an example.

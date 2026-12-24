@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 240 | Created: 2026-12-17 | Updated: 2026-12-24 09:36 UTC<br>
-총 1106 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 241 | Created: 2026-12-17 | Updated: 2026-12-24 09:42 UTC<br>
+총 1130 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -928,7 +928,31 @@ Wafer $i$ 에서 분산 RPE 의 상한을 $`\lvert e_{\sigma^2,i}^{(p)} \rvert \
 \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2,i}}}{1 - B_{\mu,i}} - 1,\ 1 - \frac{\sqrt{\max(1 - B_{\sigma^2,i},\, 0)}}{1 + B_{\mu,i}} \right\rbrace \le \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hspace{19em} (B15)
 ```
 
-좌변은 분산 RPE 로 직접 구한 값이고, 우변은 식 (33) 의 $A_i$ 에 있는 값이다. 양변에 $`NU_{i,\mathrm{true}}`$ 를 곱하고 $Q_q$ 를 쓰면, 좌변으로 구한 $A$ 는 우변으로 구한 $A$ 보다 작거나 같다. $D^{(b)}$ 는 두 경우에 같으므로, 식 (30) 에서 좌변으로 구한 $`I_{\mathrm{min}}`$ 이 크거나 같다.
+식 (B15) 의 양변에 $`NU_{i,\mathrm{true}}`$ 를 곱하면 wafer $i$ 의 NU APE 상한이다. 좌변에 곱한 값은 분산 RPE 로 직접 구한 상한이며 $`A_{\sigma^2,i}`$ 로, 우변에 곱한 값은 표준편차 RPE 로 구한 상한이며 $`A_{\sigma,i}`$ 로 적는다. $`A_{\sigma,i}`$ 는 식 (33) 의 $A_i$ 이다.
+
+<a id="eq-b16"></a>
+
+```math
+A_{\sigma^2,i} \le A_{\sigma,i} \hspace{19em} (B16)
+```
+
+모든 wafer 에서 값이 커지지 않으면 $Q_q$ 도 커지지 않으므로, 식 (B16) 의 양변에 $Q_q$ 를 쓰면 아래 식 (B17) 이다. 오른쪽 끝의 $A_\sigma$ 는 식 (34) 의 $A$ 이다.
+
+<a id="eq-b17"></a>
+
+```math
+A_{\sigma^2} := Q_q \left( {\lbrace A_{\sigma^2,i} \rbrace}_{i=1}^{M} \right) \le Q_q \left( {\lbrace A_{\sigma,i} \rbrace}_{i=1}^{M} \right) = A_\sigma \hspace{19em} (B17)
+```
+
+$D^{(b)}$ 는 두 경우에 같다. $D^{(b)}$ 에서 식 (B17) 의 두 값을 빼면 부등호의 방향이 바뀌고, 두 결과가 각각의 GMI 이다. 오른쪽 끝의 $`I_{\mathrm{min},\sigma}`$ 는 식 (30) 의 $`I_{\mathrm{min}}`$ 이다.
+
+<a id="eq-b18"></a>
+
+```math
+I_{\mathrm{min},\sigma^2} := D^{(b)} - A_{\sigma^2} \ge D^{(b)} - A_\sigma = I_{\mathrm{min},\sigma} \hspace{19em} (B18)
+```
+
+식 (B12) 에서 $`E_i^{(p)} \le A_{\sigma^2,i}`$ 이므로 $`D^{(p)} \le A_{\sigma^2}`$ 이다. 따라서 $`I_{\mathrm{min},\sigma^2}`$ 도 $`I_{\mathrm{combined}}`$ 의 하한이다.
 
 - 식 (B15) 의 등호는 $`B_{\mu,i} = 0`$, $`B_{\sigma^2,i} = 0`$, $`B_{\sigma^2,i} \ge 3`$ 가운데 하나일 때 성립한다. 모든 wafer 에서 등호가 성립하면 두 GMI 는 같고, 등호가 성립하는 wafer 가 없으면 분산 RPE 로 구한 GMI 가 더 크다.
 - $`B_{\sigma,i}`$ 와 $`B_{\sigma^2,i}`$ 를 각 RPE 의 크기로 따로 정하면 식 (B15) 는 성립하지 않을 수 있다. 예는 아래 Table B1 이다.
