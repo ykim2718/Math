@@ -12,13 +12,15 @@ Printed tables:
     Table 2   sigma and mu factors of the P95 improvement: phi^(b), phi^(p), their difference and the share of R
     Table 7   each model's P95 D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
     Table 8   mean and stdev of the predicted and measured sigma
-    Table 9   largest B_sigma that guarantees P95 D^(m) <= T, Eq. (27) of [1]
-    Table 10  accuracy targets: B_mu, B_sigma, the P95 NU APE that they guarantee and the GMI
-    Table 11  largest wafer-wise RPE bounds, NU Upper Bound and P95 NU APE of the Baseline and the Proposed
-    Table 12  repeats the reductions and the contributions of Table 2
+    Table 9   T and GMI of the Proposed when the stdev ratio of Table 8 is reduced
+    Table 10  largest B_sigma that guarantees P95 D^(m) <= T, Eq. (27) of [1]
+    Table 11  accuracy targets: B_mu, B_sigma, the P95 NU APE that they guarantee and the GMI
+    Table 12  largest wafer-wise RPE bounds, NU Upper Bound and P95 NU APE of the Baseline and the Proposed
+    Table 13  repeats the reductions and the contributions of Table 2
     R line    P95 R and its 95 % CI (paired bootstrap of the wafers)
 
 Changelog:
+    0.37.0  Table 9: T and GMI of the Proposed by the stdev ratio of the predicted sigma; Tables 9-12 renumbered to 10-13
     0.36.0  Table 11: wafer-wise RPE bounds of the Baseline and the Proposed; bound_check takes the model; Table 11 renumbered to 12
     0.35.0  Table 10: NU Upper Bound and GMI of the Proposed by the variance RPE, Eq. (B15) of [1]
     0.34.0  GMI from the wafer-wise RPE bounds, Eqs. (30), (33), (34) of [1]; Table 10: the bounds from the variance RPE removed
@@ -47,7 +49,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.36.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.37.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -63,9 +65,10 @@ SITES: int = 13
 BASELINE_MU: float = 617.13
 BASELINE_SIGMA: float = 8.714   # 1.412 % (median of the per-wafer train NU) x BASELINE_MU
 Q: float = 0.95   # quantile probability of every table
-TARGET_STEPS: tuple = (0.5, 1.0, 1.5, 2.0)   # target T (%p) of Table 9
-TARGET_T: float = 1.0   # target T (%p) of Table 10
-CHECK_B_MU: float = 0.03   # B_mu of Tables 9 and 10
+TARGET_STEPS: tuple = (0.5, 1.0, 1.5, 2.0)   # target T (%p) of Table 10
+RATIO_STEPS: tuple = (1.4, 1.3, 1.25, 1.2, 1.1)   # stdev ratio of predicted to measured sigma of Table 9
+TARGET_T: float = 1.0   # target T (%p) of Table 11
+CHECK_B_MU: float = 0.03   # B_mu of Tables 10 and 11
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
@@ -172,6 +175,23 @@ def over_prediction_table(data: dict = None) -> list:
     return lines
 
 
+def dispersion_table(data: dict = None, q: float = None) -> list:
+    """Return the lines of Table 9: T = A of Eq. (34) and the GMI of Eq. (30) of [1] by the stdev ratio.
+
+    Every predicted sigma of the Proposed moves toward its mean over the wafers by the same factor, so the mean
+    ratio of Table 8 stays the same. This is an assumption for the calculation, not a recalibration method.
+    """
+    if data is None or q is None:
+        raise ValueError('data and q are both required.')
+    mu, hat = data['p']
+    now = hat.std(ddof=1) / data['t'][1].std(ddof=1)
+    lines = ['', 'Table 9. T of the Proposed by the stdev ratio', '', '| Stdev ratio | T (%p) | I_min (%p) | D^(p) (%p) |', '|---|---|---|---|']
+    for ratio in (now, *RATIO_STEPS):
+        x = bound_check({**data, 'p': (mu, hat.mean() + (hat - hat.mean()) * ratio / now)}, q)
+        lines.append(f"| {ratio:.4g} | {x['nu_bound']:.4g} | {x['gmi']:.4g} | {x['d_m']:.4g} |")
+    return lines
+
+
 def report(data: dict = None) -> str:
     """Return the tables as markdown text."""
     q, nu = Q, data['nu']
@@ -188,12 +208,12 @@ def report(data: dict = None) -> str:
     share = {k: sp[k] / sp['D'] for k in ('phi_sigma', 'phi_mu')}
     lines += ['', f"Shares of P95 D^(p): sigma {share['phi_sigma']:.4g}, mu {share['phi_mu']:.4g}"]
     lines += ['', f'P95 NU {summarize(nu, q):.4g} %']
-    lines += ['', 'Table 9. Largest B_sigma that guarantees P95 D^(m) <= T', '', '| T (%p) | B_mu | B_sigma |', '|---|---|---|']
+    lines += ['', 'Table 10. Largest B_sigma that guarantees P95 D^(m) <= T', '', '| T (%p) | B_mu | B_sigma |', '|---|---|---|']
     for target in TARGET_STEPS:
         b_sigma = error_bound(nu=nu, q=q, target=target, b_mu=CHECK_B_MU)
         lines.append(f'| {target:.1f} | {CHECK_B_MU:.4g} | {b_sigma:.4g} |')
     c = bound_check(data, q)
-    lines += ['', 'Table 10. NU accuracy targets at P95', '', '| Case | Target | B_mu | B_sigma | P95 NU APE (%p) | I_min (%p) |', '|---|---|---|---|---|---|']
+    lines += ['', 'Table 11. NU accuracy targets at P95', '', '| Case | Target | B_mu | B_sigma | P95 NU APE (%p) | I_min (%p) |', '|---|---|---|---|---|---|']
     notes = []
     for case, (name, target) in enumerate({f'T = {TARGET_T:.1f}': TARGET_T, f"Baseline (T = {sb['D']:.4g})": sb['D']}.items(), start=1):
         b_sigma = error_bound(nu=nu, q=q, target=target, b_mu=CHECK_B_MU)
@@ -210,7 +230,7 @@ def report(data: dict = None) -> str:
                  f"limit above A_i on {int(np.sum(larger & over))} of {int(over.sum())} over-predicted and "
                  f"{int(np.sum(larger & ~over))} of {int(np.sum(~over))} other wafers")
     base = bound_check(data, q, 'b')
-    lines += ['', 'Table 11. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed', '',
+    lines += ['', 'Table 12. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed', '',
               '| Model | max B_mu,i | max B_sigma,i | NU Upper Bound (%p) | P95 NU APE (%p) |', '|---|---|---|---|---|']
     for name, x in {'Baseline': base, 'Proposed': c}.items():
         lines.append(f"| {name} | {np.abs(x['e_mu']).max():.4g} | {np.abs(x['e_sigma']).max():.4g} | {x['nu_bound']:.4g} | {x['d_m']:.4g} |")
@@ -220,6 +240,7 @@ def report(data: dict = None) -> str:
     for i in np.argsort(-c['limits'])[:5]:
         lines.append(f"| {data['wafer'][i]} | " + ' | '.join(f'{x[i]:.4g}' for x in (nu, c['e_mu'], c['e_sigma'], c['limits'], c['errors'])) + ' |')
     lines += over_prediction_table(data)
+    lines += dispersion_table(data, q)
     return '\n'.join(lines)
 
 

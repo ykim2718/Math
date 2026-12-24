@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 209 | Created: 2026-12-19 | Updated: 2026-12-24 10:12 UTC<br>
-총 379 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 210 | Created: 2026-12-19 | Updated: 2026-12-24 10:16 UTC<br>
+총 396 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -56,7 +56,7 @@ Version 209 | Created: 2026-12-19 | Updated: 2026-12-24 10:12 UTC<br>
     | Baseline | 2.948 %p | 0 %p | - |
     | Proposed | 1.754 %p | 1.193 %p | 예 (이 44 장) |
 
-    - Baseline 은 Table 10 의 Case 2, Proposed 는 Case 3 의 값이다 ([8.3](#83-nu-accuracy-target)).
+    - Baseline 은 Table 11 의 Case 2, Proposed 는 Case 3 의 값이다 ([8.3](#83-nu-accuracy-target)).
     - 모든 웨이퍼에 같은 상한을 둘 때 개선을 보장하는 RPE 크기의 상한은 평균 두께 0.03, 표준편차 0.6258 이다 ([8.2](#82-gmi-and-allowed-rpe-range)).
     - P95 NU APE 를 1.0 %p 이하로 보장하는 RPE 크기의 상한은 평균 두께 0.03, 표준편차 0.1925 이다 ([8.3](#83-nu-accuracy-target)).
 
@@ -205,6 +205,23 @@ Table 8 은 44 장 전체에서 예측 $`\hat{\sigma}_i^{(p)}`$ 의 분포와 �
 - **Input**: 평균 비 1.131, 표준편차 비 1.501 (Table 8)
 - **Output**: 개선방향, 곧 두 비를 1 에 가깝게 줄이는 것
 
+표준편차 비를 1.501 에서 1.1 까지 줄일 때 Proposed 의 $T$ 를 비교하면 아래 Table 9 이다.
+
+Table 9. $T$ of the Proposed by the standard deviation ratio
+
+| Standard deviation ratio | $T$ (%p) | $`I_{\mathrm{min}}`$ (%p) |
+| :--: | :--: | :--: |
+| 1.501 (현재) | 1.754 | 1.193 |
+| 1.4 | 1.613 | 1.335 |
+| 1.3 | 1.356 | 1.591 |
+| 1.25 | 1.184 | 1.764 |
+| 1.2 | 1.011 | 1.937 |
+| 1.1 | 0.8238 | 2.124 |
+
+- 표준편차 비를 줄이면 $T$ 가 작아진다. 1.25 이면 $T$ 는 1.754 에서 1.184 %p 로, 1.1 이면 0.8238 %p 로 줄어든다.
+- $T$ 는 웨이퍼별 RPE 크기를 상한으로 두고 구한 $A$ 이다 ([[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), [(34)](nu-prediction-model-improvement-ko.md#eq-34)).
+- 평균 비 1.131 은 그대로 두고, 44 장의 $`\hat{\sigma}_i^{(p)}`$ 를 모두 그 평균 17.95 쪽으로 같은 비율로 좁혔다고 가정한 값이다. 이 가정은 $T$ 의 변화를 계산하기 위한 것이며, 모델의 개선 방법이 아니다.
+
 ## 8. NU Accuracy Target by NU Upper Bound and GMI
 
 정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와 ([§8.1](#81-nu-upper-bound-and-allowed-rpe-range)), Baseline 대비 개선을 보장하는 RPE 의 허용 범위 ([§8.2](#82-gmi-and-allowed-rpe-range)) 두 가지이다.
@@ -219,7 +236,7 @@ Table 8 은 44 장 전체에서 예측 $`\hat{\sigma}_i^{(p)}`$ 의 분포와 �
     - $`B_\sigma = 2.948 \times 0.97/4.36 - 0.03 \approx`$ 0.6258 ($T = D^{(b)}$)
     - Proposed 의 $A$ = 1.754 %p
 - **Output**:
-    - 정확도 목표치 (Table 10)
+    - 정확도 목표치 (Table 11)
     - Proposed 의 $`I_{\mathrm{min}}`$ = 1.193 %p
 
 식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-gmi), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
@@ -232,9 +249,9 @@ Table 8 은 44 장 전체에서 예측 $`\hat{\sigma}_i^{(p)}`$ 의 분포와 �
 D^{(m)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, A_q \hspace{6em} \text{[1] (23)}
 ```
 
-목표 최댓값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27) 로 구한다. $`B_\mu`$ = 0.03 일 때의 값은 아래 Table 9 이다.
+목표 최댓값 $T$ 를 먼저 정하면, $D^{(m)} \le T$ 를 보장하는 $`B_\sigma`$ 의 최댓값은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.md#eq-27) 로 구한다. $`B_\mu`$ = 0.03 일 때의 값은 아래 Table 10 이다.
 
-Table 9. Largest $`B_\sigma`$ that guarantees P95 $D^{(m)} \le T$
+Table 10. Largest $`B_\sigma`$ that guarantees P95 $D^{(m)} \le T$
 
 | $T$ (%p) | $`B_\mu`$ | Calculation | Largest $`B_\sigma`$ |
 | :--: | :--: | :--: | :--: |
@@ -272,9 +289,9 @@ GMI 가 양수이면 웨이퍼별 두 RPE 상한을 만족하는 모델의 개�
 
 ### 8.3 NU Accuracy Target
 
-정확도 목표치와 Proposed 의 GMI 는 아래 Table 10 이다.
+정확도 목표치와 Proposed 의 GMI 는 아래 Table 11 이다.
 
-Table 10. NU accuracy targets at P95
+Table 11. NU accuracy targets at P95
 
 | Case | Target | Bound on the mean thickness RPE | Bound on the standard deviation RPE | Guaranteed<br>P95 NU APE (%p) | $`I_{\mathrm{min}}`$ (%p) |
 | :--: | :-- | :--: | :--: | :--: | :--: |
@@ -287,13 +304,13 @@ Table 10. NU accuracy targets at P95
 - Case 2 의 0.6258 은 44 장 모두에 허용한 상한이고, Case 3 의 0.7022 는 Proposed 의 실제 표준편차 RPE 크기의 최댓값이다. 0.6258 이 0.7022 로 커진 것이 아니다.
     - **Case 2**: 웨이퍼 1 장이 0.6258 을 넘으므로, 이 상한으로는 Proposed 의 개선을 보장할 수 없다.
     - **Case 3**: 0.7022 는 그 웨이퍼의 $`A_i`$ 에만 들어가고 $A$ 는 $`A_i`$ 의 P95 이므로, $`I_{\mathrm{min}}`$ 은 양수일 수 있다.
-- Table 10 에는 표준편차 RPE 로 구한 값을 쓴다. 분산 RPE 로 구하면 ([[1](#ref-1)] 식 [(B15)](nu-prediction-model-improvement-ko.md#eq-b15)) $A$ = 3.012 %p, $`I_{\mathrm{min}}`$ = −0.0639 %p 로, 이 데이터에서는 더 보수적이다.
+- Table 11 에는 표준편차 RPE 로 구한 값을 쓴다. 분산 RPE 로 구하면 ([[1](#ref-1)] 식 [(B15)](nu-prediction-model-improvement-ko.md#eq-b15)) $A$ = 3.012 %p, $`I_{\mathrm{min}}`$ = −0.0639 %p 로, 이 데이터에서는 더 보수적이다.
     - **원인**: 분산 RPE 의 크기만 상한으로 두면, 표준편차를 과대예측한 웨이퍼에도 같은 크기의 과소예측이 허용된다. 그래서 과대예측한 31 장은 모두 $`A_i`$ 가 Case 3 보다 크다.
     - **적용 범위**: 분산 RPE 로 구한 값이 언제나 더 보수적인 것은 아니다 ([[1](#ref-1)] [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe)).
 
-Baseline 과 Proposed 의 웨이퍼별 RPE 상한과 P95 NU APE 를 비교하면 아래 Table 11 이다.
+Baseline 과 Proposed 의 웨이퍼별 RPE 상한과 P95 NU APE 를 비교하면 아래 Table 12 이다.
 
-Table 11. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed
+Table 12. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed
 
 | Model | Largest bound on the mean thickness RPE | Largest bound on the standard deviation RPE | NU Upper Bound (%p) | P95 NU APE (%p) |
 | :--: | :--: | :--: | :--: | :--: |
@@ -301,7 +318,7 @@ Table 11. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed
 | Proposed | 0.02069 | 0.7022 | 1.754 | 1.754 |
 
 - **Baseline 대비 Proposed 의 웨이퍼별 RPE 상한이 줄어, P95 NU APE 가 작아졌다.** 단, P95 의 개선은 test 웨이퍼 44 장만으로 확정할 수 없다 ([9.1](#91-sigma-and-mu-contributions-to-r)).
-- 두 모델의 NU Upper Bound 는 웨이퍼별 RPE 크기를 상한으로 두고 [[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), [(34)](nu-prediction-model-improvement-ko.md#eq-34) 로 구했다. Table 1 의 Baseline 값 2.948 %p 는 모든 웨이퍼에 같은 상한을 둔 Table 10 의 Case 2 의 값이어서 3.356 %p 와 다르다.
+- 두 모델의 NU Upper Bound 는 웨이퍼별 RPE 크기를 상한으로 두고 [[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), [(34)](nu-prediction-model-improvement-ko.md#eq-34) 로 구했다. Table 1 의 Baseline 값 2.948 %p 는 모든 웨이퍼에 같은 상한을 둔 Table 11 의 Case 2 의 값이어서 3.356 %p 와 다르다.
 - 상한이 줄어든 웨이퍼는 44 장 중 평균 두께 37 장, 표준편차 32 장이다.
     - 나머지는 대부분 실측값이 Baseline 의 상수 (Table 5) 에 가까워, Baseline 의 RPE 크기가 이미 작은 웨이퍼이다.
 
@@ -310,7 +327,7 @@ Table 11. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed
 Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었으나, 꼬리의 개선은 웨이퍼 44 장만으로 확정할 수 없다.
 
 - **Input**: $D^{(m)}$, $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ (Table 7)
-- **Output**: P95 $R$ = 0.4048, 개선요인 (Table 12)
+- **Output**: P95 $R$ = 0.4048, 개선요인 (Table 13)
 
 ### 9.1 $\sigma$ and $\mu$ Contributions to $R$
 
@@ -327,9 +344,9 @@ $\sigma$ 기여와 $\mu$ 기여는 각 항을 $R$ 로 나눈 값, 즉 $R$ 중 �
 
 ### 9.2 NU Accuracy Improvement Factors
 
-Baseline 대비 Proposed 의 개선요인은 아래 Table 12 이다. 주된 개선요인은 $\sigma$ 예측이다.
+Baseline 대비 Proposed 의 개선요인은 아래 Table 13 이다. 주된 개선요인은 $\sigma$ 예측이다.
 
-Table 12. NU accuracy improvement factors at P95
+Table 13. NU accuracy improvement factors at P95
 
 | Factor | Reduction of $D^{(m)}$ (%p) | Contribution to $R$ | Result |
 | :--: | :--: | :--: | :-- |
