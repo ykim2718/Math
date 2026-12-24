@@ -13,11 +13,12 @@ Printed tables:
     Table 7   each model's P95 D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
     Table 8   mean and stdev of the predicted and measured sigma
     Table 9   largest B_sigma that guarantees P95 D^(m) <= T, Eq. (27) of [1]
-    Table 10  accuracy targets: B_mu, B_sigma or B_(sigma^2) and the P95 D^(p) that they guarantee
+    Table 10  accuracy targets: B_mu, B_sigma, the P95 NU APE that they guarantee and the GMI
     Table 11  repeats the reductions and the contributions of Table 2
     R line    P95 R and its 95 % CI (paired bootstrap of the wafers)
 
 Changelog:
+    0.34.0  GMI from the wafer-wise RPE bounds, Eqs. (30), (33), (34) of [1]; Table 10: the bounds from the variance RPE removed
     0.33.0  Table 10: Case 4, the Proposed by B_sigma and Eq. (23) of [1]
     0.32.0  Table 10: Case 3, the Proposed
     0.31.0  Table 9: largest B_sigma by T; Table 3 (input and output) removed; tables renumbered
@@ -43,7 +44,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.33.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.34.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -53,7 +54,7 @@ import sys
 import numpy as np
 
 __all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'error_bound',
-           'largest_b_variance', 'variance_bound_values', 'change_bound', 'break_even_variance', 'bound_check', 'over_prediction_table', 'report']
+           'wafer_limits', 'bound_check', 'over_prediction_table', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
@@ -100,63 +101,41 @@ def shapley_against_truth(data: dict = None, m: str = None, q=None) -> dict:
     return {'D': d_m, 'D_true_mu': d_true_mu, 'D_true_sigma': d_true_sigma, 'phi_mu': phi_mu, 'phi_sigma': phi_sigma}
 
 
-def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, b_mu: float = None) -> dict:
-    """Return the largest B_sigma (Eq. (27) of [1]) and the largest B_(sigma^2) (Eq. (37) of [1]) on every wafer that guarantee D <= target."""
-    return {'b_sigma': target * (1.0 - b_mu) / summarize(nu, q) - b_mu,
-            'b_variance': largest_b_variance(ratio=target / summarize(nu, q), b_mu=b_mu)}
+def error_bound(nu: np.ndarray = None, q: float = None, target: float = None, b_mu: float = None) -> float:
+    """Return the largest B_sigma on every wafer that guarantees D <= target, Eq. (27) of [1]."""
+    b_sigma = target * (1.0 - b_mu) / summarize(nu, q) - b_mu
+    if not b_sigma >= 0.0:
+        raise ValueError(f"Eq. (27) needs B_sigma >= 0: {target=}, {b_mu=}")
+    return b_sigma
 
 
-def largest_b_variance(ratio: float = None, b_mu: float = None) -> float:
-    """Return the largest B_(sigma^2) >= 0 at which both values in the max of Eq. (35) of [1] are at most ratio, Eq. (37) of [1]."""
-    if ratio is None or b_mu is None or not 0.0 <= b_mu < 1.0:
-        raise ValueError(f"ratio and 0 <= b_mu < 1 are required: {ratio=}, {b_mu=}")
-    over = ((1.0 + ratio) * (1.0 - b_mu)) ** 2 - 1.0
-    under = np.inf if ratio >= 1.0 else 1.0 - ((1.0 - ratio) * (1.0 + b_mu)) ** 2
-    if min(over, under) < 0.0:
-        raise ValueError(f"no B_(sigma^2) >= 0 keeps Eq. (35) within the target: {ratio=}, {b_mu=}")
-    return float(min(over, under))
-
-
-def variance_bound_values(b_variance: float = None, b_mu: float = None) -> tuple:
-    """Return the over- and under-prediction values in the max of Eq. (35) of [1]."""
-    if b_variance is None or b_mu is None or not b_variance >= 0.0 or not 0.0 <= b_mu < 1.0:
-        raise ValueError(f"Eq. (35) needs b_variance >= 0 and 0 <= b_mu < 1: {b_variance=}, {b_mu=}")
-    return (float(np.sqrt(1.0 + b_variance) / (1.0 - b_mu) - 1.0),
-            float(1.0 - np.sqrt(max(1.0 - b_variance, 0.0)) / (1.0 + b_mu)))
-
-
-def change_bound(nu: np.ndarray = None, q: float = None, b_variance: float = None, b_mu: float = None,
-                 d_baseline: float = None) -> float:
-    """Return the upper bound on Delta D (%p), Eq. (35) of [1] minus D^(b); its sign reversed is the Guaranteed Minimum Improvement."""
-    return max(variance_bound_values(b_variance=b_variance, b_mu=b_mu)) * summarize(nu, q) - d_baseline
-
-
-def break_even_variance(nu: np.ndarray = None, q: float = None, b_mu: float = None, d_baseline: float = None) -> float:
-    """Return the largest B_(sigma^2) at which the upper bound on Delta D by Eq. (35) of [1] is at most 0."""
-    return largest_b_variance(ratio=d_baseline / summarize(nu, q), b_mu=b_mu)
+def wafer_limits(nu: np.ndarray = None, b_mu: np.ndarray = None, b_sigma: np.ndarray = None) -> np.ndarray:
+    """Return the upper bound A_i (%p) on the NU APE of every wafer, Eq. (33) of [1]."""
+    if nu is None or b_mu is None or b_sigma is None:
+        raise ValueError('nu, b_mu and b_sigma are all required.')
+    b_mu, b_sigma = np.broadcast_to(b_mu, nu.shape), np.broadcast_to(b_sigma, nu.shape)
+    if not (np.all(b_mu >= 0.0) and np.all(b_mu < 1.0) and np.all(b_sigma >= 0.0)):
+        raise ValueError('Eq. (33) needs 0 <= B_mu,i < 1 and B_sigma,i >= 0 on every wafer.')
+    return nu * (b_sigma + b_mu) / (1.0 - b_mu)
 
 
 def bound_check(data: dict = None, q: float = None) -> dict:
-    """Return the conditions and the upper bound on Delta D for the Proposed.
+    """Return the NU Upper Bound A and the GMI of the Proposed with its RPE sizes on each wafer as the bounds.
 
-    B_mu, B_sigma and B_(sigma^2) are the largest abs(e_mu), abs(e_sigma) and abs(e_sigma^2) of the wafers.
-    nu_bound is the NU Upper Bound by Eq. (35) of [1].
-    bound is nu_bound - D^(b), and -bound is the Guaranteed Minimum Improvement.
+    b_mu and b_sigma are abs(e_mu,i) and abs(e_sigma,i), limits is A_i of Eq. (33), nu_bound is A = Q_q of A_i,
+    Eq. (34), and gmi is D^(b) - A, Eq. (30) of [1].
     """
     if data is None or q is None:
         raise ValueError('data and q are both required.')
-    nu, sigma_p = data['nu'], data['p'][1]
-    e_mu, e_sigma = data['p'][0] / data['t'][0] - 1.0, sigma_p / data['t'][1] - 1.0
-    e_variance = (1.0 + e_sigma) ** 2 - 1.0
-    b_mu, b_sigma, b_variance = (float(np.abs(e).max()) for e in (e_mu, e_sigma, e_variance))
-    if b_mu >= 1:
-        raise ValueError(f"Eqs. (23) and (35) need B_mu < 1: {b_mu=}")
+    e_mu, e_sigma = data['p'][0] / data['t'][0] - 1.0, data['p'][1] / data['t'][1] - 1.0
+    limits = wafer_limits(nu=data['nu'], b_mu=np.abs(e_mu), b_sigma=np.abs(e_sigma))
+    errors = np.abs(100.0 * data['p'][1] / data['p'][0] - data['nu'])
+    if np.any(errors > limits + 1e-9):
+        raise ValueError('the NU APE of a wafer exceeds A_i of Eq. (33).')
     d_b, d_p = representative_error(data, 'b', 'b', q), representative_error(data, 'p', 'p', q)
-    bound = change_bound(nu=nu, q=q, b_variance=b_variance, b_mu=b_mu, d_baseline=d_b)
-    return {'e_mu': e_mu, 'e_sigma': e_sigma, 'e_variance': e_variance, 'b_mu': b_mu, 'b_sigma': b_sigma,
-            'b_variance': b_variance, 'above': int(np.sum(np.abs(e_variance) > 1)), 'd_p': d_p, 'delta': d_p - d_b,
-            'nu_bound': bound + d_b, 'bound': bound,
-            'break_even': break_even_variance(nu=nu, q=q, b_mu=b_mu, d_baseline=d_b)}
+    nu_bound = summarize(limits, q)
+    return {'e_mu': e_mu, 'e_sigma': e_sigma, 'limits': limits, 'errors': errors, 'd_p': d_p,
+            'reduction': d_b - d_p, 'nu_bound': nu_bound, 'gmi': d_b - nu_bound}
 
 
 def bootstrap_rate(data: dict = None, q=None, resamples: int = 10000, seed: int = 20261220) -> tuple:
@@ -195,28 +174,23 @@ def report(data: dict = None) -> str:
     lines += ['', f'P95 NU {summarize(nu, q):.4g} %']
     lines += ['', 'Table 9. Largest B_sigma that guarantees P95 D^(m) <= T', '', '| T (%p) | B_mu | B_sigma |', '|---|---|---|']
     for target in TARGET_STEPS:
-        b_sigma = error_bound(nu=nu, q=q, target=target, b_mu=CHECK_B_MU)['b_sigma']
-        if not b_sigma >= 0.0:
-            raise ValueError(f"Eq. (27) needs B_sigma >= 0: {target=}")
+        b_sigma = error_bound(nu=nu, q=q, target=target, b_mu=CHECK_B_MU)
         lines.append(f'| {target:.1f} | {CHECK_B_MU:.4g} | {b_sigma:.4g} |')
     c = bound_check(data, q)
-    limit = break_even_variance(nu=nu, q=q, b_mu=CHECK_B_MU, d_baseline=sb['D'])
-    bound_23 = (c['b_sigma'] + c['b_mu']) / (1.0 - c['b_mu']) * summarize(nu, q)  # Eq. (23) of [1]
-    lines += ['', 'Table 10. NU accuracy targets at P95', '', '| Case | Target | B_mu | B_sigma | B_(sigma^2) | D^(p) (%p) | I_min (%p) |', '|---|---|---|---|---|---|---|',
-              f"| 1 | T = {TARGET_T:.1f} | {CHECK_B_MU:.4g} | {error_bound(nu=nu, q=q, target=TARGET_T, b_mu=CHECK_B_MU)['b_sigma']:.4g} | - | {TARGET_T:.1f} | {sb['D'] - TARGET_T:.4g} |",
-              f"| 2 | Baseline (T = {sb['D']:.4g}) | {CHECK_B_MU:.4g} | - | {limit:.4g} | {sb['D']:.4g} | {round(-change_bound(nu=nu, q=q, b_variance=limit, b_mu=CHECK_B_MU, d_baseline=sb['D']), 9) + 0.0:.4g} |",
-              f"| 3 | Proposed | {c['b_mu']:.4g} | - | {c['b_variance']:.4g} | {c['nu_bound']:.4g} | {-c['bound']:.4g} |",
-              f"| 4 | Proposed | {c['b_mu']:.4g} | {c['b_sigma']:.4g} | - | {bound_23:.4g} | {sb['D'] - bound_23:.4g} |"]
-    lines.append('')
-    lines.append(f"Proposed: max abs(e_mu) <= {CHECK_B_MU:.4g} {c['b_mu'] <= CHECK_B_MU}, "
-                 f"max abs(e_sigma^2) < {limit:.4g} {c['b_variance'] < limit} "
-                 f"({int(np.sum(np.abs(c['e_variance']) < limit))} wafers below)")
-    lines.append(f"Proposed: B_mu {c['b_mu']:.4g}, max abs(e_sigma) {c['b_sigma']:.4g}, "
-                 f"max abs(e_sigma^2) {c['b_variance']:.4g} ({c['above']} wafers above 1), "
-                 f"NU Upper Bound by Eq. (35) {c['nu_bound']:.4g} %p, upper bound on Delta D {c['bound']:+.4g} %p, Guaranteed Minimum Improvement {-c['bound']:+.4g} %p, "
-                 f"Delta D {c['delta']:+.4g} %p, D^(p) {c['d_p']:.4g} %p, "
-                 f"break-even B_(sigma^2) {c['break_even']:.4g}")
-    lines.append('Proposed wafers above it: ' + ', '.join(data['wafer'][i] for i in np.argsort(-np.abs(c['e_variance'])) if abs(c['e_variance'][i]) >= limit))
+    lines += ['', 'Table 10. NU accuracy targets at P95', '', '| Case | Target | B_mu | B_sigma | P95 NU APE (%p) | I_min (%p) |', '|---|---|---|---|---|---|']
+    notes = []
+    for case, (name, target) in enumerate({f'T = {TARGET_T:.1f}': TARGET_T, f"Baseline (T = {sb['D']:.4g})": sb['D']}.items(), start=1):
+        b_sigma = error_bound(nu=nu, q=q, target=target, b_mu=CHECK_B_MU)
+        gmi = sb['D'] - summarize(wafer_limits(nu=nu, b_mu=CHECK_B_MU, b_sigma=b_sigma), q)
+        above = int(np.sum((np.abs(c['e_mu']) > CHECK_B_MU) | (np.abs(c['e_sigma']) > b_sigma)))
+        lines.append(f'| {case} | {name} | {CHECK_B_MU:.4g} | {b_sigma:.4g} | {target:.4g} | {round(gmi, 9) + 0.0:.4g} |')
+        notes.append(f'Case {case}: {above} Proposed wafers above the bounds')
+    lines.append(f"| 3 | Proposed | abs(e_mu,i) | abs(e_sigma,i) | {c['nu_bound']:.4g} | {c['gmi']:.4g} |")
+    lines += ['', *notes, f"Proposed: max abs(e_mu) {np.abs(c['e_mu']).max():.4g}, max abs(e_sigma) {np.abs(c['e_sigma']).max():.4g}, "
+                  f"D^(p) {c['d_p']:.4g} %p, D^(b) - D^(p) {c['reduction']:.4g} %p"]
+    lines += ['', 'Proposed wafers with the largest A_i', '', '| Wafer | NU (%) | e_mu | e_sigma | A_i (%p) | E_i (%p) |', '|---|---|---|---|---|---|']
+    for i in np.argsort(-c['limits'])[:5]:
+        lines.append(f"| {data['wafer'][i]} | " + ' | '.join(f'{x[i]:.4g}' for x in (nu, c['e_mu'], c['e_sigma'], c['limits'], c['errors'])) + ' |')
     lines += over_prediction_table(data)
     return '\n'.join(lines)
 
