@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the tables of the NU case study (nu-prediction-model-improvement-case-study-ko.md) from the test dataset.
+"""Reproduce the tables of the NU case study (nu-accuracy-improvement-case-study-ko.md) from the test dataset.
 
 The test dataset holds the 13-site measured thickness p1..p13 and the Proposed predicted thickness
 pred_p1..pred_p13 of 44 wafers. The wafer mean mu and standard deviation sigma are the mean and the sample
@@ -49,7 +49,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.37.1+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.37.2+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
