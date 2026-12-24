@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 164 | Created: 2026-12-19 | Updated: 2026-12-24 06:03 UTC<br>
+Version 165 | Created: 2026-12-19 | Updated: 2026-12-24 06:10 UTC<br>
 총 330 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -196,7 +196,7 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
 
 ## 8. NU Accuracy Target by NU Upper Bound and Guaranteed Minimum Improvement
 
-정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와 ([§8.1](#81-nu-upper-bound-and-allowed-rpe-range)), Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 ([§8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range)) 두 가지이다. 이 데이터에서 P95 개선을 보장하는 목표치는 평균 두께 RPE 0.03 이내, 분산 RPE 0.8887 미만이다. Proposed 는 웨이퍼 3 장이 분산의 범위를 넘으므로 이 목표치를 만족하지 못한다.
+정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와 ([§8.1](#81-nu-upper-bound-and-allowed-rpe-range)), Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 ([§8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range)) 두 가지이다.
 
 - **Input**: $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p (Table 7), 정하는 값 $T$ 와 $`B_\mu`$ (0.03 목표값), Proposed 의 RPE 크기의 최댓값
 - **Calculation**: $`B_{\sigma^2,\mathrm{max}} = 1 - [(1 - 2.948/4.36) \times 1.03]^2 \approx`$ 0.8887
