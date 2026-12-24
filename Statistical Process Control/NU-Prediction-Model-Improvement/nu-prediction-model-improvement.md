@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 135 | Created: 2026-12-19 | Updated: 2026-12-24 08:41 UTC<br>
+Version 136 | Created: 2026-12-19 | Updated: 2026-12-24 08:50 UTC<br>
 1077 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -32,7 +32,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [B.2 Combined Effect and Model Improvement](#b2-combined-effect-and-model-improvement)
     - [B.3 Error Bound](#b3-error-bound)
 - [Appendix C. Shapley Contributions of the Improvement Factors](#appendix-c-shapley-contributions-of-the-improvement-factors)
-- [Appendix D. Within-Wafer Improvement: NU APE Quantile](#appendix-d-within-wafer-improvement-nu-ape-quantile)
+- [Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile)
     - [D.1 Notation and Assumptions](#d1-notation-and-assumptions)
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
     - [D.3 Wafer-Level NU APE and Its Quantile](#d3-wafer-level-nu-ape-and-its-quantile)
@@ -717,7 +717,7 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 ## 8. Application
 
 - Judging a model improvement needs the predictions of both models and the measurements at the same measurement sites of the same sample wafers ([Section 4](#4-assumptions)). Setting an accuracy specification in advance does not need the predictions of the Proposed Model.
-- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix D](#appendix-d-within-wafer-improvement-nu-ape-quantile).
+- When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix D](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile).
 - The effects of the factor combinations are effects of virtual combinations ([Section 4](#4-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
 - The data needed for an accuracy specification depend on the goal. A specification that guarantees a target maximum for the $q$ quantile of the NU APEs needs only the true NU: Eq. (27) gives $B_\sigma$, and Eq. (28) or Eq. (37) gives $`B_{\sigma^2}`$ ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). One that also guarantees improvement needs $D^{(b)}$ of the Baseline Model as well, and the GMI gives the smallest improvement it guarantees ([6.6](#66-gmi)).
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
@@ -977,7 +977,7 @@ Table C1. Three quantities for the standard deviation factor
 | Error reduction contribution between models | $\phi_\sigma^{(b)} - \phi_\sigma^{(p)}$ | numerator of the $\sigma$ term of Eq. (C6)                                                   |
 | Effect of removing the standard deviation error | $D^{(m)} - D_\mu^{(m)}$       | virtual effect of setting only the standard deviation error to 0; not an achievable or maximum improvement |
 
-## Appendix D. Within-Wafer Improvement: NU APE Quantile
+## Appendix D. Effect of Within-Wafer Improvement on the NU APE Quantile
 
 In a virtual scenario where only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation RPE and the improvement of the $q$ quantile of the NU APEs $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$.
 
