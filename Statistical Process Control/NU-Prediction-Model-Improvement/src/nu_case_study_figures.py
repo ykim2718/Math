@@ -2,14 +2,12 @@
 """Draw the figures of the NU case study (nu-prediction-model-improvement-case-study-ko.md) from the test dataset.
 
 Figures:
-    case-study-d-vs-q.svg        D^(b) and D^(p) over q, Eq. (12) of [1] (section 9.1)
     case-study-e-sigma-by-wafer.svg  e_sigma^(b) and e_sigma^(p) of every wafer, Eq. (16) of [1] (section 6.1)
-    case-study-bound-vs-b-variance.svg  upper bound on Delta D, Eq. (35) of [1] minus D^(b), over B_(sigma^2) at the measured B_mu, with its
-                                 value for the Proposed and the actual Delta D of the Proposed (section 8.4)
 
 The dataset and the Baseline constants are those of nu_case_study_analysis.py.
 
 Changelog:
+    0.10.0  figures of D^(m) over q and of the upper bound on Delta D removed
     0.9.0  figure of D^(p)(R_sigma) removed
     0.8.0  linear recalibration removed
     0.7.0  symbols without a unit in Table 2 (R, e_sigma, B, R_sigma) drawn as plain numbers instead of %
@@ -20,7 +18,7 @@ Changelog:
     0.2.0  figure of the NU Improvement Bound over U_(sigma^2)
 """
 __author__ = 'yRocket'
-__version__ = "0.9.1+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.10.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -29,18 +27,14 @@ import sys
 import numpy as np
 from matplotlib import pyplot as plt
 
-from nu_case_study_analysis import bound_check, change_bound, load_dataset, representative_error
+from nu_case_study_analysis import load_dataset
 from within_wafer_improvement_figure import content_bbox
 
-__all__ = ['relative_errors', 'draw_d_vs_q', 'draw_e_sigma_by_wafer',
-           'draw_bound_vs_b_variance']
+__all__ = ['relative_errors', 'draw_e_sigma_by_wafer']
 
 FIGSIZE: tuple = (8.0, 5.0)
 FONT_SIZE: float = 12.0   # points
-Q: float = 0.95
-B_VARIANCE_MAX: float = 2.0   # right end of the B_(sigma^2) axis
-Q_GRID: np.ndarray = np.linspace(0.0, 1.0, 201)
-BASELINE_COLOR, PROPOSED_COLOR, MEASURED_COLOR = 'gray', 'royalblue', 'darkorange'
+BASELINE_COLOR, PROPOSED_COLOR = 'gray', 'royalblue'
 
 
 def relative_errors(data: dict = None, m: str = None) -> tuple:
@@ -54,27 +48,6 @@ def save(fig: plt.Figure = None, path: pathlib.Path = None) -> pathlib.Path:
     fig.savefig(path, bbox_inches=content_bbox(fig=fig, margin=FONT_SIZE / 72.0))
     plt.close(fig)
     return path
-
-
-def draw_d_vs_q(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw D^(b) and D^(p) over q and mark q = Q."""
-    d_b = np.array([representative_error(data, 'b', 'b', q) for q in Q_GRID])
-    d_p = np.array([representative_error(data, 'p', 'p', q) for q in Q_GRID])
-    b_q, p_q = representative_error(data, 'b', 'b', Q), representative_error(data, 'p', 'p', Q)
-    fig, ax = plt.subplots(figsize=FIGSIZE)
-    ax.plot(Q_GRID, d_b, color=BASELINE_COLOR, linestyle='--', linewidth=2, label=r'Baseline $D^{(b)}$')
-    ax.plot(Q_GRID, d_p, color=PROPOSED_COLOR, linewidth=2, label=r'Proposed $D^{(p)}$')
-    ax.plot([Q, Q], [b_q, p_q], 'o', color=MEASURED_COLOR, markersize=8,
-            label=f"q = {Q:.4g}: {b_q:.4g} → {p_q:.4g} %p ($R$ = {1 - p_q / b_q:.4g})")
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, None)
-    ax.grid(alpha=0.3)
-    ax.set_title(f"Test dataset, {data['nu'].size} wafers", fontsize=FONT_SIZE)
-    ax.set_xlabel('$q$')
-    ax.set_ylabel(r'$D^{(m)} = Q_q(\{E_i^{(m)}\}_{i=1}^{M})$ (%p)')
-    ax.legend(loc='upper left', fontsize=FONT_SIZE * 0.9)
-    fig.subplots_adjust(left=0.11, right=0.97, bottom=0.12, top=0.92)
-    return save(fig, folder / 'case-study-d-vs-q.svg')
 
 
 def draw_e_sigma_by_wafer(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
@@ -103,33 +76,6 @@ def draw_e_sigma_by_wafer(data: dict = None, folder: pathlib.Path = None) -> pat
     return save(fig, folder / 'case-study-e-sigma-by-wafer.svg')
 
 
-def draw_bound_vs_b_variance(data: dict = None, folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw the upper bound on Delta D over B_(sigma^2) at the measured B_mu and the actual Delta D of the Proposed."""
-    check = bound_check(data, Q)
-    if check['b_variance'] > B_VARIANCE_MAX:
-        raise ValueError(f"a variance RPE is outside the figure: {check['b_variance']=}")
-    d_b, b_mu = representative_error(data, 'b', 'b', Q), check['b_mu']
-    u = np.linspace(0.0, B_VARIANCE_MAX, 1001)
-    bound = [change_bound(nu=data['nu'], q=Q, b_variance=x, b_mu=b_mu, d_baseline=d_b) for x in u]
-    fig, ax = plt.subplots(figsize=FIGSIZE)
-    ax.axhline(0, color=BASELINE_COLOR, linestyle='--', linewidth=1.5)
-    ax.plot(u, bound, color=PROPOSED_COLOR, linewidth=2, label=f"Upper bound on $\\Delta D$, $B_\\mu$ = {b_mu:.4g}")
-    ax.plot(check['break_even'], 0, 'o', color=PROPOSED_COLOR, markersize=8,
-            label=f"Bound = 0 at $B_{{\\sigma^2}}$ = {check['break_even']:.4g}")
-    ax.plot(check['b_variance'], check['bound'], 's', color=PROPOSED_COLOR, markersize=9,
-            label=f"Bound, Proposed ({check['bound']:+.4g} %p)")
-    ax.plot(check['b_variance'], check['delta'], 's', color=MEASURED_COLOR, markersize=9,
-            label=f"Actual $\\Delta D$, Proposed ({check['delta']:+.4g} %p)")
-    ax.set_xlim(0, B_VARIANCE_MAX)
-    ax.grid(alpha=0.3)
-    ax.set_title(f"Test dataset, {data['nu'].size} wafers, q = {Q:.4g}", fontsize=FONT_SIZE)
-    ax.set_xlabel(r'Largest variance RPE $B_{\sigma^2}$')
-    ax.set_ylabel(r'$\Delta D$ (%p)')
-    ax.legend(loc='lower right', fontsize=FONT_SIZE * 0.8)
-    fig.subplots_adjust(left=0.11, right=0.96, bottom=0.13, top=0.92)
-    return save(fig, folder / 'case-study-bound-vs-b-variance.svg')
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=f"{pathlib.Path(__file__).name} {__version__}\nDraw the figures of the NU case study.",
@@ -149,7 +95,5 @@ if __name__ == '__main__':
     plt.rcParams.update({'font.size': FONT_SIZE, 'svg.hashsalt': 'nu-case-study'})
     arguments.output_folder.mkdir(parents=True, exist_ok=True)
     dataset = load_dataset(arguments.data)
-    for saved in (draw_d_vs_q(dataset, arguments.output_folder), draw_e_sigma_by_wafer(dataset, arguments.output_folder),
-                  draw_bound_vs_b_variance(dataset, arguments.output_folder)):
-        print(f"saved {saved}")
+    print(f"saved {draw_e_sigma_by_wafer(dataset, arguments.output_folder)}")
     sys.exit(0)
