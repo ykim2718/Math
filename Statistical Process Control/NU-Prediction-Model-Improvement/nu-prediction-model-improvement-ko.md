@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 229 | Created: 2026-12-17 | Updated: 2026-12-23 22:09 UTC<br>
-총 1291 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
+Version 230 | Created: 2026-12-17 | Updated: 2026-12-24 07:03 UTC<br>
+총 1292 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -15,11 +15,11 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.3 NU APE Quantile and Model Improvement](#63-nu-ape-quantile-and-model-improvement)
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
-    - [6.6 Guaranteed Minimum Improvement](#66-guaranteed-minimum-improvement)
+    - [6.6 GMI](#66-gmi)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
-    - [7.3 NU Upper Bound and Guaranteed Minimum Improvement](#73-nu-upper-bound-and-guaranteed-minimum-improvement)
+    - [7.3 NU Upper Bound and GMI](#73-nu-upper-bound-and-gmi)
 - [8. Application](#8-application)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
@@ -35,13 +35,13 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.1 Definition](#d1-definition)
     - [D.2 Relationship with the NU Arithmetic Mean](#d2-relationship-with-the-nu-arithmetic-mean)
     - [D.3 Application to Model Evaluation](#d3-application-to-model-evaluation)
-- [Appendix E. Within-Wafer Improvement: NU APE Quantile and Guaranteed Minimum Improvement](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-guaranteed-minimum-improvement)
+- [Appendix E. Within-Wafer Improvement: NU APE Quantile and GMI](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-gmi)
     - [E.1 Notation and Assumptions](#e1-notation-and-assumptions)
     - [E.2 Standard Deviation Prediction Error Reduction](#e2-standard-deviation-prediction-error-reduction)
     - [E.3 Wafer-Level NU APE and Its Quantile](#e3-wafer-level-nu-ape-and-its-quantile)
     - [E.4 Common Error Ratio](#e4-common-error-ratio)
     - [E.5 Wafer-Dependent Error Ratio](#e5-wafer-dependent-error-ratio)
-    - [E.6 Numerical Check of the Guaranteed Minimum Improvement](#e6-numerical-check-of-the-guaranteed-minimum-improvement)
+    - [E.6 Numerical Check of the GMI](#e6-numerical-check-of-the-gmi)
 
 ## 1. Purpose
 
@@ -53,9 +53,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 1. Baseline Model 대비 Proposed Model 의 NU 예측 개선을, 같은 wafer 끼리 짝지은 NU APE $q$ 분위수 하나로 판정한다.
 2. 그 개선을 Between-Wafer 요인의 효과, Within-Wafer 요인의 효과, 두 요인의 상호작용 효과로 나누어, 요인별 개선 효과를 견준다.
-3. 평균 두께 RPE 의 상한과, 표준편차 또는 분산 RPE 의 상한으로부터 NU APE $q$ 분위수의 상한인 NU Upper Bound 와, Proposed Model 이 보장하는 최소 개선량인 Guaranteed Minimum Improvement 를 구한다.
+3. 평균 두께 RPE 의 상한과, 표준편차 또는 분산 RPE 의 상한으로부터 NU APE $q$ 분위수의 상한인 NU Upper Bound 와, Proposed Model 이 보장하는 최소 개선량인 GMI 를 구한다.
     - NU Upper Bound 로 NU APE $q$ 분위수를 목표 최대값 이내로 보장하는 RPE 의 허용 범위를 정한다.
-    - Guaranteed Minimum Improvement 가 양수이면, 정한 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다고 판정한다.
+    - GMI 가 양수이면, 정한 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다고 판정한다.
 
 **Non-Goal**:
 
@@ -73,8 +73,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - Within-Wafer 요인만 개선할 때, 표준편차 RPE 를 더 줄여도 NU APE $q$ 분위수가 늘 줄지는 않는다 ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. 평균 두께와 표준편차 RPE 의 크기가 모든 wafer 에서 각각 $B_\mu$, $B_\sigma$ 이내이면, NU APE $q$ 분위수는 $(B_\sigma + B_\mu) / (1 - B_\mu)$ 에 실측 NU 의 $q$ 분위수를 곱한 NU Upper Bound 를 넘지 않는다 ([6.5](#65-nu-upper-bound), [식 (23)](#eq-23)).
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
-    - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.6](#66-guaranteed-minimum-improvement), [식 (35)](#eq-35), [식 (37)](#eq-37)).
-    - Baseline Model 의 NU APE $q$ 분위수에서 Proposed Model 의 NU Upper Bound 를 뺀 Guaranteed Minimum Improvement 가 양수이면, 정한 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다 ([6.6](#66-guaranteed-minimum-improvement), [식 (31)](#eq-31)).
+    - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.6](#66-gmi), [식 (35)](#eq-35), [식 (37)](#eq-37)).
+    - Baseline Model 의 NU APE $q$ 분위수에서 Proposed Model 의 NU Upper Bound 를 뺀 GMI 가 양수이면, 정한 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다 ([6.6](#66-gmi), [식 (31)](#eq-31)).
 
 ## 3. Notation
 
@@ -99,7 +99,7 @@ Table 1. Symbols
 | $e_{\sigma^2,i}^{(m)}$       | 분산 RPE, $e_{\sigma^2,i}^{(m)} \ge -1$                            | -      | $B_{\sigma^2}$               | 모든 wafer 에서 분산 RPE 크기의 상한, $B_{\sigma^2} \ge 0$                      | -    |
 | $B_\mu$                      | 모든 wafer 에서 평균 두께 RPE 크기의 상한, $0 \le B_\mu \lt 1$     | -      | $T$                          | NU APE $q$ 분위수의 목표 최대값, $T \ge 0$                                      | %p   |
 | $A_q$                        | 실측 NU 의 $q$ 분위수, $A_q \gt 0$                                 | %      | $B_{\sigma^2,\mathrm{max}}$  | 정해진 상한 또는 목표 최대값을 지키는 최대 $B_{\sigma^2}$, 식 (28) 또는 식 (37) | -    |
-| $A$                          | Proposed Model 의 NU Upper Bound, $A \ge 0$                        | %p     | $I_{\mathrm{min}}$           | Guaranteed Minimum Improvement, $I_{\mathrm{min}} \le D^{(b)}$                  | %p   |
+| $A$                          | Proposed Model 의 NU Upper Bound, $A \ge 0$                        | %p     | $I_{\mathrm{min}}$           | GMI, $I_{\mathrm{min}} \le D^{(b)}$                                             | %p   |
 | $t$                          | 목표 최대값을 실측 NU 의 $q$ 분위수로 나눈 값 $T / A_q$, $t \ge 0$ | -      |                              |                                                                                 |      |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.3](#a3-symbol-pronunciation) 에 있다.
@@ -138,7 +138,7 @@ Fig 2. Hierarchy from the wafer-level error to the factor decomposition and the 
 
 - 앞 세 단계는 한 단계 내려갈 때마다 값의 수가 줄고 각 카드 맨 아래 줄의 정보를 잃는 요약 단계이다.
 - Factor decomposition 은 $D^{(m)}$ 와 $R$ 에서 구할 수 없고, wafer 별 RPE 로 만든 가상 조합 (Table 4) 의 $D_{uv}$ 에서 구한다. 그 효과는 가상 조합의 수학적 효과이며 인과적 효과가 아니다 ([꼭지 4](#4-assumptions)).
-- NU Upper Bound ([6.5](#65-nu-upper-bound)) 는 $D^{(m)}$ 의 상한이고, Guaranteed Minimum Improvement ([6.6](#66-guaranteed-minimum-improvement)) 는 $\Delta D$ 의 상한에서 부호를 바꾼 값이다. 둘은 요약 단계가 아니며, RPE 크기의 상한 $B_\mu$, $B_\sigma$ 와 실측 NU 의 $q$ 분위수로 구한다. Guaranteed Minimum Improvement 에는 $D^{(b)}$ 도 필요하다.
+- NU Upper Bound ([6.5](#65-nu-upper-bound)) 는 $D^{(m)}$ 의 상한이고, GMI ([6.6](#66-gmi)) 는 $\Delta D$ 의 상한에서 부호를 바꾼 값이다. 둘은 요약 단계가 아니며, RPE 크기의 상한 $B_\mu$, $B_\sigma$ 와 실측 NU 의 $q$ 분위수로 구한다. GMI 에는 $D^{(b)}$ 도 필요하다.
 
 ### 5.1 Comparison
 
@@ -492,11 +492,11 @@ Fig 3. $B_\sigma$ of Eq. (26) over $B_{\sigma^2}$
 - 주황색 구간 $`1 \le B_{\sigma^2} \le 3`$ 에서는 $B_\sigma$ 가 1 로 일정하므로, 식 (28) 은 $B_\sigma = 1$ 에서 이 구간의 오른쪽 끝값 3 을 쓴다.
 - 그림은 [src/b_sigma_figure.py](src/b_sigma_figure.py) 로 그린다. `python3 src/b_sigma_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 
-### 6.6 Guaranteed Minimum Improvement
+### 6.6 GMI
 
 #### What
 
-**Proposed Model 의 NU Upper Bound 를 $A$ 로 두면, 전체 개선 효과 $`I_{\mathrm{combined}}`$ 는 $`I_{\mathrm{min}} = D^{(b)} - A`$ 이상이다.** 이 문서는 $`I_{\mathrm{min}}`$ 을 Guaranteed Minimum Improvement 라 부른다.
+**Proposed Model 의 NU Upper Bound 를 $A$ 로 두면, 전체 개선 효과 $`I_{\mathrm{combined}}`$ 는 $`I_{\mathrm{min}} = D^{(b)} - A`$ 이상이다.** 이 문서는 $`I_{\mathrm{min}}`$ 을 GMI 라 부른다.
 
 <a id="eq-29"></a>
 
@@ -590,7 +590,7 @@ Proposed Model 의 개선이 보장되는 조건은 아래이다. 식 (30) 에�
 A \lt D^{(b)} \hspace{19em} (38)
 ```
 
-Table 7. Guaranteed Minimum Improvement
+Table 7. GMI
 
 | $A$ and $D^{(b)}$ | Condition                | Meaning                    |
 | :---------------: | :----------------------: | :------------------------: |
@@ -598,7 +598,7 @@ Table 7. Guaranteed Minimum Improvement
 | $A = D^{(b)}$     | $I_{\mathrm{min}} = 0$   | 악화되지 않음 보장         |
 | $A \gt D^{(b)}$   | $I_{\mathrm{min}} \lt 0$ | 개선 여부를 보장할 수 없음 |
 
-- 식 (33) 의 우변이 음수라는 조건 ($`I_{\mathrm{min}} \gt 0`$) 은 개선의 충분조건이다. 식 (33) 의 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다. Simulated test dataset 으로 확인한 결과는 [Appendix E.6](#e6-numerical-check-of-the-guaranteed-minimum-improvement) 에 있다.
+- 식 (33) 의 우변이 음수라는 조건 ($`I_{\mathrm{min}} \gt 0`$) 은 개선의 충분조건이다. 식 (33) 의 우변이 양수여도 실제 $\Delta D$ 는 음수일 수 있다. Simulated test dataset 으로 확인한 결과는 [Appendix E.6](#e6-numerical-check-of-the-gmi) 에 있다.
 - $B_\mu$ 를 그대로 두고 $`B_{\sigma^2}`$ 를 줄이면 식 (33) 의 우변은 증가하지 않는다. 식 (26) 의 $B_\sigma$ 가 $`1 \le B_{\sigma^2} \le 3`$ 에서 1 로 일정하므로, 이 구간에서는 식 (33) 의 우변도 일정하다. $B_\mu$ 와 $`B_{\sigma^2}`$ 가 모두 0 이면 식 (33) 의 우변은 $-D^{(b)}$ 이다.
 - 식 (38) 은 $A$ 를 식 (23) 으로 구할 때와 식 (35) 로 구할 때 모두 같다. $A \le D^{(b)}$ 인 최대 $`B_{\sigma^2}`$ 는 $T$ 에 $D^{(b)}$ 를 넣어 구하며, 식 (23) 이면 식 (27) 과 식 (28) 로, 식 (35) 이면 식 (37) 로 구한다.
 - 식 (35) 는 주어진 조건이 $B_\mu$, $`B_{\sigma^2}`$, $A_q$ 뿐일 때 가장 작은 상한 (Sharp Upper Bound) 이다. Sharp Upper Bound 의 일반 정의와 예는 [Sharp Upper Bound Quick Start](../../Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md) 에 있다.
@@ -610,7 +610,7 @@ Table 7. Guaranteed Minimum Improvement
 
 1. Proposed Model 의 개선을 NU APE $q$ 분위수로 판정한다 ([7.1](#71-model-improvement)).
 2. 그 개선을 Between-Wafer 요인, Within-Wafer 요인, 상호작용의 효과로 나누어 견준다 ([7.2](#72-improvement-factor-decomposition)).
-3. NU Upper Bound 와 Guaranteed Minimum Improvement 로, 목표 최대값과 개선이 보장되는지 확인한다 ([7.3](#73-nu-upper-bound-and-guaranteed-minimum-improvement)).
+3. NU Upper Bound 와 GMI 로, 목표 최대값과 개선이 보장되는지 확인한다 ([7.3](#73-nu-upper-bound-and-gmi)).
 
 Wafer 다섯 개 ($M = 5$) 와 $q = 0.95$ 로 꼭지 6 의 계산을 따라간다. RPE 는 계산을 보이려고 정한 값이며, 5 개 wafer 의 P95 는 계산 절차의 예로 통계적으로 안정된 model 평가가 아니다.
 
@@ -667,7 +667,7 @@ Table 11. Factor effects of the example (%p)
 - 세 효과의 합 $0.02766 + 0.5586 - 0.005796 = 0.5805$ %p 는 $I_{\mathrm{combined}}$ 와 같다.
 - Wafer 4 는 Between-Wafer 요인만 바꾼 Case 10 에서 오차가 0.875 에서 0.8317 %p 로 줄지만, wafer 1, 2, 3, 5 는 늘어난다. Wafer 1 은 Baseline 에서 $e_{\sigma,1} - e_{\mu,1} = 0.18$ 이고, $e_{\mu,1}$ 을 0.02 에서 0.01 로 줄인 Case 10 에서는 그 차이가 0.19 로 커진다.
 
-### 7.3 NU Upper Bound and Guaranteed Minimum Improvement
+### 7.3 NU Upper Bound and GMI
 
 목표 최대값 $T = 0.5$ %p 와 개선이 모두 보장된다. Proposed Model 은 두 RPE 상한 안에 있고, $`I_{\mathrm{min}}`$ 은 0.3059 %p 로 양수이다.
 
@@ -688,7 +688,7 @@ Table 12. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 
 위의 두 NU Upper Bound 를 $A$ 로 두고, 식 (30) 으로 $`I_{\mathrm{min}}`$ 을, 식 (32) 로 $R$ 의 하한을 구하면 아래 Table 13 이다.
 
-Table 13. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
+Table 13. GMI of the example ($D^{(b)} = 0.8059$ %p)
 
 | NU Upper Bound | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
 | :------------: | :------: | :---------------------: | :--------------------: |
@@ -702,9 +702,9 @@ Table 13. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 ## 8. Application
 
 - Model 의 개선을 판정하려면 두 model 의 예측과 실측을 같은 sample wafer 의 같은 측정 위치에서 얻어야 한다 ([꼭지 4](#4-assumptions)). 정확도 사양을 사전에 정할 때는 Proposed Model 의 예측이 필요 없다.
-- Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-guaranteed-minimum-improvement) 에 있다.
+- Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-gmi) 에 있다.
 - 요인 조합의 효과는 가상 조합의 효과이므로 ([꼭지 4](#4-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
-- 정확도 사양에 필요한 data 는 목표에 따라 다르다. NU APE $q$ 분위수의 목표 최대값을 보장하는 사양은 실측 NU 만으로 정하며, $B_\sigma$ 는 식 (27), $`B_{\sigma^2}`$ 는 식 (28) 또는 식 (37) 로 구한다 ([6.5](#65-nu-upper-bound), [6.6](#66-guaranteed-minimum-improvement)). 개선까지 보장하는 사양에는 Baseline Model 의 $D^{(b)}$ 도 필요하다.
+- 정확도 사양에 필요한 data 는 목표에 따라 다르다. NU APE $q$ 분위수의 목표 최대값을 보장하는 사양은 실측 NU 만으로 정하며, $B_\sigma$ 는 식 (27), $`B_{\sigma^2}`$ 는 식 (28) 또는 식 (37) 로 구한다 ([6.5](#65-nu-upper-bound), [6.6](#66-gmi)). 개선까지 보장하는 사양에는 Baseline Model 의 $D^{(b)}$ 도 필요하다.
 - 반도체 wafer 의 증착두께 예측 model 에 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
 
 ## References
@@ -724,7 +724,7 @@ Table 13. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 - **APE**: 예측값과 실측값의 차이의 절대값.
 - **Baseline Model**: 비교의 기준으로 고정한 예측 model.
 - **Between-Wafer**: wafer 사이의 변동. Wafer 마다 구한 평균 두께 $\mu_i$ 가 $i$ 에 따라 달라지는 성분.
-- **Guaranteed Minimum Improvement**: 식 (30) 의 $`I_{\mathrm{min}} = D^{(b)} - A`$. 정한 RPE 상한을 만족하는 Proposed Model 이 보장하는 전체 개선 효과 $`I_{\mathrm{combined}}`$ 의 하한이며, 이 문서에서 붙인 이름이다.
+- **GMI**: 식 (30) 의 $`I_{\mathrm{min}} = D^{(b)} - A`$. 정한 RPE 상한을 만족하는 Proposed Model 이 보장하는 전체 개선 효과 $`I_{\mathrm{combined}}`$ 의 하한이며, 이 문서에서 붙인 이름이다.
 - **NU**: 한 wafer 의 두께 표준편차를 평균 두께로 나눈 값. 백분율로 적을 때는 100 을 곱한다.
 - **NU Upper Bound**: 식 (23) 의 우변. NU APE $q$ 분위수 $D^{(m)}$ 의 상한이며, 이 문서에서 붙인 이름이다. 분산 RPE 의 상한에서 직접 구하면 식 (35) 의 우변이다.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model.
@@ -737,6 +737,7 @@ Table 13. Guaranteed Minimum Improvement of the example ($D^{(b)} = 0.8059$ %p)
 
 - **APC**: advanced process control
 - **APE**: absolute prediction error (절대예측오차)
+- **GMI**: Guaranteed Minimum Improvement
 - **NU**: Non-Uniformity
 - **RPE**: relative prediction error (상대예측오차)
 
@@ -1040,7 +1041,7 @@ E_{\mathrm{NU,rep}}^{(m)} := \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{r
 - $E_{\mathrm{NU,rep}}^{(m)}$ 는 wafer 별 NU 없이, 평균 두께의 평균과 표준편차의 평균으로 구한다.
 - 합산한 뒤 견주므로 식 (12) 의 $D^{(m)}$ 와 다른 지표이다 ([5.1](#51-comparison)).
 
-## Appendix E. Within-Wafer Improvement: NU APE Quantile and Guaranteed Minimum Improvement
+## Appendix E. Within-Wafer Improvement: NU APE Quantile and GMI
 
 Within-Wafer 예측 성능만 개선되는 가상 시나리오에서, 표준편차 RPE 의 감소율과 NU APE $q$ 분위수 $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$ 의 개선 사이의 관계를 정하고, 같은 시나리오의 simulated test dataset 으로 식 (33) 을 확인한다.
 
@@ -1226,7 +1227,7 @@ Fig E2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - Fig E1 의 값과 Fig E2 는 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig E1, Fig E2 와 다르다.
 
-### E.6 Numerical Check of the Guaranteed Minimum Improvement
+### E.6 Numerical Check of the GMI
 
 E.5 의 test dataset 에서 실제 $\Delta D$ 는 모든 $R_\sigma$ 에서 식 (33) 의 상한보다 작다. 이 꼭지는 수치 구현의 검산이며, 식 (33) 이 일반적으로 성립하는 근거는 [Appendix B.3](#b3-error-bound) 의 유도이다.
 
@@ -1267,8 +1268,8 @@ Table E3. Upper bound on $\Delta D$ and actual $\Delta D$ at $q = 0.95$ ($B_\mu 
 
 Fig E3. Upper bound on $\Delta D$ and actual $\Delta D$ over the reduction rate $R_\sigma$
 
-- 상한은 $R_\sigma$ 가 80 % 이상일 때 음수이며, 이 구간에서는 실제 $\Delta D$ 를 구하지 않아도 개선이 보장된다. Guaranteed Minimum Improvement 는 상한의 부호를 바꾼 값이므로, $R_\sigma = 100$ % 에서 0.3036 %p 이다.
-- $R_\sigma$ 가 80 % 보다 작으면 상한은 0 이상이지만, $R_\sigma \gt 0$ 에서 실제 $\Delta D$ 는 음수이다. 식 (33) 의 우변이 음수라는 조건은 개선의 충분조건이기 때문이다 ([6.6](#66-guaranteed-minimum-improvement)).
+- 상한은 $R_\sigma$ 가 80 % 이상일 때 음수이며, 이 구간에서는 실제 $\Delta D$ 를 구하지 않아도 개선이 보장된다. GMI 는 상한의 부호를 바꾼 값이므로, $R_\sigma = 100$ % 에서 0.3036 %p 이다.
+- $R_\sigma$ 가 80 % 보다 작으면 상한은 0 이상이지만, $R_\sigma \gt 0$ 에서 실제 $\Delta D$ 는 음수이다. 식 (33) 의 우변이 음수라는 조건은 개선의 충분조건이기 때문이다 ([6.6](#66-gmi)).
 - Seed 1 에서 1000 까지의 test dataset 1000 개에서 $R_\sigma$ 를 1 % 간격으로 바꾼 101,000 개 점 모두에서 계산한 값이 식 (33) 을 만족한다. 상한과 실제 $\Delta D$ 의 차이는 가장 작을 때 0.05632 %p 이다. 이 dataset 들에서 $B_\mu$ 는 최대 0.1779, $`B_{\sigma^2}`$ 는 최대 0.8155 이다.
 
 상한이 실제 $\Delta D$ 보다 큰 이유는, 상한이 모든 wafer 의 RPE 가 동시에 $B_\mu$, $B_\sigma$ 만큼 크고 상쇄되지 않는 경우의 값이기 때문이다. 실제 $D^{(p)}$ 에 식 (B4), 식 (B5), 식 (B7) 의 부등식을 차례로 적용하여 커진 값은 아래 Table E4 이다.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="606" height="520" viewBox="0 0 606 520" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
 <title id="t">Hierarchy from the wafer-level error to the factor decomposition and the upper bounds</title>
-<desc id="d">Four steps in order: wafer-level NU APE E_i, NU APE quantile D^(m), model improvement Delta D and R, and factor decomposition I_mu, I_sigma, I_interaction, which is computed from e_mu,i and e_sigma,i, not from D^(m) or R. NU Upper Bound is the upper bound on D^(m), and Guaranteed Minimum Improvement, D^(b) minus NU Upper Bound, is the smallest improvement -Delta D that is guaranteed.</desc>
+<desc id="d">Four steps in order: wafer-level NU APE E_i, NU APE quantile D^(m), model improvement Delta D and R, and factor decomposition I_mu, I_sigma, I_interaction, which is computed from e_mu,i and e_sigma,i, not from D^(m) or R. NU Upper Bound is the upper bound on D^(m), and GMI, D^(b) minus NU Upper Bound, is the smallest improvement -Delta D that is guaranteed.</desc>
 <rect width="606" height="520" fill="#ffffff"/>
 <text x="16" y="36" font-size="18" font-weight="600" fill="#0f172a">From the wafer-level error to the factor decomposition</text>
 <rect x="16" y="56" width="574" height="88" rx="14" fill="#f8fafc"/>
@@ -19,5 +19,5 @@
 <text x="303" y="226" font-size="18" fill="#64748b" text-anchor="middle">≤</text>
 <path d="M454.5 270V290M449.5 285L454.5 290L459.5 285" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="319" y="296" width="271" height="88" rx="14" fill="#eef2ff"/>
-<g text-anchor="middle"><text x="454.5" y="324" font-size="15" font-weight="600" fill="#0f172a">Guaranteed Minimum Improvement</text><text x="454.5" y="347" font-size="14" fill="#0f172a"><tspan font-style="italic">D</tspan><tspan dy="-6" font-size="10">(<tspan font-style="italic">b</tspan>)</tspan><tspan dy="6">&#8203;</tspan> − NU Upper Bound</text><text x="454.5" y="369" font-size="13" fill="#64748b">improvement guaranteed if above 0</text></g>
+<g text-anchor="middle"><text x="454.5" y="324" font-size="16" font-weight="600" fill="#0f172a">GMI</text><text x="454.5" y="347" font-size="14" fill="#0f172a"><tspan font-style="italic">D</tspan><tspan dy="-6" font-size="10">(<tspan font-style="italic">b</tspan>)</tspan><tspan dy="6">&#8203;</tspan> − NU Upper Bound</text><text x="454.5" y="369" font-size="13" fill="#64748b">improvement guaranteed if above 0</text></g>
 </svg>
