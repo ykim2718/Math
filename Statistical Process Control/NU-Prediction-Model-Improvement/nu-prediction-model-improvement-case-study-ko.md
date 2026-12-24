@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 153 | Created: 2026-12-19 | Updated: 2026-12-24 02:45 UTC<br>
-총 390 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 154 | Created: 2026-12-19 | Updated: 2026-12-24 02:47 UTC<br>
+총 391 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -39,8 +39,9 @@ Version 153 | Created: 2026-12-19 | Updated: 2026-12-24 02:45 UTC<br>
     - Guaranteed Minimum Improvement 로 Baseline 모델 대비 P95 개선을 보장하는 RPE 의 허용 범위를 정하고, Proposed 모델이 이 범위를 만족하는지 판정한다.
 4. Baseline 모델 대비 Proposed 모델의 개선요인을 비교한다.
 
-**Non-Goal**:<br>
-예측 모델의 구조와 개발 방법은 다루지 않는다.
+**Non-Goal**:
+
+- 예측 모델의 구조와 개발 방법은 다루지 않는다.
 
 ## 2. Conclusion
 
