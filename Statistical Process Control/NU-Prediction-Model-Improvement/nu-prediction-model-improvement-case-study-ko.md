@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 204 | Created: 2026-12-19 | Updated: 2026-12-24 10:04 UTC<br>
-총 372 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 205 | Created: 2026-12-19 | Updated: 2026-12-24 10:07 UTC<br>
+총 377 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -189,6 +189,11 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
 | :-- | :--: | :--: | :--: |
 | 평균 | 17.95 | 15.87 | 1.131 |
 | 표준편차 | 9.809 | 6.537 | 1.501 |
+
+Table 8 은 44 장 전체에서 예측 $`\hat{\sigma}_i^{(p)}`$ 의 분포와 실측 $`\sigma_i`$ 의 분포를 비교한 것이다.
+
+- **평균 비 1.131**: 두께의 평균이 아니라 $\sigma$ 의 평균이다. 예측 $\sigma$ 의 44 장 평균 (17.95) 이 실측 $\sigma$ 의 평균 (15.87) 보다 13.1 % 크다. 전체적으로 크게 예측하는 양의 편향이다.
+- **표준편차 비 1.501**: 예측 $\sigma$ 가 웨이퍼 사이에서 흩어진 정도 (9.809) 가 실측 (6.537) 보다 50.1 % 크다. $\sigma$ 를 50.1 % 틀렸다는 뜻이 아니라, 웨이퍼 사이의 차이를 실제보다 크게 예측하는 과대 산포이다.
 
 ## 7. NU Accuracy Improvement Direction
 
