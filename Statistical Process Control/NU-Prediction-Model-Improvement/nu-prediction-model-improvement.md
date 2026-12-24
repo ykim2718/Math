@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 131 | Created: 2026-12-19 | Updated: 2026-12-24 08:25 UTC<br>
-1165 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
+Version 132 | Created: 2026-12-19 | Updated: 2026-12-24 08:29 UTC<br>
+1158 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -1143,23 +1143,16 @@ The smallest error is 0 only on wafers with $1 - k_i \in [0, 1]$. Then $D^{(p)}$
 R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D15)
 ```
 
-Reducing the standard deviation RPE further therefore does not always reduce the $q$ quantile of the NU APEs. A numerical example on a test dataset generated from assumed distributions is in Fig D1 below.
+Reducing the standard deviation RPE further therefore does not always reduce the $q$ quantile of the NU APEs. Plotting $D^{(p)}$ over $R_\sigma$ on a test dataset generated from assumed distributions gives Fig D1 below.
 
-<img src="nu-prediction-model-improvement_fig/test-dataset-validation-flow.svg" width="680" style="max-width: 100%;" alt="Fig D1">
+<img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D1">
 
-Fig D1. Numerical illustration of the Baseline Model and the Proposed Model on a simulated test dataset
+Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
+- The dashed line is $D^{(b)}$, and the arrow head touches the minimum of the Proposed Model at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (D15).
 - The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from the uniform distribution from 2 % to 4 % (seed 1).
 - The Baseline Model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. $X_i \sim$ distribution means that each wafer draws its own value from the same distribution.
 - The normal distributions are assumptions for illustration, with no measured basis. A normal distribution can give values of -1 or less, so an RPE of -1 or less is redrawn until it is greater than -1. This keeps the predicted mean thickness and the predicted standard deviation positive.
-- The Proposed Model's RPEs follow Eqs. (D1) and (D3), so Fig D1 and Fig D2 are numerical results of the assumed improvement scenario, not a validation of an actual model.
-
-Plotting $D^{(p)}$ over $R_\sigma$ for the wafers of Fig D1 gives Fig D2 below.
-
-<img src="nu-prediction-model-improvement_fig/within-wafer-improvement.svg" width="700" style="max-width: 100%;" alt="Fig D2">
-
-Fig D2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
-
-- The dashed line is $D^{(b)}$, and the arrow head touches the minimum of the Proposed Model at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (D15).
-- The values of Fig D1 and Fig D2 are computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
-- The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig D1 and Fig D2 for the same settings.
+- The Proposed Model's RPEs follow Eqs. (D1) and (D3), so Fig D1 is a numerical result of the assumed improvement scenario, not a validation of an actual model.
+- Fig D1 is computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
+- The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig D1 for the same settings.
