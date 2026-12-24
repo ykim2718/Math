@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 145 | Created: 2026-12-19 | Updated: 2026-12-23 23:55 UTC<br>
+Version 146 | Created: 2026-12-19 | Updated: 2026-12-24 00:02 UTC<br>
 총 544 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -12,11 +12,11 @@ Version 145 | Created: 2026-12-19 | Updated: 2026-12-23 23:55 UTC<br>
     - [6.2 σ and μ Contributions to the NU APE](#62-sigma-and-mu-contributions-to-the-nu-ape)
     - [6.3 Bias and Over-Dispersion of σ̂](#63-bias-and-over-dispersion-of-hatsigma)
 - [7. Improvement Direction](#7-improvement-direction)
-- [8. NU Accuracy Target by the Two Upper Bounds](#8-nu-accuracy-target-by-the-two-upper-bounds)
+- [8. NU Accuracy Target by NU Upper Bound and Guaranteed Minimum Improvement](#8-nu-accuracy-target-by-nu-upper-bound-and-guaranteed-minimum-improvement)
     - [8.1 NU Upper Bound and Allowed RPE Range](#81-nu-upper-bound-and-allowed-rpe-range)
     - [8.2 Guaranteed Minimum Improvement](#82-guaranteed-minimum-improvement)
     - [8.3 Condition Check of the Proposed Model](#83-condition-check-of-the-proposed-model)
-- [9. Improvement from the Baseline to the Proposed](#9-improvement-from-the-baseline-to-the-proposed)
+- [9. Improvement Factors from the Baseline to the Proposed](#9-improvement-factors-from-the-baseline-to-the-proposed)
     - [9.1 D⁽ᵐ⁾ vs q (%p)](#91-dm-vs-q-p)
     - [9.2 σ and μ Contributions to R](#92-sigma-and-mu-contributions-to-r)
     - [9.3 Four-Case Calculation of the Improvement](#93-four-case-calculation-of-the-improvement)
@@ -148,7 +148,7 @@ Table 5. Definitions
 - $D^{(m)}$ 은 두 모델의 $`E_i^{(m)}`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 5).
 - Proposed 의 $`B_\mu`$, $`B_\sigma`$, $`B_{\sigma^2}`$ 는 test 웨이퍼 44 장에서 RPE 크기의 최댓값으로 둔다. 모든 웨이퍼가 지키는 상한 가운데 가장 작은 값이기 때문이다. 이렇게 구한 $\Delta D$ 의 상한은 이 44 장에 대한 값이며, 사후에 계산한 상한이므로 새 웨이퍼의 성능을 독립적으로 보장하지 않는다 ([8.3](#83-condition-check-of-the-proposed-model)).
 - 값은 유효숫자 4 자리로 적고, 계산에는 반올림 전의 값을 쓴다. 그러므로 적힌 값으로 다시 계산하면 마지막 자리가 다를 수 있다.
-- NU Upper Bound 와 Guaranteed Minimum Improvement 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-the-two-upper-bounds)).
+- NU Upper Bound 와 Guaranteed Minimum Improvement 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-nu-upper-bound-and-guaranteed-minimum-improvement)).
 - $R$ 의 95 % CI 는 웨이퍼 44 장을 복원추출하는 paired bootstrap 으로 구하므로, 웨이퍼를 서로 독립으로 본다. 웨이퍼 사이에 lot 또는 split 단위의 의존성이 있으면 이 CI 는 좁게 나온다. 그 경우 lot 또는 split 단위로 재표본추출해야 한다 ([9.1](#91-dm-vs-q-p)).
 - Shapley 기여 $\phi$ 는 참값을 기준으로 한 평가함수 $D^{(m)}$ 에 대한 수학적 기여이며, 그 요인만 바꾼 실제 모델의 인과 효과는 아니다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
 
@@ -282,7 +282,7 @@ Table 13. Candidates for the improvement
 | $`\log\sigma_i`$ 또는 $`\log NU_{i,\mathrm{true}}`$ 타깃 | NU 에 비례해 커지는 오차를 줄이려는 것 |
 | split 70–90 영역 train 데이터 추가 | 외삽을 줄이려는 것 |
 
-## 8. NU Accuracy Target by the Two Upper Bounds
+## 8. NU Accuracy Target by NU Upper Bound and Guaranteed Minimum Improvement
 
 정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와, Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 두 가지이다. 이 데이터에서 P95 개선을 보장하는 목표치는 평균 두께 RPE 0.03 이내, 분산 RPE 0.8887 미만이다. Proposed 는 $\sigma$ 를 크게 과대예측한 웨이퍼 3 장 때문에 이 목표치를 만족하지 못한다.
 
@@ -388,7 +388,7 @@ Fig 2. Upper bound on $\Delta D$ over $`B_{\sigma^2}`$ and actual $\Delta D$ of 
 - 파란 ■ 는 Proposed 의 상한 +1.412 %p, 주황 ■ 는 관측 $\Delta D$ = −1.193 %p 이다. 실측으로는 개선이지만 상한이 양수이므로 이를 보장할 수 없다.
 - ● 는 상한이 0 이 되는 점이며, $`B_\mu`$ = 0.02069 의 Break-Even Variance RPE Bound 는 0.8907 이다.
 
-## 9. Improvement from the Baseline to the Proposed
+## 9. Improvement Factors from the Baseline to the Proposed
 
 Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었으나, 꼬리의 개선은 웨이퍼 44 장만으로 확정할 수 없다.
 
