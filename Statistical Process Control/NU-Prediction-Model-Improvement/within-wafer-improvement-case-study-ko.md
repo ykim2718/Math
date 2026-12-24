@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 269 | Created: 2026-12-24 | Updated: 2026-12-24 19:23 UTC<br>
+Version 270 | Created: 2026-12-24 | Updated: 2026-12-24 19:28 UTC<br>
 총 291 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -45,7 +45,7 @@ Version 269 | Created: 2026-12-24 | Updated: 2026-12-24 19:23 UTC<br>
 2. NU APE $q$ 분위수를 가장 작게 하는 감소율은 $q$ 에 따라 다를 수 있으며, 격자 탐색으로 근사한다 ([식 (8)](#eq-8)).
     - 가정한 분포의 data 에서 NU APE 95 % 분위수를 가장 작게 하는 감소율은 91.6 % 이다 ([Fig 1](#fig-1)).
 3. 목표 표준편차 비에 따른 NU Upper Bound 는 $T(\kappa)$ 이며, 표준편차 비를 줄인다고 늘 줄지는 않는다 ([식 (11)](#eq-11)).
-    - 가정한 분포의 data 에서 감소율이 91.6 % 인 Proposed Model 의 NU Upper Bound 는 현재 표준편차 비 0.9919 에서 0.2898 %p 로 가장 작고, 표준편차 비를 0.8 로 줄이면 0.415 %p 로 커진다 ([Table 2](#table-2)).
+    - 가정한 분포의 data 에서 감소율이 91.6 % 인 Proposed Model 의 NU Upper Bound 는 현재 표준편차 비 0.9919 에서 0.2898 %p 로 가장 작고, 표준편차 비를 0.8 과 0.6 으로 줄이면 0.415 %p 와 0.5652 %p 로 커진다 ([Table 2](#table-2)).
 
 ## 3. Notation
 
@@ -215,7 +215,7 @@ $D^{(p)}$ 를 가장 작게 하는 감소율 $R_{\sigma,q}^{\ast}$ 는 91.6 % �
 
 ### 9.3 NU Upper Bound
 
-$T(\kappa)$ 는 현재 표준편차 비 0.9919 에서 0.2898 %p 로 가장 작고, 0.8 에서는 0.415 %p 로 커진다. [9.2](#92-minimizing-reduction-rate) 에서 구한 감소율 91.6 % 의 Proposed Model 에서 표준편차 비를 바꾸며 식 (11) 을 계산하면 아래 Table 2 이다.
+$T(\kappa)$ 는 현재 표준편차 비 0.9919 에서 0.2898 %p 로 가장 작고, 0.8 에서는 0.415 %p, 0.6 에서는 0.5652 %p 로 커진다. [9.2](#92-minimizing-reduction-rate) 에서 구한 감소율 91.6 % 의 Proposed Model 에서 표준편차 비를 바꾸며 식 (11) 을 계산하면 아래 Table 2 이다.
 
 <a id="table-2"></a>
 
@@ -224,22 +224,22 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 | $\kappa$         | $T(\kappa)$ (%p) | GMI (%p) |
 | :--------------: | :--------------: | :------: |
 | 0.9919 (current) | 0.2898           | 0.5021   |
-| 0.95             | 0.3172           | 0.4747   |
-| 0.9              | 0.3458           | 0.4461   |
 | 0.8              | 0.415            | 0.3769   |
+| 0.6              | 0.5652           | 0.2267   |
 
 - 현재 표준편차 비는 식 (9) 로 구한 $`\kappa^{(p)}`$ 이다. 1 보다 작으므로 줄일 과대 산포 (over-dispersion) 가 없다.
+- $\kappa$ 를 줄여도 실측 표준편차 $\sigma_i$ 는 그대로이고 예측 표준편차 $`\hat{\sigma}_i^{(p)}`$ 만 바뀐다. $\kappa \lt 1$ 은 wafer 사이에서 예측 표준편차가 실측 표준편차보다 덜 퍼져 있다는 뜻이며, 예측이 개선되었다는 뜻이 아니다.
 - $\kappa$ 를 0 부터 $`\kappa^{(p)}`$ 까지 0.001 간격으로 계산해도 $T(\kappa)$ 는 $`\kappa^{(p)}`$ 에서 가장 작다.
 
 표준편차 비를 줄일 때 $T(\kappa)$ 는 커지고 GMI 는 작아지는 이유는 아래 순서이다.
 
 1. 현재 $`\hat{\sigma}_i^{(p)}`$ 는 이미 $\sigma_i$ 에 가깝다. 표준편차 RPE 의 크기는 가장 큰 wafer 에서도 0.02904 이다.
 2. 표준편차 비를 줄이면 $`\hat{\sigma}_i^{(p)}`$ 는 $\sigma_i$ 가 아니라 $`\bar{\hat{\sigma}}^{(p)}`$ 쪽으로 옮겨진다. 그래서 실측 NU 가 가장 큰 wafer 의 예측은 더 작아지고, 가장 작은 wafer 의 예측은 더 커진다.
-3. 그 결과 $\kappa = 0.8$ 에서는 100 개 wafer 가운데 80 개에서 표준편차 RPE 의 크기가 커지고, 그 크기의 wafer 평균은 0.01089 에서 0.0348 로 커진다.
-4. 식 (11) 에서 $`\lvert e_{\mu,i} \rvert`$ 는 그대로이고 $`\lvert e_{\sigma,i}(\kappa) \rvert`$ 만 바뀐다. 이 크기가 커진 wafer 의 NU APE 상한이 커져, 그 95 % 분위수인 $T(\kappa)$ 가 0.1252 %p 커진다.
-5. $D^{(b)}$ 는 $\kappa$ 와 무관하므로, GMI 는 같은 0.1252 %p 만큼 작아진다.
+3. 그 결과 표준편차 RPE 의 크기는 100 개 wafer 가운데 $\kappa = 0.8$ 에서 80 개, $\kappa = 0.6$ 에서 88 개가 현재보다 커진다. 그 크기의 wafer 평균은 현재 0.01089, $\kappa = 0.8$ 에서 0.0348, $\kappa = 0.6$ 에서 0.06942 이다.
+4. 식 (11) 에서 $`\lvert e_{\mu,i} \rvert`$ 는 그대로이고 $`\lvert e_{\sigma,i}(\kappa) \rvert`$ 만 바뀐다. 이 크기가 커진 wafer 의 NU APE 상한이 커져, 그 95 % 분위수인 $T(\kappa)$ 가 현재보다 $\kappa = 0.8$ 에서 0.1252 %p, $\kappa = 0.6$ 에서 0.2754 %p 커진다.
+5. $D^{(b)}$ 는 $\kappa$ 와 무관하므로, GMI 는 $T(\kappa)$ 가 커진 만큼 작아진다.
 
-**예측이 양끝단에서 더 나빠지는 이유는, 표준편차 비를 줄일 때 예측이 옮겨지는 폭이 예측 표준편차의 wafer 평균 $`\bar{\hat{\sigma}}^{(p)}`$ 에서 먼 wafer 일수록 크기 때문이다.** 양끝단은 실측 NU 가 가장 작은 쪽과 가장 큰 쪽이다. $\kappa$ 를 현재 0.9919 에서 0.8 로 줄인 결과는 아래 Fig 2 이다.
+**예측이 양끝단에서 더 나빠지는 이유는, 표준편차 비를 줄일 때 예측이 옮겨지는 폭이 예측 표준편차의 wafer 평균 $`\bar{\hat{\sigma}}^{(p)}`$ 에서 먼 wafer 일수록 크기 때문이다.** 양끝단은 실측 NU 가 가장 작은 쪽과 가장 큰 쪽이다. $\kappa$ 를 현재 0.9919 에서 0.8 과 0.6 으로 줄인 결과는 아래 Fig 2 이다.
 
 <a id="fig-2"></a>
 
@@ -247,8 +247,8 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 
 Fig 2. Move of the predicted standard deviations toward their mean and the resulting RPE sizes at $R_\sigma = 91.6$ %
 
-- (a) 회색 세로선의 길이가 예측이 옮겨지는 폭이다. 식 (10) 은 모든 wafer 의 $`\hat{\sigma}_i^{(p)}`$ 와 평균의 차이에 같은 비율 0.8066 을 곱하므로, 폭은 그 차이의 19.34 % 이고 평균에서 멀수록 크다.
-- (b) $\kappa = 0.8$ 에서 표준편차 RPE 의 크기는 가운데보다 양끝단에서 크고, 실측 NU 가 가장 작은 wafer 에서 0.0889 로 가장 크다.
+- (a) 회색 세로선은 예측이 현재 값에서 $\kappa = 0.6$ 의 값까지 옮겨지는 폭이다. 식 (10) 은 모든 wafer 의 $`\hat{\sigma}_i^{(p)}`$ 와 평균의 차이에 같은 비율 $`\kappa / \kappa^{(p)}`$ 를 곱하므로, 폭은 그 차이의 19.34 % ($\kappa = 0.8$) 와 39.51 % ($\kappa = 0.6$) 이고 평균에서 멀수록 크다.
+- (b) $\kappa = 0.8$ 과 $\kappa = 0.6$ 에서 표준편차 RPE 의 크기는 가운데보다 양끝단에서 크다. 실측 NU 가 가장 작은 wafer 에서 각각 0.0889 와 0.1891 로 가장 크다.
 
 ## References
 

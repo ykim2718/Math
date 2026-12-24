@@ -11,7 +11,7 @@ The minimizer R_sigma,q* of eq. (8) is found on a grid and marked by an arrow wh
 At R_sigma = R_sigma,q*, ratio_table gives the NU Upper Bound T(kappa) of eqs. (9) to (11) and the GMI, D^(b) - T(kappa),
 at the target standard deviation ratios KAPPA_TABLE, with the same mean thickness on every wafer.
 
-The shift figure (Fig 2) shows, at KAPPA_SHIFT, how far eq. (10) moves each predicted standard deviation and the RPE size that follows.
+The shift figure (Fig 2) shows, at each ratio of KAPPA_TABLE, how far eq. (10) moves each predicted standard deviation and the RPE size that follows.
 
 The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers
 (eqs. (31), (33) and (34) are those of nu-prediction-model-improvement.md): Delta D <= A - D^(b) = -I_min.
@@ -19,7 +19,8 @@ B_(mu,i) and B_(sigma,i) are the RPE sizes of each wafer at each R_sigma, and A 
 The check is repeated on CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
-    0.8.0  third figure, the move of each predicted standard deviation toward the mean at KAPPA_SHIFT
+    0.9.0  the shift figure draws every ratio of KAPPA_TABLE, now 0.8 and 0.6; KAPPA_SHIFT removed
+    0.8.0  third figure, the move of each predicted standard deviation toward the mean at 0.8
     0.7.0  ratio_table, the NU Upper Bound T(kappa) at the target standard deviation ratios; Fig 1 shows D^(p) only
     0.6.0  the upper bound of Delta D uses wafer-wise RPE bounds, eqs. (33), (34); the gap is split into two replacements
     0.5.0  an RPE of -1 or less is redrawn, so the predicted mean and standard deviation stay positive
@@ -28,7 +29,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.8.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.9.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -53,15 +54,14 @@ NU_RANGE_PERCENT: tuple = tuple(100 * v for v in NU_RANGE)
 MU_MEAN, MU_SD = -0.03, 0.03          # e_mu ~ N(-3 %, 3 %)
 SIGMA_MEAN, SIGMA_SD = -0.10, 0.10    # e_sigma_b ~ N(-10 %, 10 %)
 Q: float = 0.95                       # q of Q_q
-KAPPA_TABLE: tuple = (0.95, 0.9, 0.8)  # target standard deviation ratios below the current one
+KAPPA_TABLE: tuple = (0.8, 0.6)  # target standard deviation ratios below the current one, in descending order
 GRID: int = 1001
 COLORS: list = list(TABLEAU_COLORS.values())
 FORMATS: tuple = ('svg', 'png')
 FILE_STEM: str = 'within-wafer-improvement'
 SHIFT_FILE_STEM: str = 'standard-deviation-ratio-shift'
 SHIFT_FIGSIZE: tuple = (10.0, 5.4)
-SHIFT_COLORS: tuple = ('#0173b2', '#de8f05')   # current ratio, KAPPA_SHIFT; Seaborn colorblind
-KAPPA_SHIFT: float = 0.8
+SHIFT_COLORS: tuple = ('#0173b2', '#de8f05', '#029e73')   # current ratio, then KAPPA_TABLE; Seaborn colorblind
 BOUND_FILE_STEM: str = 'delta-d-upper-bound'
 R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # R_sigma of the printed check
 CHECK_SEEDS: int = 1000
@@ -205,7 +205,7 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
 
 
 def draw_shift_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
-    """Draw the predicted standard deviations and RPE sizes at kappa^(p) and KAPPA_SHIFT over the true NU; return the path."""
+    """Draw the predicted standard deviations and RPE sizes at kappa^(p) and KAPPA_TABLE over the true NU; return the path."""
     if output_folder is None:
         raise ValueError('output_folder is required.')
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -214,14 +214,16 @@ def draw_shift_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     nu_true, _, e_sigma_b = wafers
     r_opt = summary(wafers=wafers, q=Q)['r_opt']
     current, before = ratio_prediction(nu_true=nu_true, e_sigma_b=e_sigma_b, r_sigma=r_opt)
-    _, after = ratio_prediction(nu_true=nu_true, e_sigma_b=e_sigma_b, r_sigma=r_opt, kappa=KAPPA_SHIFT)
-    x, labels = nu_true * 100, (rf"$\kappa$ = {current:.4g} (current)", rf"$\kappa$ = {KAPPA_SHIFT:g}")
+    predictions = [before] + [ratio_prediction(nu_true=nu_true, e_sigma_b=e_sigma_b, r_sigma=r_opt, kappa=kappa)[1]
+                              for kappa in KAPPA_TABLE]
+    x = nu_true * 100
+    labels = [rf"$\kappa$ = {current:.4g} (current)"] + [rf"$\kappa$ = {kappa:g}" for kappa in KAPPA_TABLE]
 
     fig, (left, right) = plt.subplots(1, 2, figsize=SHIFT_FIGSIZE)
     left.plot(NU_RANGE_PERCENT, NU_RANGE_PERCENT, color='gray', linewidth=1.2, label='Predicted = true')
     left.axhline(before.mean() * 100, color='gray', linestyle='--', linewidth=1.2, label='Mean of the predictions')
-    left.vlines(x, before * 100, after * 100, color='silver', linewidth=1.0, zorder=1)
-    for values, color, label in zip((before, after), SHIFT_COLORS, labels):
+    left.vlines(x, before * 100, predictions[-1] * 100, color='silver', linewidth=1.0, zorder=1)
+    for values, color, label in zip(predictions, SHIFT_COLORS, labels, strict=True):
         left.scatter(x, values * 100, s=14, color=color, label=label, zorder=2)
         right.scatter(x, np.abs(values / nu_true - 1.0), s=14, color=color, label=label)
     left.set_ylabel('Predicted std. dev. / mean thickness (%)')
