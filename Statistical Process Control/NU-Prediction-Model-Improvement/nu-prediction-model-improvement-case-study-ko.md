@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 202 | Created: 2026-12-19 | Updated: 2026-12-24 09:55 UTC<br>
-총 357 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 203 | Created: 2026-12-19 | Updated: 2026-12-24 09:59 UTC<br>
+총 371 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -283,12 +283,26 @@ Table 10. NU accuracy targets at P95
     - **원인**: 분산 RPE 의 크기만 상한으로 두면, 표준편차를 과대예측한 웨이퍼에도 같은 크기의 과소예측이 허용된다. 그래서 과대예측한 31 장은 모두 $`A_i`$ 가 Case 3 보다 크다.
     - **적용 범위**: 분산 RPE 로 구한 값이 언제나 더 보수적인 것은 아니다 ([[1](#ref-1)] [Appendix B.4](nu-prediction-model-improvement-ko.md#b4-gmi-comparison-variance-rpe-versus-standard-deviation-rpe)).
 
+Baseline 과 Proposed 의 웨이퍼별 RPE 상한과 P95 NU APE 를 비교하면 아래 Table 11 이다.
+
+Table 11. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed
+
+| Model | Largest bound on the mean thickness RPE | Largest bound on the standard deviation RPE | NU Upper Bound (%p) | P95 NU APE (%p) |
+| :--: | :--: | :--: | :--: | :--: |
+| Baseline | 0.09159 | 0.7893 | 3.356 | 2.948 |
+| Proposed | 0.02069 | 0.7022 | 1.754 | 1.754 |
+
+- **Baseline 대비 Proposed 의 웨이퍼별 RPE 상한이 줄어, P95 NU APE 가 작아졌다.** 상한의 최댓값은 평균 두께에서 0.09159 에서 0.02069 로, 표준편차에서 0.7893 에서 0.7022 로 줄었다. NU Upper Bound 는 3.356 에서 1.754 %p 로, P95 NU APE 는 2.948 에서 1.754 %p 로 작아졌다.
+- 두 모델 모두 웨이퍼별 RPE 크기를 상한으로 두고, [[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), [(34)](nu-prediction-model-improvement-ko.md#eq-34) 로 NU Upper Bound 를 구했다. Table 10 의 Case 2 에 있는 0.6258 은 Baseline 의 RPE 가 아니라 $T$ = 2.948 %p 에서 구한 허용 상한이므로, 이 비교에 쓰지 않는다. Table 1 의 Baseline NU Upper Bound 2.948 %p 는 이 Case 2 의 값이어서 Table 11 의 3.356 %p 와 다르다.
+- 상한이 모든 웨이퍼에서 줄어든 것은 아니다. 줄어든 웨이퍼는 44 장 중 평균 두께 37 장, 표준편차 32 장이다.
+- 이 비교는 test 웨이퍼 44 장에 대한 것이다. P95 의 개선은 이 데이터만으로 확정할 수 없다 (P95 $R$ 의 95 % CI 가 0 을 포함한다, [9.1](#91-sigma-and-mu-contributions-to-r)).
+
 ## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
 
 Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었으나, 꼬리의 개선은 웨이퍼 44 장만으로 확정할 수 없다.
 
 - **Input**: $D^{(m)}$, $`\phi_\sigma^{(m)}`$, $`\phi_\mu^{(m)}`$ (Table 7)
-- **Output**: P95 $R$ = 0.4048, 개선요인 (Table 11)
+- **Output**: P95 $R$ = 0.4048, 개선요인 (Table 12)
 
 ### 9.1 $\sigma$ and $\mu$ Contributions to $R$
 
@@ -305,9 +319,9 @@ $\sigma$ 기여와 $\mu$ 기여는 각 항을 $R$ 로 나눈 값, 즉 $R$ 중 �
 
 ### 9.2 NU Accuracy Improvement Factors
 
-Baseline 대비 Proposed 의 개선요인은 아래 Table 11 이다. 주된 개선요인은 $\sigma$ 예측이다.
+Baseline 대비 Proposed 의 개선요인은 아래 Table 12 이다. 주된 개선요인은 $\sigma$ 예측이다.
 
-Table 11. NU accuracy improvement factors at P95
+Table 12. NU accuracy improvement factors at P95
 
 | Factor | Reduction of $D^{(m)}$ (%p) | Contribution to $R$ | Result |
 | :--: | :--: | :--: | :-- |
