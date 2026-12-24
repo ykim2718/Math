@@ -11,12 +11,15 @@ The minimizer R_sigma,q* of eq. (8) is found on a grid and marked by an arrow wh
 At R_sigma = R_sigma,q*, ratio_table gives the NU Upper Bound T(kappa) of eqs. (9) to (11) and the GMI, D^(b) - T(kappa),
 at the target standard deviation ratios KAPPA_TABLE, with the same mean thickness on every wafer.
 
+The shift figure (Fig 2) shows, at KAPPA_SHIFT, how far eq. (10) moves each predicted standard deviation and the RPE size that follows.
+
 The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers
 (eqs. (31), (33) and (34) are those of nu-prediction-model-improvement.md): Delta D <= A - D^(b) = -I_min.
 B_(mu,i) and B_(sigma,i) are the RPE sizes of each wafer at each R_sigma, and A is Q_q of the wafer bounds A_i, eqs. (33) and (34).
 The check is repeated on CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
+    0.8.0  third figure, the move of each predicted standard deviation toward the mean at KAPPA_SHIFT
     0.7.0  ratio_table, the NU Upper Bound T(kappa) at the target standard deviation ratios; Fig 1 shows D^(p) only
     0.6.0  the upper bound of Delta D uses wafer-wise RPE bounds, eqs. (33), (34); the gap is split into two replacements
     0.5.0  an RPE of -1 or less is redrawn, so the predicted mean and standard deviation stay positive
@@ -25,7 +28,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.7.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.8.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -36,7 +39,7 @@ from matplotlib import pyplot as plt
 from matplotlib.colors import TABLEAU_COLORS
 from matplotlib.transforms import Bbox
 
-__all__ = ['sample_rpe', 'sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'ratio_table', 'content_bbox', 'save_smaller', 'draw_figure',
+__all__ = ['sample_rpe', 'sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'ratio_prediction', 'ratio_table', 'content_bbox', 'save_smaller', 'draw_figure', 'draw_shift_figure',
            'wafer_limits', 'bound_curve', 'gap_parts', 'check_bound', 'draw_bound_figure']
 
 FIGSIZE: tuple = (8.0, 5.5)
@@ -46,6 +49,7 @@ DPI: int = 300
 SEED: int = 1
 M: int = 100
 NU_RANGE: tuple = (0.02, 0.04)        # NU_true ~ U[2, 4] %
+NU_RANGE_PERCENT: tuple = tuple(100 * v for v in NU_RANGE)
 MU_MEAN, MU_SD = -0.03, 0.03          # e_mu ~ N(-3 %, 3 %)
 SIGMA_MEAN, SIGMA_SD = -0.10, 0.10    # e_sigma_b ~ N(-10 %, 10 %)
 Q: float = 0.95                       # q of Q_q
@@ -54,6 +58,10 @@ GRID: int = 1001
 COLORS: list = list(TABLEAU_COLORS.values())
 FORMATS: tuple = ('svg', 'png')
 FILE_STEM: str = 'within-wafer-improvement'
+SHIFT_FILE_STEM: str = 'standard-deviation-ratio-shift'
+SHIFT_FIGSIZE: tuple = (10.0, 5.4)
+SHIFT_COLORS: tuple = ('#0173b2', '#de8f05')   # current ratio, KAPPA_SHIFT; Seaborn colorblind
+KAPPA_SHIFT: float = 0.8
 BOUND_FILE_STEM: str = 'delta-d-upper-bound'
 R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # R_sigma of the printed check
 CHECK_SEEDS: int = 1000
@@ -110,6 +118,25 @@ def summary(wafers: tuple = None, q: float = None) -> dict:
     return {'r_grid': r_grid, 'd_curve': d_p, 'd_b': d_p[0], 'd_full': d_p[-1], 'r_opt': r_grid[k_opt], 'd_opt': d_p[k_opt]}
 
 
+def ratio_prediction(nu_true: np.ndarray = None, e_sigma_b: np.ndarray = None, r_sigma: float = None,
+                     kappa: float = None) -> tuple:
+    """Return (kappa^(p), the predicted standard deviations over the common mean thickness) at kappa, eqs. (9) and (10).
+
+    kappa None keeps the current ratio kappa^(p).
+    """
+    if nu_true is None or e_sigma_b is None or r_sigma is None:
+        raise ValueError('nu_true, e_sigma_b and r_sigma are all required.')
+    predicted = nu_true * (1.0 + (1.0 - r_sigma) * e_sigma_b)
+    if np.ptp(nu_true) == 0 or np.ptp(predicted) == 0:
+        raise ValueError('eq. (9) needs true and predicted standard deviations that differ between the wafers.')
+    current = float(np.std(predicted) / np.std(nu_true))
+    if kappa is None:
+        return current, predicted
+    if not 0.0 <= kappa <= current:
+        raise ValueError(f"kappa must lie in [0, {current:.4g}]: {kappa=}")
+    return current, predicted.mean() + kappa / current * (predicted - predicted.mean())
+
+
 def ratio_table(wafers: tuple = None, q: float = None, r_sigma: float = None, kappas: tuple = None) -> list:
     """Return (kappa, T(kappa), D^(b) - T(kappa)) at the current ratio kappa^(p) and at every kappa, eqs. (9) to (11).
 
@@ -121,16 +148,11 @@ def ratio_table(wafers: tuple = None, q: float = None, r_sigma: float = None, ka
     b_mu = np.abs(e_mu)
     if np.any(b_mu >= 1):
         raise ValueError(f"eq. (11) needs |e_mu| < 1: {b_mu.max()=}")
-    predicted = nu_true * (1.0 + (1.0 - r_sigma) * e_sigma_b)
-    if np.ptp(nu_true) == 0 or np.ptp(predicted) == 0:
-        raise ValueError('eq. (9) needs true and predicted standard deviations that differ between the wafers.')
-    current = float(np.std(predicted) / np.std(nu_true))
-    if any(not 0.0 <= kappa <= current for kappa in kappas):
-        raise ValueError(f"kappa must lie in [0, {current:.4g}]: {kappas=}")
+    current, _ = ratio_prediction(nu_true=nu_true, e_sigma_b=e_sigma_b, r_sigma=r_sigma)
     d_b = float(quantile_curve(wafers=wafers, q=q, r_grid=0.0)[0])
     rows = []
     for kappa in (current, *kappas):
-        e_kappa = (predicted.mean() + kappa / current * (predicted - predicted.mean())) / nu_true - 1.0
+        e_kappa = ratio_prediction(nu_true=nu_true, e_sigma_b=e_sigma_b, r_sigma=r_sigma, kappa=kappa)[1] / nu_true - 1.0
         bound = float(np.quantile(nu_true * (np.abs(e_kappa) + b_mu) / (1.0 - b_mu), q, method='linear'))
         rows.append((kappa, bound, d_b - bound))
     return rows
@@ -180,6 +202,38 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
 
     fig.subplots_adjust(left=0.12, right=0.96, bottom=0.14, top=0.92)
     return save_smaller(fig=fig, output_folder=output_folder, stem=FILE_STEM)
+
+
+def draw_shift_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
+    """Draw the predicted standard deviations and RPE sizes at kappa^(p) and KAPPA_SHIFT over the true NU; return the path."""
+    if output_folder is None:
+        raise ValueError('output_folder is required.')
+    output_folder.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update({'font.size': FONT_SIZES['text'], 'axes.labelsize': FONT_SIZES['text']})
+    wafers = sample_wafers(m=M, seed=SEED)
+    nu_true, _, e_sigma_b = wafers
+    r_opt = summary(wafers=wafers, q=Q)['r_opt']
+    current, before = ratio_prediction(nu_true=nu_true, e_sigma_b=e_sigma_b, r_sigma=r_opt)
+    _, after = ratio_prediction(nu_true=nu_true, e_sigma_b=e_sigma_b, r_sigma=r_opt, kappa=KAPPA_SHIFT)
+    x, labels = nu_true * 100, (rf"$\kappa$ = {current:.4g} (current)", rf"$\kappa$ = {KAPPA_SHIFT:g}")
+
+    fig, (left, right) = plt.subplots(1, 2, figsize=SHIFT_FIGSIZE)
+    left.plot(NU_RANGE_PERCENT, NU_RANGE_PERCENT, color='gray', linewidth=1.2, label='Predicted = true')
+    left.axhline(before.mean() * 100, color='gray', linestyle='--', linewidth=1.2, label='Mean of the predictions')
+    left.vlines(x, before * 100, after * 100, color='silver', linewidth=1.0, zorder=1)
+    for values, color, label in zip((before, after), SHIFT_COLORS, labels):
+        left.scatter(x, values * 100, s=14, color=color, label=label, zorder=2)
+        right.scatter(x, np.abs(values / nu_true - 1.0), s=14, color=color, label=label)
+    left.set_ylabel('Predicted std. dev. / mean thickness (%)')
+    right.set_ylabel(r'Size of the std. dev. RPE')
+    for ax, name in ((left, '(a) Move toward the mean'), (right, '(b) Std. dev. RPE')):
+        ax.set_xlabel(r'True NU (%)')
+        ax.grid(alpha=0.3)
+        ax.text(0.5, -0.2, name, transform=ax.transAxes, ha='center', va='top')
+    left.legend(loc='upper left', fontsize=FONT_SIZES['text'] * 0.8)
+    right.legend(loc='upper center', fontsize=FONT_SIZES['text'] * 0.8)
+    fig.subplots_adjust(left=0.08, right=0.97, bottom=0.24, top=0.95, wspace=0.26)
+    return save_smaller(fig=fig, output_folder=output_folder, stem=SHIFT_FILE_STEM)
 
 
 def save_smaller(fig: plt.Figure = None, output_folder: pathlib.Path = None, stem: str = None) -> pathlib.Path:
@@ -305,6 +359,7 @@ if __name__ == '__main__':
     arguments = parse_args()
     saved = draw_figure(output_folder=arguments.output_folder)
     print(f"saved {saved}")
+    print(f"saved {draw_shift_figure(output_folder=arguments.output_folder)}")
     best = summary(wafers=sample_wafers(m=M, seed=SEED), q=Q)
     print(f"R_sigma,q* {best['r_opt'] * 100:.4g} %  D^(p) {best['d_opt'] * 100:.4g} %p  at 100 % {best['d_full'] * 100:.4g} %p")
     for row in ratio_table(wafers=sample_wafers(m=M, seed=SEED), q=Q, r_sigma=best['r_opt'], kappas=KAPPA_TABLE):

@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 267 | Created: 2026-12-24 | Updated: 2026-12-24 19:13 UTC<br>
-총 285 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 268 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
+총 296 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -202,7 +202,7 @@ GMI 는 $D^{(b)} - T(\kappa)$ 이다. $\kappa$ 를 줄인다고 $T(\kappa)$ 가 
 - Baseline Model 의 RPE 는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $m_\mu$ 는 -3 %, $s_\mu$ 는 3 %, $m_\sigma$ 는 -10 %, $s_\sigma$ 는 10 % 이다.
 - 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 정규분포에서는 -1 이하의 값도 나올 수 있으므로, -1 이하인 RPE 는 -1 보다 큰 값이 나올 때까지 다시 뽑는다. 이 조건은 예측 평균 두께와 예측 표준편차를 양수로 유지한다.
 - Proposed Model 의 RPE 는 식 (1) 과 식 (3) 으로 구하므로, 아래 결과는 실제 model 의 검증이 아니라 가정한 개선 시나리오의 계산 결과이다.
-- Fig 1 과 Table 2 는 같은 folder 의 [src/within_wafer_improvement_case_study_figure.py](src/within_wafer_improvement_case_study_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_case_study_figure.py --output-folder within-wafer-improvement-case-study_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
+- Fig 1, Fig 2 와 Table 2 는 같은 folder 의 [src/within_wafer_improvement_case_study_figure.py](src/within_wafer_improvement_case_study_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_case_study_figure.py --output-folder within-wafer-improvement-case-study_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 
 ### 9.1 NU APE Quantile over the Reduction Rate
 
@@ -243,6 +243,17 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 3. 그 결과 100 개 wafer 가운데 80 개에서 표준편차 RPE 의 크기가 커지고, 그 크기의 wafer 평균은 0.01089 에서 0.0348 로 커진다.
 4. 식 (11) 에서 $`\lvert e_{\mu,i} \rvert`$ 는 그대로이고 $`\lvert e_{\sigma,i}(\kappa) \rvert`$ 만 바뀐다. 이 크기가 커진 wafer 의 NU APE 상한이 커져, 그 95 % 분위수인 $T(\kappa)$ 가 0.2898 %p 에서 0.415 %p 로 커진다.
 5. GMI 는 $D^{(b)} - T(\kappa)$ 이고 $D^{(b)}$ 는 $\kappa$ 와 무관하므로, $T(\kappa)$ 가 커진 만큼인 0.1252 %p 가 줄어 0.5021 %p 에서 0.3769 %p 가 된다.
+
+**예측이 양끝단에서 더 나빠지는 이유는, 표준편차 비를 줄일 때 예측이 옮겨지는 폭이 예측 표준편차의 wafer 평균 $`\bar{\hat{\sigma}}^{(p)}`$ 에서 먼 wafer 일수록 크기 때문이다.** 양끝단은 실측 NU 가 가장 작은 쪽과 가장 큰 쪽이다. $\kappa$ 를 현재 0.9919 에서 0.8 로 줄인 결과는 아래 Fig 2 이다.
+
+<a id="fig-2"></a>
+
+<img src="within-wafer-improvement-case-study_fig/standard-deviation-ratio-shift.svg" width="900" style="max-width: 100%;" alt="Fig 2">
+
+Fig 2. Move of the predicted standard deviations toward their mean and the resulting RPE sizes at $R_\sigma = 91.6$ %
+
+- (a) 회색 세로선의 길이가 예측이 옮겨지는 폭이다. 식 (10) 은 모든 wafer 의 $`\hat{\sigma}_i^{(p)}`$ 와 평균의 차이에 같은 비율 0.8066 을 곱하므로, 폭은 그 차이의 19.34 % 이고 평균에서 멀수록 크다.
+- (b) 표준편차 RPE 의 크기는 현재 실측 NU 와 관계없이 0.02904 이하이고, $\kappa = 0.8$ 에서는 양끝단으로 갈수록 커진다. 실측 NU 가 가장 작은 wafer 에서 0.0889 로 가장 크다.
 
 ## References
 
