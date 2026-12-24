@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 251 | Created: 2026-12-17 | Updated: 2026-12-24 16:50 UTC<br>
+Version 252 | Created: 2026-12-17 | Updated: 2026-12-24 16:51 UTC<br>
 총 1647 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -1220,7 +1220,7 @@ Table E1. Industry requirements and equipment specifications by process
 <th align="center">#</th>
 <th align="center">Process</th>
 <th align="center">NU (1σ)</th>
-<th align="center">NU<br>Definition</th>
+<th align="center">NU<br>Eq.</th>
 <th align="center">Application / Specification</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
@@ -1511,7 +1511,7 @@ ITRS, Table FEP7 [[22](#ref-22)]
 </table>
 
 Verified: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
-NU Definition: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
+NU Eq.: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
 Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했다는 뜻이다.
 
 값의 근거가 되는 원문은 공정별로 아래이다.
@@ -1535,7 +1535,7 @@ Table E2. Reported process performance by process
 <th align="center">#</th>
 <th align="center">Process</th>
 <th align="center">NU (1σ)</th>
-<th align="center">NU<br>Definition</th>
+<th align="center">NU<br>Eq.</th>
 <th align="center">Film Material</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
@@ -1630,7 +1630,7 @@ Senzaki et al. [[27](#ref-27)]
 </table>
 
 Verified: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
-NU Definition: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
+NU Eq.: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
 Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했다는 뜻이다.
 
 - **Gumpher et al.**: 0.79 % 는 7 주 동안의 장기 전체 두께 균일도이므로, 한 wafer 안의 변동만의 값이 아니다.
@@ -1639,7 +1639,7 @@ Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했�
 두 표를 읽을 때의 주의는 아래이다.
 
 - $\sigma$ 와 $\mu$ 는 각각 wafer 내 박막 두께의 표준편차와 평균이다.
-- NU Definition 의 빈칸은 해당 문헌에서 계산식을 직접 확인하지 못했다는 뜻이다.
+- NU Eq. 의 빈칸은 해당 문헌에서 계산식을 직접 확인하지 못했다는 뜻이다.
 - 산업계 요구사항, 장비 성능 사양, 실제 공정 달성값은 서로 구분한다.
 - NU 요구사항은 증착 방식, 박막 재료, 두께, wafer 크기, 측정 위치, edge exclusion 에 따라 달라진다.
 - PVD, CVD, ALD 전체에 공통으로 적용되는 단일 공식 NU 목표 규격은 확인되지 않았다.

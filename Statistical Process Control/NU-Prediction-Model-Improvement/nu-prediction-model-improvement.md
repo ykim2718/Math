@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 149 | Created: 2026-12-19 | Updated: 2026-12-24 16:50 UTC<br>
+Version 150 | Created: 2026-12-19 | Updated: 2026-12-24 16:51 UTC<br>
 1647 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -1220,7 +1220,7 @@ Table E1. Industry requirements and equipment specifications by process
 <th align="center">#</th>
 <th align="center">Process</th>
 <th align="center">NU (1σ)</th>
-<th align="center">NU<br>Definition</th>
+<th align="center">NU<br>Eq.</th>
 <th align="center">Application / Specification</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
@@ -1511,7 +1511,7 @@ ITRS, Table FEP7 [[22](#ref-22)]
 </table>
 
 Verified: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.<br>
-NU Definition: "Same" means the definition of Eq. (9), and a blank means that the formula could not be confirmed.<br>
+NU Eq.: "Same" means the definition of Eq. (9), and a blank means that the formula could not be confirmed.<br>
 Year: the year of publication, and a blank means that no year could be confirmed for the source.
 
 The source wording behind the values, by process:
@@ -1535,7 +1535,7 @@ Table E2. Reported process performance by process
 <th align="center">#</th>
 <th align="center">Process</th>
 <th align="center">NU (1σ)</th>
-<th align="center">NU<br>Definition</th>
+<th align="center">NU<br>Eq.</th>
 <th align="center">Film Material</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
@@ -1630,7 +1630,7 @@ Senzaki et al. [[27](#ref-27)]
 </table>
 
 Verified: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.<br>
-NU Definition: "Same" means the definition of Eq. (9), and a blank means that the formula could not be confirmed.<br>
+NU Eq.: "Same" means the definition of Eq. (9), and a blank means that the formula could not be confirmed.<br>
 Year: the year of publication, and a blank means that no year could be confirmed for the source.
 
 - **Gumpher et al.**: 0.79 % is a long-term overall thickness uniformity over seven weeks, so it covers more than the variation within one wafer.
@@ -1639,7 +1639,7 @@ Year: the year of publication, and a blank means that no year could be confirmed
 The following applies when reading both tables:
 
 - $\sigma$ and $\mu$ are the standard deviation and the mean of the film thickness within a wafer.
-- A blank NU Definition means that the formula could not be confirmed directly in that source.
+- A blank NU Eq. means that the formula could not be confirmed directly in that source.
 - Industry requirements, equipment specifications and achieved process values are kept apart.
 - NU requirements vary with deposition method, film material, thickness, wafer size, measurement sites and edge exclusion.
 - No single official NU target specification common to PVD, CVD and ALD was found.
