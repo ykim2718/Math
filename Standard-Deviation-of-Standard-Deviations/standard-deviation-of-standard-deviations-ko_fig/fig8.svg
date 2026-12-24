@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="294" viewBox="0 0 606 294" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<title>산포 수준과 일관성에 따른 분류</title>
+<desc>평균 표준편차와 표준편차의 표준편차의 크고 작음으로 나눈 네 칸.</desc>
+<rect x="0.0" y="0.0" width="606.0" height="294.0" rx="0" fill="#ffffff"/>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">산포 수준과 일관성에 따른 분류</text>
+<rect x="74.0" y="54.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<text x="200.0" y="94.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">작은 산포</text>
+<text x="200.0" y="120.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">낮은 일관성</text>
+<rect x="340.0" y="54.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<text x="466.0" y="94.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">큰 산포</text>
+<text x="466.0" y="120.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">낮은 일관성</text>
+<rect x="74.0" y="158.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<text x="200.0" y="198.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">작은 산포</text>
+<text x="200.0" y="224.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">높은 일관성</text>
+<rect x="340.0" y="158.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<text x="466.0" y="198.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">큰 산포</text>
+<text x="466.0" y="224.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">높은 일관성</text>
+<text x="16.0" y="94.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
+<text x="16.0" y="116.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="start">큼</text>
+<text x="16.0" y="198.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
+<text x="16.0" y="220.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="start">작음</text>
+<text x="200.0" y="276.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle"><tspan font-style="italic" text-decoration="overline">σ</tspan> 작음</text>
+<text x="466.0" y="276.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle"><tspan font-style="italic" text-decoration="overline">σ</tspan> 큼</text>
+</svg>

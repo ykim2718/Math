@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="276" viewBox="0 0 606 276" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<title>전체 분산에 대한 세 성분의 기여도</title>
+<desc>세 시스템의 전체 분산을 세 성분의 비율로 나눈 가로 막대.</desc>
+<rect x="0.0" y="0.0" width="606.0" height="276.0" rx="0" fill="#ffffff"/>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">전체 분산에 대한 세 성분의 기여도</text>
+<rect x="16.0" y="56.0" width="12.0" height="12.0" rx="2" fill="#4f46e5"/>
+<text x="34.0" y="67.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start"><tspan font-style="italic" text-decoration="overline">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan></text>
+<rect x="76.0" y="56.0" width="12.0" height="12.0" rx="2" fill="#a5b4fc"/>
+<text x="94.0" y="67.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
+<rect x="136.0" y="56.0" width="12.0" height="12.0" rx="2" fill="#cbd5e1"/>
+<text x="154.0" y="67.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">μ</tspan><tspan dy="-4">​</tspan></text>
+<text x="16.0" y="112.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">System A</text>
+<rect x="100.0" y="88.0" width="380.0" height="38.0" rx="2" fill="#4f46e5"/>
+<text x="290.0" y="112.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">100.0%</text>
+<text x="590.0" y="112.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="end"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">total</tspan><tspan dy="-4">​</tspan> = 4.00</text>
+<text x="16.0" y="174.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">System B</text>
+<rect x="100.0" y="150.0" width="284.8" height="38.0" rx="2" fill="#4f46e5"/>
+<text x="243.4" y="174.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">75.5%</text>
+<rect x="386.8" y="150.0" width="93.2" height="38.0" rx="2" fill="#a5b4fc"/>
+<text x="433.4" y="174.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">24.5%</text>
+<text x="590.0" y="174.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="end"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">total</tspan><tspan dy="-4">​</tspan> = 5.30</text>
+<text x="16.0" y="236.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">System C</text>
+<rect x="100.0" y="212.0" width="283.7" height="38.0" rx="2" fill="#4f46e5"/>
+<text x="242.9" y="236.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle">75.2%</text>
+<rect x="385.7" y="212.0" width="51.3" height="38.0" rx="2" fill="#a5b4fc"/>
+<text x="412.4" y="236.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">14.0%</text>
+<rect x="439.0" y="212.0" width="41.0" height="38.0" rx="2" fill="#cbd5e1"/>
+<text x="459.5" y="236.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">10.8%</text>
+<text x="590.0" y="236.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="end"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">total</tspan><tspan dy="-4">​</tspan> = 9.27</text>
+</svg>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard Deviation of Standard Deviations: Interactive Charts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#0f172a;font:16px/1.6 Inter,"Segoe UI","Malgun Gothic",Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:28px 20px 48px}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px;color:#475569}
+a{color:#4338ca}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px;margin-top:22px}
+section{background:#f8fafc;border-radius:14px;padding:20px;min-width:0}
+section p{font-size:14px}
+svg{display:block;width:100%;height:auto}
+label{display:grid;grid-template-columns:1fr auto;font-size:14px;margin-top:10px}
+output{font-weight:600;font-variant-numeric:tabular-nums}
+input{grid-column:1/-1;width:100%;height:24px;margin:0;accent-color:#4f46e5}
+.vals{display:flex;flex-wrap:wrap;gap:6px 26px;margin:14px 0 0;font-size:14px;color:#475569}
+.vals b{color:#0f172a;font-size:18px;font-variant-numeric:tabular-nums;margin-left:6px}
+i{font-family:"Cambria Math","Times New Roman",serif}
+sub{font-size:.7em}
+</style>
+</head>
+<body>
+<main>
+<h1>Standard Deviation of Standard Deviations: Interactive Charts</h1>
+<p>슬라이더를 움직이면 그래프와 값이 바뀐다. 정의와 유도는 <a href="https://github.com/ykim2718/Math/blob/main/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-ko.md">강의노트</a>에 있다.</p>
+<div class="grid">
+
+<section>
+<h2>1. 평균과 표준편차의 표준편차</h2>
+<p>다섯 집단의 표준편차. 점선은 평균, 띠는 평균 ± SD of SD (강의노트 4.2)</p>
+<svg id="g1" viewBox="0 0 560 300" role="img" aria-label="집단별 표준편차 막대그래프"></svg>
+<label>Mean of SD<output id="o_avg"></output><input id="avg" type="range" min="0.5" max="4" step="0.01" value="2"></label>
+<label>SD of SD<output id="o_spr"></output><input id="spr" type="range" min="0" max="1.414" step="0.001" value="1"></label>
+<div class="vals"><span>SD of SD / Mean of SD (CV)<b id="v_cv"></b></span></div>
+</section>
+
+<section>
+<h2>2. 전체 분산의 세 성분</h2>
+<p>전체 분산을 100% 로 볼 때 각 성분의 비율 (강의노트 5.4)</p>
+<svg id="g2" viewBox="0 0 560 210" role="img" aria-label="세 분산 성분의 비율"></svg>
+<label>Mean of SD<output id="o_a"></output><input id="a" type="range" min="0.1" max="5" step="0.01" value="2.64"></label>
+<label>SD of SD<output id="o_b"></output><input id="b" type="range" min="0" max="5.28" step="0.01" value="1.14"></label>
+<label>SD of means<output id="o_c"></output><input id="c" type="range" min="0" max="5" step="0.01" value="1"></label>
+<div class="vals"><span>전체 분산<b id="v_t"></b></span><span>전체 표준편차<b id="v_ts"></b></span></div>
+</section>
+
+<section>
+<h2>3. 표본 크기와 표준편차 추정량의 변동성</h2>
+<p>독립 정규 표본. 실선은 정확식, 점선은 큰 표본의 근사식 (강의노트 7.3)</p>
+<svg id="g3" viewBox="0 0 560 300" role="img" aria-label="표본 크기에 따른 표본 표준편차의 표준편차"></svg>
+<label>표본 크기 N<output id="o_n"></output><input id="n" type="range" min="5" max="200" step="1" value="50"></label>
+<label>모집단의 표준편차 σ<output id="o_sig"></output><input id="sig" type="range" min="0.1" max="5" step="0.1" value="2"></label>
+<div class="vals"><span>SD(S) 정확식<b id="v_ex"></b></span><span>근사식<b id="v_ap"></b></span><span>SD(S) / σ<b id="v_rel"></b></span></div>
+</section>
+
+<section>
+<h2>4. 분산 감소율과 표준편차 감소율</h2>
+<p>표준편차들의 분산이 줄 때 SD of SD 가 주는 비율 (강의노트 9.2)</p>
+<svg id="g4" viewBox="0 0 560 300" role="img" aria-label="분산 감소율과 SD of SD 감소율의 관계"></svg>
+<label>표준편차들의 분산 감소율<output id="o_r"></output><input id="r" type="range" min="0" max="100" step="1" value="50"></label>
+<div class="vals"><span>SD of SD 감소율<b id="v_red"></b></span><span>남은 SD of SD<b id="v_rem"></b></span></div>
+</section>
+
+</div>
+</main>
+<script>
+const el = id => document.getElementById(id), num = id => +el(id).value, put = (id, s) => { el(id).textContent = s; };
+const INK = '#0f172a', SUB = '#64748b', LINE = '#e2e8f0', GRAY = '#94a3b8', MAIN = '#4f46e5', SOFT = '#a5b4fc', PALE = '#cbd5e1';
+const text = (x, y, s, anchor = 'middle', fill = SUB, extra = '') =>
+  `<text x="${x}" y="${y}" font-size="13" text-anchor="${anchor}" fill="${fill}" ${extra}>${s}</text>`;
+const line = (x1, y1, x2, y2, c = LINE, extra = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" ${extra}/>`;
+const rect = (x, y, w, h, c, extra = '') => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${c}" ${extra}/>`;
+
+function frame(x, y, xt, yt, xl, yl, xf = String, yf = String) {
+  const X = v => 72 + (v - x[0]) / (x[1] - x[0]) * 470, Y = v => 244 - (v - y[0]) / (y[1] - y[0]) * 228;
+  return { X, Y, s: yt.map(v => line(72, Y(v), 542, Y(v)) + text(64, Y(v) + 4, yf(v), 'end')).join('')
+    + xt.map(v => text(X(v), 263, xf(v))).join('') + line(72, 244, 542, 244, GRAY)
+    + text(307, 288, xl, 'middle', INK) + text(18, 130, yl, 'middle', INK, 'transform="rotate(-90 18 130)"') };
+}
+function curve(fn, lo, hi, f, c = MAIN, extra = '') {
+  const p = Array.from({ length: 196 }, (_, i) => lo + (hi - lo) * i / 195).map(v => f.X(v).toFixed(1) + ',' + f.Y(fn(v)).toFixed(1));
+  return `<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" ${extra}/>`;
+}
+const point = (x, y, f) => line(f.X(x), f.Y(y), f.X(x), 244, MAIN, 'stroke-dasharray="4 4"') + line(72, f.Y(y), f.X(x), f.Y(y), MAIN, 'stroke-dasharray="4 4"')
+  + `<circle cx="${f.X(x)}" cy="${f.Y(y)}" r="6" fill="${MAIN}" stroke="#fff" stroke-width="2"/>`;
+
+// log Gamma for x > 0: shift to a large argument, then the Stirling series.
+function lgamma(x) {
+  let s = 0;
+  while (x < 10) { s -= Math.log(x); x += 1; }
+  return s + (x - .5) * Math.log(x) - x + .5 * Math.log(2 * Math.PI) + 1 / (12 * x) - 1 / (360 * x ** 3) + 1 / (1260 * x ** 5);
+}
+const c4 = n => Math.sqrt(2 / (n - 1)) * Math.exp(lgamma(n / 2) - lgamma((n - 1) / 2));
+const exact = n => Math.sqrt(1 - c4(n) ** 2), approx = n => 1 / Math.sqrt(2 * (n - 1));
+
+// The largest slider value that keeps every group SD at or above zero.
+function limit(id, max) {
+  const top = Math.floor(max / el(id).step + 1e-9) * el(id).step;
+  el(id).max = top;
+  if (num(id) > top) el(id).value = top;
+}
+
+function groups() {
+  const m = num('avg');
+  limit('spr', m / Math.SQRT2);
+  const s = num('spr'), f = frame([.5, 5.5], [0, 8], [1, 2, 3, 4, 5], [0, 2, 4, 6, 8], 'Group', '집단별 표준편차');
+  const v = [-Math.SQRT2, -Math.SQRT1_2, 0, Math.SQRT1_2, Math.SQRT2].map(z => Math.max(0, m + s * z));
+  el('g1').innerHTML = rect(72, f.Y(m + s), 470, f.Y(m - s) - f.Y(m + s), '#e0e7ff') + f.s
+    + v.map((q, i) => rect(f.X(i + 1) - 24, f.Y(q), 48, 244 - f.Y(q), MAIN, 'rx="2"') + text(f.X(i + 1), f.Y(q) - 7, q.toFixed(2), 'middle', INK)).join('')
+    + line(72, f.Y(m), 542, f.Y(m), INK, 'stroke-width="1.5" stroke-dasharray="5 4"');
+  put('o_avg', m.toFixed(2)); put('o_spr', s.toFixed(3)); put('v_cv', (100 * s / m).toFixed(1) + '%');
+}
+function parts() {
+  const a = num('a');
+  limit('b', 2 * a);
+  const b = num('b'), c = num('c'), t = a * a + b * b + c * c;
+  let x = 0, h = '';
+  [['Mean of SD 의 제곱', a * a, MAIN], ['SD of SD 의 제곱', b * b, SOFT], ['SD of means 의 제곱', c * c, PALE]].forEach(([name, v, color], i) => {
+    const w = 560 * v / t, y = 104 + i * 36;
+    h += rect(x, 14, w, 52, color) + rect(0, y, 14, 14, color, 'rx="2"') + text(24, y + 12, name, 'start', INK)
+      + text(420, y + 12, v.toFixed(3), 'end', INK) + text(560, y + 12, (100 * v / t).toFixed(1) + '%', 'end', INK, 'font-weight="600"');
+    x += w;
+  });
+  el('g2').innerHTML = h;
+  put('o_a', a.toFixed(2)); put('o_b', b.toFixed(2)); put('o_c', c.toFixed(2)); put('v_t', t.toFixed(3)); put('v_ts', Math.sqrt(t).toFixed(3));
+}
+function sampling() {
+  const n = num('n'), s = num('sig'), top = s * .4;
+  const f = frame([0, 200], [0, top], [5, 50, 100, 150, 200], [0, .25, .5, .75, 1].map(q => q * top), '표본 크기 N', 'SD(S)', String, v => v.toFixed(3));
+  el('g3').innerHTML = f.s + curve(v => s * exact(v), 5, 200, f) + curve(v => s * approx(v), 5, 200, f, INK, 'stroke-dasharray="5 4"') + point(n, s * exact(n), f);
+  put('o_n', n); put('o_sig', s.toFixed(1)); put('v_ex', (s * exact(n)).toFixed(4)); put('v_ap', (s * approx(n)).toFixed(4)); put('v_rel', (100 * exact(n)).toFixed(2) + '%');
+}
+function reduction() {
+  const r = num('r'), fn = v => 100 * (1 - Math.sqrt(1 - v / 100)), pct = v => v + '%';
+  const f = frame([0, 100], [0, 100], [0, 20, 40, 60, 80, 100], [0, 25, 50, 75, 100], '표준편차들의 분산 감소율', 'SD of SD 감소율', pct, pct);
+  el('g4').innerHTML = f.s + line(f.X(0), f.Y(0), f.X(100), f.Y(100), GRAY, 'stroke-dasharray="5 4"') + curve(fn, 0, 100, f) + point(r, fn(r), f);
+  put('o_r', pct(r)); put('v_red', fn(r).toFixed(2) + '%'); put('v_rem', (100 - fn(r)).toFixed(2) + '%');
+}
+for (const [draw, ids] of [[groups, ['avg', 'spr']], [parts, ['a', 'b', 'c']], [sampling, ['n', 'sig']], [reduction, ['r']]]) {
+  ids.forEach(id => el(id).addEventListener('input', draw));
+  draw();
+}
+</script>
+</body>
+</html>
