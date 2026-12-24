@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 206 | Created: 2026-12-19 | Updated: 2026-12-24 10:09 UTC<br>
-총 377 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 207 | Created: 2026-12-19 | Updated: 2026-12-24 10:09 UTC<br>
+총 376 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -297,11 +297,10 @@ Table 11. Wafer-wise RPE bounds and P95 NU APE of the Baseline and the Proposed
 | Baseline | 0.09159 | 0.7893 | 3.356 | 2.948 |
 | Proposed | 0.02069 | 0.7022 | 1.754 | 1.754 |
 
-- **Baseline 대비 Proposed 의 웨이퍼별 RPE 상한이 줄어, P95 NU APE 가 작아졌다.** 상한의 최댓값은 평균 두께에서 0.09159 에서 0.02069 로, 표준편차에서 0.7893 에서 0.7022 로 줄었다. NU Upper Bound 는 3.356 에서 1.754 %p 로, P95 NU APE 는 2.948 에서 1.754 %p 로 작아졌다.
-- 두 모델 모두 웨이퍼별 RPE 크기를 상한으로 두고, [[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), [(34)](nu-prediction-model-improvement-ko.md#eq-34) 로 NU Upper Bound 를 구했다. Table 10 의 Case 2 에 있는 0.6258 은 Baseline 의 RPE 가 아니라 $T$ = 2.948 %p 에서 구한 허용 상한이므로, 이 비교에 쓰지 않는다. Table 1 의 Baseline NU Upper Bound 2.948 %p 는 이 Case 2 의 값이어서 Table 11 의 3.356 %p 와 다르다.
-- 상한이 모든 웨이퍼에서 줄어든 것은 아니다. 줄어든 웨이퍼는 44 장 중 평균 두께 37 장, 표준편차 32 장이다.
-    - 주된 이유는 Baseline 이 모든 웨이퍼에 같은 상수를 예측하기 때문이다 (Table 5). 실측값이 그 상수에 가까운 웨이퍼에서는 Baseline 의 RPE 크기가 이미 작아서, Proposed 의 RPE 크기가 더 클 수 있다.
-- 이 비교는 test 웨이퍼 44 장에 대한 것이다. P95 의 개선은 이 데이터만으로 확정할 수 없다 (P95 $R$ 의 95 % CI 가 0 을 포함한다, [9.1](#91-sigma-and-mu-contributions-to-r)).
+- **Baseline 대비 Proposed 의 웨이퍼별 RPE 상한이 줄어, P95 NU APE 가 작아졌다.** 단, P95 의 개선은 test 웨이퍼 44 장만으로 확정할 수 없다 ([9.1](#91-sigma-and-mu-contributions-to-r)).
+- 두 모델의 NU Upper Bound 는 웨이퍼별 RPE 크기를 상한으로 두고 [[1](#ref-1)] 식 [(33)](nu-prediction-model-improvement-ko.md#eq-33), [(34)](nu-prediction-model-improvement-ko.md#eq-34) 로 구했다. Table 1 의 Baseline 값 2.948 %p 는 모든 웨이퍼에 같은 상한을 둔 Table 10 의 Case 2 의 값이어서 3.356 %p 와 다르다.
+- 상한이 줄어든 웨이퍼는 44 장 중 평균 두께 37 장, 표준편차 32 장이다.
+    - 나머지는 대부분 실측값이 Baseline 의 상수 (Table 5) 에 가까워, Baseline 의 RPE 크기가 이미 작은 웨이퍼이다.
 
 ## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
 
