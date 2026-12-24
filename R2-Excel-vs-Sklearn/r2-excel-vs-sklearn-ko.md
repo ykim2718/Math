@@ -1,5 +1,5 @@
 # R2 in Excel and scikit-learn
-Version 6 | Created: 2026-12-22 | Updated: 2026-12-24 03:34 UTC<br>
+Version 7 | Created: 2026-12-22 | Updated: 2026-12-24 03:37 UTC<br>
 총 475 줄 | 읽기 약 30 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -166,7 +166,7 @@ R^2_{\mathrm{xl}}(y, \hat{y}) - R^2_{\mathrm{sk}} = \frac{1}{\mathrm{SST}} \sum_
 <a id="eq-8"></a>
 
 ```math
-R^2_{\mathrm{sk}} \le R^2_{\mathrm{xl}}(y, \hat{y}) \hspace{19em} (8)
+R^2_{\mathrm{sk}} \le R^2_{\mathrm{xl}}(y, \hat{y}) \hspace{19em} (8)\ \text{🌳}
 ```
 
 - 두 값은 $`a = 0`$, $`b = 1`$ 일 때만 같다.
