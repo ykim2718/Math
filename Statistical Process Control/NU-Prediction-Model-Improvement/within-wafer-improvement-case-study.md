@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 7 | Created: 2026-12-24 | Updated: 2026-12-24 19:09 UTC<br>
-278 lines | Reading: ~20 min | Understanding: ~1.5 h (senior science and engineering undergraduate)
+Version 8 | Created: 2026-12-24 | Updated: 2026-12-24 19:13 UTC<br>
+285 lines | Reading: ~20 min | Understanding: ~1.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -235,7 +235,14 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 
 - The current standard deviation ratio is $`\kappa^{(p)}`$ of Eq. (9). It is below 1, so there is no over-dispersion to reduce.
 - Computing $T(\kappa)$ from 0 to $`\kappa^{(p)}`$ in steps of 0.001 also gives the smallest value at $`\kappa^{(p)}`$.
-- Reducing the ratio increases the mean size of the standard deviation RPE over the wafers. It is 0.01089 at the current ratio and 0.0348 at $\kappa = 0.8$.
+
+Reducing the standard deviation ratio raises $T(\kappa)$ and lowers the GMI in the steps below.
+
+1. The current $`\hat{\sigma}_i^{(p)}`$ are already close to $\sigma_i$. The largest size of the standard deviation RPE on any wafer is 0.02904.
+2. A smaller ratio moves $`\hat{\sigma}_i^{(p)}`$ toward $`\bar{\hat{\sigma}}^{(p)}`$, not toward $\sigma_i$. At $\kappa = 0.8$, the prediction of the wafer with the largest true NU falls further and its standard deviation RPE goes from -0.01111 to -0.05608, while the prediction of the wafer with the smallest true NU rises and its RPE goes from -0.00719 to 0.0889.
+3. The size of the standard deviation RPE therefore grows on 80 of the 100 wafers, and its mean over the wafers grows from 0.01089 to 0.0348.
+4. In Eq. (11), $`\lvert e_{\mu,i} \rvert`$ stays the same and only $`\lvert e_{\sigma,i}(\kappa) \rvert`$ changes. The NU APE bound grows on the wafers where this size grows, and its 95 % quantile $T(\kappa)$ rises from 0.2898 %p to 0.415 %p.
+5. The GMI is $D^{(b)} - T(\kappa)$ and $D^{(b)}$ does not depend on $\kappa$, so the GMI falls by the rise of $T(\kappa)$, 0.1252 %p, from 0.5021 %p to 0.3769 %p.
 
 ## References
 

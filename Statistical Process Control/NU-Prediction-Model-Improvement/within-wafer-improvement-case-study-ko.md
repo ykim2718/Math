@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 266 | Created: 2026-12-24 | Updated: 2026-12-24 19:09 UTC<br>
-총 278 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 267 | Created: 2026-12-24 | Updated: 2026-12-24 19:13 UTC<br>
+총 285 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -235,7 +235,14 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 
 - 현재 표준편차 비는 식 (9) 로 구한 $`\kappa^{(p)}`$ 이다. 1 보다 작으므로 줄일 과대 산포 (over-dispersion) 가 없다.
 - $\kappa$ 를 0 부터 $`\kappa^{(p)}`$ 까지 0.001 간격으로 계산해도 $T(\kappa)$ 는 $`\kappa^{(p)}`$ 에서 가장 작다.
-- 표준편차 비를 줄이면 표준편차 RPE 크기의 wafer 평균이 커진다. 그 값은 현재 0.01089 이고, $\kappa = 0.8$ 에서 0.0348 이다.
+
+표준편차 비를 줄일 때 $T(\kappa)$ 는 커지고 GMI 는 작아지는 이유는 아래 순서이다.
+
+1. 현재 $`\hat{\sigma}_i^{(p)}`$ 는 이미 $\sigma_i$ 에 가깝다. 표준편차 RPE 의 크기는 가장 큰 wafer 에서도 0.02904 이다.
+2. 표준편차 비를 줄이면 $`\hat{\sigma}_i^{(p)}`$ 는 $\sigma_i$ 가 아니라 $`\bar{\hat{\sigma}}^{(p)}`$ 쪽으로 옮겨진다. $\kappa = 0.8$ 에서 실측 NU 가 가장 큰 wafer 의 예측은 더 작아져 표준편차 RPE 가 -0.01111 에서 -0.05608 로, 가장 작은 wafer 의 예측은 더 커져 -0.00719 에서 0.0889 로 바뀐다.
+3. 그 결과 100 개 wafer 가운데 80 개에서 표준편차 RPE 의 크기가 커지고, 그 크기의 wafer 평균은 0.01089 에서 0.0348 로 커진다.
+4. 식 (11) 에서 $`\lvert e_{\mu,i} \rvert`$ 는 그대로이고 $`\lvert e_{\sigma,i}(\kappa) \rvert`$ 만 바뀐다. 이 크기가 커진 wafer 의 NU APE 상한이 커져, 그 95 % 분위수인 $T(\kappa)$ 가 0.2898 %p 에서 0.415 %p 로 커진다.
+5. GMI 는 $D^{(b)} - T(\kappa)$ 이고 $D^{(b)}$ 는 $\kappa$ 와 무관하므로, $T(\kappa)$ 가 커진 만큼인 0.1252 %p 가 줄어 0.5021 %p 에서 0.3769 %p 가 된다.
 
 ## References
 
