@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 200 | Created: 2026-12-19 | Updated: 2026-12-24 09:53 UTC<br>
-총 358 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 201 | Created: 2026-12-19 | Updated: 2026-12-24 09:55 UTC<br>
+총 360 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -276,6 +276,8 @@ Table 10. NU accuracy targets at P95
 
 - Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 값이며, 모든 웨이퍼에 같은 상한을 둔 목표치이다. Case 3 은 목표치가 아니라, Proposed 의 웨이퍼별 RPE 크기를 상한으로 두고 구한 값이다.
 - Proposed 는 Case 2 의 상한을 웨이퍼 1 장에서 넘는다. 평균 두께 RPE 크기는 최댓값 0.02069 로 0.03 이내이고, 표준편차 RPE 크기는 한 장이 0.7022 로 0.6258 을 넘는다.
+    - **두 값의 의미**: 0.6258 은 Case 2 에서 44 장 모두에 허용한 상한이고, 0.7022 는 Proposed 의 실제 표준편차 RPE 크기의 최댓값이다. 0.6258 은 Baseline 의 RPE 가 아니므로, 0.6258 이 0.7022 로 커진 것이 아니다.
+    - **0.7022 가 0.6258 보다 큰 것의 의미**: 44 장 모두가 0.6258 이내라는 조건을 만족하지 못하므로, Case 2 의 상한으로는 Proposed 의 개선을 보장할 수 없다. 정확도가 나빠졌다는 뜻은 아니며, 웨이퍼별 상한으로 구한 Case 3 의 $`I_{\mathrm{min}}`$ 은 양수이다.
 - Case 3 의 $`I_{\mathrm{min}}`$ 은 1.193 %p 로 양수이므로, Proposed 는 test 웨이퍼 44 장에서 Baseline 대비 유리하다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었다 (Table 7).
 - Case 2 의 상한을 한 장이 넘어도 GMI 는 양수일 수 있다. 0.7022 는 그 웨이퍼의 $`A_i`$ 에만 들어가고, $A$ 는 $`A_i`$ 의 P95 이기 때문이다.
 - 이 데이터에서 $A$ 는 $D^{(p)}$ = 1.754 %p 와 같고, $`I_{\mathrm{min}}`$ 은 실제 감소량 2.948 − 1.754 ≈ 1.193 %p 와 같다. P95 를 정하는 두 웨이퍼의 $`A_i`$ (1.302, 1.834 %p) 가 $`E_i^{(p)}`$ 와 같기 때문이다. 두 웨이퍼는 $`e_{\mu,i}^{(p)} \lt 0`$, $`e_{\sigma,i}^{(p)} \gt 0`$ 이어서 두 RPE 가 NU APE 에서 서로 상쇄되지 않는다.
