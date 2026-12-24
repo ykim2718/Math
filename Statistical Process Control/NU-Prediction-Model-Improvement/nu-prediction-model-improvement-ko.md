@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 248 | Created: 2026-12-17 | Updated: 2026-12-24 16:46 UTC<br>
+Version 249 | Created: 2026-12-17 | Updated: 2026-12-24 16:47 UTC<br>
 총 1541 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -1210,7 +1210,7 @@ Table E1. Industry requirements and equipment specifications by process
 <th align="center">Application / Specification</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
-<th align="center" nowrap>원문<br>확인</th>
+<th align="center" nowrap>Verified</th>
 </tr>
 </thead>
 <tbody>
@@ -1404,7 +1404,7 @@ National NanoFab Center [[15](#ref-15)]
 </tbody>
 </table>
 
-원문 확인: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
+Verified: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
 NU Definition: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
 Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했다는 뜻이다.
 
@@ -1433,7 +1433,7 @@ Table E2. Reported process performance by process
 <th align="center">Film Material</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
-<th align="center" nowrap>원문<br>확인</th>
+<th align="center" nowrap>Verified</th>
 </tr>
 </thead>
 <tbody>
@@ -1523,7 +1523,7 @@ Senzaki et al. [[20](#ref-20)]
 </tbody>
 </table>
 
-원문 확인: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
+Verified: ○ 원문에서 확인, △ 초록이나 검색 결과에 실린 발췌문에서만 확인, ✕ 확인하지 못함.<br>
 NU Definition: "일치" 는 식 (9) 의 정의와 같다는 뜻이고, 빈칸은 계산식을 확인하지 못했다는 뜻이다.<br>
 Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했다는 뜻이다.
 
@@ -1538,4 +1538,4 @@ Year: 발표 연도이며, 빈칸은 자료에서 연도를 확인하지 못했�
 - NU 요구사항은 증착 방식, 박막 재료, 두께, wafer 크기, 측정 위치, edge exclusion 에 따라 달라진다.
 - PVD, CVD, ALD 전체에 공통으로 적용되는 단일 공식 NU 목표 규격은 확인되지 않았다.
 - ITRS 의 두 표와 Tokyo Electron 자료에는 값이 한 wafer 안의 변동인지 wafer 사이의 변동까지 포함하는지가 없으므로, 참고값으로만 쓴다.
-- 원문 확인 열의 기호는 값을 원문에서 확인했는지를 나타낸다. ○ 는 원문에서 확인한 값, △ 는 초록이나 검색 결과에 실린 발췌문에서만 확인한 값, ✕ 는 확인하지 못한 값이다.
+- Verified 열의 기호는 값을 원문에서 확인했는지를 나타낸다. ○ 는 원문에서 확인한 값, △ 는 초록이나 검색 결과에 실린 발췌문에서만 확인한 값, ✕ 는 확인하지 못한 값이다.
