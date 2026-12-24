@@ -1,7 +1,6 @@
 # Standard Deviation of Standard Deviations
-Version 3 | Created: 2026-12-24 | Updated: 2026-12-24 19:29 UTC<br>
-총 618 줄 | 읽기 약 40 분 | 이해 약 2.5 시간 (이공계 학부 4학년 기준)<br>
-Interactive charts: [https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html](https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html)
+Version 4 | Created: 2026-12-24 | Updated: 2026-12-24 19:31 UTC<br>
+총 617 줄 | 읽기 약 40 분 | 이해 약 2.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Introduction](#1-introduction)
 - [2. Mathematical Definition](#2-mathematical-definition)
