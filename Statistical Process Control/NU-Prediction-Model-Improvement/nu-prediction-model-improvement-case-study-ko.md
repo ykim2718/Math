@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 183 | Created: 2026-12-19 | Updated: 2026-12-24 07:08 UTC<br>
-총 344 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 184 | Created: 2026-12-19 | Updated: 2026-12-24 07:13 UTC<br>
+총 345 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -53,8 +53,10 @@ Version 183 | Created: 2026-12-19 | Updated: 2026-12-24 07:08 UTC<br>
 
     | Model | NU Upper Bound $A$ | GMI $`I_{\mathrm{min}} = D^{(b)} - A`$ | Improvement guaranteed |
     | :--: | :--: | :--: | :--: |
+    | Baseline | 2.948 %p | 0 %p | - |
     | Proposed | 4.36 %p | −1.412 %p | 아니오 |
 
+    - Baseline 은 Table 10 의 Case 2, Proposed 는 Case 3 의 값이다 ([8.3](#83-nu-accuracy-target)).
     - P95 NU APE 를 1.0 %p 이하로 보장하는 RPE 크기의 상한은 평균 두께 0.03, 표준편차 0.1925 이다 ([8.3](#83-nu-accuracy-target)).
 
 4. **Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다.** P95 NU APE 의 감소율 $R$ = 0.4048 중 $\sigma$ 기여는 0.9396 이다 ([9.2](#92-nu-accuracy-improvement-factors)). $R$ 의 95 % CI (−0.00723 – 0.7418) 는 0 을 포함하므로, P95 의 개선은 44 장만으로 확정할 수 없다 ([9.1](#91-sigma-and-mu-contributions-to-r)).
@@ -267,7 +269,6 @@ Table 10. NU accuracy targets at P95
 
 - Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 값이다. Case 3 은 목표치가 아니라, Proposed 의 RPE 크기의 최댓값으로 구한 값이다.
 - Proposed 의 RPE 크기의 최댓값은 평균 두께 0.02069, 분산 1.897 이다. 44 장 중 3 장의 분산 RPE 크기가 0.8887 을 넘으므로, Proposed 는 Case 2 의 목표치를 만족하지 못한다.
-- 이 두 최댓값을 [[1](#ref-1)] 식 [(35)](nu-prediction-model-improvement-ko.md#eq-35) 의 $`B_\mu`$, $`B_{\sigma^2}`$ 에 넣으면, $\max$ 안의 첫째 값은 0.7381 이고 둘째 값은 $`B_{\sigma^2}`$ 가 1 을 넘으므로 1 이다. 그러므로 $A$ 는 $`A_q`$ 에 1 을 곱한 4.36 %p 이고, $`I_{\mathrm{min}} = D^{(b)} - A`$ ([[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30)) 는 2.948 − 4.36 = −1.412 %p 이다.
 - Case 3 은 $`I_{\mathrm{min}} \lt 0`$ 이므로, 보장되는 P95 NU APE (4.36 %p 이하) 가 Case 2 의 Baseline (2.948 %p 이하) 보다 나쁘다. 즉 Proposed 의 개선은 보장되지 않는다. 다만 이 데이터에서 실제 P95 NU APE 는 2.948 에서 1.754 %p 로 줄었다 (Table 7).
 
 ## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
