@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 175 | Created: 2026-12-19 | Updated: 2026-12-24 06:59 UTC<br>
+Version 176 | Created: 2026-12-19 | Updated: 2026-12-24 07:02 UTC<br>
 총 341 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -259,10 +259,10 @@ D^{(m)} \le A_q\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 
 
 Table 10. NU accuracy targets at P95
 
-| Case | Target | Basis | $`B_\mu`$ | $`B_\sigma`$ | $`B_{\sigma^2}`$ | Guaranteed P95 NU APE (%p) |
-| :--: | :-- | :--: | :--: | :--: | :--: | :--: |
-| 1 | Baseline ($T$ = 2.948 %p) | Guaranteed Minimum Improvement | 0.03 | - | 0.8887 | 2.948 미만 |
-| 2 | $T$ = 1.0 %p | NU Upper Bound | 0.03 | 0.1925 | - | 1.0 이하 |
+| Case | Target | Basis | $`B_\mu`$ | $`B_\sigma`$ | $`B_{\sigma^2}`$ | Guaranteed<br>P95 NU APE (%p) | $`I_{\mathrm{min}}`$ (%p) |
+| :--: | :-- | :--: | :--: | :--: | :--: | :--: | :--: |
+| 1 | Baseline ($T$ = 2.948 %p) | Guaranteed Minimum Improvement | 0.03 | - | 0.8887 | 2.948 미만 | 0 |
+| 2 | $T$ = 1.0 %p | NU Upper Bound | 0.03 | 0.1925 | - | 1.0 이하 | 1.948 |
 
 - Case 1 은 [8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range), Case 2 는 [8.1](#81-nu-upper-bound-and-allowed-rpe-range) 의 값이다.
 - Proposed 의 RPE 크기의 최댓값은 평균 두께 0.02069, 분산 1.897 이다. 44 장 중 3 장의 분산 RPE 크기가 0.8887 을 넘으므로, Proposed 는 Case 1 의 목표치를 만족하지 못한다.
