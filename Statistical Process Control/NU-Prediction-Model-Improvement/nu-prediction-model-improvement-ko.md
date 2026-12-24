@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 252 | Created: 2026-12-17 | Updated: 2026-12-24 16:51 UTC<br>
+Version 253 | Created: 2026-12-17 | Updated: 2026-12-24 16:51 UTC<br>
 총 1647 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -1206,7 +1206,7 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 
 - **ALD**: 1 % 미만의 일반적인 산업계 요구사항이 문헌에 명시되어 있다.
 - **PVD**: 첨단 반도체 공정의 1 % 이하 요구사항과 0.5 % 수준의 상용 장비 성능이 있다.
-- **CVD**: 장비 사양은 재료와 공정에 따라 1 % 에서 2.5 % 이며, 1 % 미만의 공정 달성 사례가 있다.
+- **CVD**: 장비 사양은 재료와 공정에 따라 1 % 에서 2.5 % 이며, 1 % 미만의 공정 달성 사례가 있다. SiC epitaxy 의 두께 사양은 3 % 에서 5 % 이다.
 
 ### E.1 Industry Requirements and Equipment Specifications
 
