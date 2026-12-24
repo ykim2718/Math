@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 254 | Created: 2026-12-17 | Updated: 2026-12-24 17:07 UTC<br>
+Version 255 | Created: 2026-12-17 | Updated: 2026-12-24 18:19 UTC<br>
 총 1647 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -61,7 +61,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 - 실제 증착 공정의 NU 개선과 공정 제어 (APC).
 - NU 예측 성능과 무관한 일반 model 성능 지표 개발.
 - 특정 AI/ML model 이나 algorithm 의 선정과 구현.
-- NU 예측 성능과 직접 관련이 없는 위치별 증착두께 예측오차 분석.
+- NU 예측 성능과 직접 관련이 없는 위치별 두께 예측오차 분석.
 
 ## 2. Summary
 
