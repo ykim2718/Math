@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 129 | Created: 2026-12-19 | Updated: 2026-12-24 07:50 UTC<br>
-1404 lines | Reading: ~110 min | Understanding: ~6 h (senior science and engineering undergraduate)<br>
+Version 130 | Created: 2026-12-19 | Updated: 2026-12-24 07:56 UTC<br>
+1297 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -16,7 +16,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 GMI](#66-gmi)
-    - [6.7 WGMI](#67-wgmi)
+    - [6.7 NU Upper Bound from the Variance RPE](#67-nu-upper-bound-from-the-variance-rpe)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
@@ -56,8 +56,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 2. Split that improvement into the effect of the Between-Wafer factor, the effect of the Within-Wafer factor and their interaction, and compare the improvement effect of each factor.
 3. From the upper bound on the mean thickness RPE and the upper bound on the standard deviation or variance RPE, obtain the NU Upper Bound, which limits the $q$ quantile of the NU APEs, and the GMI, the smallest improvement that the Proposed Model guarantees.
     - With the NU Upper Bound, set the allowed RPE range that guarantees a target maximum for the $q$ quantile of the NU APEs.
-    - When the GMI is positive, judge that the improvement is guaranteed for a Proposed Model that satisfies the specified RPE bounds.
-    - When the RPE bounds can be set wafer by wafer, obtain with the WGMI a smallest guaranteed improvement that is larger or equal.
+    - When the GMI is positive, judge that the improvement is guaranteed for a Proposed Model that satisfies the RPE bounds specified for each wafer.
 
 **Non-Goal**:
 
@@ -75,9 +74,8 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - When only the Within-Wafer factor is improved, reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Appendix E.4](#e4-common-error-ratio), [E.5](#e5-wafer-dependent-error-ratio)).
 3. If the sizes of the mean thickness and standard deviation RPEs are within $B_\mu$ and $B_\sigma$ on every wafer, the $q$ quantile of the NU APEs does not exceed the NU Upper Bound, $(B_\sigma + B_\mu) / (1 - B_\mu)$ times the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (23)](#eq-23)).
     - The allowed range of $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (27)](#eq-27)).
-    - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (26)](#eq-26)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal, and the largest $B_{\sigma^2}$ that guarantees a target maximum is also available directly ([6.6](#66-gmi), [Eq. (35)](#eq-35), [Eq. (37)](#eq-37)).
-    - The improvement of a Proposed Model that satisfies the specified RPE bounds is guaranteed when the GMI, the $q$ quantile of the NU APEs of the Baseline Model minus the NU Upper Bound of the Proposed Model, is positive ([6.6](#66-gmi), [Eq. (31)](#eq-31)).
-    - With RPE bounds set wafer by wafer at or below the common bounds, the WGMI keeps the guarantee and is larger than or equal to the GMI from the common bounds and Eq. (23) ([6.7](#67-wgmi), [Eq. (46)](#eq-46)).
+    - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (26)](#eq-26)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal, and the largest $B_{\sigma^2}$ that guarantees a target maximum is also available directly ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [Eq. (35)](#eq-35), [Eq. (37)](#eq-37)).
+    - The GMI is the $q$ quantile of the NU APEs of the Baseline Model minus the NU Upper Bound of the Proposed Model computed from wafer-wise RPE bounds. When it is positive, the improvement of a Proposed Model that satisfies those bounds is guaranteed ([6.6](#66-gmi), [Eq. (31)](#eq-31)).
 
 ## 3. Notation
 
@@ -102,7 +100,7 @@ Table 1. Symbols
 | $e_{\sigma^2,i}^{(m)}$       | variance RPE, $e_{\sigma^2,i}^{(m)} \ge -1$                                             | -      | $B_{\sigma^2}$               | upper bound on the size of the variance RPE over all wafers, $B_{\sigma^2} \ge 0$        | -    |
 | $B_\mu$                      | upper bound on the size of the mean thickness RPE over all wafers, $0 \le B_\mu \lt 1$  | -      | $T$                          | target maximum of the $q$ quantile of the NU APEs, $T \ge 0$                             | %p   |
 | $A_q$                        | $q$ quantile of the true NU, $A_q \gt 0$                                                | %      | $B_{\sigma^2,\mathrm{max}}$  | largest $B_{\sigma^2}$ that keeps a given bound or target maximum, Eq. (28) or Eq. (37)  | -    |
-| $A$                          | NU Upper Bound of the Proposed Model, $A \ge 0$                                         | %p     | $I_{\mathrm{min}}$           | GMI, $I_{\mathrm{min}} \le D^{(b)}$                                                      | %p   |
+| $A$                          | NU Upper Bound of the Proposed Model from wafer-wise bounds, $A \ge 0$                  | %p     | $I_{\mathrm{min}}$           | GMI, $I_{\mathrm{min}} \le D^{(b)}$                                                      | %p   |
 | $t$                          | target maximum divided by the $q$ quantile of the true NU, $T / A_q$, $t \ge 0$         | -      | $A_i$                        | upper bound on the NU APE of wafer $i$, $A_i \ge 0$                                      | %p   |
 | $B_{\mu,i}$                  | upper bound on the size of the mean thickness RPE of wafer $i$, $0 \le B_{\mu,i} \lt 1$ | -      | $B_{\sigma,i}$               | upper bound on the size of the standard deviation RPE of wafer $i$, $B_{\sigma,i} \ge 0$ | -    |
 
@@ -142,7 +140,7 @@ Fig 2. Hierarchy from the wafer-level error to the factor decomposition and the 
 
 - The first three steps are summary steps: each step down reduces the number of values and loses the information in the bottom line of its card.
 - The factor decomposition cannot be obtained from $D^{(m)}$ and $R$; it comes from $D_{uv}$ of the virtual combinations (Table 4) built from the wafer-level RPEs. Its effects are mathematical effects of virtual combinations, not causal effects ([Section 4](#4-assumptions)).
-- The NU Upper Bound ([6.5](#65-nu-upper-bound)) is the upper bound on $D^{(m)}$, and the GMI ([6.6](#66-gmi)) is the upper bound on $\Delta D$ with its sign reversed. Neither is a summary step. Both come from the bounds $B_\mu$ and $B_\sigma$ on the RPE sizes and the $q$ quantile of the true NU, and the GMI also needs $D^{(b)}$. The WGMI ([6.7](#67-wgmi)) is the GMI whose NU Upper Bound comes from wafer-wise bounds.
+- The NU Upper Bound ([6.5](#65-nu-upper-bound)) is the upper bound on $D^{(m)}$, and the GMI ([6.6](#66-gmi)) is the upper bound on $\Delta D$ with its sign reversed. Neither is a summary step. $A$ in Fig 2 is the NU Upper Bound from the wafer-wise RPE bounds $`B_{\mu,i}`$ and $`B_{\sigma,i}`$ and the true NU of each wafer, and the GMI also needs $D^{(b)}$.
 
 ### 5.1 Comparison
 
@@ -500,7 +498,7 @@ Fig 3. $B_\sigma$ of Eq. (26) over $B_{\sigma^2}$
 
 #### What
 
-**With $A$ as the NU Upper Bound of the Proposed Model, the combined improvement effect $`I_{\mathrm{combined}}`$ is at least $`I_{\mathrm{min}} = D^{(b)} - A`$.** This document calls $`I_{\mathrm{min}}`$ the GMI.
+**With the two RPE bounds set wafer by wafer and $A$ as the $q$ quantile of the wafer-level upper bounds on the NU APE, the combined improvement effect $`I_{\mathrm{combined}}`$ is at least $`I_{\mathrm{min}} = D^{(b)} - A`$.** This document calls $`I_{\mathrm{min}}`$ the GMI.
 
 <a id="eq-29"></a>
 
@@ -528,30 +526,50 @@ I_{\mathrm{combined}} \ge \underbrace{D^{(b)} - A}_{I_{\mathrm{min}}} \hspace{19
 R \ge \frac{I_{\mathrm{min}}}{D^{(b)}}, \quad D^{(b)} \gt 0 \hspace{19em} (32)
 ```
 
-- $A$ is the right-hand side of Eq. (23), or that of Eq. (35) below, which comes directly from the bound $`B_{\sigma^2}`$ on the variance RPE. Eqs. (31) and (32) stay the same with either one. When $`B_{\sigma^2}`$ is specified and Eq. (23) is used, $B_\sigma$ comes from Eq. (26).
-- Eq. (31) holds when the Proposed Model satisfies, on every wafer, the two RPE bounds from which $A$ is computed. Nothing is guaranteed for a Proposed Model that does not satisfy them.
-- It needs only $A_q$ of the $M$ evaluated wafers and $D^{(b)}$ of the Baseline Model. With the two RPE bounds specified in advance, $`I_{\mathrm{min}}`$ is therefore available before the Proposed Model is built.
+- $A$ is Eq. (34) below. Eq. (31) holds when the Proposed Model satisfies, on every wafer, the two wafer-wise RPE bounds from which $A$ is computed. Nothing is guaranteed for a Proposed Model that does not satisfy them.
+- It needs only the true NU of the $M$ evaluated wafers and $D^{(b)}$ of the Baseline Model. With the two RPE bounds of each wafer specified in advance, $`I_{\mathrm{min}}`$ is therefore available before the Proposed Model is built.
 - As in [6.5](#65-nu-upper-bound), every wafer means the $M$ evaluated wafers. The improvement on wafers produced in the future is not guaranteed.
 
 #### How
 
-With the right-hand side of Eq. (23) as $A$, Eq. (13) gives Eq. (33), the upper bound on $\Delta D$. The right-hand side of Eq. (33) is $`-I_{\mathrm{min}}`$. The derivation is in [Appendix B.3](#b3-error-bound).
+The two RPE bounds of wafer $i$ are $`\lvert e_{\mu,i}^{(p)} \rvert \le B_{\mu,i}`$ and $`\lvert e_{\sigma,i}^{(p)} \rvert \le B_{\sigma,i}`$, with $`0 \le B_{\mu,i} \lt 1`$ and $`B_{\sigma,i} \ge 0`$. The upper bound $A_i$ on the NU APE of wafer $i$ is then Eq. (33), and $A$ is the $q$ quantile of $A_i$, Eq. (34). The derivation is in [Appendix B.3](#b3-error-bound).
 
 <a id="eq-33"></a>
 
 ```math
-\Delta D \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, A_q - D^{(b)} \hspace{19em} (33)
+A_i := NU_{i,\mathrm{true}}\, \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hspace{19em} (33)
 ```
-
-Eq. (34) turns a target maximum $T$ into a target for $\Delta D$. If $T \lt D^{(b)}$, a Proposed Model that meets the target is improved.
 
 <a id="eq-34"></a>
 
 ```math
-D^{(p)} \le T \iff \Delta D \le T - D^{(b)} \hspace{19em} (34)
+A := Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \hspace{19em} (34)
 ```
 
-The bound of Eq. (23) with $B_\sigma$ from Eq. (26) is valid, but it may not be the smallest one when only the bound $`B_{\sigma^2}`$ on the variance RPE is given, because Eq. (26) applies the larger of the over- and under-prediction sizes to both directions. The NU Upper Bound taken directly from $`B_{\sigma^2}`$, without $B_\sigma$, is below.
+- When the bound on the variance RPE is set wafer by wafer, Eq. (26) applied to each wafer gives $`B_{\sigma,i}`$.
+- Eq. (23) is the case where every wafer has the same bounds $B_\mu$ and $B_\sigma$. If $`B_{\mu,i} \le B_\mu`$ and $`B_{\sigma,i} \le B_\sigma`$ on every wafer, $A$ is smaller than or equal to the right-hand side of Eq. (23).
+
+#### Interpretation
+
+Improvement of the Proposed Model is guaranteed when $`I_{\mathrm{min}} \gt 0`$, which by Eq. (30) is the same as $A \lt D^{(b)}$.
+
+Table 7. GMI
+
+| $A$ and $D^{(b)}$ | Condition                | Meaning                                    |
+| :---------------: | :----------------------: | :----------------------------------------: |
+| $A \lt D^{(b)}$   | $I_{\mathrm{min}} \gt 0$ | improvement guaranteed                     |
+| $A = D^{(b)}$     | $I_{\mathrm{min}} = 0$   | no worsening guaranteed                    |
+| $A \gt D^{(b)}$   | $I_{\mathrm{min}} \lt 0$ | no guarantee on whether the model improves |
+
+- $`I_{\mathrm{min}} \gt 0`$ is a sufficient condition for improvement. The actual $\Delta D$ can be negative even when $`I_{\mathrm{min}}`$ is negative. The numerical check on a simulated test dataset is in [Appendix E.6](#e6-numerical-check-of-the-gmi).
+- Reducing $`B_{\mu,i}`$ or $`B_{\sigma,i}`$ lowers $A_i$, so $`I_{\mathrm{min}}`$ does not decrease. When every bound is 0, $`I_{\mathrm{min}}`$ equals $D^{(b)}$.
+- With the RPE sizes of a finished Proposed Model as the bounds, $D^{(p)}$ is directly available, so $`I_{\mathrm{min}}`$ is then a check of the calculation, not an advance guarantee.
+
+### 6.7 NU Upper Bound from the Variance RPE
+
+#### What
+
+**When only the bound $`B_{\sigma^2}`$ on the variance RPE, common to all wafers, is given, the NU Upper Bound is the right-hand side of Eq. (35).** The bound of Eq. (23) with $B_\sigma$ from Eq. (26) is also valid but may not be the smallest one, because Eq. (26) applies the larger of the over- and under-prediction sizes to both directions.
 
 <a id="eq-35"></a>
 
@@ -561,7 +579,9 @@ D^{(m)} \le A_q\, \max \left\lbrace \frac{\sqrt{1 + B_{\sigma^2}}}{1 - B_\mu} - 
 
 Eq. (35) holds when $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\sigma^2,i}^{(m)} \rvert \le B_{\sigma^2}`$ on every wafer. The two bounds lie in $0 \le B_\mu \lt 1$ and $`B_{\sigma^2} \ge 0`$. The first value in the max is the size of the NU RPE at the largest over-prediction of NU, and the second is that at the largest under-prediction. The derivation is in [Appendix B.3](#b3-error-bound).
 
-Conversely, keeping the right-hand side of Eq. (35) at or below a target maximum $T$ and solving for $`B_{\sigma^2}`$ gives the largest $`B_{\sigma^2}`$ that guarantees $D^{(m)} \le T$ directly, without $B_\sigma$. Let $t$ be $T$ divided by $A_q$.
+#### How
+
+Keeping the right-hand side of Eq. (35) at or below a target maximum $T$ and solving for $`B_{\sigma^2}`$ gives the largest $`B_{\sigma^2}`$ that guarantees $D^{(m)} \le T$ directly, without $B_\sigma$. Let $t$ be $T$ divided by $A_q$.
 
 <a id="eq-36"></a>
 
@@ -586,105 +606,9 @@ B_{\sigma^2,\mathrm{max}} =
 
 #### Interpretation
 
-Improvement of the Proposed Model is guaranteed under the condition below, which by Eq. (30) is the same as $`I_{\mathrm{min}} \gt 0`$.
-
-<a id="eq-38"></a>
-
-```math
-A \lt D^{(b)} \hspace{19em} (38)
-```
-
-Table 7. GMI
-
-| $A$ and $D^{(b)}$ | Condition                | Meaning                                    |
-| :---------------: | :----------------------: | :----------------------------------------: |
-| $A \lt D^{(b)}$   | $I_{\mathrm{min}} \gt 0$ | improvement guaranteed                     |
-| $A = D^{(b)}$     | $I_{\mathrm{min}} = 0$   | no worsening guaranteed                    |
-| $A \gt D^{(b)}$   | $I_{\mathrm{min}} \lt 0$ | no guarantee on whether the model improves |
-
-- A negative right-hand side of Eq. (33) ($`I_{\mathrm{min}} \gt 0`$) is a sufficient condition for improvement. The actual $\Delta D$ can be negative even when the right-hand side of Eq. (33) is positive. The numerical check on a simulated test dataset is in [Appendix E.6](#e6-numerical-check-of-the-gmi).
-- At the same $B_\mu$, reducing $`B_{\sigma^2}`$ does not increase the right-hand side of Eq. (33). $B_\sigma$ of Eq. (26) stays at 1 for $`1 \le B_{\sigma^2} \le 3`$, so the right-hand side of Eq. (33) is also constant there. When $B_\mu$ and $`B_{\sigma^2}`$ are both 0, the right-hand side of Eq. (33) equals $-D^{(b)}$.
-- Eq. (38) is the same whether $A$ comes from Eq. (23) or from Eq. (35). The largest $`B_{\sigma^2}`$ with $A \le D^{(b)}$ is found by setting $T = D^{(b)}$, in Eqs. (27) and (28) for Eq. (23), or in Eq. (37) for Eq. (35).
 - Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given. The general definition and examples of a Sharp Upper Bound are in [Sharp Upper Bound Quick Start](../../Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md) (Korean).
-- For $`B_{\sigma^2} \ge 1`$, $A$ is at least $A_q$ with either Eq. (23) or Eq. (35). When $A_q$ is not below $D^{(b)}$, $`I_{\mathrm{min}}`$ therefore cannot be positive, and improvement cannot be guaranteed.
-
-### 6.7 WGMI
-
-#### What
-
-**Setting the two RPE bounds wafer by wafer, in place of values common to all wafers, gives a GMI that is never below the one from the common bounds.** This document calls this GMI the WGMI.
-
-The common bounds $B_\mu$ and $B_\sigma$ of Eq. (23) are replaced by the bounds $`B_{\mu,i}`$ and $`B_{\sigma,i}`$ of wafer $i$.
-
-<a id="eq-39"></a>
-
-```math
-\lvert e_{\mu,i}^{(p)} \rvert \le B_{\mu,i}, \quad 0 \le B_{\mu,i} \lt 1 \hspace{19em} (39)
-```
-
-<a id="eq-40"></a>
-
-```math
-\lvert e_{\sigma,i}^{(p)} \rvert \le B_{\sigma,i}, \quad B_{\sigma,i} \ge 0 \hspace{19em} (40)
-```
-
-The upper bound $A_i$ on the NU APE of wafer $i$ is then Eq. (41), and the NU Upper Bound $A$ of the Proposed Model is its $q$ quantile, Eq. (42).
-
-<a id="eq-41"></a>
-
-```math
-A_i := NU_{i,\mathrm{true}}\, \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hspace{19em} (41)
-```
-
-<a id="eq-42"></a>
-
-```math
-A = Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \hspace{19em} (42)
-```
-
-The WGMI is Eq. (30) with $A$ of Eq. (42).
-
-<a id="eq-43"></a>
-
-```math
-I_{\mathrm{min}} = D^{(b)} - Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \hspace{19em} (43)
-```
-
-- Eq. (43) is guaranteed when every wafer satisfies Eqs. (39) and (40). As in [6.5](#65-nu-upper-bound), every wafer means the $M$ evaluated wafers.
-- It needs the true NU of each wafer and $D^{(b)}$ of the Baseline Model. Unlike Eq. (23), the $q$ quantile $A_q$ of the true NU alone is not enough.
-
-#### How
-
-With Eqs. (39) and (40) in Eq. (17), the calculation that gives Eq. (B6) in [Appendix B.3](#b3-error-bound) gives Eq. (44) on each wafer.
-
-<a id="eq-44"></a>
-
-```math
-E_i^{(p)} \le NU_{i,\mathrm{true}}\, \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} = A_i \hspace{19em} (44)
-```
-
-When $E_i^{(p)}$ is at most $A_i$ on every wafer, the $q$ quantiles keep the same order, so $A$ of Eq. (42) is an upper bound on $D^{(p)}$.
-
-<a id="eq-45"></a>
-
-```math
-D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \le Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) = A \hspace{19em} (45)
-```
-
-Eq. (45) in $`I_{\mathrm{combined}} = D^{(b)} - D^{(p)}`$ gives the first inequality of Eq. (46). If $`B_{\mu,i} \le B_\mu`$ and $`B_{\sigma,i} \le B_\sigma`$ on every wafer, then $`A_i \le NU_{i,\mathrm{true}}\, (B_\sigma + B_\mu) / (1 - B_\mu)`$, and applying $Q_q$ to both sides gives the second.
-
-<a id="eq-46"></a>
-
-```math
-I_{\mathrm{combined}} \ge D^{(b)} - Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \ge D^{(b)} - \frac{B_\sigma + B_\mu}{1 - B_\mu}\, A_q \hspace{19em} (46)
-```
-
-#### Interpretation
-
-- The middle value of Eq. (46) is the WGMI, and the right one is the GMI from Eq. (23). The WGMI remains a guaranteed lower bound on the actual improvement $`I_{\mathrm{combined}}`$ and is larger than or equal to the GMI from Eq. (23).
-- The two are equal when the bounds of every wafer equal the common bounds. If even one wafer has a bound above the common one, the second inequality of Eq. (46) is not guaranteed.
-- Eq. (38) and Table 7 still decide whether improvement is guaranteed, and Eq. (32) still gives the lower bound on $R$.
-- To guarantee improvement before the Proposed Model is built, the wafer-wise bounds must also be specified in advance. With the RPE sizes of a finished model as the bounds, $D^{(p)}$ is directly available, so the WGMI is then a check of the calculation, not an advance guarantee.
+- Setting $T = D^{(b)}$ gives the largest common bounds that guarantee $D^{(p)} \le D^{(b)}$, from Eqs. (27) and (28) for Eq. (23), or from Eq. (37) for Eq. (35).
+- For $`B_{\sigma^2} \ge 1`$, the right-hand sides of Eqs. (23) and (35) are both at least $A_q$.
 
 ## 7. Worked Example
 
@@ -692,7 +616,7 @@ The purpose of this example is to work through the three Goals of [Section 1](#1
 
 1. Judge the improvement of the Proposed Model by the NU APE $q$ quantile ([7.1](#71-model-improvement)).
 2. Split that improvement into the effects of the Between-Wafer factor, the Within-Wafer factor and their interaction, and compare them ([7.2](#72-improvement-factor-decomposition)).
-3. Check with the NU Upper Bound and the GMI whether the target maximum and the improvement are guaranteed, and compare the WGMI with the GMI ([7.3](#73-nu-upper-bound-and-gmi)).
+3. Check with the NU Upper Bound and the GMI whether the target maximum and the improvement are guaranteed ([7.3](#73-nu-upper-bound-and-gmi)).
 
 Five wafers ($M = 5$) and $q = 0.95$ follow the calculation of Section 6. The RPEs are values chosen to show the calculation, and the P95 of five wafers illustrates the procedure; it is not a statistically stable model evaluation.
 
@@ -751,7 +675,7 @@ Table 11. Factor effects of the example (%p)
 
 ### 7.3 NU Upper Bound and GMI
 
-Both the target maximum $T = 0.5$ %p and the improvement are guaranteed: the Proposed Model is within the two RPE bounds, and $`I_{\mathrm{min}}`$ is positive at 0.3059 %p.
+Both the target maximum $T = 0.5$ %p and the improvement are guaranteed: the Proposed Model is within the two RPE bounds, and $`I_{\mathrm{min}}`$ is positive at 0.481 %p.
 
 The accuracy specification that guarantees a target $T = 0.5$ %p is set from the true NU of Table 8. $Q_{0.95}$ of the true NU is 3.9 %, interpolated at 0.8 between the fourth sorted value 3.5 % and the fifth 4 %. With $B_\mu = 0.02$, the largest $B_\sigma$ by Eq. (27) is $0.5 \times 0.98 / 3.9 - 0.02 = 0.1056$, and Eq. (28) gives $`B_{\sigma^2,\mathrm{max}} = 0.2001`$. The calculations below use the unrounded value. $B_\sigma$ and $`B_{\sigma^2}`$ are set to these largest values. $B_\mu = 0.02$ is within $T / (A_q + T) = 0.5 / 4.4 = 0.1136$, so a $B_\sigma$ that satisfies Eq. (27) exists.
 
@@ -763,27 +687,14 @@ Table 12. Error bound check of the example models ($B_\mu = 0.02$, $B_\sigma = 0
 | Proposed | 0.02                          | 0.08                             | Yes                | 0.2254         |
 
 - The $D^{(m)}$ column is the $q$ quantile ([Eq. (12)](#eq-12), $q = 0.95$) of the NU APE $\lvert NU_{i,\mathrm{pred}}^{(m)} - NU_{i,\mathrm{true}} \rvert$ over the wafers.
-- The Proposed Model is within both bounds. Eq. (23) guarantees $D^{(p)} \le 0.5$ %p, and the actual $D^{(p)}$ is 0.2254 %p. The largest magnitude of its variance RPE, 0.1664, is also within $B_{\sigma^2} = 0.2001$, so Eq. (33) gives $\Delta D \le 0.5 - 0.8059 = -0.3059$ %p, and the actual $\Delta D$ is -0.5805 %p.
-- Putting the unrounded $`B_{\sigma^2}`$ directly into Eq. (35) gives $D^{(p)} \le 0.4804$ %p and $\Delta D \le 0.4804 - 0.8059 = -0.3255$ %p, smaller bounds than 0.5 %p of Eq. (23) and -0.3059 %p of Eq. (33).
+- The Proposed Model is within both bounds. Eq. (23) guarantees $D^{(p)} \le 0.5$ %p, and the actual $D^{(p)}$ is 0.2254 %p. The largest magnitude of its variance RPE, 0.1664, is also within $B_{\sigma^2} = 0.2001$.
+- Putting the unrounded $`B_{\sigma^2}`$ directly into Eq. (35) gives $D^{(p)} \le 0.4804$ %p, a smaller bound than 0.5 %p of Eq. (23).
 - Eq. (37) starts directly from $T = 0.5$ %p. With $t = 0.5 / 3.9 = 0.1282$, the over-prediction value is $0.98^2 \times (1 + t)^2 - 1 = 0.2224$ and the under-prediction value is $1 - 1.02^2 \times (1 - t)^2 = 0.2093$. The smaller one, $`B_{\sigma^2,\mathrm{max}} = 0.2093`$, is larger than 0.2001 of Eq. (28).
 - The Baseline Model exceeds both bounds: its largest mean thickness RPE size, 0.03, is above $B_\mu = 0.02$, and its largest standard deviation RPE size, 0.25, is above $B_\sigma = 0.1056$. $D^{(b)}$ is 0.8059 %p, above the target.
 
-Table 13 below takes each of the two NU Upper Bounds above as $A$, with $`I_{\mathrm{min}}`$ from Eq. (30) and the lower bound of $R$ from Eq. (32).
+The GMI comes from wafer-wise bounds. Table 13 below takes the RPE sizes of the Proposed Model on each wafer in Table 8 as the bounds $`B_{\mu,i}`$ and $`B_{\sigma,i}`$, with $A_i$ from Eq. (33). The last row is $Q_{0.95}$ of the true NU, $A_i$ and $E_i^{(p)}$.
 
-Table 13. GMI of the example ($D^{(b)} = 0.8059$ %p)
-
-| NU Upper Bound | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
-| :------------: | :------: | :---------------------: | :--------------------: |
-| Eq. (23)       | 0.5      | 0.3059                  | 37.96                  |
-| Eq. (35)       | 0.4804   | 0.3255                  | 40.39                  |
-
-- Both values of $`I_{\mathrm{min}}`$ are positive, so by Table 7 the improvement of the Proposed Model is guaranteed.
-- The actual $`I_{\mathrm{combined}}`$ is 0.5805 %p (Table 11) and the actual $R$ is 72.03 % (Table 10), both above the two lower bounds.
-- $A$ of Eq. (35) is smaller, which makes its $`I_{\mathrm{min}}`$ larger by 0.01961 %p.
-
-With wafer-wise bounds the WGMI is 0.481 %p, larger than the GMI from common bounds. Table 14 below takes the RPE sizes of the Proposed Model on each wafer in Table 8 as the bounds $`B_{\mu,i}`$ and $`B_{\sigma,i}`$, with $A_i$ from Eq. (41). The last row is $Q_{0.95}$ of the true NU, $A_i$ and $E_i^{(p)}$.
-
-Table 14. Wafer-wise bounds of the example
+Table 13. Wafer-wise bounds of the example
 
 | $i$        | $NU_{i,\mathrm{true}}$ (%) | $B_{\mu,i}$ | $B_{\sigma,i}$ | $A_i$ (%p) | $E_i^{(p)}$ (%p) |
 | :--------: | :------------------------: | :---------: | :------------: | :--------: | :--------------: |
@@ -794,27 +705,27 @@ Table 14. Wafer-wise bounds of the example
 | 5          | 2                          | 0.01        | 0.02           | 0.06061    | 0.06061          |
 | $Q_{0.95}$ | 3.9                        | -           | -              | 0.3249     | 0.2254           |
 
-- $A_4$ is $3.5 \times (0.08 + 0.01) / (1 - 0.01) = 0.3182$ %p. $A$ of Eq. (42) is 0.3249 %p, interpolated at 0.8 between the fourth sorted value 0.3182 and the fifth 0.3265.
-- $E_i^{(p)}$ is at most $A_i$ on every wafer, as Eq. (44) requires.
+- $A_4$ is $3.5 \times (0.08 + 0.01) / (1 - 0.01) = 0.3182$ %p. $A$ of Eq. (34) is 0.3249 %p, interpolated at 0.8 between the fourth sorted value 0.3182 and the fifth 0.3265.
+- $E_i^{(p)}$ is at most $A_i$ on every wafer.
 
-For a comparison under the same conditions, the common bounds are the largest wafer-wise bounds, $B_\mu = 0.02$ and $B_\sigma = 0.08$.
+Table 14 below compares $`I_{\mathrm{min}}`$ from Eq. (30) and the lower bound of $R$ from Eq. (32) with the actual values.
 
-Table 15. GMI and WGMI of the example ($D^{(b)} = 0.8059$ %p)
+Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 
-| Method         | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
-| :------------: | :------: | :---------------------: | :--------------------: |
-| GMI, Eq. (23)  | 0.398    | 0.4079                  | 50.62                  |
-| WGMI, Eq. (42) | 0.3249   | 0.481                   | 59.69                  |
+| $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) | $I_{\mathrm{combined}}$ (%p) | $R$ (%) |
+| :------: | :---------------------: | :--------------------: | :--------------------------: | :-----: |
+| 0.3249   | 0.481                   | 59.69                  | 0.5805                       | 72.03   |
 
-- The WGMI is 0.0731 %p above the GMI and below the actual $`I_{\mathrm{combined}}`$ of 0.5805 %p, so Eq. (46) holds.
-- These bounds come from the RPEs of the Proposed Model, so Table 15 checks Eq. (46) and is not an advance guarantee.
+- $`I_{\mathrm{min}}`$ is positive, so by Table 7 the improvement of the Proposed Model is guaranteed.
+- The actual $`I_{\mathrm{combined}}`$ (Table 11) and $R$ (Table 10) are above their lower bounds.
+- The bounds come from the RPEs of the finished Proposed Model, so Table 14 is a check of the calculation, not an advance guarantee.
 
 ## 8. Application
 
 - Judging a model improvement needs the predictions of both models and the measurements at the same measurement sites of the same sample wafers ([Section 4](#4-assumptions)). Setting an accuracy specification in advance does not need the predictions of the Proposed Model.
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix E](#appendix-e-within-wafer-improvement-nu-ape-quantile-and-gmi).
 - The effects of the factor combinations are effects of virtual combinations ([Section 4](#4-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
-- The data needed for an accuracy specification depend on the goal. A specification that guarantees a target maximum for the $q$ quantile of the NU APEs needs only the true NU: Eq. (27) gives $B_\sigma$, and Eq. (28) or Eq. (37) gives $`B_{\sigma^2}`$ ([6.5](#65-nu-upper-bound), [6.6](#66-gmi)). One that also guarantees improvement needs $D^{(b)}$ of the Baseline Model as well.
+- The data needed for an accuracy specification depend on the goal. A specification that guarantees a target maximum for the $q$ quantile of the NU APEs needs only the true NU: Eq. (27) gives $B_\sigma$, and Eq. (28) or Eq. (37) gives $`B_{\sigma^2}`$ ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). One that also guarantees improvement needs $D^{(b)}$ of the Baseline Model as well, and the GMI gives the smallest improvement it guarantees ([6.6](#66-gmi)).
 - An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
@@ -834,14 +745,13 @@ Table 15. GMI and WGMI of the example ($D^{(b)} = 0.8059$ %p)
 - **APE**: the absolute difference between the predicted value and the measured value.
 - **Baseline Model**: the prediction model fixed as the reference of the comparison.
 - **Between-Wafer**: variation between wafers. The component in which the mean thickness $\mu_i$ of each wafer changes with $i$.
-- **GMI**: $`I_{\mathrm{min}} = D^{(b)} - A`$ of Eq. (30). It is the lower bound on the combined improvement effect $`I_{\mathrm{combined}}`$ guaranteed by a Proposed Model that satisfies the specified RPE bounds, and the name is given by this document.
+- **GMI**: $`I_{\mathrm{min}} = D^{(b)} - A`$ of Eq. (30). It is the lower bound on the combined improvement effect $`I_{\mathrm{combined}}`$ guaranteed by a Proposed Model that satisfies the RPE bounds specified for each wafer, and the name is given by this document.
 - **NU**: The thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
-- **NU Upper Bound**: the right-hand side of Eq. (23). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (35), and from wafer-wise bounds it is $A$ of Eq. (42).
+- **NU Upper Bound**: the right-hand side of Eq. (23). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (35), and from wafer-wise RPE bounds it is $A$ of Eq. (34).
 - **Proposed Model**: the prediction model compared with the Baseline Model.
 - **RPE**: the difference of the predicted value minus the measured value, divided by the measured value.
 - **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. Its use in this document is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
 - **Sharp Upper Bound**: an upper bound that holds in every case allowed by the given conditions and is reached with equality in one of them, so it cannot be lowered.
-- **WGMI**: $`I_{\mathrm{min}}`$ of Eq. (43). It is $D^{(b)}$ minus the $q$ quantile of the upper bounds $A_i$ on the NU APE, which come from wafer-wise RPE bounds.
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
 
 ### A.2 Abbreviations
@@ -851,7 +761,6 @@ Table 15. GMI and WGMI of the example ($D^{(b)} = 0.8059$ %p)
 - **GMI**: Guaranteed Minimum Improvement
 - **NU**: Non-Uniformity
 - **RPE**: relative prediction error
-- **WGMI**: Wafer-wise Guaranteed Minimum Improvement
 
 ### A.3 Symbol Pronunciation
 
@@ -962,13 +871,15 @@ Let model $m$ keep $`\lvert e_{\mu,i}^{(m)} \rvert \le B_\mu`$ and $`\lvert e_{\
     - $`1 \lt B_{\sigma^2} \le 3`$: the under-prediction size is 1. The over-prediction size reaches 1 when $`\sqrt{1 + B_{\sigma^2}} - 1 = 1`$, that is at $`B_{\sigma^2} = 3`$, so 3 is the boundary value, and up to it $B_\sigma$ is 1.
     - $`B_{\sigma^2} \gt 3`$: $`\sqrt{1 + B_{\sigma^2}} - 1`$, because it is larger than 1.
 
-Putting Eq. (B7) into Eq. (13) gives Eq. (B10) below, which is Eq. (33).
+With the wafer-wise bounds $`B_{\mu,i}`$ and $`B_{\sigma,i}`$, the inequalities from Eq. (B4) to Eq. (B6) hold on each wafer with $B_\mu$ and $B_\sigma$ replaced by $`B_{\mu,i}`$ and $`B_{\sigma,i}`$, so $E_i^{(p)}$ is at most $A_i$ of Eq. (33). Applying $Q_q$ to both sides gives Eq. (B10) below, which is Eq. (29).
 
 <a id="eq-b10"></a>
 
 ```math
-\Delta D = D^{(p)} - D^{(b)} \le \frac{B_\sigma + B_\mu}{1 - B_\mu}\, A_q - D^{(b)} \hspace{19em} (B10)
+D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \le Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) = A \hspace{19em} (B10)
 ```
+
+- If $`B_{\mu,i} \le B_\mu`$ and $`B_{\sigma,i} \le B_\sigma`$ on every wafer, $A_i$ is at most the right-hand side of Eq. (B6). Applying $Q_q$ to both sides, $A$ is at most the right-hand side of Eq. (B7).
 
 Eq. (35) comes straight from Eq. (B3), without Eq. (B7). Eq. (24) gives $`1 + e_{\sigma,i}^{(m)} = \sqrt{1 + e_{\sigma^2,i}^{(m)}}`$, so the ratio of the two NUs in Eq. (B3) is $`\sqrt{1 + e_{\sigma^2,i}^{(m)}} / (1 + e_{\mu,i}^{(m)})`$. It increases with $`e_{\sigma^2,i}^{(m)}`$ and decreases with $`e_{\mu,i}^{(m)}`$, so the end values of the two RPEs give Eq. (B11) below.
 
@@ -1155,7 +1066,7 @@ E_{\mathrm{NU,rep}}^{(m)} := \left| NU_{\mathrm{rep,pred}}^{(m)} - NU_{\mathrm{r
 
 ## Appendix E. Within-Wafer Improvement: NU APE Quantile and GMI
 
-In a virtual scenario where only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation RPE and the improvement of the $q$ quantile of the NU APEs $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$, and checks Eq. (33) numerically on a test dataset of the same scenario.
+In a virtual scenario where only the Within-Wafer prediction is improved, this appendix sets the relation between the reduction rate of the standard deviation RPE and the improvement of the $q$ quantile of the NU APEs $D^{(p)} = Q_q(\lbrace E_i^{(p)} \rbrace)$, and checks Eq. (31) of the GMI numerically on a test dataset of the same scenario.
 
 ### E.1 Notation and Assumptions
 
@@ -1341,38 +1252,36 @@ Fig E2. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 
 ### E.6 Numerical Check of the GMI
 
-On the test dataset of E.5, the actual $\Delta D$ is below the upper bound of Eq. (33) at every $R_\sigma$. This section only checks the numerical implementation; the general validity of Eq. (33) rests on the derivation in [Appendix B.3](#b3-error-bound).
+On the test dataset of E.5, the actual $\Delta D$ is at most the upper bound $A - D^{(b)} = -I_{\mathrm{min}}$ at every $R_\sigma$. This bound is Eq. (31) with $`I_{\mathrm{combined}} = -\Delta D`$. This section only checks the numerical implementation; the general validity of Eq. (31) rests on the derivation in [Appendix B.3](#b3-error-bound).
 
-The two limits $B_\mu$ and $B_{\sigma^2}$ are set to the largest RPE magnitudes of the Proposed Model, the smallest values that satisfy the condition of Eq. (33). Eq. (E1) fixes the RPE of the mean thickness, so $B_\mu$ does not depend on $R_\sigma$, and $B_{\sigma^2}$ comes from substituting Eq. (E3) into Eq. (24).
+The two bounds of each wafer are set to the RPE sizes of the Proposed Model on that wafer, the smallest values that satisfy the condition. Eq. (E1) fixes the RPE of the mean thickness, so $`B_{\mu,i}`$ does not depend on $R_\sigma$, and $`B_{\sigma,i}`$ is the size of Eq. (E3).
 
 <a id="eq-e16"></a>
 
 ```math
-B_\mu = \max_i \left| e_{\mu,i} \right| \hspace{19em} (E16)
+B_{\mu,i} = \left| e_{\mu,i} \right| \hspace{19em} (E16)
 ```
 
 <a id="eq-e17"></a>
 
 ```math
-B_{\sigma^2} = \max_i \left| \left( 1 + (1 - R_\sigma)\, e_{\sigma,i}^{(b)} \right)^2 - 1 \right| \hspace{19em} (E17)
+B_{\sigma,i} = (1 - R_\sigma) \left| e_{\sigma,i}^{(b)} \right| \hspace{19em} (E17)
 ```
 
-$B_\mu = 0.1113$ is below 1, and $`B_{\sigma^2}`$ is at most 1, from 0.572 at $R_\sigma = 0$ to 0 at $R_\sigma = 100$ %, so Eq. (26) gives $`B_\sigma = 1 - \sqrt{1 - B_{\sigma^2}}`$.
+For the wafers of Fig E1, $D^{(b)}$ is 0.7919 %p. Table E3 below gives $A$ from Eqs. (33) and (34), and compares the bound with the actual $\Delta D$.
 
-For the wafers of Fig E1, $Q_{0.95}$ of the true NU is 3.897 % and $D^{(b)}$ is 0.7919 %p. The right-hand side of Eq. (33) and the actual $\Delta D$ computed from them are in Table E3 below.
+Table E3. Upper bound on $\Delta D$ and actual $\Delta D$ at $q = 0.95$
 
-Table E3. Upper bound on $\Delta D$ and actual $\Delta D$ at $q = 0.95$ ($B_\mu = 0.1113$)
+| $R_\sigma$ (%) | $A$ (%p) | Upper bound (%p) | Actual $\Delta D$ (%p) | Gap (%p) |
+| :------------: | :------: | :--------------: | :--------------------: | :------: |
+| 0              | 1.069    | 0.2768           | 0                      | 0.2768   |
+| 25             | 0.837    | 0.04508          | -0.2188                | 0.2639   |
+| 50             | 0.5992   | -0.1927          | -0.3928                | 0.2001   |
+| 75             | 0.3902   | -0.4017          | -0.5297                | 0.128    |
+| 90             | 0.299    | -0.4929          | -0.5563                | 0.06345  |
+| 100            | 0.2529   | -0.5389          | -0.5389                | 0        |
 
-| $R_\sigma$ (%) | $B_{\sigma^2}$ | Upper bound (%p) | Actual $\Delta D$ (%p) |
-| :------------: | :------------: | :--------------: | :--------------------: |
-| 0              | 0.572          | 1.213            | 0                      |
-| 25             | 0.4514         | 0.8337           | -0.2188                |
-| 50             | 0.3159         | 0.4546           | -0.3928                |
-| 75             | 0.1654         | 0.07552          | -0.5297                |
-| 90             | 0.06796        | -0.1519          | -0.5563                |
-| 100            | 0              | -0.3036          | -0.5389                |
-
-- At $R_\sigma = 50$ %, the right-hand side of Eq. (33) is $\left( 1 - \sqrt{1 - 0.3159} + 0.1113 \right) / (1 - 0.1113) \times 3.897 - 0.7919 = 0.4546$ %p, and the actual $\Delta D$ is -0.3928 %p. The calculation uses the unrounded values.
+- At $R_\sigma = 50$ %, the bound is $0.5992 - 0.7919 = -0.1927$ %p, and the actual $\Delta D$ is -0.3928 %p.
 
 Plotting the two values over $R_\sigma$ gives Fig E3 below.
 
@@ -1380,25 +1289,9 @@ Plotting the two values over $R_\sigma$ gives Fig E3 below.
 
 Fig E3. Upper bound on $\Delta D$ and actual $\Delta D$ over the reduction rate $R_\sigma$
 
-- The bound is negative when $R_\sigma$ is 80 % or more, and there the improvement is guaranteed without computing the actual $\Delta D$. The GMI is the bound with its sign reversed, so it is 0.3036 %p at $R_\sigma = 100$ %.
-- Below 80 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because a negative right-hand side of Eq. (33) is a sufficient condition for improvement ([6.6](#66-gmi)).
-- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, the computed values satisfy Eq. (33) at all 101,000 points. The smallest gap between the bound and the actual $\Delta D$ is 0.05632 %p. Across these datasets $B_\mu$ is at most 0.1779 and $`B_{\sigma^2}`$ at most 0.8155.
-
-The bound is larger than the actual $\Delta D$ because it is the value when the RPEs of every wafer are as large as $B_\mu$ and $B_\sigma$ at once without cancelling. Table E4 below gives the increase from applying the inequalities of Eq. (B4), Eq. (B5) and Eq. (B7) in turn to the actual $D^{(p)}$.
-
-Table E4. Gap between the upper bound on $\Delta D$ and actual $\Delta D$ by replacement step (%p)
-
-| $R_\sigma$ (%) | Sign cancellation, Eq. (B4) | Denominator, Eq. (B5) | Maximum over wafers, Eq. (B7) | Gap    |
-| :------------: | :-------------------------: | :-------------------: | :---------------------------: | :----: |
-| 0              | 0.2768                      | 0.107                 | 0.829                         | 1.213  |
-| 25             | 0.2639                      | 0.07014               | 0.7185                        | 1.053  |
-| 50             | 0.2001                      | 0.05394               | 0.5934                        | 0.8474 |
-| 75             | 0.128                       | 0.01553               | 0.4617                        | 0.6052 |
-| 90             | 0.06345                     | 0.01531               | 0.3256                        | 0.4044 |
-| 100            | 0                           | 0.01095               | 0.2244                        | 0.2354 |
-
-- **Sign cancellation**: the actual error contains $`\lvert e_{\sigma,i}^{(p)} - e_{\mu,i} \rvert`$, which Eq. (B4) replaces with $`\lvert e_{\sigma,i}^{(p)} \rvert + \lvert e_{\mu,i} \rvert`$. On 84 % of the wafers $`e_{\sigma,i}^{(b)}`$ and $`e_{\mu,i}`$ have the same sign, so the two RPEs cancel in the actual error.
-- **Denominator**: Eq. (B5) replaces $`1 + e_{\mu,i}`$ with $1 - B_\mu$.
-- **Maximum over wafers**: Eq. (B7) sets the RPEs of every wafer to $B_\mu$ and $B_\sigma$ and multiplies by $Q_q$ of the true NU. It is 68.35 % of the gap at $R_\sigma = 0$.
-- As $R_\sigma$ grows, $B_\sigma$ shrinks and so does the gap. Applying the inequalities in another order changes the value of each step but not their sum. Because of rounding, the three values can differ from the Gap in the last digit.
-- Table E3, Fig E3, Table E4 and the check on the 1000 datasets come from running [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) of E.5 with the same command.
+- The bound is negative when $R_\sigma$ is 29.3 % or more, and there the improvement is guaranteed. The GMI is the bound with its sign reversed, so it is 0.5389 %p at $R_\sigma = 100$ %.
+- Below 29.3 % the bound is 0 or more, yet the actual $\Delta D$ is negative for $R_\sigma \gt 0$, because $`I_{\mathrm{min}} \gt 0`$ is a sufficient condition for improvement ([6.6](#66-gmi)).
+- At the six $R_\sigma$ of Table E3, the whole gap between the bound and the actual $\Delta D$ comes from Eq. (B4). The actual error contains $`\lvert e_{\sigma,i}^{(p)} - e_{\mu,i} \rvert`$, which Eq. (B4) replaces with $`\lvert e_{\sigma,i}^{(p)} \rvert + \lvert e_{\mu,i} \rvert`$. On 84 % of the wafers $`e_{\sigma,i}^{(b)}`$ and $`e_{\mu,i}`$ have the same sign, so the two RPEs cancel in the actual error.
+- At $R_\sigma = 100$ %, $`e_{\sigma,i}^{(p)} = 0`$ leaves nothing to cancel, and on this dataset the bound equals the actual $\Delta D$.
+- On 1000 test datasets (seeds 1 to 1000) with $R_\sigma$ in steps of 1 %, the actual $\Delta D$ is at most the bound at all 101,000 points.
+- Table E3, Fig E3 and the check on the 1000 datasets come from running [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) of E.5 with the same command.
