@@ -1,5 +1,5 @@
-# Standard Deviation of Standard Deviations 강의노트
-Version 1 | Created: 2026-12-24 | Updated: 2026-12-24 19:12 UTC<br>
+# Standard Deviation of Standard Deviations
+Version 2 | Created: 2026-12-24 | Updated: 2026-12-24 19:20 UTC<br>
 총 604 줄 | 읽기 약 40 분 | 이해 약 2.5 시간 (이공계 학부 4학년 기준)<br>
 Interactive charts: [https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html](https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html)
 
@@ -49,7 +49,7 @@ Interactive charts: [https://ykim2718.github.io/Math/Standard-Deviation-of-Stand
 - 전체 집단의 평균 산포 수준
 - 집단 간 산포 수준의 일관성
 
-이 강의노트는 집단과 관측값의 두 계층으로 된 데이터를 대상으로 정의, 전체 분산과의 관계, 물리적 의미, 추정오차, 응용을 다룬다.
+이 문서는 집단과 관측값의 두 계층으로 된 데이터를 대상으로 정의, 전체 분산과의 관계, 물리적 의미, 추정오차, 응용을 다룬다.
 
 ## 2. Mathematical Definition
 

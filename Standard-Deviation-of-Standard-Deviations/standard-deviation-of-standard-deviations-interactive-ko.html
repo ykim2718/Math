@@ -28,12 +28,12 @@ sub{font-size:.7em}
 <body>
 <main>
 <h1>Standard Deviation of Standard Deviations: Interactive Charts</h1>
-<p>슬라이더를 움직이면 그래프와 값이 바뀐다. 정의와 유도는 <a href="https://github.com/ykim2718/Math/blob/main/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-ko.md">강의노트</a>에 있다.</p>
+<p>슬라이더를 움직이면 그래프와 값이 바뀐다. 정의와 유도는 <a href="https://github.com/ykim2718/Math/blob/main/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-ko.md">본문</a>에 있다.</p>
 <div class="grid">
 
 <section>
 <h2>1. 평균과 표준편차의 표준편차</h2>
-<p>다섯 집단의 표준편차. 점선은 평균, 띠는 평균 ± SD of SD (강의노트 4.2)</p>
+<p>다섯 집단의 표준편차. 점선은 평균, 띠는 평균 ± SD of SD (본문 4.2절)</p>
 <svg id="g1" viewBox="0 0 560 300" role="img" aria-label="집단별 표준편차 막대그래프"></svg>
 <label>Mean of SD<output id="o_avg"></output><input id="avg" type="range" min="0.5" max="4" step="0.01" value="2"></label>
 <label>SD of SD<output id="o_spr"></output><input id="spr" type="range" min="0" max="1.414" step="0.001" value="1"></label>
@@ -42,7 +42,7 @@ sub{font-size:.7em}
 
 <section>
 <h2>2. 전체 분산의 세 성분</h2>
-<p>전체 분산을 100% 로 볼 때 각 성분의 비율 (강의노트 5.4)</p>
+<p>전체 분산을 100% 로 볼 때 각 성분의 비율 (본문 5.4절)</p>
 <svg id="g2" viewBox="0 0 560 210" role="img" aria-label="세 분산 성분의 비율"></svg>
 <label>Mean of SD<output id="o_a"></output><input id="a" type="range" min="0.1" max="5" step="0.01" value="2.64"></label>
 <label>SD of SD<output id="o_b"></output><input id="b" type="range" min="0" max="5.28" step="0.01" value="1.14"></label>
@@ -52,7 +52,7 @@ sub{font-size:.7em}
 
 <section>
 <h2>3. 표본 크기와 표준편차 추정량의 변동성</h2>
-<p>독립 정규 표본. 실선은 정확식, 점선은 큰 표본의 근사식 (강의노트 7.3)</p>
+<p>독립 정규 표본. 실선은 정확식, 점선은 큰 표본의 근사식 (본문 7.3절)</p>
 <svg id="g3" viewBox="0 0 560 300" role="img" aria-label="표본 크기에 따른 표본 표준편차의 표준편차"></svg>
 <label>표본 크기 N<output id="o_n"></output><input id="n" type="range" min="5" max="200" step="1" value="50"></label>
 <label>모집단의 표준편차 σ<output id="o_sig"></output><input id="sig" type="range" min="0.1" max="5" step="0.1" value="2"></label>
@@ -61,7 +61,7 @@ sub{font-size:.7em}
 
 <section>
 <h2>4. 분산 감소율과 표준편차 감소율</h2>
-<p>표준편차들의 분산이 줄 때 SD of SD 가 주는 비율 (강의노트 9.2)</p>
+<p>표준편차들의 분산이 줄 때 SD of SD 가 주는 비율 (본문 9.2절)</p>
 <svg id="g4" viewBox="0 0 560 300" role="img" aria-label="분산 감소율과 SD of SD 감소율의 관계"></svg>
 <label>표준편차들의 분산 감소율<output id="o_r"></output><input id="r" type="range" min="0" max="100" step="1" value="50"></label>
 <div class="vals"><span>SD of SD 감소율<b id="v_red"></b></span><span>남은 SD of SD<b id="v_rem"></b></span></div>
