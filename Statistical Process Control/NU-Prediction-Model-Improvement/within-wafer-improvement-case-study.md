@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 8 | Created: 2026-12-24 | Updated: 2026-12-24 19:13 UTC<br>
-285 lines | Reading: ~20 min | Understanding: ~1.5 h (senior science and engineering undergraduate)
+Version 9 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
+296 lines | Reading: ~20 min | Understanding: ~1.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -202,7 +202,7 @@ All three use the test dataset below, with $q = 0.95$.
 - The Baseline Model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$, where $m_\mu$ is -3 %, $s_\mu$ is 3 %, $m_\sigma$ is -10 % and $s_\sigma$ is 10 %.
 - The normal distributions are assumptions for illustration, with no measured basis. A normal distribution can give values of -1 or less, so an RPE of -1 or less is redrawn until it is greater than -1. This keeps the predicted mean thickness and the predicted standard deviation positive.
 - The Proposed Model's RPEs follow Eqs. (1) and (3), so the results below are numerical results of the assumed improvement scenario, not a validation of an actual model.
-- Fig 1 and Table 2 are computed by [src/within_wafer_improvement_case_study_figure.py](src/within_wafer_improvement_case_study_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_case_study_figure.py --output-folder within-wafer-improvement-case-study_fig`; it needs numpy and matplotlib.
+- Fig 1, Fig 2 and Table 2 are computed by [src/within_wafer_improvement_case_study_figure.py](src/within_wafer_improvement_case_study_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_case_study_figure.py --output-folder within-wafer-improvement-case-study_fig`; it needs numpy and matplotlib.
 
 ### 9.1 NU APE Quantile over the Reduction Rate
 
@@ -243,6 +243,17 @@ Reducing the standard deviation ratio raises $T(\kappa)$ and lowers the GMI in t
 3. The size of the standard deviation RPE therefore grows on 80 of the 100 wafers, and its mean over the wafers grows from 0.01089 to 0.0348.
 4. In Eq. (11), $`\lvert e_{\mu,i} \rvert`$ stays the same and only $`\lvert e_{\sigma,i}(\kappa) \rvert`$ changes. The NU APE bound grows on the wafers where this size grows, and its 95 % quantile $T(\kappa)$ rises from 0.2898 %p to 0.415 %p.
 5. The GMI is $D^{(b)} - T(\kappa)$ and $D^{(b)}$ does not depend on $\kappa$, so the GMI falls by the rise of $T(\kappa)$, 0.1252 %p, from 0.5021 %p to 0.3769 %p.
+
+**The predictions get worse at both ends because, when the standard deviation ratio is reduced, a prediction moves farther on a wafer farther from the mean $`\bar{\hat{\sigma}}^{(p)}`$ of the predicted standard deviations.** The two ends are the wafers with the smallest and the largest true NU. Reducing $\kappa$ from the current 0.9919 to 0.8 gives Fig 2 below.
+
+<a id="fig-2"></a>
+
+<img src="within-wafer-improvement-case-study_fig/standard-deviation-ratio-shift.svg" width="900" style="max-width: 100%;" alt="Fig 2">
+
+Fig 2. Move of the predicted standard deviations toward their mean and the resulting RPE sizes at $R_\sigma = 91.6$ %
+
+- (a) The length of each gray vertical line is how far the prediction moves. Eq. (10) multiplies the difference between $`\hat{\sigma}_i^{(p)}`$ and the mean by the same factor, 0.8066, on every wafer, so the move is 19.34 % of that difference and grows with the distance from the mean.
+- (b) The size of the standard deviation RPE is at most 0.02904 at the current ratio, whatever the true NU, and at $\kappa = 0.8$ it grows toward both ends. It is largest, 0.0889, on the wafer with the smallest true NU.
 
 ## References
 
