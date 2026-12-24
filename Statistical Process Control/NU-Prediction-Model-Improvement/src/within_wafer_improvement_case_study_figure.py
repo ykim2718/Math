@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the reduction rate
 R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved
-(within-wafer-improvement-case-study.md). Eqs. (1) to (8) are those of within-wafer-improvement-case-study.md.
+(within-wafer-improvement-case-study.md). Eqs. (1) to (11) are those of within-wafer-improvement-case-study.md.
 
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (1)),
 e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (5), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
 and the wafers are summarized by Q_q of eq. (6) with the linear interpolation (numpy 'linear').
-D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (8) is found on a grid
-and marked by an arrow whose head touches the minimum of the Proposed line.
+The minimizer R_sigma,q* of eq. (8) is found on a grid and marked by an arrow whose head touches the minimum of the line.
+
+At R_sigma = R_sigma,q*, ratio_table gives the NU Upper Bound T(kappa) of eqs. (9) to (11) and the GMI, D^(b) - T(kappa),
+at the target standard deviation ratios KAPPA_TABLE, with the same mean thickness on every wafer.
 
 The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers
 (eqs. (31), (33) and (34) are those of nu-prediction-model-improvement.md): Delta D <= A - D^(b) = -I_min.
@@ -15,6 +17,7 @@ B_(mu,i) and B_(sigma,i) are the RPE sizes of each wafer at each R_sigma, and A 
 The check is repeated on CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
+    0.7.0  ratio_table, the NU Upper Bound T(kappa) at the target standard deviation ratios; Fig 1 shows D^(p) only
     0.6.0  the upper bound of Delta D uses wafer-wise RPE bounds, eqs. (33), (34); the gap is split into two replacements
     0.5.0  an RPE of -1 or less is redrawn, so the predicted mean and standard deviation stay positive
     0.4.0  upper bound of Delta D for any U_(sigma^2) >= 0, eqs. (29), (30) of the renumbered document
@@ -22,7 +25,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.6.6+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.7.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -33,7 +36,7 @@ from matplotlib import pyplot as plt
 from matplotlib.colors import TABLEAU_COLORS
 from matplotlib.transforms import Bbox
 
-__all__ = ['sample_rpe', 'sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'content_bbox', 'save_smaller', 'draw_figure',
+__all__ = ['sample_rpe', 'sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'ratio_table', 'content_bbox', 'save_smaller', 'draw_figure',
            'wafer_limits', 'bound_curve', 'gap_parts', 'check_bound', 'draw_bound_figure']
 
 FIGSIZE: tuple = (8.0, 5.5)
@@ -46,7 +49,7 @@ NU_RANGE: tuple = (0.02, 0.04)        # NU_true ~ U[2, 4] %
 MU_MEAN, MU_SD = -0.03, 0.03          # e_mu ~ N(-3 %, 3 %)
 SIGMA_MEAN, SIGMA_SD = -0.10, 0.10    # e_sigma_b ~ N(-10 %, 10 %)
 Q: float = 0.95                       # q of Q_q
-R_EXAMPLE: float = 0.50
+KAPPA_TABLE: tuple = (0.95, 0.9, 0.8)  # target standard deviation ratios below the current one
 GRID: int = 1001
 COLORS: list = list(TABLEAU_COLORS.values())
 FORMATS: tuple = ('svg', 'png')
@@ -99,15 +102,38 @@ def quantile_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = N
     return np.array([np.quantile(nu_error(*wafers, r_sigma=r), q, method='linear') for r in np.atleast_1d(r_grid)])
 
 
-def summary(wafers: tuple = None, q: float = None, r_sigma: float = None) -> dict:
-    """Return D^(b), D^(p), Delta D, R at r_sigma and R_sigma,q* with its D^(p), all in fractions."""
+def summary(wafers: tuple = None, q: float = None) -> dict:
+    """Return the curve of D^(p), D^(b) (the value at R_sigma = 0) and R_sigma,q* with its D^(p), all in fractions."""
     r_grid = np.linspace(0.0, 1.0, GRID)
     d_p = quantile_curve(wafers=wafers, q=q, r_grid=r_grid)
-    d_b = d_p[0]
-    d_r = float(quantile_curve(wafers=wafers, q=q, r_grid=r_sigma)[0])
     k_opt = int(np.argmin(d_p))
-    return {'r_grid': r_grid, 'd_curve': d_p, 'd_b': d_b, 'd_p': d_r, 'delta': d_r - d_b,
-            'r_nu': 1.0 - d_r / d_b if d_b > 0 else np.nan, 'r_opt': r_grid[k_opt], 'd_opt': d_p[k_opt]}
+    return {'r_grid': r_grid, 'd_curve': d_p, 'd_b': d_p[0], 'd_full': d_p[-1], 'r_opt': r_grid[k_opt], 'd_opt': d_p[k_opt]}
+
+
+def ratio_table(wafers: tuple = None, q: float = None, r_sigma: float = None, kappas: tuple = None) -> list:
+    """Return (kappa, T(kappa), D^(b) - T(kappa)) at the current ratio kappa^(p) and at every kappa, eqs. (9) to (11).
+
+    Every wafer has the same mean thickness, so sigma_i is proportional to NU_true and nu_true stands for it.
+    """
+    if wafers is None or q is None or r_sigma is None or kappas is None:
+        raise ValueError('wafers, q, r_sigma and kappas are all required.')
+    nu_true, e_mu, e_sigma_b = wafers
+    b_mu = np.abs(e_mu)
+    if np.any(b_mu >= 1):
+        raise ValueError(f"eq. (11) needs |e_mu| < 1: {b_mu.max()=}")
+    predicted = nu_true * (1.0 + (1.0 - r_sigma) * e_sigma_b)
+    if np.ptp(nu_true) == 0 or np.ptp(predicted) == 0:
+        raise ValueError('eq. (9) needs true and predicted standard deviations that differ between the wafers.')
+    current = float(np.std(predicted) / np.std(nu_true))
+    if any(not 0.0 <= kappa <= current for kappa in kappas):
+        raise ValueError(f"kappa must lie in [0, {current:.4g}]: {kappas=}")
+    d_b = float(quantile_curve(wafers=wafers, q=q, r_grid=0.0)[0])
+    rows = []
+    for kappa in (current, *kappas):
+        e_kappa = (predicted.mean() + kappa / current * (predicted - predicted.mean())) / nu_true - 1.0
+        bound = float(np.quantile(nu_true * (np.abs(e_kappa) + b_mu) / (1.0 - b_mu), q, method='linear'))
+        rows.append((kappa, bound, d_b - bound))
+    return rows
 
 
 def content_bbox(fig: plt.Figure = None, margin: float = None) -> Bbox:
@@ -136,30 +162,21 @@ def draw_figure(output_folder: pathlib.Path = None) -> pathlib.Path:
     plt.rcParams.update({'font.size': FONT_SIZES['text'] * scale, 'axes.labelsize': FONT_SIZES['axis_label'] * scale})
     fig, ax = plt.subplots(figsize=FIGSIZE)
 
-    s = summary(wafers=sample_wafers(m=M, seed=SEED), q=Q, r_sigma=R_EXAMPLE)
-    d_curve, d_b, d_ex = s['d_curve'] * 100, s['d_b'] * 100, s['d_p'] * 100      # %p
-    r_opt, d_opt = s['r_opt'], s['d_opt'] * 100
+    s = summary(wafers=sample_wafers(m=M, seed=SEED), q=Q)
+    d_curve, r_opt, d_opt = s['d_curve'] * 100, s['r_opt'], s['d_opt'] * 100      # %p, fraction, %p
+    d_max = float(d_curve.max())
 
-    ax.axhline(d_b, color='gray', linestyle='--', linewidth=1.5, label=r'Baseline $D^{(b)}$')
-    ax.plot(s['r_grid'] * 100, d_curve, color=COLORS[2], linewidth=2.5, label=r'Proposed $D^{(p)}$')
-    ax.plot(R_EXAMPLE * 100, d_ex, 'o', color='black', markersize=8)
-    ax.annotate(f"$R_\\sigma$ = {R_EXAMPLE * 100:g} %\nBaseline {d_b:.4g} %p\nProposed {d_ex:.4g} %p\n"
-                f"Change {d_ex - d_b:+.4g} %p ({s['r_nu'] * 100:.4g} %)",
-                xy=(R_EXAMPLE * 100, d_ex), xytext=(-170, -110), textcoords='offset points',
-                fontsize=FONT_SIZES['text_box'] * scale * 0.9,
-                bbox={'boxstyle': 'round', 'facecolor': 'white', 'edgecolor': 'gray'},
-                arrowprops={'arrowstyle': '->', 'color': 'gray'})
-    # the arrow head touches the minimum of the Proposed line at R_sigma,q*
-    ax.annotate(rf"$R^*_{{\sigma,q}}$ = {r_opt * 100:.4g} %", xy=(r_opt * 100, d_opt), xytext=(r_opt * 100, d_opt + d_b * 0.15),
+    ax.plot(s['r_grid'] * 100, d_curve, color=COLORS[2], linewidth=2.5)
+    # the arrow head touches the minimum of the line at R_sigma,q*
+    ax.annotate(rf"$R^*_{{\sigma,q}}$ = {r_opt * 100:.4g} %", xy=(r_opt * 100, d_opt), xytext=(r_opt * 100, d_opt + d_max * 0.15),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
                 arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5, 'shrinkB': 0})
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, d_b * 1.15)
+    ax.set_ylim(0, d_max * 1.15)
     ax.grid(alpha=0.3)
     ax.set_title(f"M = {M} simulated wafers, q = {Q:.2f}", fontsize=FONT_SIZES['text'] * scale)
     ax.set_xlabel(r'Std. dev. RPE reduction rate $R_\sigma$ (%)')
     ax.set_ylabel(r'$D^{(p)} = Q_q$ of NU APE (%p)')
-    ax.legend(loc='upper right', fontsize=FONT_SIZES['text'] * scale * 0.9)
 
     fig.subplots_adjust(left=0.12, right=0.96, bottom=0.14, top=0.92)
     return save_smaller(fig=fig, output_folder=output_folder, stem=FILE_STEM)
@@ -288,6 +305,10 @@ if __name__ == '__main__':
     arguments = parse_args()
     saved = draw_figure(output_folder=arguments.output_folder)
     print(f"saved {saved}")
+    best = summary(wafers=sample_wafers(m=M, seed=SEED), q=Q)
+    print(f"R_sigma,q* {best['r_opt'] * 100:.4g} %  D^(p) {best['d_opt'] * 100:.4g} %p  at 100 % {best['d_full'] * 100:.4g} %p")
+    for row in ratio_table(wafers=sample_wafers(m=M, seed=SEED), q=Q, r_sigma=best['r_opt'], kappas=KAPPA_TABLE):
+        print('kappa {:.4g}  T(kappa) {:.4g} %p  GMI {:.4g} %p'.format(row[0], row[1] * 100, row[2] * 100))
     table = bound_curve(wafers=sample_wafers(m=M, seed=SEED), q=Q, r_grid=np.array(R_TABLE))
     print(f"D^(b) {table['d_b'] * 100:.4g} %p")
     for row in zip(table['r_grid'], table['a'] * 100, table['bound'] * 100, table['delta'] * 100):
