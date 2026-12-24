@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 190 | Created: 2026-12-19 | Updated: 2026-12-24 07:28 UTC<br>
-총 354 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 191 | Created: 2026-12-19 | Updated: 2026-12-24 07:30 UTC<br>
+총 355 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -54,9 +54,10 @@ Version 190 | Created: 2026-12-19 | Updated: 2026-12-24 07:28 UTC<br>
     | Model | NU Upper Bound $A$ | GMI $`I_{\mathrm{min}} = D^{(b)} - A`$ | Improvement guaranteed |
     | :--: | :--: | :--: | :--: |
     | Baseline | 2.948 %p | 0 %p | - |
-    | Proposed | 4.36 %p | −1.412 %p | 아니오 |
+    | Proposed (Case 3) | 4.36 %p | −1.412 %p | 아니오 |
+    | Proposed (Case 4) | 3.218 %p | −0.2703 %p | 아니오 |
 
-    - Baseline 은 Table 10 의 Case 2, Proposed 는 Case 3 의 값이다 ([8.3](#83-nu-accuracy-target)).
+    - Baseline 은 Table 10 의 Case 2 의 값이고, Proposed 는 분산 RPE 최댓값으로 구한 Case 3 과 표준편차 RPE 최댓값으로 구한 Case 4 의 값이다 ([8.3](#83-nu-accuracy-target)).
     - P95 NU APE 를 1.0 %p 이하로 보장하는 RPE 크기의 상한은 평균 두께 0.03, 표준편차 0.1925 이다 ([8.3](#83-nu-accuracy-target)).
 
 4. **Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다.** P95 NU APE 의 감소율 $R$ = 0.4048 중 $\sigma$ 기여는 0.9396 이다 ([9.2](#92-nu-accuracy-improvement-factors)). $R$ 의 95 % CI (−0.00723 – 0.7418) 는 0 을 포함하므로, P95 의 개선은 44 장만으로 확정할 수 없다 ([9.1](#91-sigma-and-mu-contributions-to-r)).
