@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 152 | Created: 2026-12-19 | Updated: 2026-12-24 17:07 UTC<br>
+Version 153 | Created: 2026-12-19 | Updated: 2026-12-24 18:19 UTC<br>
 1647 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -61,7 +61,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 - NU improvement and process control (APC) of the actual deposition process.
 - Development of general model performance metrics unrelated to NU prediction.
 - Selection and implementation of a specific AI/ML model or algorithm.
-- Analysis of site-level deposition thickness prediction errors not directly related to NU prediction.
+- Analysis of site-level thickness prediction errors not directly related to NU prediction.
 
 ## 2. Summary
 
