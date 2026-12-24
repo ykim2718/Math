@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the reduction rate
-R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved (Appendix D).
+R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved
+(within-wafer-improvement.md). Eqs. (1) to (8) are those of within-wafer-improvement.md.
 
-M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (D1)),
-e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (D4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
-and the wafers are summarized by Q_q of eq. (12) with the linear interpolation of Appendix A (numpy 'linear').
-D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (D6) is found on a grid
+M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (1)),
+e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (5), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
+and the wafers are summarized by Q_q of eq. (6) with the linear interpolation (numpy 'linear').
+D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (8) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 
-The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers: Delta D <= A - D^(b) = -I_min.
+The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers
+(eqs. (31), (33) and (34) are those of nu-prediction-model-improvement.md): Delta D <= A - D^(b) = -I_min.
 B_(mu,i) and B_(sigma,i) are the RPE sizes of each wafer at each R_sigma, and A is Q_q of the wafer bounds A_i, eqs. (33) and (34).
 The check is repeated on CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
@@ -20,7 +22,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.6.3+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.6.4+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -43,7 +45,7 @@ M: int = 100
 NU_RANGE: tuple = (0.02, 0.04)        # NU_true ~ U[2, 4] %
 MU_MEAN, MU_SD = -0.03, 0.03          # e_mu ~ N(-3 %, 3 %)
 SIGMA_MEAN, SIGMA_SD = -0.10, 0.10    # e_sigma_b ~ N(-10 %, 10 %)
-Q: float = 0.95                       # q of Q_q, section 3.2
+Q: float = 0.95                       # q of Q_q
 R_EXAMPLE: float = 0.50
 GRID: int = 1001
 COLORS: list = list(TABLEAU_COLORS.values())
@@ -82,14 +84,14 @@ def sample_wafers(m: int = None, seed: int = None) -> tuple:
 
 def nu_error(nu_true: np.ndarray = None, e_mu: np.ndarray = None, e_sigma_b: np.ndarray = None,
              r_sigma: float = None) -> np.ndarray:
-    """Return E_i^(p) of every wafer at r_sigma, eq. (D4)."""
+    """Return E_i^(p) of every wafer at r_sigma, eq. (5)."""
     if any(value is None for value in (nu_true, e_mu, e_sigma_b, r_sigma)):
         raise ValueError('nu_true, e_mu, e_sigma_b and r_sigma are all required.')
     return nu_true * np.abs((1.0 - r_sigma) * e_sigma_b - e_mu) / (1.0 + e_mu)
 
 
 def quantile_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> np.ndarray:
-    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (12)."""
+    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (6)."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
     if not 0.0 <= q <= 1.0:
