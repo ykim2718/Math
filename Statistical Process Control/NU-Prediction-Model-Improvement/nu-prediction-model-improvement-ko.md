@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 242 | Created: 2026-12-17 | Updated: 2026-12-24 09:43 UTC<br>
-총 1130 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 243 | Created: 2026-12-17 | Updated: 2026-12-24 16:14 UTC<br>
+총 1139 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -228,6 +228,11 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 > ```math
 > NU_{i,\mathrm{pred}}^{(m)} := \frac{\hat{\sigma}_i^{(m)}}{\hat{\mu}_i^{(m)}} \hspace{19em} (10)
 > ```
+
+200 mm wafer 의 박막 증착을 다룬 아래 두 문헌도 두께 NU 를 표준편차로 구한다.
+
+- Faraz et al. [[2](#ref-2)] 은 wafer 의 여러 위치에서 잰 두께의 표준편차를 평균 두께로 나눈 비를 두께 NU 로 정의하고 % 로 적으며, 이 정의는 식 (9) 와 같다.
+- Guzey et al. [[3](#ref-3)] 은 wafer 의 49 개 위치에서 잰 두께로 1σ NU 를 구한다.
 
 > **Definition: NU APE**<br>
 > Model $m$ 의 wafer $i$ 에서 NU APE 는 예측 NU 와 실측 NU 의 차이의 절대값이다.
@@ -728,7 +733,11 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-1"></a>
 [1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.<br>
 <a id="ref-2"></a>
-[2] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
+[2] Faraz, T., Knoops, H. C. M., Verheijen, M. A., van Helvoirt, C. A. A., Karwal, S., Sharma, A., Beladiya, V., Szeghalmi, A., Hausmann, D. M., Henri, J., Creatore, M., & Kessels, W. M. M. (2018). [Tuning Material Properties of Oxides and Nitrides by Substrate Biasing during Plasma-Enhanced Atomic Layer Deposition on Planar and 3D Substrate Topographies](https://doi.org/10.1021/acsami.8b00183). *ACS Applied Materials & Interfaces*, 10(15), 13158–13180.<br>
+<a id="ref-3"></a>
+[3] Guzey, K., Brechmann, N., Najafidehaghani, E., Gemming, T., Kaban, I., Schmickler, M., Glauber, J.-P., Hoffmann, V., Rogalla, D., Pérez, N., Parala, H., Nielsch, K., Schall-Giesecke, A. L., Devi, A., & Boysen, N. (2026). [Tunable Texture in ZnO Thin Films on 200 mm Wafers: Comparative Study of Zn(DMP)<sub>2</sub> and Diethylzinc Precursors for ALD](https://doi.org/10.1021/acsaelm.6c00358). *ACS Applied Electronic Materials*, 8(12), 4992–5006.<br>
+<a id="ref-4"></a>
+[4] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
 
 ---
 
@@ -745,7 +754,7 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **NU Upper Bound**: 식 (23) 의 우변. NU APE $q$ 분위수 $D^{(m)}$ 의 상한이며, 이 문서에서 붙인 이름이다. 분산 RPE 의 상한에서 직접 구하면 식 (35) 의 우변이고, wafer 별 RPE 상한으로 구하면 식 (34) 의 $A$ 이다.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model.
 - **RPE**: 예측값에서 실측값을 뺀 차이를 실측값으로 나눈 값.
-- **Shapley decomposition**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서의 적용은 [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors) 에 있다.
+- **Shapley decomposition**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[4](#ref-4)]. 이 문서의 적용은 [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors) 에 있다.
 - **Sharp Upper Bound**: 주어진 조건을 만족하는 모든 경우에 성립하면서, 그 조건 안에서 등호가 성립하는 경우가 있어 더 줄일 수 없는 상한.
 - **Within-Wafer**: 한 wafer 안의 변동. 측정 위치 $j$ 에 따라 달라지는 공간 변동 성분 $s_{ij}$.
 
@@ -986,7 +995,7 @@ D_\mu^{(m)} := Q_q \left( {\lbrace F_i(e_{\mu,i}^{(m)}, 0) \rbrace}_{i=1}^{M} \r
 D_\sigma^{(m)} := Q_q \left( {\lbrace F_i(0, e_{\sigma,i}^{(m)}) \rbrace}_{i=1}^{M} \right) \hspace{19em} (C2)
 ```
 
-Shapley decomposition [[2](#ref-2)] 으로 참값에서 model $m$ 까지의 변화 $D^{(m)}$ 를 두 요인에 나눈다. 각 기여는 두 투입 순서에서의 한계 기여의 평균이다.
+Shapley decomposition [[4](#ref-4)] 으로 참값에서 model $m$ 까지의 변화 $D^{(m)}$ 를 두 요인에 나눈다. 각 기여는 두 투입 순서에서의 한계 기여의 평균이다.
 
 <a id="eq-c3"></a>
 
@@ -1000,7 +1009,7 @@ Shapley decomposition [[2](#ref-2)] 으로 참값에서 model $m$ 까지의 변�
 \phi_\sigma^{(m)} := \frac{1}{2}\left[ D_\sigma^{(m)} + \left( D^{(m)} - D_\mu^{(m)} \right) \right] \hspace{19em} (C4)
 ```
 
-- 두 기여의 합은 $D^{(m)}$ 이며, 두 요인의 상호작용 효과 $D^{(m)} - D_\mu^{(m)} - D_\sigma^{(m)}$ 은 반씩 나뉜다 [[2](#ref-2)].
+- 두 기여의 합은 $D^{(m)}$ 이며, 두 요인의 상호작용 효과 $D^{(m)} - D_\mu^{(m)} - D_\sigma^{(m)}$ 은 반씩 나뉜다 [[4](#ref-4)].
 
 <a id="eq-c5"></a>
 
