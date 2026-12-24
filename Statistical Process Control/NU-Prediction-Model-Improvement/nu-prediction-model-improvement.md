@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 146 | Created: 2026-12-19 | Updated: 2026-12-24 16:46 UTC<br>
+Version 147 | Created: 2026-12-19 | Updated: 2026-12-24 16:47 UTC<br>
 1541 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -1210,7 +1210,7 @@ Table E1. Industry requirements and equipment specifications by process
 <th align="center">Application / Specification</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
-<th align="center" nowrap>Source<br>Checked</th>
+<th align="center" nowrap>Verified</th>
 </tr>
 </thead>
 <tbody>
@@ -1404,7 +1404,7 @@ National NanoFab Center [[15](#ref-15)]
 </tbody>
 </table>
 
-Source Checked: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.<br>
+Verified: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.<br>
 NU Definition: "Same" means the definition of Eq. (9), and a blank means that the formula could not be confirmed.<br>
 Year: the year of publication, and a blank means that no year could be confirmed for the source.
 
@@ -1433,7 +1433,7 @@ Table E2. Reported process performance by process
 <th align="center">Film Material</th>
 <th align="center">Reference</th>
 <th align="center">Year</th>
-<th align="center" nowrap>Source<br>Checked</th>
+<th align="center" nowrap>Verified</th>
 </tr>
 </thead>
 <tbody>
@@ -1523,7 +1523,7 @@ Senzaki et al. [[20](#ref-20)]
 </tbody>
 </table>
 
-Source Checked: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.<br>
+Verified: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.<br>
 NU Definition: "Same" means the definition of Eq. (9), and a blank means that the formula could not be confirmed.<br>
 Year: the year of publication, and a blank means that no year could be confirmed for the source.
 
@@ -1538,4 +1538,4 @@ The following applies when reading both tables:
 - NU requirements vary with deposition method, film material, thickness, wafer size, measurement sites and edge exclusion.
 - No single official NU target specification common to PVD, CVD and ALD was found.
 - The two ITRS tables and the Tokyo Electron material do not state whether the value covers one wafer only or also the variation between wafers, so these values serve only as a reference.
-- The Source Checked column shows whether the value was confirmed in the source: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.
+- The Verified column shows whether the value was confirmed in the source: ○ confirmed in the original, △ confirmed only in an abstract or an excerpt shown in search results, ✕ not confirmed.
