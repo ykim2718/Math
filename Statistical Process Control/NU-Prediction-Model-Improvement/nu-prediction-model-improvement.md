@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 140 | Created: 2026-12-19 | Updated: 2026-12-24 09:43 UTC<br>
-1130 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
+Version 141 | Created: 2026-12-19 | Updated: 2026-12-24 16:14 UTC<br>
+1139 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -228,6 +228,11 @@ The standard deviation is the population standard deviation divided by $N$. Divi
 > ```math
 > NU_{i,\mathrm{pred}}^{(m)} := \frac{\hat{\sigma}_i^{(m)}}{\hat{\mu}_i^{(m)}} \hspace{19em} (10)
 > ```
+
+Two papers on thin-film deposition on 200 mm wafers also compute the thickness NU from the standard deviation.
+
+- Faraz et al. [[2](#ref-2)] define the thickness NU as the ratio of the standard deviation of the thicknesses measured at several points across the wafer to their average, in percent. This definition is the same as Eq. (9).
+- Guzey et al. [[3](#ref-3)] compute the 1σ NU from the thicknesses measured at 49 points across the wafer.
 
 > **Definition: NU APE**<br>
 > The NU APE of model $m$ on wafer $i$ is the absolute difference between the predicted NU and the true NU.
@@ -728,7 +733,11 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-1"></a>
 [1] Hyndman, R. J., & Fan, Y. (1996). [Sample Quantiles in Statistical Packages](https://doi.org/10.1080/00031305.1996.10473566). *The American Statistician*, 50(4), 361–365.<br>
 <a id="ref-2"></a>
-[2] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
+[2] Faraz, T., Knoops, H. C. M., Verheijen, M. A., van Helvoirt, C. A. A., Karwal, S., Sharma, A., Beladiya, V., Szeghalmi, A., Hausmann, D. M., Henri, J., Creatore, M., & Kessels, W. M. M. (2018). [Tuning Material Properties of Oxides and Nitrides by Substrate Biasing during Plasma-Enhanced Atomic Layer Deposition on Planar and 3D Substrate Topographies](https://doi.org/10.1021/acsami.8b00183). *ACS Applied Materials & Interfaces*, 10(15), 13158–13180.<br>
+<a id="ref-3"></a>
+[3] Guzey, K., Brechmann, N., Najafidehaghani, E., Gemming, T., Kaban, I., Schmickler, M., Glauber, J.-P., Hoffmann, V., Rogalla, D., Pérez, N., Parala, H., Nielsch, K., Schall-Giesecke, A. L., Devi, A., & Boysen, N. (2026). [Tunable Texture in ZnO Thin Films on 200 mm Wafers: Comparative Study of Zn(DMP)<sub>2</sub> and Diethylzinc Precursors for ALD](https://doi.org/10.1021/acsaelm.6c00358). *ACS Applied Electronic Materials*, 8(12), 4992–5006.<br>
+<a id="ref-4"></a>
+[4] yRocket. [Shapley Decomposition](https://github.com/ykim2718/Math/blob/main/Shapley-Decomposition/shapley-decomposition-ko.md). GitHub.
 
 ---
 
@@ -745,7 +754,7 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **NU Upper Bound**: the right-hand side of Eq. (23). It is the upper bound of the $q$ quantile $D^{(m)}$ of the NU APEs, and the name is given by this document. Taken directly from the bound on the variance RPE, it is the right-hand side of Eq. (35), and from wafer-wise RPE bounds it is $A$ of Eq. (34).
 - **Proposed Model**: the prediction model compared with the Baseline Model.
 - **RPE**: the difference of the predicted value minus the measured value, divided by the measured value.
-- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[2](#ref-2)]. Its use in this document is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
+- **Shapley decomposition**: a method that splits a change made by several factors together into factor contributions, each the average of its marginal contributions over all orders of adding the factors [[4](#ref-4)]. Its use in this document is in [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors).
 - **Sharp Upper Bound**: an upper bound that holds in every case allowed by the given conditions and is reached with equality in one of them, so it cannot be lowered.
 - **Within-Wafer**: variation within a wafer. The spatial variation component $s_{ij}$ that changes with the measurement site $j$.
 
@@ -986,7 +995,7 @@ D_\mu^{(m)} := Q_q \left( {\lbrace F_i(e_{\mu,i}^{(m)}, 0) \rbrace}_{i=1}^{M} \r
 D_\sigma^{(m)} := Q_q \left( {\lbrace F_i(0, e_{\sigma,i}^{(m)}) \rbrace}_{i=1}^{M} \right) \hspace{19em} (C2)
 ```
 
-The Shapley decomposition [[2](#ref-2)] splits the change $D^{(m)}$ from the true values to model $m$ between the two factors. Each contribution is the average of the marginal contributions over the two orders of adding the factors.
+The Shapley decomposition [[4](#ref-4)] splits the change $D^{(m)}$ from the true values to model $m$ between the two factors. Each contribution is the average of the marginal contributions over the two orders of adding the factors.
 
 <a id="eq-c3"></a>
 
@@ -1000,7 +1009,7 @@ The Shapley decomposition [[2](#ref-2)] splits the change $D^{(m)}$ from the tru
 \phi_\sigma^{(m)} := \frac{1}{2}\left[ D_\sigma^{(m)} + \left( D^{(m)} - D_\mu^{(m)} \right) \right] \hspace{19em} (C4)
 ```
 
-- The two contributions add up to $D^{(m)}$, and the interaction effect $D^{(m)} - D_\mu^{(m)} - D_\sigma^{(m)}$ of the two factors is split in half [[2](#ref-2)].
+- The two contributions add up to $D^{(m)}$, and the interaction effect $D^{(m)} - D_\mu^{(m)} - D_\sigma^{(m)}$ of the two factors is split in half [[4](#ref-4)].
 
 <a id="eq-c5"></a>
 
