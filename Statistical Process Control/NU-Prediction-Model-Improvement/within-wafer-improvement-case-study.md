@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 10 | Created: 2026-12-24 | Updated: 2026-12-24 19:23 UTC<br>
+Version 11 | Created: 2026-12-24 | Updated: 2026-12-24 19:28 UTC<br>
 291 lines | Reading: ~20 min | Understanding: ~1.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
@@ -45,7 +45,7 @@ Version 10 | Created: 2026-12-24 | Updated: 2026-12-24 19:23 UTC<br>
 2. The reduction rate that gives the smallest $q$ quantile of the NU APEs may depend on $q$, and a grid search approximates it ([Eq. (8)](#eq-8)).
     - On data from assumed distributions, a reduction rate of 91.6 % gives the smallest 95 % quantile of the NU APEs ([Fig 1](#fig-1)).
 3. The NU Upper Bound at a target standard deviation ratio is $T(\kappa)$, and reducing the ratio does not always reduce it ([Eq. (11)](#eq-11)).
-    - On data from assumed distributions, the Proposed Model at a reduction rate of 91.6 % has its smallest NU Upper Bound, 0.2898 %p, at the current standard deviation ratio of 0.9919, and the bound rises to 0.415 %p at a ratio of 0.8 ([Table 2](#table-2)).
+    - On data from assumed distributions, the Proposed Model at a reduction rate of 91.6 % has its smallest NU Upper Bound, 0.2898 %p, at the current standard deviation ratio of 0.9919, and the bound rises to 0.415 %p at a ratio of 0.8 and 0.5652 %p at 0.6 ([Table 2](#table-2)).
 
 ## 3. Notation
 
@@ -215,7 +215,7 @@ The reduction rate $R_{\sigma,q}^{\ast}$ that gives the smallest $D^{(p)}$ is 91
 
 ### 9.3 NU Upper Bound
 
-$T(\kappa)$ is smallest, 0.2898 %p, at the current standard deviation ratio of 0.9919 and rises to 0.415 %p at a ratio of 0.8. Computing Eq. (11) at several ratios for the Proposed Model at the reduction rate of 91.6 % found in [9.2](#92-minimizing-reduction-rate) gives Table 2 below.
+$T(\kappa)$ is smallest, 0.2898 %p, at the current standard deviation ratio of 0.9919 and rises to 0.415 %p at a ratio of 0.8 and 0.5652 %p at 0.6. Computing Eq. (11) at several ratios for the Proposed Model at the reduction rate of 91.6 % found in [9.2](#92-minimizing-reduction-rate) gives Table 2 below.
 
 <a id="table-2"></a>
 
@@ -224,22 +224,22 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 | $\kappa$         | $T(\kappa)$ (%p) | GMI (%p) |
 | :--------------: | :--------------: | :------: |
 | 0.9919 (current) | 0.2898           | 0.5021   |
-| 0.95             | 0.3172           | 0.4747   |
-| 0.9              | 0.3458           | 0.4461   |
 | 0.8              | 0.415            | 0.3769   |
+| 0.6              | 0.5652           | 0.2267   |
 
 - The current standard deviation ratio is $`\kappa^{(p)}`$ of Eq. (9). It is below 1, so there is no over-dispersion to reduce.
+- Reducing $\kappa$ leaves the true standard deviations $\sigma_i$ unchanged and changes only the predicted standard deviations $`\hat{\sigma}_i^{(p)}`$. $\kappa \lt 1$ means that the predicted standard deviations spread less over the wafers than the true ones, not that the prediction has improved.
 - Computing $T(\kappa)$ from 0 to $`\kappa^{(p)}`$ in steps of 0.001 also gives the smallest value at $`\kappa^{(p)}`$.
 
 Reducing the standard deviation ratio raises $T(\kappa)$ and lowers the GMI in the steps below.
 
 1. The current $`\hat{\sigma}_i^{(p)}`$ are already close to $\sigma_i$. The largest size of the standard deviation RPE on any wafer is 0.02904.
 2. A smaller ratio moves $`\hat{\sigma}_i^{(p)}`$ toward $`\bar{\hat{\sigma}}^{(p)}`$, not toward $\sigma_i$. The prediction of the wafer with the largest true NU therefore falls further, and that of the wafer with the smallest true NU rises.
-3. At $\kappa = 0.8$, the size of the standard deviation RPE grows on 80 of the 100 wafers, and its mean over the wafers grows from 0.01089 to 0.0348.
-4. In Eq. (11), $`\lvert e_{\mu,i} \rvert`$ stays the same and only $`\lvert e_{\sigma,i}(\kappa) \rvert`$ changes. The NU APE bound grows on the wafers where this size grows, and its 95 % quantile $T(\kappa)$ rises by 0.1252 %p.
-5. $D^{(b)}$ does not depend on $\kappa$, so the GMI falls by the same 0.1252 %p.
+3. The size of the standard deviation RPE therefore exceeds its current value on 80 of the 100 wafers at $\kappa = 0.8$ and on 88 at $\kappa = 0.6$. Its mean over the wafers is 0.01089 at the current ratio, 0.0348 at $\kappa = 0.8$ and 0.06942 at $\kappa = 0.6$.
+4. In Eq. (11), $`\lvert e_{\mu,i} \rvert`$ stays the same and only $`\lvert e_{\sigma,i}(\kappa) \rvert`$ changes. The NU APE bound grows on the wafers where this size grows, and its 95 % quantile $T(\kappa)$ rises from its current value by 0.1252 %p at $\kappa = 0.8$ and by 0.2754 %p at $\kappa = 0.6$.
+5. $D^{(b)}$ does not depend on $\kappa$, so the GMI falls by as much as $T(\kappa)$ rises.
 
-**The predictions get worse at both ends because, when the standard deviation ratio is reduced, a prediction moves farther on a wafer farther from the mean $`\bar{\hat{\sigma}}^{(p)}`$ of the predicted standard deviations.** The two ends are the wafers with the smallest and the largest true NU. Reducing $\kappa$ from the current 0.9919 to 0.8 gives Fig 2 below.
+**The predictions get worse at both ends because, when the standard deviation ratio is reduced, a prediction moves farther on a wafer farther from the mean $`\bar{\hat{\sigma}}^{(p)}`$ of the predicted standard deviations.** The two ends are the wafers with the smallest and the largest true NU. Reducing $\kappa$ from the current 0.9919 to 0.8 and 0.6 gives Fig 2 below.
 
 <a id="fig-2"></a>
 
@@ -247,8 +247,8 @@ Reducing the standard deviation ratio raises $T(\kappa)$ and lowers the GMI in t
 
 Fig 2. Move of the predicted standard deviations toward their mean and the resulting RPE sizes at $R_\sigma = 91.6$ %
 
-- (a) The length of each gray vertical line is how far the prediction moves. Eq. (10) multiplies the difference between $`\hat{\sigma}_i^{(p)}`$ and the mean by the same factor, 0.8066, on every wafer, so the move is 19.34 % of that difference and grows with the distance from the mean.
-- (b) At $\kappa = 0.8$, the size of the standard deviation RPE is larger at both ends than in the middle, and largest, 0.0889, on the wafer with the smallest true NU.
+- (a) Each gray vertical line is how far the prediction moves from its current value to its value at $\kappa = 0.6$. Eq. (10) multiplies the difference between $`\hat{\sigma}_i^{(p)}`$ and the mean by the same factor $`\kappa / \kappa^{(p)}`$ on every wafer, so the move is 19.34 % ($\kappa = 0.8$) and 39.51 % ($\kappa = 0.6$) of that difference and grows with the distance from the mean.
+- (b) At $\kappa = 0.8$ and $\kappa = 0.6$, the size of the standard deviation RPE is larger at both ends than in the middle. It is largest on the wafer with the smallest true NU, 0.0889 and 0.1891 respectively.
 
 ## References
 
