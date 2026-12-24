@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 142 | Created: 2026-12-19 | Updated: 2026-12-24 16:29 UTC<br>
-1164 lines | Reading: ~90 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
+Version 143 | Created: 2026-12-19 | Updated: 2026-12-24 16:40 UTC<br>
+1255 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -38,7 +38,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
     - [D.3 NU APE as a Function of the Reduction Rate](#d3-nu-ape-as-a-function-of-the-reduction-rate)
     - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
-- [Appendix E. NU Target Benchmarking](#appendix-e-nu-target-benchmarking)
+- [Appendix E. NU Benchmarks](#appendix-e-nu-benchmarks)
+    - [E.1 Industry Requirements and Equipment Specifications](#e1-industry-requirements-and-equipment-specifications)
+    - [E.2 Reported Process Performance](#e2-reported-process-performance)
 
 ## 1. Purpose
 
@@ -235,7 +237,7 @@ Two papers on thin-film deposition on 200 mm wafers also compute the thickness N
 - Faraz et al. [[2](#ref-2)] define the thickness NU as the ratio of the standard deviation of the thicknesses measured at several points across the wafer to their average, in percent. This definition is the same as Eq. (9).
 - Guzey et al. [[3](#ref-3)] compute the 1σ NU from the thicknesses measured at 49 points across the wafer, and define it as the standard deviation divided by the mean thickness. This definition is also the same as Eq. (9).
 
-NU targets surveyed in the literature are in [Appendix E](#appendix-e-nu-target-benchmarking).
+NU targets surveyed in the literature are in [Appendix E](#appendix-e-nu-benchmarks).
 
 > **Definition: NU APE**<br>
 > The NU APE of model $m$ on wafer $i$ is the absolute difference between the predicted NU and the true NU.
@@ -744,7 +746,35 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-5"></a>
 [5] Chu, S. (2014). [ALD Machines](https://doi.org/10.1007/978-1-4614-8054-9_9). In C. S. Hwang (Ed.), *Atomic Layer Deposition for Semiconductors* (pp. 241–255). Springer.<br>
 <a id="ref-6"></a>
-[6] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.
+[6] Applied Materials. (2015). [Method for Ultra-Uniform Sputter Deposition Using Simultaneous RF and DC Power on Target](https://patents.google.com/patent/US8992741B2/en). US Patent 8,992,741 B2.<br>
+<a id="ref-7"></a>
+[7] Tokyo Electron. (2025). [Tokyo Electron IR Day](https://www.tel.com/ir/policy/mplan/i9nanv00000000ga-att/20250226_TELIRDay_E_rev.1_slide_r3.pdf#page=81). February 26, 2025, p. 81.<br>
+<a id="ref-8"></a>
+[8] Canon Anelva. [FC7100](https://manuals.plus/m/0e2d949375912dd1171b785a12969ce657ec9ca77489373fbcfdd8d8be98d403.pdf#page=18).<br>
+<a id="ref-9"></a>
+[9] Evatec. [Power ICs: New Cu Frontside Processes on 300mm](https://evatecnet.com/media/pr5ijeoi/evatec-layers-8-sap-power-frontsidecopper-sp.pdf#page=2). *LAYERS*, 8.<br>
+<a id="ref-10"></a>
+[10] National NanoFab Center. [Purchase requirement for Ti and Ni PVD equipment](https://www.nnfc.re.kr/thumbnail/viewer/1792317505314/index.html).<br>
+<a id="ref-11"></a>
+[11] GSI. [UltraDep](https://www.giltech.com/GSI.htm).<br>
+<a id="ref-12"></a>
+[12] C2MI. [SPT Micro AVP-8200 LSN](https://www.c2mi.ca/en/equipement/spts-avp-8200-lsn/).<br>
+<a id="ref-13"></a>
+[13] C2MI. [SPT Micro AVP-8200 TEOS](https://www.c2mi.ca/en/equipement/spts-avp-8200-teos/).<br>
+<a id="ref-14"></a>
+[14] C2MI. [SPT AVP-8200 ISDP](https://www.c2mi.ca/en/equipement/spts-avp-8200-isdp/).<br>
+<a id="ref-15"></a>
+[15] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.<br>
+<a id="ref-16"></a>
+[16] Doko, S., Matsui, N., Irisawa, T., Tsunekawa, K., Okamoto, K., & Funakubo, H. (2027). [40 nm-thick Pt/(Al<sub>0.9</sub>Sc<sub>0.1</sub>)N/Pt ferroelectric capacitor stacks for logic-embedded memory on 300 mm Si with wafer-scale uniformity and process stability](https://doi.org/10.1016/j.mee.2026.112496). *Microelectronic Engineering*, 307, 112496.<br>
+<a id="ref-17"></a>
+[17] Senzaki, Y., Barelli, C., Teasdale, D., Sisson, J., & Herring, R. (2001). [Single-wafer furnace RTCVD for silicon oxide, nitride, and oxynitride thin films](https://doi.org/10.1109/RTP.2001.1013766). *9th International Conference on Advanced Thermal Processing of Semiconductors, RTP 2001*, 197–200.<br>
+<a id="ref-18"></a>
+[18] Gumpher, J., Bather, W. A., & Wedel, D. (2003). [LPCVD silicon nitride uniformity improvement using adaptive real-time temperature control](https://doi.org/10.1109/TSM.2002.807741). *IEEE Transactions on Semiconductor Manufacturing*, 16(1), 26–35.<br>
+<a id="ref-19"></a>
+[19] de Rouffignac, P. (2013). [CVD-11 TEOS Furnace SiO<sub>2</sub> Process](https://cns1.rc.fas.harvard.edu/facilities/docs/CVD-11%20TEOS-%20SiO2%20Process.pdf#page=3). Harvard CNS, p. 3.<br>
+<a id="ref-20"></a>
+[20] Lin, K., Li, X., Hu, Z., Chen, C., & Sun, J. (2026). [Improvement of Thickness Uniformity and Surface Roughness in PECVD SiN Waveguides](https://doi.org/10.1109/CSTIC68613.2026.11537473). *2026 Conference of Science and Technology of Integrated Circuits (CSTIC)*, 1–3.
 
 ---
 
@@ -771,11 +801,18 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **ALD**: atomic layer deposition
 - **APC**: advanced process control
 - **APE**: absolute prediction error
+- **CVD**: chemical vapor deposition
 - **EOT**: equivalent oxide thickness
 - **GMI**: Guaranteed Minimum Improvement
 - **ITRS**: International Technology Roadmap for Semiconductors
+- **LPCVD**: low-pressure chemical vapor deposition
 - **NU**: Non-Uniformity
+- **PECVD**: plasma-enhanced chemical vapor deposition
+- **PVD**: physical vapor deposition
 - **RPE**: relative prediction error
+- **RTCVD**: rapid thermal chemical vapor deposition
+- **TEOS**: tetraethyl orthosilicate
+- **WIWNU**: Within-Wafer Non-Uniformity
 
 ### A.3 Symbol Pronunciation
 
@@ -1149,16 +1186,70 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - Fig D1 is computed by [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib. $R_{\sigma,q}^{\ast}$ is approximated by a search over $R_\sigma$ in steps of 0.1 %.
 - The interactive chart that shows $D^{(p)}$ while sliders change $q$, $M$, the error distributions and $R_\sigma$ is [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html). It draws its own random sample, so its values differ from Fig D1 for the same settings.
 
-## Appendix E. NU Target Benchmarking
+## Appendix E. NU Benchmarks
 
-**In the surveyed literature, the target for the thickness NU is below 1 %, or below 1.333 % and 1.667 % when a 3σ tolerance is divided by 3.** The target here is a target maximum for NU itself, which differs from $T$, the target maximum of the NU APE $q$ quantile.
+**In the surveyed literature, the thickness NU (1σ) in requirements and equipment specifications ranges from 0.5 % to 5 %, and 1 % appears most often.** This appendix lists the WIWNU of film thickness for PVD, CVD and ALD by process. The values are for NU itself, which differs from $T$, the target maximum of the NU APE $q$ quantile.
 
-- **1 %**: targets stated at 1σ, directly comparable with NU of Eq. (9).
+- **ALD**: the literature states a general industrial requirement of below 1 %.
+- **PVD**: requirements of 1 % or less exist for advanced semiconductor processes, and commercial equipment reaches 0.5 %.
+- **CVD**: equipment specifications range from 1 % to 2.5 % depending on material and process, and some processes have achieved below 1 %.
+
+### E.1 Industry Requirements and Equipment Specifications
+
+Table E1 lists the requirements and equipment specifications.
+
+Table E1. Industry requirements and equipment specifications by process
+
+| Process       | NU (1σ)   | NU Definition                     | Application / Specification                                        | Reference                                    |
+| :-----------: | :-------: | :-------------------------------: | :----------------------------------------------------------------: | :------------------------------------------: |
+| ALD           | < 1 %     |                                   | General industrial ALD requirement                                 | Chu, p. 242 [[5](#ref-5)]                    |
+| ALD           | < 1 %     | $\frac{\sigma}{\mu} \times 100$ % | General industrial requirement, citing Chu                         | Guzey et al. [[3](#ref-3)]                   |
+| PVD           | ≤ 1 %     |                                   | Requirement for devices at 32 nm and below                         | Applied Materials [[6](#ref-6)]              |
+| PVD           | 0.5 %     |                                   | LEXIA-EX equipment performance                                     | Tokyo Electron, p. 81 [[7](#ref-7)]          |
+| PVD           | < 1 %     |                                   | 300 mm metal gate                                                  | Canon Anelva FC7100 [[8](#ref-8)]            |
+| PVD           | < 2.5 %   |                                   | 300 mm WTi, thick Cu                                               | Evatec CLUSTERLINE 300 [[9](#ref-9)]         |
+| PVD           | ≤ 5 %     | $\frac{\sigma}{\mu} \times 100$ % | Purchase requirement for Ti and Ni equipment                       | National NanoFab Center [[10](#ref-10)]      |
+| PECVD         | 1 %       |                                   | Typical performance                                                | GSI UltraDep [[11](#ref-11)]                 |
+| PECVD         | 2 %       |                                   | Guaranteed performance                                             | GSI UltraDep [[11](#ref-11)]                 |
+| LPCVD         | 1 %       |                                   | Low-stress nitride                                                 | SPT AVP-8200 LSN [[12](#ref-12)]             |
+| LPCVD         | 2.5 %     |                                   | TEOS oxide                                                         | SPT AVP-8200 TEOS [[13](#ref-13)]            |
+| LPCVD         | 2.5 %     |                                   | In-situ doped polysilicon                                          | SPT AVP-8200 ISDP [[14](#ref-14)]            |
+| Not specified | < 1.333 % |                                   | Gate dielectric, EOT tolerance < ±4 % (3σ) divided by 3            | ITRS, Tables FEP4a and FEP4b [[15](#ref-15)] |
+| Not specified | < 1.667 % |                                   | Flash interpoly dielectric, EOT tolerance < ±5 % (3σ) divided by 3 | ITRS, Table FEP7 [[15](#ref-15)]             |
+
+The source wording behind the values, by process:
+
+- **ALD**: requirements stated at 1σ, directly comparable with NU of Eq. (9).
     - "Industrial processes typically permit a one-sigma (1σ) nonuniformity of less than 1%, depending on the application. Here, the 1σ nonuniformity is defined as the standard deviation divided by the mean film thickness." Guzey et al. [[3](#ref-3)]
     - "A typical one-sigma film thickness uniformity requirement for ALD is <1 %." Chu (Applied Materials Inc.), 9.1 Reactor Design Concepts [[5](#ref-5)]
-- **1.333 %**: the ITRS 2007 gate dielectric thickness tolerance of $\lt \pm 4$ % (EOT, 3σ), divided by 3.
-    - "Thickness control EOT (% 3σ)", Table FEP4a and Table FEP4b [[6](#ref-6)]
-- **1.667 %**: the ITRS 2007 flash interpoly dielectric thickness tolerance of $\lt \pm 5$ % (EOT, 3σ), divided by 3.
-    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[6](#ref-6)]
+- **Not specified**: 3σ tolerances of ITRS 2007, whose tables do not name the deposition process. This document obtained the values by dividing by 3.
+    - "Thickness control EOT (% 3σ)", Table FEP4a and Table FEP4b [[15](#ref-15)]
+    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[15](#ref-15)]
 
-This document obtained the two ITRS values by dividing by 3. The ITRS tables do not state whether the tolerance covers the variation within one wafer only or also the variation between wafers, so the two values serve only as a reference for NU of Eq. (9). The survey found no single NU target that applies regardless of process and film.
+### E.2 Reported Process Performance
+
+Table E2 lists the values reported for actual processes.
+
+Table E2. Reported process performance by process
+
+| Process | NU (1σ)      | NU Definition                     | Film Material               | Reference                         |
+| :-----: | :----------: | :-------------------------------: | :-------------------------: | :-------------------------------: |
+| ALD     | 0.7 %, 0.9 % | $\frac{\sigma}{\mu} \times 100$ % | ZnO                         | Guzey et al. [[3](#ref-3)]        |
+| PVD     | 0.6 %        |                                   | AlScN                       | Doko et al. [[16](#ref-16)]       |
+| RTCVD   | < 0.55 %     |                                   | Si<sub>3</sub>N<sub>4</sub> | Senzaki et al. [[17](#ref-17)]    |
+| LPCVD   | 0.79 %       |                                   | Si<sub>3</sub>N<sub>4</sub> | Gumpher et al. [[18](#ref-18)]    |
+| LPCVD   | 0.9 %        | $\frac{\sigma}{\mu} \times 100$ % | TEOS SiO<sub>2</sub>        | Harvard CNS, p. 3 [[19](#ref-19)] |
+| PECVD   | < 1 %        |                                   | SiN, 300 mm                 | Lin et al. [[20](#ref-20)]        |
+
+- **Gumpher et al.**: 0.79 % is a long-term overall thickness uniformity over seven weeks, so it covers more than the variation within one wafer.
+- **Harvard CNS**: 0.9 % is the average over 13 wafers from 5 depositions.
+
+The following applies when reading both tables:
+
+- $\sigma$ and $\mu$ are the standard deviation and the mean of the film thickness within a wafer.
+- A blank NU Definition means that the formula could not be confirmed directly in that source.
+- Industry requirements, equipment specifications and achieved process values are kept apart.
+- NU requirements vary with deposition method, film material, thickness, wafer size, measurement sites and edge exclusion.
+- No single official NU target specification common to PVD, CVD and ALD was found.
+- The two ITRS tables and the Tokyo Electron material do not state whether the value covers one wafer only or also the variation between wafers, so these values serve only as a reference.
+- The values of [[8](#ref-8)], [[10](#ref-10)], [[11](#ref-11)], [[16](#ref-16)] and [[20](#ref-20)], and the 0.7 % and 0.9 % of [[3](#ref-3)], were not confirmed in the original sources.

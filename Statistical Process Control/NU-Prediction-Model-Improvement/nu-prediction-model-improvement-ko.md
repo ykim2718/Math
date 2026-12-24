@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 244 | Created: 2026-12-17 | Updated: 2026-12-24 16:29 UTC<br>
-총 1164 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
+Version 245 | Created: 2026-12-17 | Updated: 2026-12-24 16:40 UTC<br>
+총 1255 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -38,7 +38,9 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [D.2 Standard Deviation Prediction Error Reduction](#d2-standard-deviation-prediction-error-reduction)
     - [D.3 NU APE as a Function of the Reduction Rate](#d3-nu-ape-as-a-function-of-the-reduction-rate)
     - [D.4 Reduction Rate Minimizing the NU APE Quantile](#d4-reduction-rate-minimizing-the-nu-ape-quantile)
-- [Appendix E. NU Target Benchmarking](#appendix-e-nu-target-benchmarking)
+- [Appendix E. NU Benchmarks](#appendix-e-nu-benchmarks)
+    - [E.1 Industry Requirements and Equipment Specifications](#e1-industry-requirements-and-equipment-specifications)
+    - [E.2 Reported Process Performance](#e2-reported-process-performance)
 
 ## 1. Purpose
 
@@ -235,7 +237,7 @@ s_{ij} := y_{ij} - \mu_i \hspace{19em} (5)
 - Faraz et al. [[2](#ref-2)] 은 wafer 의 여러 위치에서 잰 두께의 표준편차를 평균 두께로 나눈 비를 두께 NU 로 정의하고 % 로 적으며, 이 정의는 식 (9) 와 같다.
 - Guzey et al. [[3](#ref-3)] 은 wafer 의 49 개 위치에서 잰 두께로 1σ NU 를 구하며, 1σ NU 를 두께 표준편차를 평균 두께로 나눈 값으로 정의한다. 이 정의도 식 (9) 와 같다.
 
-문헌에서 조사한 NU target 은 [Appendix E](#appendix-e-nu-target-benchmarking) 에 있다.
+문헌에서 조사한 NU target 은 [Appendix E](#appendix-e-nu-benchmarks) 에 있다.
 
 > **Definition: NU APE**<br>
 > Model $m$ 의 wafer $i$ 에서 NU APE 는 예측 NU 와 실측 NU 의 차이의 절대값이다.
@@ -744,7 +746,35 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-5"></a>
 [5] Chu, S. (2014). [ALD Machines](https://doi.org/10.1007/978-1-4614-8054-9_9). In C. S. Hwang (Ed.), *Atomic Layer Deposition for Semiconductors* (pp. 241–255). Springer.<br>
 <a id="ref-6"></a>
-[6] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.
+[6] Applied Materials. (2015). [Method for Ultra-Uniform Sputter Deposition Using Simultaneous RF and DC Power on Target](https://patents.google.com/patent/US8992741B2/en). US Patent 8,992,741 B2.<br>
+<a id="ref-7"></a>
+[7] Tokyo Electron. (2025). [Tokyo Electron IR Day](https://www.tel.com/ir/policy/mplan/i9nanv00000000ga-att/20250226_TELIRDay_E_rev.1_slide_r3.pdf#page=81). February 26, 2025, p. 81.<br>
+<a id="ref-8"></a>
+[8] Canon Anelva. [FC7100](https://manuals.plus/m/0e2d949375912dd1171b785a12969ce657ec9ca77489373fbcfdd8d8be98d403.pdf#page=18).<br>
+<a id="ref-9"></a>
+[9] Evatec. [Power ICs: New Cu Frontside Processes on 300mm](https://evatecnet.com/media/pr5ijeoi/evatec-layers-8-sap-power-frontsidecopper-sp.pdf#page=2). *LAYERS*, 8.<br>
+<a id="ref-10"></a>
+[10] National NanoFab Center. [Purchase requirement for Ti and Ni PVD equipment](https://www.nnfc.re.kr/thumbnail/viewer/1792317505314/index.html).<br>
+<a id="ref-11"></a>
+[11] GSI. [UltraDep](https://www.giltech.com/GSI.htm).<br>
+<a id="ref-12"></a>
+[12] C2MI. [SPT Micro AVP-8200 LSN](https://www.c2mi.ca/en/equipement/spts-avp-8200-lsn/).<br>
+<a id="ref-13"></a>
+[13] C2MI. [SPT Micro AVP-8200 TEOS](https://www.c2mi.ca/en/equipement/spts-avp-8200-teos/).<br>
+<a id="ref-14"></a>
+[14] C2MI. [SPT AVP-8200 ISDP](https://www.c2mi.ca/en/equipement/spts-avp-8200-isdp/).<br>
+<a id="ref-15"></a>
+[15] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.<br>
+<a id="ref-16"></a>
+[16] Doko, S., Matsui, N., Irisawa, T., Tsunekawa, K., Okamoto, K., & Funakubo, H. (2027). [40 nm-thick Pt/(Al<sub>0.9</sub>Sc<sub>0.1</sub>)N/Pt ferroelectric capacitor stacks for logic-embedded memory on 300 mm Si with wafer-scale uniformity and process stability](https://doi.org/10.1016/j.mee.2026.112496). *Microelectronic Engineering*, 307, 112496.<br>
+<a id="ref-17"></a>
+[17] Senzaki, Y., Barelli, C., Teasdale, D., Sisson, J., & Herring, R. (2001). [Single-wafer furnace RTCVD for silicon oxide, nitride, and oxynitride thin films](https://doi.org/10.1109/RTP.2001.1013766). *9th International Conference on Advanced Thermal Processing of Semiconductors, RTP 2001*, 197–200.<br>
+<a id="ref-18"></a>
+[18] Gumpher, J., Bather, W. A., & Wedel, D. (2003). [LPCVD silicon nitride uniformity improvement using adaptive real-time temperature control](https://doi.org/10.1109/TSM.2002.807741). *IEEE Transactions on Semiconductor Manufacturing*, 16(1), 26–35.<br>
+<a id="ref-19"></a>
+[19] de Rouffignac, P. (2013). [CVD-11 TEOS Furnace SiO<sub>2</sub> Process](https://cns1.rc.fas.harvard.edu/facilities/docs/CVD-11%20TEOS-%20SiO2%20Process.pdf#page=3). Harvard CNS, p. 3.<br>
+<a id="ref-20"></a>
+[20] Lin, K., Li, X., Hu, Z., Chen, C., & Sun, J. (2026). [Improvement of Thickness Uniformity and Surface Roughness in PECVD SiN Waveguides](https://doi.org/10.1109/CSTIC68613.2026.11537473). *2026 Conference of Science and Technology of Integrated Circuits (CSTIC)*, 1–3.
 
 ---
 
@@ -771,11 +801,18 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **ALD**: atomic layer deposition
 - **APC**: advanced process control
 - **APE**: absolute prediction error (절대예측오차)
+- **CVD**: chemical vapor deposition
 - **EOT**: equivalent oxide thickness
 - **GMI**: Guaranteed Minimum Improvement
 - **ITRS**: International Technology Roadmap for Semiconductors
+- **LPCVD**: low-pressure chemical vapor deposition
 - **NU**: Non-Uniformity
+- **PECVD**: plasma-enhanced chemical vapor deposition
+- **PVD**: physical vapor deposition
 - **RPE**: relative prediction error (상대예측오차)
+- **RTCVD**: rapid thermal chemical vapor deposition
+- **TEOS**: tetraethyl orthosilicate
+- **WIWNU**: Within-Wafer Non-Uniformity
 
 ### A.3 Symbol Pronunciation
 
@@ -1149,16 +1186,70 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 - Fig D1 은 같은 folder 의 [src/within_wafer_improvement_figure.py](src/within_wafer_improvement_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_figure.py --output-folder nu-prediction-model-improvement_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다. $R_{\sigma,q}^{\ast}$ 는 $R_\sigma$ 를 0.1 % 간격으로 탐색한 근사값이다.
 - $q$, $M$, 오차 분포, $R_\sigma$ 를 slider 로 바꾸며 $D^{(p)}$ 를 보는 interactive chart 는 [within-wafer-improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/within-wafer-improvement.html) 이다. 이 chart 는 자체 난수 표본을 쓰므로 같은 설정에서도 값이 Fig D1 과 다르다.
 
-## Appendix E. NU Target Benchmarking
+## Appendix E. NU Benchmarks
 
-**조사한 문헌에서 두께 NU 의 target 은 1 % 미만이거나, 3σ 허용치를 3 으로 나눈 값으로 1.333 % 와 1.667 % 미만이다.** 여기의 target 은 NU 자체의 목표 최대값이며, NU APE $q$ 분위수의 목표 최대값 $T$ 와 다른 값이다.
+**조사한 문헌의 두께 NU (1σ) 는 요구사항과 장비 사양에서 0.5 % 부터 5 % 까지이고, 1 % 가 가장 자주 나온다.** PVD, CVD, ALD 공정의 박막 두께에 대한 WIWNU 를 공정별로 정리했다. 여기의 값은 NU 자체의 값이며, NU APE $q$ 분위수의 목표 최대값 $T$ 와 다른 값이다.
 
-- **1 %**: 1σ 로 적은 target 이며, 식 (9) 의 NU 와 바로 견줄 수 있다.
+- **ALD**: 1 % 미만의 일반적인 산업계 요구사항이 문헌에 명시되어 있다.
+- **PVD**: 첨단 반도체 공정의 1 % 이하 요구사항과 0.5 % 수준의 상용 장비 성능이 있다.
+- **CVD**: 장비 사양은 재료와 공정에 따라 1 % 에서 2.5 % 이며, 1 % 미만의 공정 달성 사례가 있다.
+
+### E.1 Industry Requirements and Equipment Specifications
+
+요구사항과 장비 사양은 아래 Table E1 이다.
+
+Table E1. Industry requirements and equipment specifications by process
+
+| Process       | NU (1σ)   | NU Definition                     | Application / Specification                                          | Reference                                    |
+| :-----------: | :-------: | :-------------------------------: | :------------------------------------------------------------------: | :------------------------------------------: |
+| ALD           | < 1 %     |                                   | 일반적인 산업용 ALD 요구사항                                         | Chu, p. 242 [[5](#ref-5)]                    |
+| ALD           | < 1 %     | $\frac{\sigma}{\mu} \times 100$ % | 산업계 일반 요구사항, Chu 인용                                       | Guzey et al. [[3](#ref-3)]                   |
+| PVD           | ≤ 1 %     |                                   | 32 nm 이하 소자 공정 요구사항                                        | Applied Materials [[6](#ref-6)]              |
+| PVD           | 0.5 %     |                                   | LEXIA-EX 장비 성능                                                   | Tokyo Electron, p. 81 [[7](#ref-7)]          |
+| PVD           | < 1 %     |                                   | 300 mm metal gate                                                    | Canon Anelva FC7100 [[8](#ref-8)]            |
+| PVD           | < 2.5 %   |                                   | 300 mm WTi, thick Cu                                                 | Evatec CLUSTERLINE 300 [[9](#ref-9)]         |
+| PVD           | ≤ 5 %     | $\frac{\sigma}{\mu} \times 100$ % | Ti, Ni 장비 구매 요구사항                                            | National NanoFab Center [[10](#ref-10)]      |
+| PECVD         | 1 %       |                                   | Typical performance                                                  | GSI UltraDep [[11](#ref-11)]                 |
+| PECVD         | 2 %       |                                   | Guaranteed performance                                               | GSI UltraDep [[11](#ref-11)]                 |
+| LPCVD         | 1 %       |                                   | Low-stress nitride                                                   | SPT AVP-8200 LSN [[12](#ref-12)]             |
+| LPCVD         | 2.5 %     |                                   | TEOS oxide                                                           | SPT AVP-8200 TEOS [[13](#ref-13)]            |
+| LPCVD         | 2.5 %     |                                   | In-situ doped polysilicon                                            | SPT AVP-8200 ISDP [[14](#ref-14)]            |
+| Not specified | < 1.333 % |                                   | Gate dielectric, EOT 허용치 < ±4 % (3σ) 를 3 으로 나눈 값            | ITRS, Tables FEP4a and FEP4b [[15](#ref-15)] |
+| Not specified | < 1.667 % |                                   | Flash interpoly dielectric, EOT 허용치 < ±5 % (3σ) 를 3 으로 나눈 값 | ITRS, Table FEP7 [[15](#ref-15)]             |
+
+값의 근거가 되는 원문은 공정별로 아래이다.
+
+- **ALD**: 1σ 로 적은 요구사항이며, 식 (9) 의 NU 와 바로 견줄 수 있다.
     - "Industrial processes typically permit a one-sigma (1σ) nonuniformity of less than 1%, depending on the application. Here, the 1σ nonuniformity is defined as the standard deviation divided by the mean film thickness." Guzey et al. [[3](#ref-3)]
     - "A typical one-sigma film thickness uniformity requirement for ALD is <1 %." Chu (Applied Materials Inc.), 9.1 Reactor Design Concepts [[5](#ref-5)]
-- **1.333 %**: ITRS 2007 의 gate dielectric 두께 허용치 $\lt \pm 4$ % (EOT, 3σ) 를 3 으로 나눈 값이다.
-    - "Thickness control EOT (% 3σ)", Table FEP4a 와 Table FEP4b [[6](#ref-6)]
-- **1.667 %**: ITRS 2007 의 flash interpoly dielectric 두께 허용치 $\lt \pm 5$ % (EOT, 3σ) 를 3 으로 나눈 값이다.
-    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[6](#ref-6)]
+- **Not specified**: ITRS 2007 의 3σ 허용치이며, 표에 증착 공정이 적혀 있지 않다. 3 으로 나눈 값은 이 문서에서 구했다.
+    - "Thickness control EOT (% 3σ)", Table FEP4a 와 Table FEP4b [[15](#ref-15)]
+    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[15](#ref-15)]
 
-ITRS 의 두 값은 이 문서에서 3 으로 나누어 구한 값이다. ITRS 의 두 표에는 허용치가 한 wafer 안의 변동인지 wafer 사이의 변동까지 포함하는지가 적혀 있지 않으므로, 식 (9) 의 NU 와 견줄 때는 참고값으로만 쓴다. 공정과 막에 관계없이 적용되는 하나의 NU target 은 조사에서 찾지 못했다.
+### E.2 Reported Process Performance
+
+실제 공정에서 보고된 값은 아래 Table E2 이다.
+
+Table E2. Reported process performance by process
+
+| Process | NU (1σ)      | NU Definition                     | Film Material               | Reference                         |
+| :-----: | :----------: | :-------------------------------: | :-------------------------: | :-------------------------------: |
+| ALD     | 0.7 %, 0.9 % | $\frac{\sigma}{\mu} \times 100$ % | ZnO                         | Guzey et al. [[3](#ref-3)]        |
+| PVD     | 0.6 %        |                                   | AlScN                       | Doko et al. [[16](#ref-16)]       |
+| RTCVD   | < 0.55 %     |                                   | Si<sub>3</sub>N<sub>4</sub> | Senzaki et al. [[17](#ref-17)]    |
+| LPCVD   | 0.79 %       |                                   | Si<sub>3</sub>N<sub>4</sub> | Gumpher et al. [[18](#ref-18)]    |
+| LPCVD   | 0.9 %        | $\frac{\sigma}{\mu} \times 100$ % | TEOS SiO<sub>2</sub>        | Harvard CNS, p. 3 [[19](#ref-19)] |
+| PECVD   | < 1 %        |                                   | SiN, 300 mm                 | Lin et al. [[20](#ref-20)]        |
+
+- **Gumpher et al.**: 0.79 % 는 7 주 동안의 장기 전체 두께 균일도이므로, 한 wafer 안의 변동만의 값이 아니다.
+- **Harvard CNS**: 0.9 % 는 증착 5 회에서 얻은 wafer 13 장의 평균이다.
+
+두 표를 읽을 때의 주의는 아래이다.
+
+- $\sigma$ 와 $\mu$ 는 각각 wafer 내 박막 두께의 표준편차와 평균이다.
+- NU Definition 의 빈칸은 해당 문헌에서 계산식을 직접 확인하지 못했다는 뜻이다.
+- 산업계 요구사항, 장비 성능 사양, 실제 공정 달성값은 서로 구분한다.
+- NU 요구사항은 증착 방식, 박막 재료, 두께, wafer 크기, 측정 위치, edge exclusion 에 따라 달라진다.
+- PVD, CVD, ALD 전체에 공통으로 적용되는 단일 공식 NU 목표 규격은 확인되지 않았다.
+- ITRS 의 두 표와 Tokyo Electron 자료에는 값이 한 wafer 안의 변동인지 wafer 사이의 변동까지 포함하는지가 없으므로, 참고값으로만 쓴다.
+- 문헌 [[8](#ref-8)], [[10](#ref-10)], [[11](#ref-11)], [[16](#ref-16)], [[20](#ref-20)] 의 값과 문헌 [[3](#ref-3)] 의 0.7 %, 0.9 % 는 원문에서 확인하지 못했다.
