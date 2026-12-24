@@ -3,11 +3,12 @@
 Only the standard library is used. Run: python sd_of_sd_figures.py
 
 Changelog:
+    0.4.0  Fig 1 has dots at 70 % of the size in a denser blue; Fig 8 has larger, bold axis labels.
     0.3.0  Fig 1 has dots twice as large; Fig 1 and Fig 5 use the seaborn pastel palette, Fig 5 in the colors of Fig 4.
     0.2.0  Fig 1 has larger dots and a pale lower box; Fig 4 and Fig 8 use the seaborn pastel palette.
     0.1.0  First version.
 """
-__version__ = "0.3.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.4.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import math
 import pathlib
@@ -19,6 +20,7 @@ MAIN = '#4f46e5'
 # seaborn.color_palette('pastel')
 PASTEL = {'blue': '#a1c9f4', 'orange': '#ffb482', 'green': '#8de5a1', 'purple': '#d0bbff', 'gray': '#cfcfcf'}
 PASTEL_SUB = '#334155'
+DOT = '#4878d0'  # blue of seaborn.color_palette('muted')
 SYSTEM_A = [2.0] * 5
 SYSTEM_B = [0.5, 1.0, 2.0, 3.0, 3.5]
 
@@ -117,21 +119,21 @@ def dot(x, y, color=MAIN):
 
 def fig1():
     b, w = [], (W - 2 * M - 3 * 14) / 4
-    dots = ((-.5, 0), (.5, 0), (-1, 1), (0, 1), (1, 1), (-.5, 2), (.5, 2))  # (offset, row); touching at a spacing of 28
-    for i, spacing in enumerate((28, 34, 40, 47)):
+    dots = ((-.5, 0), (.5, 0), (-1, 1), (0, 1), (1, 1), (-.5, 2), (.5, 2))  # (offset, row); touching at a spacing of 19.6
+    for i, spacing in enumerate((20, 30, 40, 50)):
         x = M + i * (w + 14)
         cx = x + w / 2
-        b += [rect(x, 54, w, 166), text(cx, 82, f'Group {i + 1}', 16, bold=True, anchor='middle'),
-              line(x + 10, 174, x + w - 10, 174, GRAY)]
-        b += [f'<circle cx="{cx + v * spacing:.1f}" cy="{159 - row * 24.5:.1f}" r="14" fill="{PASTEL["blue"]}"/>'
+        b += [rect(x, 54, w, 145), text(cx, 82, f'Group {i + 1}', 16, bold=True, anchor='middle'),
+              line(x + 10, 153, x + w - 10, 153, GRAY)]
+        b += [f'<circle cx="{cx + v * spacing:.1f}" cy="{142 - row * 17.2:.1f}" r="9.8" fill="{DOT}"/>'
               for v, row in dots]
-        b.append(text(cx, 204, sym(i + 1), 16, anchor='middle'))
-    b.append(arrow(W / 2, 226))
-    b.append(rect(M, 252, W - 2 * M, 92, PASTEL['blue']))
-    b.append(line(W / 2, 270, W / 2, 326, '#ffffff'))
+        b.append(text(cx, 183, sym(i + 1), 16, anchor='middle'))
+    b.append(arrow(W / 2, 205))
+    b.append(rect(M, 231, W - 2 * M, 92, PASTEL['blue']))
+    b.append(line(W / 2, 249, W / 2, 305, '#ffffff'))
     for cx, s, t in ((M + 143.5, BAR, '평균 산포 수준'), (W - M - 143.5, sym('σ'), '산포의 집단 간 변동성')):
-        b += [text(cx, 292, s, 20, INK, 'middle', True), text(cx, 320, t, 14, PASTEL_SUB, 'middle')]
-    save(1, 360, '계층적 통계량', '집단마다 표준편차를 구하고, 그 표준편차들의 평균과 표준편차를 구한다.', b)
+        b += [text(cx, 271, s, 20, INK, 'middle', True), text(cx, 299, t, 14, PASTEL_SUB, 'middle')]
+    save(1, 339, '계층적 통계량', '집단마다 표준편차를 구하고, 그 표준편차들의 평균과 표준편차를 구한다.', b)
 
 
 def fig2():
@@ -236,11 +238,11 @@ def fig8():
         x, y = x0 + (i % 2) * (w + 14), 54 + (i // 2) * 104
         b += [rect(x, y, w, 90, PASTEL[('blue', 'orange', 'green', 'purple')[i]]), text(x + w / 2, y + 40, a, 16, INK, 'middle', True),
               text(x + w / 2, y + 66, c, 14, PASTEL_SUB, 'middle')]
-    b += [text(M, 94, sym('σ'), 16, bold=True), text(M, 116, '큼', 14, SUB),
-          text(M, 198, sym('σ'), 16, bold=True), text(M, 220, '작음', 14, SUB)]
+    b += [text(M, 94, sym('σ'), 24, bold=True), text(M, 122, '큼', 20, bold=True),
+          text(M, 198, sym('σ'), 24, bold=True), text(M, 226, '작음', 20, bold=True)]
     for k, s in enumerate(('작음', '큼')):
-        b.append(text(x0 + w / 2 + k * (w + 14), 276, f'{BAR} {s}', 14, SUB, 'middle'))
-    save(8, 294, '산포 수준과 일관성에 따른 분류', '평균 표준편차와 표준편차의 표준편차의 크고 작음으로 나눈 네 칸.', b)
+        b.append(text(x0 + w / 2 + k * (w + 14), 284, f'<tspan font-size="24">{BAR}</tspan> {s}', 20, INK, 'middle', True))
+    save(8, 304, '산포 수준과 일관성에 따른 분류', '평균 표준편차와 표준편차의 표준편차의 크고 작음으로 나눈 네 칸.', b)
 
 
 def fig9():
