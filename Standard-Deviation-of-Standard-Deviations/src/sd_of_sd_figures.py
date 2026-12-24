@@ -3,9 +3,10 @@
 Only the standard library is used. Run: python sd_of_sd_figures.py
 
 Changelog:
+    0.2.0  Fig 1 has larger dots and a pale lower box; Fig 4 and Fig 8 use the seaborn pastel palette.
     0.1.0  First version.
 """
-__version__ = "0.1.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.2.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import math
 import pathlib
@@ -14,6 +15,9 @@ OUT = pathlib.Path(__file__).resolve().parents[1] / 'standard-deviation-of-stand
 W, M = 606, 16
 INK, SUB, LINE, CARD, GRAY = '#0f172a', '#64748b', '#e2e8f0', '#f8fafc', '#94a3b8'
 MAIN, SOFT, PALE = '#4f46e5', '#a5b4fc', '#cbd5e1'
+# seaborn.color_palette('pastel')
+PASTEL = {'blue': '#a1c9f4', 'orange': '#ffb482', 'green': '#8de5a1', 'purple': '#d0bbff', 'gray': '#cfcfcf'}
+PASTEL_SUB = '#334155'
 SYSTEM_A = [2.0] * 5
 SYSTEM_B = [0.5, 1.0, 2.0, 3.0, 3.5]
 
@@ -116,15 +120,15 @@ def fig1():
         x = M + i * (w + 14)
         cx = x + w / 2
         b += [rect(x, 54, w, 130), text(cx, 82, f'Group {i + 1}', 16, bold=True, anchor='middle'),
-              line(x + 14, 124, x + w - 14, 124, GRAY)]
-        b += [f'<circle cx="{cx + v * (10 + 8 * i):.1f}" cy="{119 - (j % 3) * 8}" r="3.5" fill="{MAIN}"/>'
+              line(x + 10, 139, x + w - 10, 139, GRAY)]
+        b += [f'<circle cx="{cx + v * (12 + 7.5 * i):.1f}" cy="{131 - (j % 3) * 15}" r="7" fill="{MAIN}"/>'
               for j, v in enumerate([-1.4, -.8, -.4, 0, .4, .8, 1.4])]
-        b.append(text(cx, 164, sym(i + 1), 16, anchor='middle'))
+        b.append(text(cx, 169, sym(i + 1), 16, anchor='middle'))
     b.append(arrow(W / 2, 190))
-    b.append(rect(M, 216, W - 2 * M, 92, MAIN))
-    b.append(line(W / 2, 234, W / 2, 290, '#818cf8'))
+    b.append(rect(M, 216, W - 2 * M, 92, '#e0e7ff'))
+    b.append(line(W / 2, 234, W / 2, 290, SOFT))
     for cx, s, t in ((M + 143.5, BAR, '평균 산포 수준'), (W - M - 143.5, sym('σ'), '산포의 집단 간 변동성')):
-        b += [text(cx, 256, s, 20, '#ffffff', 'middle', True), text(cx, 284, t, 14, '#e0e7ff', 'middle')]
+        b += [text(cx, 256, s, 20, INK, 'middle', True), text(cx, 284, t, 14, '#3730a3', 'middle')]
     save(1, 324, '계층적 통계량', '집단마다 표준편차를 구하고, 그 표준편차들의 평균과 표준편차를 구한다.', b)
 
 
@@ -164,19 +168,18 @@ def fig4():
     cx = [v + w / 2 for v in x]
     wide = 2 * w + 14
 
-    def card(x0, y, wd, s, t, hot=False):
-        return [rect(x0, y, wd, 78, MAIN if hot else CARD),
-                text(x0 + wd / 2, y + 34, s, 18, '#ffffff' if hot else INK, 'middle', True),
-                text(x0 + wd / 2, y + 60, t, 14, '#e0e7ff' if hot else SUB, 'middle')]
+    def card(x0, y, wd, s, t, color):
+        return [rect(x0, y, wd, 78, PASTEL[color]), text(x0 + wd / 2, y + 34, s, 18, INK, 'middle', True),
+                text(x0 + wd / 2, y + 60, t, 14, PASTEL_SUB, 'middle')]
 
-    b = card(M, 54, W - 2 * M, sym('total', '2'), '전체 분산')
+    b = card(M, 54, W - 2 * M, sym('total', '2'), '전체 분산', 'gray')
     b += [arrow(M + wide / 2, 138), arrow(cx[2], 138)]
-    b += card(M, 164, wide, f'{sym("i", "2")} 의 평균', '집단 내 분산')
-    b += card(x[2], 164, w, sym('μ', '2'), '집단 간 분산')
+    b += card(M, 164, wide, f'{sym("i", "2")} 의 평균', '집단 내 분산', 'purple')
+    b += card(x[2], 164, w, sym('μ', '2'), '집단 간 분산', 'green')
     b += [arrow(c, 248) for c in cx]
-    b += card(x[0], 274, w, BAR2, '평균 산포의 제곱')
-    b += card(x[1], 274, w, sym('σ', '2'), '산포의 변동성', True)
-    b += card(x[2], 274, w, sym('μ', '2'), '평균의 변동성')
+    b += card(x[0], 274, w, BAR2, '평균 산포의 제곱', 'blue')
+    b += card(x[1], 274, w, sym('σ', '2'), '산포의 변동성', 'orange')
+    b += card(x[2], 274, w, sym('μ', '2'), '평균의 변동성', 'green')
     save(4, 368, '전체 분산의 두 성분과 세 성분',
          '전체 분산은 집단 내 분산과 집단 간 분산으로 나뉘고, 집단 내 분산은 다시 평균 산포의 제곱과 산포의 변동성으로 나뉜다.', b)
 
@@ -229,8 +232,8 @@ def fig8():
     for i, (a, c) in enumerate((('작은 산포', '낮은 일관성'), ('큰 산포', '낮은 일관성'),
                                 ('작은 산포', '높은 일관성'), ('큰 산포', '높은 일관성'))):
         x, y = x0 + (i % 2) * (w + 14), 54 + (i // 2) * 104
-        b += [rect(x, y, w, 90), text(x + w / 2, y + 40, a, 16, INK, 'middle', True),
-              text(x + w / 2, y + 66, c, 14, SUB, 'middle')]
+        b += [rect(x, y, w, 90, PASTEL[('blue', 'orange', 'green', 'purple')[i]]), text(x + w / 2, y + 40, a, 16, INK, 'middle', True),
+              text(x + w / 2, y + 66, c, 14, PASTEL_SUB, 'middle')]
     b += [text(M, 94, sym('σ'), 16, bold=True), text(M, 116, '큼', 14, SUB),
           text(M, 198, sym('σ'), 16, bold=True), text(M, 220, '작음', 14, SUB)]
     for k, s in enumerate(('작음', '큼')):

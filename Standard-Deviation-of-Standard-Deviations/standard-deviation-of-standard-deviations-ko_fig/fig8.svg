@@ -3,18 +3,18 @@
 <desc>평균 표준편차와 표준편차의 표준편차의 크고 작음으로 나눈 네 칸.</desc>
 <rect x="0.0" y="0.0" width="606.0" height="294.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">산포 수준과 일관성에 따른 분류</text>
-<rect x="74.0" y="54.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<rect x="74.0" y="54.0" width="252.0" height="90.0" rx="14.0" fill="#a1c9f4"/>
 <text x="200.0" y="94.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">작은 산포</text>
-<text x="200.0" y="120.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">낮은 일관성</text>
-<rect x="340.0" y="54.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<text x="200.0" y="120.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">낮은 일관성</text>
+<rect x="340.0" y="54.0" width="252.0" height="90.0" rx="14.0" fill="#ffb482"/>
 <text x="466.0" y="94.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">큰 산포</text>
-<text x="466.0" y="120.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">낮은 일관성</text>
-<rect x="74.0" y="158.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<text x="466.0" y="120.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">낮은 일관성</text>
+<rect x="74.0" y="158.0" width="252.0" height="90.0" rx="14.0" fill="#8de5a1"/>
 <text x="200.0" y="198.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">작은 산포</text>
-<text x="200.0" y="224.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">높은 일관성</text>
-<rect x="340.0" y="158.0" width="252.0" height="90.0" rx="14.0" fill="#f8fafc"/>
+<text x="200.0" y="224.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">높은 일관성</text>
+<rect x="340.0" y="158.0" width="252.0" height="90.0" rx="14.0" fill="#d0bbff"/>
 <text x="466.0" y="198.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="middle">큰 산포</text>
-<text x="466.0" y="224.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">높은 일관성</text>
+<text x="466.0" y="224.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">높은 일관성</text>
 <text x="16.0" y="94.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
 <text x="16.0" y="116.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="start">큼</text>
 <text x="16.0" y="198.0" font-size="16" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>

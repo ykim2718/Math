@@ -3,27 +3,27 @@
 <desc>전체 분산은 집단 내 분산과 집단 간 분산으로 나뉘고, 집단 내 분산은 다시 평균 산포의 제곱과 산포의 변동성으로 나뉜다.</desc>
 <rect x="0.0" y="0.0" width="606.0" height="368.0" rx="0" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">전체 분산의 두 성분과 세 성분</text>
-<rect x="16.0" y="54.0" width="574.0" height="78.0" rx="14.0" fill="#f8fafc"/>
+<rect x="16.0" y="54.0" width="574.0" height="78.0" rx="14.0" fill="#cfcfcf"/>
 <text x="303.0" y="88.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">total</tspan><tspan dy="-4">​</tspan></text>
-<text x="303.0" y="114.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">전체 분산</text>
+<text x="303.0" y="114.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">전체 분산</text>
 <path d="M205.0 138.0v20m-5 -5l5 5l5 -5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M499.0 138.0v20m-5 -5l5 5l5 -5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="16.0" y="164.0" width="378.0" height="78.0" rx="14.0" fill="#f8fafc"/>
+<rect x="16.0" y="164.0" width="378.0" height="78.0" rx="14.0" fill="#d0bbff"/>
 <text x="205.0" y="198.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">i</tspan><tspan dy="-4">​</tspan> 의 평균</text>
-<text x="205.0" y="224.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">집단 내 분산</text>
-<rect x="408.0" y="164.0" width="182.0" height="78.0" rx="14.0" fill="#f8fafc"/>
+<text x="205.0" y="224.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">집단 내 분산</text>
+<rect x="408.0" y="164.0" width="182.0" height="78.0" rx="14.0" fill="#8de5a1"/>
 <text x="499.0" y="198.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">μ</tspan><tspan dy="-4">​</tspan></text>
-<text x="499.0" y="224.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">집단 간 분산</text>
+<text x="499.0" y="224.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">집단 간 분산</text>
 <path d="M107.0 248.0v20m-5 -5l5 5l5 -5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M303.0 248.0v20m-5 -5l5 5l5 -5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M499.0 248.0v20m-5 -5l5 5l5 -5" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="16.0" y="274.0" width="182.0" height="78.0" rx="14.0" fill="#f8fafc"/>
+<rect x="16.0" y="274.0" width="182.0" height="78.0" rx="14.0" fill="#a1c9f4"/>
 <text x="107.0" y="308.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic" text-decoration="overline">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan></text>
-<text x="107.0" y="334.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">평균 산포의 제곱</text>
-<rect x="212.0" y="274.0" width="182.0" height="78.0" rx="14.0" fill="#4f46e5"/>
-<text x="303.0" y="308.0" font-size="18" fill="#ffffff" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
-<text x="303.0" y="334.0" font-size="14" fill="#e0e7ff" font-weight="400" text-anchor="middle">산포의 변동성</text>
-<rect x="408.0" y="274.0" width="182.0" height="78.0" rx="14.0" fill="#f8fafc"/>
+<text x="107.0" y="334.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">평균 산포의 제곱</text>
+<rect x="212.0" y="274.0" width="182.0" height="78.0" rx="14.0" fill="#ffb482"/>
+<text x="303.0" y="308.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">σ</tspan><tspan dy="-4">​</tspan></text>
+<text x="303.0" y="334.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">산포의 변동성</text>
+<rect x="408.0" y="274.0" width="182.0" height="78.0" rx="14.0" fill="#8de5a1"/>
 <text x="499.0" y="308.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="-6" font-size="70%">2</tspan><tspan dy="6">​</tspan><tspan dy="4" font-size="70%">μ</tspan><tspan dy="-4">​</tspan></text>
-<text x="499.0" y="334.0" font-size="14" fill="#64748b" font-weight="400" text-anchor="middle">평균의 변동성</text>
+<text x="499.0" y="334.0" font-size="14" fill="#334155" font-weight="400" text-anchor="middle">평균의 변동성</text>
 </svg>
