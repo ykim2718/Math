@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 261 | Created: 2026-12-17 | Updated: 2026-12-24 18:47 UTC<br>
+Version 262 | Created: 2026-12-17 | Updated: 2026-12-24 18:51 UTC<br>
 총 1642 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -822,7 +822,7 @@ Table 16. $T(\kappa)$ and GMI of the example ($D^{(b)} = 0.8059$ %p)
 - Within-Wafer 요인만 개선하는 경우, 표준편차 RPE 를 줄이는 비율에는 $D^{(p)}$ 를 가장 작게 하는 값이 있고, 그 값은 $q$ 에 따라 다를 수 있다. 계산은 NU Prediction Model Improvement: Case Study of Within-Wafer Improvement ([Korean](within-wafer-improvement-case-study-ko.md), [English](within-wafer-improvement-case-study.md)) 에 있다.
 - 요인 조합의 효과는 가상 조합의 효과이므로 ([꼭지 4](#4-assumptions)), 실제 개선 방향을 정하기 전에 그 요인을 바꾼 model 을 다시 학습하여 $D^{(p)}$ 를 확인한다.
 - 정확도 사양에 필요한 data 는 목표에 따라 다르다. NU APE $q$ 분위수의 목표 최대값을 보장하는 사양은 실측 NU 만으로 정하며, $B_\sigma$ 는 식 (27), $`B_{\sigma^2}`$ 는 식 (28) 또는 식 (37) 로 구한다 ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). 개선까지 보장하는 사양에는 Baseline Model 의 $D^{(b)}$ 도 필요하며, 보장하는 최소 개선량은 GMI 로 구한다 ([6.6](#66-guaranteed-minimum-improvement-gmi)).
-- 반도체 wafer 의 두께 예측 model 에 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) 에 있다.
+- 반도체 wafer 의 두께 예측 model 에 이 문서의 방법을 적용한 예는 [NU Prediction Model Improvement: Case Study of NU Accuracy Improvement](nu-accuracy-improvement-case-study-ko.md) 에 있다.
 
 ## References
 

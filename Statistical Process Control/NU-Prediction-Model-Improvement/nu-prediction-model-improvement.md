@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 159 | Created: 2026-12-19 | Updated: 2026-12-24 18:47 UTC<br>
+Version 160 | Created: 2026-12-19 | Updated: 2026-12-24 18:51 UTC<br>
 1642 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -822,7 +822,7 @@ Table 16. $T(\kappa)$ and GMI of the example ($D^{(b)} = 0.8059$ %p)
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in NU Prediction Model Improvement: Case Study of Within-Wafer Improvement ([Korean](within-wafer-improvement-case-study-ko.md), [English](within-wafer-improvement-case-study.md)).
 - The effects of the factor combinations are effects of virtual combinations ([Section 4](#4-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
 - The data needed for an accuracy specification depend on the goal. A specification that guarantees a target maximum for the $q$ quantile of the NU APEs needs only the true NU: Eq. (27) gives $B_\sigma$, and Eq. (28) or Eq. (37) gives $`B_{\sigma^2}`$ ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). One that also guarantees improvement needs $D^{(b)}$ of the Baseline Model as well, and the GMI gives the smallest improvement it guarantees ([6.6](#66-guaranteed-minimum-improvement-gmi)).
-- An application of this method to the development of a thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
+- An application of this method to the development of a thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study of NU Accuracy Improvement](nu-accuracy-improvement-case-study-ko.md) (Korean).
 
 ## References
 
