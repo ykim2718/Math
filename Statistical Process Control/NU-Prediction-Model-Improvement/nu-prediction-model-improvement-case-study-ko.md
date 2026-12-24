@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 211 | Created: 2026-12-19 | Updated: 2026-12-24 10:19 UTC<br>
+Version 212 | Created: 2026-12-19 | Updated: 2026-12-24 18:21 UTC<br>
 총 395 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -238,7 +238,7 @@ Table 9. $T$ of the Proposed by the standard deviation ratio
     - 정확도 목표치 (Table 11)
     - Proposed 의 $`I_{\mathrm{min}}`$ = 1.193 %p
 
-식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-gmi), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
+식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-guaranteed-minimum-improvement-gmi), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
 
 ### 8.1 NU Upper Bound and Allowed RPE Range
 
@@ -298,7 +298,7 @@ Table 11. NU accuracy targets at P95
 | 2 | Baseline<br>($T$ = 2.948 %p) | $`B_\mu`$ = 0.03 | $`B_\sigma`$ = 0.6258 | 2.948 이하 | 0 |
 | 3 | Proposed<br>($T$ = 1.754 %p) | $`B_{\mu,i} = \lvert e_{\mu,i}^{(p)} \rvert`$<br>(최댓값 0.02069) | $`B_{\sigma,i} = \lvert e_{\sigma,i}^{(p)} \rvert`$<br>(최댓값 0.7022) | 1.754 이하 | 1.193 |
 
-- Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 목표치이며, 모든 웨이퍼에 같은 상한을 둔다. Case 3 은 이미 만든 Proposed 의 웨이퍼별 RPE 크기를 상한으로 두고 구한 값이므로, $`I_{\mathrm{min}}`$ 은 사전 보장이 아니라 계산의 확인이다 ([[1](#ref-1)] [6.6](nu-prediction-model-improvement-ko.md#66-gmi)).
+- Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 목표치이며, 모든 웨이퍼에 같은 상한을 둔다. Case 3 은 이미 만든 Proposed 의 웨이퍼별 RPE 크기를 상한으로 두고 구한 값이므로, $`I_{\mathrm{min}}`$ 은 사전 보장이 아니라 계산의 확인이다 ([[1](#ref-1)] [6.6](nu-prediction-model-improvement-ko.md#66-guaranteed-minimum-improvement-gmi)).
 - Case 3 의 $`I_{\mathrm{min}}`$ 은 양수이므로, Proposed 는 test 웨이퍼 44 장에서 Baseline 대비 유리하다. 이 값은 P95 NU APE 의 실제 감소량 2.948 − 1.754 ≈ 1.193 %p (Table 7) 와 같다. P95 를 정하는 두 웨이퍼는 $`e_{\mu,i}^{(p)} \lt 0`$, $`e_{\sigma,i}^{(p)} \gt 0`$ 이어서 두 RPE 가 서로 상쇄되지 않고, $`A_i`$ 가 $`E_i^{(p)}`$ 와 같기 때문이다.
 - Case 2 의 0.6258 은 44 장 모두에 허용한 상한이고, Case 3 의 0.7022 는 Proposed 의 실제 표준편차 RPE 크기의 최댓값이다. 0.6258 이 0.7022 로 커진 것이 아니다.
     - **Case 2**: 웨이퍼 1 장이 0.6258 을 넘으므로, 이 상한으로는 Proposed 의 개선을 보장할 수 없다.

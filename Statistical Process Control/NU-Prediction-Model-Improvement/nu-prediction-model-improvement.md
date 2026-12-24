@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 153 | Created: 2026-12-19 | Updated: 2026-12-24 18:19 UTC<br>
+Version 154 | Created: 2026-12-19 | Updated: 2026-12-24 18:21 UTC<br>
 1647 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -15,7 +15,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.3 NU APE Quantile and Model Improvement](#63-nu-ape-quantile-and-model-improvement)
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
-    - [6.6 GMI](#66-gmi)
+    - [6.6 Guaranteed Minimum Improvement (GMI)](#66-guaranteed-minimum-improvement-gmi)
     - [6.7 NU Upper Bound from the Variance RPE](#67-nu-upper-bound-from-the-variance-rpe)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
@@ -73,7 +73,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 3. If the sizes of the mean thickness and standard deviation RPEs are within $B_\mu$ and $B_\sigma$ on every wafer, the $q$ quantile of the NU APEs does not exceed the NU Upper Bound, $(B_\sigma + B_\mu) / (1 - B_\mu)$ times the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (23)](#eq-23)).
     - The allowed range of $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (27)](#eq-27)).
     - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (26)](#eq-26)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal, and the largest $B_{\sigma^2}$ that guarantees a target maximum is also available directly ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [Eq. (35)](#eq-35), [Eq. (37)](#eq-37)).
-    - The GMI is the $q$ quantile of the NU APEs of the Baseline Model minus the NU Upper Bound of the Proposed Model computed from wafer-wise RPE bounds. When it is positive, the improvement of a Proposed Model that satisfies those bounds is guaranteed ([6.6](#66-gmi), [Eq. (31)](#eq-31)).
+    - The GMI is the $q$ quantile of the NU APEs of the Baseline Model minus the NU Upper Bound of the Proposed Model computed from wafer-wise RPE bounds. When it is positive, the improvement of a Proposed Model that satisfies those bounds is guaranteed ([6.6](#66-guaranteed-minimum-improvement-gmi), [Eq. (31)](#eq-31)).
 
 ## 3. Notation
 
@@ -86,8 +86,8 @@ Table 1. Symbols
 | $i$                          | wafer index, $1 \le i \le M$                                                            | -      | $q$                          | probability of the quantile, $0 \le q \le 1$                                             | -    |
 | $j$                          | measurement site index, $1 \le j \le N$                                                 | -      | $Q_q$                        | $q$th quantile operator                                                                  | -    |
 | $m \in \lbrace b, p \rbrace$ | Baseline or Proposed Model                                                              | -      | $D^{(m)}$                    | $q$ quantile of the NU APEs, $D^{(m)} \ge 0$                                             | %p   |
-| $y_{ij}$                     | measured deposition thickness                                                           | length | $\Delta D$                   | change of the $q$ quantile of the NU APEs, $\Delta D \ge -D^{(b)}$                       | %p   |
-| $\hat{y}_{ij}^{(m)}$         | predicted deposition thickness                                                          | length | $R$                          | reduction rate of the $q$ quantile of the NU APEs, $R \le 1$                             | -    |
+| $y_{ij}$                     | measured thickness                                                                      | length | $\Delta D$                   | change of the $q$ quantile of the NU APEs, $\Delta D \ge -D^{(b)}$                       | %p   |
+| $\hat{y}_{ij}^{(m)}$         | predicted thickness                                                                     | length | $R$                          | reduction rate of the $q$ quantile of the NU APEs, $R \le 1$                             | -    |
 | $\mu_i$                      | measured mean thickness, $\mu_i \gt 0$                                                  | length | $e_{\mu,i}^{(m)}$            | mean thickness RPE, $e_{\mu,i}^{(m)} \gt -1$                                             | -    |
 | $\hat{\mu}_i^{(m)}$          | predicted mean thickness, $\hat{\mu}_i^{(m)} \gt 0$                                     | length | $e_{\sigma,i}^{(m)}$         | standard deviation RPE, $e_{\sigma,i}^{(m)} \ge -1$                                      | -    |
 | $s_{ij}$                     | measured spatial variation component                                                    | length | $I_\mu$                      | Between-Wafer improvement effect, $I_\mu \le D^{(b)}$                                    | %p   |
@@ -138,7 +138,7 @@ Fig 2. Hierarchy from the wafer-level error to the factor decomposition and the 
 
 - The first three steps are summary steps: each step down reduces the number of values and loses the information in the bottom line of its card.
 - The factor decomposition cannot be obtained from $D^{(m)}$ and $R$; it comes from $D_{uv}$ of the virtual combinations (Table 4) built from the wafer-level RPEs. Its effects are mathematical effects of virtual combinations, not causal effects ([Section 4](#4-assumptions)).
-- The NU Upper Bound ([6.5](#65-nu-upper-bound)) is the upper bound on $D^{(m)}$, and the GMI ([6.6](#66-gmi)) is the upper bound on $\Delta D$ with its sign reversed. Neither is a summary step. $A$ in Fig 2 is the NU Upper Bound from the wafer-wise RPE bounds $`B_{\mu,i}`$ and $`B_{\sigma,i}`$ and the true NU of each wafer, and the GMI also needs $D^{(b)}$.
+- The NU Upper Bound ([6.5](#65-nu-upper-bound)) is the upper bound on $D^{(m)}$, and the GMI ([6.6](#66-guaranteed-minimum-improvement-gmi)) is the upper bound on $\Delta D$ with its sign reversed. Neither is a summary step. $A$ in Fig 2 is the NU Upper Bound from the wafer-wise RPE bounds $`B_{\mu,i}`$ and $`B_{\sigma,i}`$ and the true NU of each wafer, and the GMI also needs $D^{(b)}$.
 
 ### 5.1 Comparison
 
@@ -161,7 +161,7 @@ Table 2. Representative metrics over multiple wafers
 
 ### 6.1 Thickness Decomposition
 
-Measured and predicted deposition thickness are split into the wafer mean and the spatial variation component.
+Measured and predicted thickness are split into the wafer mean and the spatial variation component.
 
 <a id="eq-1"></a>
 
@@ -499,7 +499,7 @@ Fig 3. $B_\sigma$ of Eq. (26) over $B_{\sigma^2}$
 - In the orange range $`1 \le B_{\sigma^2} \le 3`$, $B_\sigma$ stays at 1, so Eq. (28) takes the right end of the range, 3, at $B_\sigma = 1$.
 - The figure is drawn by [src/b_sigma_figure.py](src/b_sigma_figure.py). Run it as `python3 src/b_sigma_figure.py --output-folder nu-prediction-model-improvement_fig`; it needs numpy and matplotlib.
 
-### 6.6 GMI
+### 6.6 Guaranteed Minimum Improvement (GMI)
 
 #### What
 
@@ -730,8 +730,8 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - Judging a model improvement needs the predictions of both models and the measurements at the same measurement sites of the same sample wafers ([Section 4](#4-assumptions)). Setting an accuracy specification in advance does not need the predictions of the Proposed Model.
 - When only the Within-Wafer factor is improved, there is a reduction rate of the standard deviation RPE that minimizes $D^{(p)}$, and it may depend on $q$. The calculation is in [Appendix D](#appendix-d-effect-of-within-wafer-improvement-on-the-nu-ape-quantile).
 - The effects of the factor combinations are effects of virtual combinations ([Section 4](#4-assumptions)), so before fixing the direction of an actual improvement, retrain a model with that factor changed and check its $D^{(p)}$.
-- The data needed for an accuracy specification depend on the goal. A specification that guarantees a target maximum for the $q$ quantile of the NU APEs needs only the true NU: Eq. (27) gives $B_\sigma$, and Eq. (28) or Eq. (37) gives $`B_{\sigma^2}`$ ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). One that also guarantees improvement needs $D^{(b)}$ of the Baseline Model as well, and the GMI gives the smallest improvement it guarantees ([6.6](#66-gmi)).
-- An application of this method to the development of a deposition thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
+- The data needed for an accuracy specification depend on the goal. A specification that guarantees a target maximum for the $q$ quantile of the NU APEs needs only the true NU: Eq. (27) gives $B_\sigma$, and Eq. (28) or Eq. (37) gives $`B_{\sigma^2}`$ ([6.5](#65-nu-upper-bound), [6.7](#67-nu-upper-bound-from-the-variance-rpe)). One that also guarantees improvement needs $D^{(b)}$ of the Baseline Model as well, and the GMI gives the smallest improvement it guarantees ([6.6](#66-guaranteed-minimum-improvement-gmi)).
+- An application of this method to the development of a thickness model for semiconductor wafers is [NU Prediction Model Improvement: Case Study](nu-prediction-model-improvement-case-study-ko.md) (Korean).
 
 ## References
 
