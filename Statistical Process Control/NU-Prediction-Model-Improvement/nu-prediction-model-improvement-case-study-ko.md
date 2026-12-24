@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 146 | Created: 2026-12-19 | Updated: 2026-12-24 00:02 UTC<br>
+Version 147 | Created: 2026-12-19 | Updated: 2026-12-24 00:04 UTC<br>
 총 544 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -7,16 +7,16 @@ Version 146 | Created: 2026-12-19 | Updated: 2026-12-24 00:02 UTC<br>
 - [3. Notation](#3-notation)
 - [4. Assumptions](#4-assumptions)
 - [5. Dataset](#5-dataset)
-- [6. Factors of the NU Accuracy](#6-factors-of-the-nu-accuracy)
+- [6. NU Accuracy Factors](#6-nu-accuracy-factors)
     - [6.1 RPE of μ and σ](#61-rpe-of-mu-and-sigma)
     - [6.2 σ and μ Contributions to the NU APE](#62-sigma-and-mu-contributions-to-the-nu-ape)
     - [6.3 Bias and Over-Dispersion of σ̂](#63-bias-and-over-dispersion-of-hatsigma)
-- [7. Improvement Direction](#7-improvement-direction)
+- [7. NU Accuracy Improvement Direction](#7-nu-accuracy-improvement-direction)
 - [8. NU Accuracy Target by NU Upper Bound and Guaranteed Minimum Improvement](#8-nu-accuracy-target-by-nu-upper-bound-and-guaranteed-minimum-improvement)
     - [8.1 NU Upper Bound and Allowed RPE Range](#81-nu-upper-bound-and-allowed-rpe-range)
     - [8.2 Guaranteed Minimum Improvement](#82-guaranteed-minimum-improvement)
     - [8.3 Condition Check of the Proposed Model](#83-condition-check-of-the-proposed-model)
-- [9. Improvement Factors from the Baseline to the Proposed](#9-improvement-factors-from-the-baseline-to-the-proposed)
+- [9. NU Accuracy Improvement Factors from the Baseline to the Proposed](#9-nu-accuracy-improvement-factors-from-the-baseline-to-the-proposed)
     - [9.1 D⁽ᵐ⁾ vs q (%p)](#91-dm-vs-q-p)
     - [9.2 σ and μ Contributions to R](#92-sigma-and-mu-contributions-to-r)
     - [9.3 Four-Case Calculation of the Improvement](#93-four-case-calculation-of-the-improvement)
@@ -47,7 +47,7 @@ Version 146 | Created: 2026-12-19 | Updated: 2026-12-24 00:02 UTC<br>
 ## 2. Conclusion
 
 1. **NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다.** Proposed 의 P95 NU APE 1.754 %p 중 $\sigma$ 기여의 비율은 0.9765 이다 ([6.2](#62-sigma-and-mu-contributions-to-the-nu-ape)).
-2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.** $`\hat{\sigma}_i^{(p)}`$ 는 $`\sigma_i`$ 에 비해 평균이 1.131 배, 표준편차가 1.501 배이다 ([6.3](#63-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-improvement-direction)).
+2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.** $`\hat{\sigma}_i^{(p)}`$ 는 $`\sigma_i`$ 에 비해 평균이 1.131 배, 표준편차가 1.501 배이다 ([6.3](#63-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-nu-accuracy-improvement-direction)).
 3. **Proposed 의 P95 개선은 보장되지 않는다.** 모든 웨이퍼의 RPE 크기가 평균 두께 0.03 이내, 분산 0.8887 미만이어야 개선이 보장되지만, Proposed 는 웨이퍼 3 장이 분산의 범위를 넘는다 ([8.2](#82-guaranteed-minimum-improvement), [8.3](#83-condition-check-of-the-proposed-model)).
 
     Table 1. NU Upper Bound and Guaranteed Minimum Improvement at P95
@@ -179,7 +179,7 @@ Table 7. Schema of the test data set (one row per wafer, $i$ = 1, …, 44)
 
 - 이 문서의 다른 값은 모두 이 표의 값으로 계산한다. $`\mu_i`$, $`\sigma_i`$ 는 `p1`–`p13` 의 평균과 표본 표준편차이고, $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ 는 `pred_p1`–`pred_p13` 의 평균과 표본 표준편차이다 (ddof = 1). 그 밖의 정의는 Table 4, 5 에 있다.
 
-## 6. Factors of the NU Accuracy
+## 6. NU Accuracy Factors
 
 NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다.
 
@@ -265,7 +265,7 @@ Table 12. Bias and dispersion by split
 | 90 | 7 | 7/7 | +0.3431 | 1.775 | 2.651 |
 | 전체 | 44 | 31/44 | +0.09643 | 1.501 | 1.754 |
 
-## 7. Improvement Direction
+## 7. NU Accuracy Improvement Direction
 
 개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.
 
@@ -388,7 +388,7 @@ Fig 2. Upper bound on $\Delta D$ over $`B_{\sigma^2}`$ and actual $\Delta D$ of 
 - 파란 ■ 는 Proposed 의 상한 +1.412 %p, 주황 ■ 는 관측 $\Delta D$ = −1.193 %p 이다. 실측으로는 개선이지만 상한이 양수이므로 이를 보장할 수 없다.
 - ● 는 상한이 0 이 되는 점이며, $`B_\mu`$ = 0.02069 의 Break-Even Variance RPE Bound 는 0.8907 이다.
 
-## 9. Improvement Factors from the Baseline to the Proposed
+## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
 
 Baseline 대비 Proposed 의 개선은 대부분 $\sigma$ 예측의 개선에서 생긴다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었으나, 꼬리의 개선은 웨이퍼 44 장만으로 확정할 수 없다.
 
