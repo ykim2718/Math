@@ -1,5 +1,5 @@
 # Effect of Within-Wafer Improvement on the NU APE Quantile
-Version 0 | Created: 2026-12-24 | Updated: 2026-12-24 18:41 UTC<br>
+Version 259 | Created: 2026-12-24 | Updated: 2026-12-24 18:41 UTC<br>
 총 198 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
