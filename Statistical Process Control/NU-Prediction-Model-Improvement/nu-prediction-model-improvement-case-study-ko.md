@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 169 | Created: 2026-12-19 | Updated: 2026-12-24 06:27 UTC<br>
+Version 170 | Created: 2026-12-19 | Updated: 2026-12-24 06:30 UTC<br>
 총 339 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -201,7 +201,7 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
 - **Input**:
     - $`A_q`$ = 4.36 %
     - $D^{(b)}$ = 2.948 %p (Table 7)
-    - 정하는 값 $T$ = 1.0 %p (목표값)
+    - $T$ = 1.0 %p (목표값)
     - $`B_\mu`$ = 0.03 (목표값)
     - Proposed 의 RPE 크기의 최댓값
 - **Calculation**:
