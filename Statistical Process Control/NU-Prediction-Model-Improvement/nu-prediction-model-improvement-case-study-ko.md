@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 156 | Created: 2026-12-19 | Updated: 2026-12-24 05:06 UTC<br>
+Version 157 | Created: 2026-12-19 | Updated: 2026-12-24 05:07 UTC<br>
 총 329 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -156,7 +156,7 @@ Table 6. Dataset
 Table 6 처럼 모든 웨이퍼에 같은 상수를 예측하는 모델을 Baseline 으로 삼는 것은 constant baseline (상수 예측 baseline) 이라 한다.
 
 - Table 6 의 예측 NU 1.412 % 는 train 웨이퍼별 실측 NU 의 중앙값이므로, 더 구체적으로는 median baseline 이다.
-- scikit-learn 에서는 이런 모델을 [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html) 라 부른다. 항상 train set 의 중앙값을 예측하는 것은 `strategy="median"` 이며, 용도는 실제 모델과 비교하는 "simple baseline" 이다.
+- scikit-learn 에서는 이런 모델을 [DummyRegressor](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html) 라 부른다. 항상 train set 의 중앙값을 예측하는 것은 `strategy="median"` 이며, 용도는 실제 모델과 비교하는 "simple baseline" 이다. 🌳
 
 이 문서에 필요한 데이터셋의 schema 는 아래 Table 7 이다.
 
