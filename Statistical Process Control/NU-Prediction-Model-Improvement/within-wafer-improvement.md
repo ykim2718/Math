@@ -1,5 +1,5 @@
-# Effect of Within-Wafer Improvement on the NU APE Quantile
-Version 0 | Created: 2026-12-24 | Updated: 2026-12-24 18:41 UTC<br>
+# NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
+Version 1 | Created: 2026-12-24 | Updated: 2026-12-24 18:46 UTC<br>
 198 lines | Reading: ~10 min | Understanding: ~1 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
