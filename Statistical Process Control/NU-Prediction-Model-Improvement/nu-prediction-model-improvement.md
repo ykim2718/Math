@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 148 | Created: 2026-12-19 | Updated: 2026-12-24 16:48 UTC<br>
-1541 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
+Version 149 | Created: 2026-12-19 | Updated: 2026-12-24 16:50 UTC<br>
+1647 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -746,35 +746,49 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-5"></a>
 [5] Chu, S. (2014). [ALD Machines](https://doi.org/10.1007/978-1-4614-8054-9_9). In C. S. Hwang (Ed.), *Atomic Layer Deposition for Semiconductors* (pp. 241–255). Springer.<br>
 <a id="ref-6"></a>
-[6] C2MI. [SPT Micro AVP-8200 LSN](https://www.c2mi.ca/en/equipement/spts-avp-8200-lsn/).<br>
+[6] Sumitomo Electric Industries. (2024). [Silicon Carbide Epitaxial Substrate, Method of Manufacturing Silicon Carbide Epitaxial Substrate, and Method of Manufacturing Silicon Carbide Semiconductor Device](https://patents.google.com/patent/US20240332364A1/en). US Patent Application 2024/0332364 A1.<br>
 <a id="ref-7"></a>
-[7] C2MI. [SPT Micro AVP-8200 TEOS](https://www.c2mi.ca/en/equipement/spts-avp-8200-teos/).<br>
+[7] Coherent. (2023). [SiC Epitaxial Wafers](https://www.coherent.com/content/dam/coherent/site/en/resources/datasheet/materials/sic-epitaxy-wafer-ds.pdf#page=2). Datasheet, p. 2.<br>
 <a id="ref-8"></a>
-[8] C2MI. [SPT AVP-8200 ISDP](https://www.c2mi.ca/en/equipement/spts-avp-8200-isdp/).<br>
+[8] Sumitomo Electric Industries. (2021). [Silicon Carbide Epitaxial Substrate and Method for Manufacturing Silicon Carbide Semiconductor Device](https://patents.google.com/patent/US11053607B2/en). US Patent 11,053,607 B2.<br>
 <a id="ref-9"></a>
-[9] GSI. [UltraDep](https://www.giltech.com/GSI.htm).<br>
+[9] C2MI. [SPT Micro AVP-8200 LSN](https://www.c2mi.ca/en/equipement/spts-avp-8200-lsn/).<br>
 <a id="ref-10"></a>
-[10] Applied Materials. (2015). [Method for Ultra-Uniform Sputter Deposition Using Simultaneous RF and DC Power on Target](https://patents.google.com/patent/US8992741B2/en). US Patent 8,992,741 B2.<br>
+[10] C2MI. [SPT Micro AVP-8200 TEOS](https://www.c2mi.ca/en/equipement/spts-avp-8200-teos/).<br>
 <a id="ref-11"></a>
-[11] Tokyo Electron. (2025). [Tokyo Electron IR Day](https://www.tel.com/ir/policy/mplan/i9nanv00000000ga-att/20250226_TELIRDay_E_rev.1_slide_r3.pdf#page=81). February 26, 2025, p. 81.<br>
+[11] C2MI. [SPT AVP-8200 ISDP](https://www.c2mi.ca/en/equipement/spts-avp-8200-isdp/).<br>
 <a id="ref-12"></a>
-[12] Canon Anelva. [FC7100](https://manuals.plus/m/0e2d949375912dd1171b785a12969ce657ec9ca77489373fbcfdd8d8be98d403.pdf#page=18).<br>
+[12] GSI. [UltraDep](https://www.giltech.com/GSI.htm).<br>
 <a id="ref-13"></a>
-[13] Evatec. [Power ICs: New Cu Frontside Processes on 300mm](https://evatecnet.com/media/pr5ijeoi/evatec-layers-8-sap-power-frontsidecopper-sp.pdf#page=2). *LAYERS*, 8.<br>
+[13] Tang, Z., Yu, P., Qi, Y., Wang, Z., Ning, J., & Ren, Z. (2026). [Preparation of High-Quality Low-Temperature PECVD Silicon Nitride Films: Effect of NH3 Precursor on Film Properties and RF Response Mechanism](https://doi.org/10.3390/coatings16060737). *Coatings*, 16(6), 737.<br>
 <a id="ref-14"></a>
-[14] National NanoFab Center. [Purchase requirement for Ti and Ni PVD equipment](https://www.nnfc.re.kr/thumbnail/viewer/1792317505314/index.html).<br>
+[14] Applied Materials. (2000). [Chamber Monitoring and Adjustment by Plasma RF Metrology](https://patents.google.com/patent/US6051284A/en). US Patent 6,051,284 A.<br>
 <a id="ref-15"></a>
-[15] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.<br>
+[15] Applied Materials. (2015). [Method for Ultra-Uniform Sputter Deposition Using Simultaneous RF and DC Power on Target](https://patents.google.com/patent/US8992741B2/en). US Patent 8,992,741 B2.<br>
 <a id="ref-16"></a>
-[16] Gumpher, J., Bather, W. A., & Wedel, D. (2003). [LPCVD silicon nitride uniformity improvement using adaptive real-time temperature control](https://doi.org/10.1109/TSM.2002.807741). *IEEE Transactions on Semiconductor Manufacturing*, 16(1), 26–35.<br>
+[16] Tokyo Electron. (2025). [Tokyo Electron IR Day](https://www.tel.com/ir/policy/mplan/i9nanv00000000ga-att/20250226_TELIRDay_E_rev.1_slide_r3.pdf#page=81). February 26, 2025, p. 81.<br>
 <a id="ref-17"></a>
-[17] de Rouffignac, P. (2013). [CVD-11 TEOS Furnace SiO<sub>2</sub> Process](https://cns1.rc.fas.harvard.edu/facilities/docs/CVD-11%20TEOS-%20SiO2%20Process.pdf#page=3). Harvard CNS, p. 3.<br>
+[17] Canon Anelva. [FC7100](https://manuals.plus/m/0e2d949375912dd1171b785a12969ce657ec9ca77489373fbcfdd8d8be98d403.pdf#page=18).<br>
 <a id="ref-18"></a>
-[18] Lin, K., Li, X., Hu, Z., Chen, C., & Sun, J. (2026). [Improvement of Thickness Uniformity and Surface Roughness in PECVD SiN Waveguides](https://doi.org/10.1109/CSTIC68613.2026.11537473). *2026 Conference of Science and Technology of Integrated Circuits (CSTIC)*, 1–3.<br>
+[18] Evatec. [Power ICs: New Cu Frontside Processes on 300mm](https://evatecnet.com/media/pr5ijeoi/evatec-layers-8-sap-power-frontsidecopper-sp.pdf#page=2). *LAYERS*, 8.<br>
 <a id="ref-19"></a>
-[19] Doko, S., Matsui, N., Irisawa, T., Tsunekawa, K., Okamoto, K., & Funakubo, H. (2027). [40 nm-thick Pt/(Al<sub>0.9</sub>Sc<sub>0.1</sub>)N/Pt ferroelectric capacitor stacks for logic-embedded memory on 300 mm Si with wafer-scale uniformity and process stability](https://doi.org/10.1016/j.mee.2026.112496). *Microelectronic Engineering*, 307, 112496.<br>
+[19] National NanoFab Center. [Purchase requirement for Ti and Ni PVD equipment](https://www.nnfc.re.kr/thumbnail/viewer/1792317505314/index.html).<br>
 <a id="ref-20"></a>
-[20] Senzaki, Y., Barelli, C., Teasdale, D., Sisson, J., & Herring, R. (2001). [Single-wafer furnace RTCVD for silicon oxide, nitride, and oxynitride thin films](https://doi.org/10.1109/RTP.2001.1013766). *9th International Conference on Advanced Thermal Processing of Semiconductors, RTP 2001*, 197–200.
+[20] Indian Institute of Science. (2025). [Request for Quotation for Sputtering System](https://www.iisc.ac.in/wp-content/uploads/2025/08/IISc-RFQ-Sputter-system_Global-Tender.pdf#page=12). Global Tender, p. 12, Item 34.<br>
+<a id="ref-21"></a>
+[21] Tanaka, K., et al. (2023). [Platinum-Based Sputtering Target, and Method for Producing the Same](https://patents.google.com/patent/US20230407459A1/en). US Patent Application 2023/0407459 A1.<br>
+<a id="ref-22"></a>
+[22] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.<br>
+<a id="ref-23"></a>
+[23] Gumpher, J., Bather, W. A., & Wedel, D. (2003). [LPCVD silicon nitride uniformity improvement using adaptive real-time temperature control](https://doi.org/10.1109/TSM.2002.807741). *IEEE Transactions on Semiconductor Manufacturing*, 16(1), 26–35.<br>
+<a id="ref-24"></a>
+[24] de Rouffignac, P. (2013). [CVD-11 TEOS Furnace SiO<sub>2</sub> Process](https://cns1.rc.fas.harvard.edu/facilities/docs/CVD-11%20TEOS-%20SiO2%20Process.pdf#page=3). Harvard CNS, p. 3.<br>
+<a id="ref-25"></a>
+[25] Lin, K., Li, X., Hu, Z., Chen, C., & Sun, J. (2026). [Improvement of Thickness Uniformity and Surface Roughness in PECVD SiN Waveguides](https://doi.org/10.1109/CSTIC68613.2026.11537473). *2026 Conference of Science and Technology of Integrated Circuits (CSTIC)*, 1–3.<br>
+<a id="ref-26"></a>
+[26] Doko, S., Matsui, N., Irisawa, T., Tsunekawa, K., Okamoto, K., & Funakubo, H. (2027). [40 nm-thick Pt/(Al<sub>0.9</sub>Sc<sub>0.1</sub>)N/Pt ferroelectric capacitor stacks for logic-embedded memory on 300 mm Si with wafer-scale uniformity and process stability](https://doi.org/10.1016/j.mee.2026.112496). *Microelectronic Engineering*, 307, 112496.<br>
+<a id="ref-27"></a>
+[27] Senzaki, Y., Barelli, C., Teasdale, D., Sisson, J., & Herring, R. (2001). [Single-wafer furnace RTCVD for silicon oxide, nitride, and oxynitride thin films](https://doi.org/10.1109/RTP.2001.1013766). *9th International Conference on Advanced Thermal Processing of Semiconductors, RTP 2001*, 197–200.
 
 ---
 
@@ -1232,10 +1246,10 @@ Chu, p. 242 [[5](#ref-5)]
 <td align="center">2</td>
 <td align="center" nowrap>&lt; 1 %</td>
 <td align="center">Same</td>
-<td align="center">General industrial requirement, citing Chu</td>
+<td align="center">General industrial process tolerance, depending on the application, citing Chu</td>
 <td align="center">
 
-Guzey et al. [[3](#ref-3)]
+Guzey et al., Section 2.1 [[3](#ref-3)]
 
 </td>
 <td align="center">2026</td>
@@ -1243,106 +1257,106 @@ Guzey et al. [[3](#ref-3)]
 </tr>
 <tr>
 <td align="center">3</td>
+<td align="center" rowspan="3">CVD (SiC Epitaxy)</td>
+<td align="center">≤ 5 %, tighter target ≤ 2 %</td>
+<td align="center">Same</td>
+<td align="center">Design specification for SiC drift layer thickness, horizontal hot-wall CVD</td>
+<td align="center">
+
+Sumitomo Electric US20240332364A1 [[6](#ref-6)]
+
+</td>
+<td align="center">2024</td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">4</td>
+<td align="center" nowrap>3 %</td>
+<td align="center">Same</td>
+<td align="center">Standard product specification for N-type SiC epitaxial wafers, film thickness 5–30 μm</td>
+<td align="center">
+
+Coherent, p. 2 [[7](#ref-7)]
+
+</td>
+<td align="center">2023</td>
+<td align="center">△</td>
+</tr>
+<tr>
+<td align="center">5</td>
+<td align="center">&lt; 5 %, preferred target &lt; 1 %</td>
+<td align="center">Same</td>
+<td align="center">Design specification for 4H-SiC epitaxial layer thickness, horizontal hot-wall CVD, edge exclusion 3 mm</td>
+<td align="center">
+
+Sumitomo Electric US11053607B2 [[8](#ref-8)]
+
+</td>
+<td align="center">2021</td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">6</td>
 <td align="center" rowspan="3">LPCVD</td>
 <td align="center" nowrap>1 %</td>
 <td align="center"></td>
 <td align="center">Low-stress nitride</td>
 <td align="center">
 
-SPT AVP-8200 LSN [[6](#ref-6)]
+SPT AVP-8200 LSN [[9](#ref-9)]
 
 </td>
 <td align="center"></td>
 <td align="center">○</td>
 </tr>
 <tr>
-<td align="center">4</td>
+<td align="center">7</td>
 <td align="center" nowrap>2.5 %</td>
 <td align="center"></td>
 <td align="center">TEOS oxide</td>
 <td align="center">
 
-SPT AVP-8200 TEOS [[7](#ref-7)]
+SPT AVP-8200 TEOS [[10](#ref-10)]
 
 </td>
 <td align="center"></td>
 <td align="center">○</td>
 </tr>
 <tr>
-<td align="center">5</td>
+<td align="center">8</td>
 <td align="center" nowrap>2.5 %</td>
 <td align="center"></td>
 <td align="center">In-situ doped polysilicon</td>
 <td align="center">
 
-SPT AVP-8200 ISDP [[8](#ref-8)]
+SPT AVP-8200 ISDP [[11](#ref-11)]
 
 </td>
 <td align="center"></td>
 <td align="center">○</td>
 </tr>
 <tr>
-<td align="center">6</td>
-<td align="center" rowspan="2">PECVD</td>
+<td align="center">9</td>
+<td align="center" rowspan="4">PECVD</td>
 <td align="center" nowrap>1 %</td>
 <td align="center"></td>
 <td align="center">Typical performance</td>
 <td align="center">
 
-GSI UltraDep [[9](#ref-9)]
+GSI UltraDep [[12](#ref-12)]
 
 </td>
 <td align="center"></td>
 <td align="center">✕</td>
 </tr>
 <tr>
-<td align="center">7</td>
+<td align="center">10</td>
 <td align="center" nowrap>2 %</td>
 <td align="center"></td>
 <td align="center">Guaranteed performance</td>
 <td align="center">
 
-GSI UltraDep [[9](#ref-9)]
-
-</td>
-<td align="center"></td>
-<td align="center">✕</td>
-</tr>
-<tr>
-<td align="center">8</td>
-<td align="center" rowspan="5">PVD</td>
-<td align="center" nowrap>≤ 1 %</td>
-<td align="center"></td>
-<td align="center">Requirement for devices at 32 nm and below</td>
-<td align="center">
-
-Applied Materials [[10](#ref-10)]
-
-</td>
-<td align="center">2015</td>
-<td align="center">△</td>
-</tr>
-<tr>
-<td align="center">9</td>
-<td align="center" nowrap>0.5 %</td>
-<td align="center"></td>
-<td align="center">LEXIA-EX equipment performance</td>
-<td align="center">
-
-Tokyo Electron, p. 81 [[11](#ref-11)]
-
-</td>
-<td align="center">2025</td>
-<td align="center">○</td>
-</tr>
-<tr>
-<td align="center">10</td>
-<td align="center" nowrap>&lt; 1 %</td>
-<td align="center"></td>
-<td align="center">300 mm metal gate</td>
-<td align="center">
-
-Canon Anelva FC7100 [[12](#ref-12)]
+GSI UltraDep [[12](#ref-12)]
 
 </td>
 <td align="center"></td>
@@ -1350,52 +1364,144 @@ Canon Anelva FC7100 [[12](#ref-12)]
 </tr>
 <tr>
 <td align="center">11</td>
-<td align="center" nowrap>&lt; 2.5 %</td>
-<td align="center"></td>
-<td align="center">300 mm WTi, thick Cu</td>
+<td align="center" nowrap>&lt; 2 %</td>
+<td align="center">Same</td>
+<td align="center">General customer specification for SiN films, 300 mm wafer, 49 measurement sites</td>
 <td align="center">
 
-Evatec CLUSTERLINE 300 [[13](#ref-13)]
+Tang et al., Section 3.3 [[13](#ref-13)]
 
 </td>
-<td align="center"></td>
+<td align="center">2026</td>
 <td align="center">○</td>
 </tr>
 <tr>
 <td align="center">12</td>
-<td align="center" nowrap>≤ 5 %</td>
+<td align="center" nowrap>≤ 1.5 %</td>
 <td align="center">Same</td>
-<td align="center">Purchase requirement for Ti and Ni equipment</td>
+<td align="center">Industry acceptance level of the time for checking PECVD chamber alignment, 49 measurement sites</td>
 <td align="center">
 
-National NanoFab Center [[14](#ref-14)]
+Applied Materials US6051284A [[14](#ref-14)]
+
+</td>
+<td align="center">2000</td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">13</td>
+<td align="center" rowspan="7">PVD</td>
+<td align="center" nowrap>≤ 1 %</td>
+<td align="center"></td>
+<td align="center">Requirement for devices at 32 nm and below</td>
+<td align="center">
+
+Applied Materials [[15](#ref-15)]
+
+</td>
+<td align="center">2015</td>
+<td align="center">△</td>
+</tr>
+<tr>
+<td align="center">14</td>
+<td align="center" nowrap>0.5 %</td>
+<td align="center"></td>
+<td align="center">LEXIA-EX equipment performance</td>
+<td align="center">
+
+Tokyo Electron, p. 81 [[16](#ref-16)]
+
+</td>
+<td align="center">2025</td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">15</td>
+<td align="center" nowrap>&lt; 1 %</td>
+<td align="center"></td>
+<td align="center">300 mm metal gate</td>
+<td align="center">
+
+Canon Anelva FC7100 [[17](#ref-17)]
 
 </td>
 <td align="center"></td>
 <td align="center">✕</td>
 </tr>
 <tr>
-<td align="center">13</td>
+<td align="center">16</td>
+<td align="center" nowrap>&lt; 2.5 %</td>
+<td align="center"></td>
+<td align="center">300 mm WTi, thick Cu</td>
+<td align="center">
+
+Evatec CLUSTERLINE 300 [[18](#ref-18)]
+
+</td>
+<td align="center"></td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">17</td>
+<td align="center" nowrap>≤ 5 %</td>
+<td align="center">Same</td>
+<td align="center">Acceptance criterion for Ti and Ni sputtering equipment, 200 mm wafer, 49 measurement sites</td>
+<td align="center">
+
+National NanoFab Center [[19](#ref-19)]
+
+</td>
+<td align="center"></td>
+<td align="center">✕</td>
+</tr>
+<tr>
+<td align="center">18</td>
+<td align="center" nowrap>&lt; 2.5 %</td>
+<td align="center">Same</td>
+<td align="center">Acceptance criterion for a sputtering system, 9 measurement sites on a wafer</td>
+<td align="center">
+
+Indian Institute of Science, p. 12 [[20](#ref-20)]
+
+</td>
+<td align="center">2025</td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">19</td>
+<td align="center" nowrap>≤ 3 %</td>
+<td align="center">Same</td>
+<td align="center">Acceptance criterion for a Pt sputtering target, 300 mm wafer, 30–50 measurement sites</td>
+<td align="center">
+
+Tanaka et al. [[21](#ref-21)]
+
+</td>
+<td align="center">2023</td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">20</td>
 <td align="center" rowspan="2">Not specified</td>
 <td align="center" nowrap>&lt; 1.333 %</td>
 <td align="center"></td>
 <td align="center">Gate dielectric, EOT tolerance &lt; ±4 % (3σ) divided by 3</td>
 <td align="center">
 
-ITRS, Tables FEP4a and FEP4b [[15](#ref-15)]
+ITRS, Tables FEP4a and FEP4b [[22](#ref-22)]
 
 </td>
 <td align="center">2007</td>
 <td align="center">○</td>
 </tr>
 <tr>
-<td align="center">14</td>
+<td align="center">21</td>
 <td align="center" nowrap>&lt; 1.667 %</td>
 <td align="center"></td>
 <td align="center">Flash interpoly dielectric, EOT tolerance &lt; ±5 % (3σ) divided by 3</td>
 <td align="center">
 
-ITRS, Table FEP7 [[15](#ref-15)]
+ITRS, Table FEP7 [[22](#ref-22)]
 
 </td>
 <td align="center">2007</td>
@@ -1414,8 +1520,8 @@ The source wording behind the values, by process:
     - "Industrial processes typically permit a one-sigma (1σ) nonuniformity of less than 1%, depending on the application. Here, the 1σ nonuniformity is defined as the standard deviation divided by the mean film thickness." Guzey et al. [[3](#ref-3)]
     - "A typical one-sigma film thickness uniformity requirement for ALD is <1 %." Chu (Applied Materials Inc.), 9.1 Reactor Design Concepts [[5](#ref-5)]
 - **Not specified**: 3σ tolerances of ITRS 2007, whose tables do not name the deposition process. This document obtained the values by dividing by 3.
-    - "Thickness control EOT (% 3σ)", Table FEP4a and Table FEP4b [[15](#ref-15)]
-    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[15](#ref-15)]
+    - "Thickness control EOT (% 3σ)", Table FEP4a and Table FEP4b [[22](#ref-22)]
+    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[22](#ref-22)]
 
 ### E.2 Reported Process Performance
 
@@ -1459,7 +1565,7 @@ Guzey et al. [[3](#ref-3)]
 <td align="center">Si<sub>3</sub>N<sub>4</sub></td>
 <td align="center">
 
-Gumpher et al. [[16](#ref-16)]
+Gumpher et al. [[23](#ref-23)]
 
 </td>
 <td align="center">2003</td>
@@ -1472,7 +1578,7 @@ Gumpher et al. [[16](#ref-16)]
 <td align="center">TEOS SiO<sub>2</sub></td>
 <td align="center">
 
-Harvard CNS, p. 3 [[17](#ref-17)]
+Harvard CNS, p. 3 [[24](#ref-24)]
 
 </td>
 <td align="center">2013</td>
@@ -1486,7 +1592,7 @@ Harvard CNS, p. 3 [[17](#ref-17)]
 <td align="center">SiN, 300 mm</td>
 <td align="center">
 
-Lin et al. [[18](#ref-18)]
+Lin et al. [[25](#ref-25)]
 
 </td>
 <td align="center">2026</td>
@@ -1500,7 +1606,7 @@ Lin et al. [[18](#ref-18)]
 <td align="center">AlScN</td>
 <td align="center">
 
-Doko et al. [[19](#ref-19)]
+Doko et al. [[26](#ref-26)]
 
 </td>
 <td align="center">2027</td>
@@ -1514,7 +1620,7 @@ Doko et al. [[19](#ref-19)]
 <td align="center">Si<sub>3</sub>N<sub>4</sub></td>
 <td align="center">
 
-Senzaki et al. [[20](#ref-20)]
+Senzaki et al. [[27](#ref-27)]
 
 </td>
 <td align="center">2001</td>
