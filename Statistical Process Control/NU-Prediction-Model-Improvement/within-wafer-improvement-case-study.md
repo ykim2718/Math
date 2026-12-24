@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 4 | Created: 2026-12-24 | Updated: 2026-12-24 18:54 UTC<br>
-198 lines | Reading: ~10 min | Understanding: ~1 h (senior science and engineering undergraduate)
+Version 5 | Created: 2026-12-24 | Updated: 2026-12-24 18:55 UTC<br>
+203 lines | Reading: ~10 min | Understanding: ~1 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -22,8 +22,10 @@ Version 4 | Created: 2026-12-24 | Updated: 2026-12-24 18:54 UTC<br>
 
 - When only the Within-Wafer prediction of an NU prediction model is improved, it is not known whether the $q$ quantile of the NU APEs falls by as much as the standard deviation RPE does.
 
-**Goal**:<br>
-In a virtual scenario where only the Within-Wafer prediction is improved, set the relation between the reduction rate of the standard deviation RPE and the $q$ quantile of the NU APEs, $D^{(p)}$.
+**Goal**:
+
+1. In a virtual scenario where only the Within-Wafer prediction is improved, decide whether reducing the standard deviation RPE further always reduces the $q$ quantile of the NU APEs.
+2. In the same scenario, determine the reduction rate of the standard deviation RPE that gives the smallest $q$ quantile of the NU APEs.
 
 **Non-Goal**:
 
@@ -33,8 +35,10 @@ In a virtual scenario where only the Within-Wafer prediction is improved, set th
 
 ## 2. Summary
 
-- Reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Section 7](#7-reduction-rate-minimizing-the-nu-ape-quantile)).
-- The reduction rate that gives the smallest $q$ quantile of the NU APEs may depend on $q$, and a grid search approximates it ([Eq. (8)](#eq-8)).
+1. Reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs ([Section 7](#7-reduction-rate-minimizing-the-nu-ape-quantile)).
+    - On data from assumed distributions, the 95 % quantile of the NU APEs is 0.2322 %p at a reduction rate of 91.6 % and rises to 0.2529 %p at 100 % ([Fig 1](#fig-1)).
+2. The reduction rate that gives the smallest $q$ quantile of the NU APEs may depend on $q$, and a grid search approximates it ([Eq. (8)](#eq-8)).
+    - On data from assumed distributions, a reduction rate of 91.6 % gives the smallest 95 % quantile of the NU APEs ([Fig 1](#fig-1)).
 
 ## 3. Notation
 
@@ -147,7 +151,7 @@ R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p
 
 ## 8. Worked Example
 
-The purpose of this example is to show the relation between $R_\sigma$ and $D^{(p)}$, the Goal of [Section 1](#1-purpose), on data from assumed distributions. Plotting $D^{(p)}$ over $R_\sigma$ on a test dataset generated from those distributions gives Fig 1 below.
+The purpose of this example is to show the answers to the two Goals of [Section 1](#1-purpose) on data from assumed distributions. Plotting $D^{(p)}$ over $R_\sigma$ on a test dataset generated from those distributions gives Fig 1 below.
 
 <a id="fig-1"></a>
 
@@ -156,6 +160,7 @@ The purpose of this example is to show the relation between $R_\sigma$ and $D^{(
 Fig 1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
 - The dashed line is $D^{(b)}$, and the arrow head touches the minimum of the Proposed Model at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (8).
+- At $q = 0.95$, $R_{\sigma,q}^{\ast}$ is 91.6 %. $D^{(p)}$ is 0.7919 %p at $R_\sigma = 0$, 0.2322 %p at 91.6 % and 0.2529 %p at 100 %.
 - The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from the uniform distribution from 2 % to 4 % (seed 1).
 - The Baseline Model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. $X_i \sim$ distribution means that each wafer draws its own value from the same distribution.
 - The normal distributions are assumptions for illustration, with no measured basis. A normal distribution can give values of -1 or less, so an RPE of -1 or less is redrawn until it is greater than -1. This keeps the predicted mean thickness and the predicted standard deviation positive.
