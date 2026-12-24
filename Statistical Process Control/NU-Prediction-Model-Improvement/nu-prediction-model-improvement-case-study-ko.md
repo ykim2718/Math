@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 150 | Created: 2026-12-19 | Updated: 2026-12-24 00:16 UTC<br>
-총 458 줄 | 읽기 약 30 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 151 | Created: 2026-12-19 | Updated: 2026-12-24 00:16 UTC<br>
+총 460 줄 | 읽기 약 30 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -426,7 +426,9 @@ Table 18. NU accuracy improvement factors at P95
 - **Baseline**: 비교의 기준이 되는 예측 모델. 모든 웨이퍼에 같은 상수 $`\hat{\mu}_i^{(b)}`$, $`\hat{\sigma}_i^{(b)}`$ 를 예측한다.
 - **Break-Even Variance RPE Bound**: $\Delta D$ 의 상한이 0 이 되는 $`B_{\sigma^2}`$. [[1](#ref-1)] 식 [(37)](nu-prediction-model-improvement-ko.md#eq-37) 의 $T$ 에 $D^{(b)}$ 를 넣은 $`B_{\sigma^2,\mathrm{max}}`$ 이다.
 - **over-dispersion (과대 산포)**: 웨이퍼 사이에서 구한 $`\hat{\sigma}_i^{(p)}`$ 의 표준편차가 $`\sigma_i`$ 의 표준편차보다 큰 상태. 여기서는 1.501 배이다. 개별 웨이퍼의 과대예측 ($`\hat{\sigma}_i^{(p)} \gt \sigma_i`$) 이나 양의 편향 ($`e_{\sigma,i}^{(p)}`$ 평균 > 0) 과 다른 현상이다.
-- **P50, P95, P99**: $q$ = 0.5, 0.95, 0.99 인 $`Q_q`$.
+- **P50**: $q$ = 0.5 인 $`Q_q`$.
+- **P95**: $q$ = 0.95 인 $`Q_q`$.
+- **P99**: $q$ = 0.99 인 $`Q_q`$.
 - **paired bootstrap**: 웨이퍼를 복원추출하되 같은 웨이퍼의 두 모델 오차를 짝지어 함께 뽑아, 통계량의 분포를 구하는 방법.
 - **Proposed**: Baseline 과 비교하는 예측 모델. 웨이퍼마다 $`\hat{\mu}_i^{(p)}`$, $`\hat{\sigma}_i^{(p)}`$ 를 예측한다.
 - **quantile loss**: 특정 분위수를 맞추도록 과대·과소 오차에 다른 가중을 주는 학습 손실 함수.
