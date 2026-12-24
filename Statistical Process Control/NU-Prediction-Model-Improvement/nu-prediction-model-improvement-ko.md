@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 253 | Created: 2026-12-17 | Updated: 2026-12-24 16:51 UTC<br>
+Version 254 | Created: 2026-12-17 | Updated: 2026-12-24 17:07 UTC<br>
 총 1647 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -46,7 +46,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 **Problem Statement**:
 
-- Wafer 위치별 증착두께를 예측하는 model 을 NU 관점에서 정량적으로 비교하고 개선하는 체계적 방법이 필요하다.
+- 반도체 박막 증착 공정에서 wafer 위치별 두께를 예측하는 model 을 NU 관점에서 정량적으로 비교하고 개선하는 체계적 방법이 필요하다.
 
 **Goal**:
 

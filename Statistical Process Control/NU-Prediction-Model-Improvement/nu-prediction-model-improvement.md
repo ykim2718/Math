@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 151 | Created: 2026-12-19 | Updated: 2026-12-24 16:51 UTC<br>
+Version 152 | Created: 2026-12-19 | Updated: 2026-12-24 17:07 UTC<br>
 1647 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -46,7 +46,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 
 **Problem Statement**:
 
-- A systematic quantitative method is needed for comparing and improving models that predict wafer site-level deposition thickness from the NU perspective.
+- A systematic quantitative method is needed for comparing and improving models that predict wafer site-level thickness in semiconductor thin film deposition processes from the NU perspective.
 
 **Goal**:
 
