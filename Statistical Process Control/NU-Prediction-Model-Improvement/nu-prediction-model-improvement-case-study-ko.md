@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 192 | Created: 2026-12-19 | Updated: 2026-12-24 07:39 UTC
+Version 192 | Created: 2026-12-19 | Updated: 2026-12-24 07:39 UTC<br>
 총 355 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
