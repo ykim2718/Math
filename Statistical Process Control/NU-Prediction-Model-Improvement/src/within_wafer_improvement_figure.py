@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Draw the representative NU prediction error D^(p) = Q_q of the proposed model over the reduction rate
-R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved (Appendix E).
+R_sigma of the standard deviation relative prediction error (RPE), when only the within-wafer prediction is improved (Appendix D).
 
-M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (E1)),
-e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (E4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
-and the wafers are summarized by Q_q of eq. (E5) with the linear interpolation of Appendix A (numpy 'linear').
-D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (E15) is found on a grid
+M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (D1)),
+e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (D4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
+and the wafers are summarized by Q_q of eq. (D5) with the linear interpolation of Appendix A (numpy 'linear').
+D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (D15) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 
-The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers (Appendix E.6): Delta D <= A - D^(b) = -I_min.
-B_(mu,i) and B_(sigma,i) are the RPE sizes of each wafer at each R_sigma, eqs. (E16) and (E17), and A is Q_q of the wafer bounds A_i, eqs. (33) and (34).
+The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers: Delta D <= A - D^(b) = -I_min.
+B_(mu,i) and B_(sigma,i) are the RPE sizes of each wafer at each R_sigma, and A is Q_q of the wafer bounds A_i, eqs. (33) and (34).
 The check is repeated on CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
@@ -20,7 +20,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.6.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.6.1+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -50,7 +50,7 @@ COLORS: list = list(TABLEAU_COLORS.values())
 FORMATS: tuple = ('svg', 'png')
 FILE_STEM: str = 'within-wafer-improvement'
 BOUND_FILE_STEM: str = 'delta-d-upper-bound'
-R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # rows of Table E3
+R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # R_sigma of the printed check
 CHECK_SEEDS: int = 1000
 CHECK_GRID: int = 101
 TOLERANCE: float = 1e-12              # floating-point tolerance of the inequality, fraction
@@ -82,14 +82,14 @@ def sample_wafers(m: int = None, seed: int = None) -> tuple:
 
 def nu_error(nu_true: np.ndarray = None, e_mu: np.ndarray = None, e_sigma_b: np.ndarray = None,
              r_sigma: float = None) -> np.ndarray:
-    """Return E_i^(p) of every wafer at r_sigma, eq. (E4)."""
+    """Return E_i^(p) of every wafer at r_sigma, eq. (D4)."""
     if any(value is None for value in (nu_true, e_mu, e_sigma_b, r_sigma)):
         raise ValueError('nu_true, e_mu, e_sigma_b and r_sigma are all required.')
     return nu_true * np.abs((1.0 - r_sigma) * e_sigma_b - e_mu) / (1.0 + e_mu)
 
 
 def quantile_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> np.ndarray:
-    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (E5)."""
+    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (D5)."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
     if not 0.0 <= q <= 1.0:
@@ -183,7 +183,7 @@ def save_smaller(fig: plt.Figure = None, output_folder: pathlib.Path = None, ste
 
 
 def wafer_limits(wafers: tuple = None, r_grid: np.ndarray = None) -> np.ndarray:
-    """Return A_i of eq. (33), one row per R_sigma, with B_(mu,i) of eq. (E16) and B_(sigma,i) of eq. (E17)."""
+    """Return A_i of eq. (33), one row per R_sigma, with the RPE sizes as B_(mu,i) and B_(sigma,i)."""
     if wafers is None or r_grid is None:
         raise ValueError('wafers and r_grid are both required.')
     nu_true, e_mu, e_sigma_b = wafers
