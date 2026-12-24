@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 268 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
-총 296 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 269 | Created: 2026-12-24 | Updated: 2026-12-24 19:23 UTC<br>
+총 291 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -24,7 +24,7 @@ Version 268 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
 
 **Problem Statement**:
 
-- NU 예측 model 에서 Within-Wafer 예측 성능만 개선할 때, 표준편차 RPE 를 줄인 만큼 NU APE $q$ 분위수도 줄어드는지 알 수 없다.
+- NU 예측 model 에서 Within-Wafer 예측 성능만 개선할 때, 표준편차 RPE 를 더 줄이면 NU APE $q$ 분위수도 늘 줄어드는지 알 수 없다.
 
 **Goal**:
 
@@ -45,40 +45,40 @@ Version 268 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
 2. NU APE $q$ 분위수를 가장 작게 하는 감소율은 $q$ 에 따라 다를 수 있으며, 격자 탐색으로 근사한다 ([식 (8)](#eq-8)).
     - 가정한 분포의 data 에서 NU APE 95 % 분위수를 가장 작게 하는 감소율은 91.6 % 이다 ([Fig 1](#fig-1)).
 3. 목표 표준편차 비에 따른 NU Upper Bound 는 $T(\kappa)$ 이며, 표준편차 비를 줄인다고 늘 줄지는 않는다 ([식 (11)](#eq-11)).
-    - 가정한 분포의 data 에서 감소율이 91.6 % 인 Proposed Model 의 NU Upper Bound 는 현재 표준편차 비 0.9919 에서 0.2898 %p 로 가장 작고, 표준편차 비를 0.8 로 줄이면 0.415 %p 로 커진다 ([Table 2](#93-nu-upper-bound)).
+    - 가정한 분포의 data 에서 감소율이 91.6 % 인 Proposed Model 의 NU Upper Bound 는 현재 표준편차 비 0.9919 에서 0.2898 %p 로 가장 작고, 표준편차 비를 0.8 로 줄이면 0.415 %p 로 커진다 ([Table 2](#table-2)).
 
 ## 3. Notation
 
 Table 1. Symbols
 
-| Symbol                       | Meaning                                                                          |
-| :--------------------------: | :------------------------------------------------------------------------------: |
-| $M$                          | sample wafer 수                                                                  |
-| $i$                          | wafer index, $1 \le i \le M$                                                     |
-| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model                                                     |
-| $NU_{i,\mathrm{true}}$       | wafer $i$ 의 실측 NU, $NU_{i,\mathrm{true}} \gt 0$                               |
-| $e_{\mu,i}^{(m)}$            | wafer $i$ 의 평균 두께 RPE, $e_{\mu,i}^{(m)} \gt -1$                             |
-| $e_{\sigma,i}^{(m)}$         | wafer $i$ 의 표준편차 RPE, $e_{\sigma,i}^{(m)} \ge -1$                           |
-| $e_{\mu,i}$                  | wafer $i$ 의 평균 두께 RPE (두 model 공통)                                       |
-| $E_i^{(m)}$                  | wafer $i$ 의 NU APE                                                              |
-| $Q_q$                        | $q$ 분위수 연산자, $0 \le q \le 1$, 선형 보간 (Hyndman–Fan type 7 [[2](#ref-2)]) |
-| $D^{(m)}$                    | NU APE $q$ 분위수                                                                |
-| $R_\sigma$                   | 표준편차 RPE 감소율 (모든 wafer 공통)                                            |
-| $k_i$                        | wafer $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$                          |
-| $R_{\sigma,i}^{\ast}$        | wafer $i$ 의 NU APE 를 최소화하는 $R_\sigma$                                     |
-| $R_{\sigma,q}^{\ast}$        | wafer 별 $k_i$ 에서 $D^{(p)}$ 를 최소화하는 $R_\sigma$                           |
-| $m_\mu$                      | Baseline Model 의 $e_{\mu,i}$ 분포의 평균                                        |
-| $s_\mu$                      | Baseline Model 의 $e_{\mu,i}$ 분포의 표준편차                                    |
-| $m_\sigma$                   | Baseline Model 의 $e_{\sigma,i}^{(b)}$ 분포의 평균                               |
-| $s_\sigma$                   | Baseline Model 의 $e_{\sigma,i}^{(b)}$ 분포의 표준편차                           |
-| $\sigma_i$                   | wafer $i$ 의 실측 두께 표준편차, $\sigma_i \gt 0$                                |
-| $\bar{\sigma}$               | $\sigma_i$ 의 wafer 평균                                                         |
-| $`\hat{\sigma}_i^{(p)}`$     | wafer $i$ 의 예측 두께 표준편차 $`\sigma_i ( 1 + e_{\sigma,i}^{(p)} )`$          |
-| $`\bar{\hat{\sigma}}^{(p)}`$ | $`\hat{\sigma}_i^{(p)}`$ 의 wafer 평균                                           |
-| $\kappa^{(p)}$               | 현재 표준편차 비, $\kappa^{(p)} \gt 0$                                           |
-| $\kappa$                     | 목표 표준편차 비, $0 \le \kappa \le \kappa^{(p)}$                                |
-| $e_{\sigma,i}(\kappa)$       | 표준편차 비가 $\kappa$ 일 때 wafer $i$ 의 표준편차 RPE                           |
-| $T(\kappa)$                  | 표준편차 비가 $\kappa$ 일 때의 NU Upper Bound, $T(\kappa) \ge 0$                 |
+| Symbol                       | Meaning                                                                             |
+| :--------------------------: | :---------------------------------------------------------------------------------: |
+| $M$                          | sample wafer 수                                                                     |
+| $i$                          | wafer index, $1 \le i \le M$                                                        |
+| $m \in \lbrace b, p \rbrace$ | Baseline 또는 Proposed Model                                                        |
+| $NU_{i,\mathrm{true}}$       | wafer $i$ 의 실측 NU, $NU_{i,\mathrm{true}} \gt 0$                                  |
+| $e_{\mu,i}^{(m)}$            | wafer $i$ 의 평균 두께 RPE, $e_{\mu,i}^{(m)} \gt -1$                                |
+| $e_{\sigma,i}^{(m)}$         | wafer $i$ 의 표준편차 RPE, $e_{\sigma,i}^{(m)} \ge -1$                              |
+| $e_{\mu,i}$                  | wafer $i$ 의 평균 두께 RPE (두 model 공통)                                          |
+| $E_i^{(m)}$                  | wafer $i$ 의 NU APE                                                                 |
+| $Q_q$                        | $q$ 분위수 연산자, $0 \le q \le 1$, 선형 보간 (Hyndman–Fan type 7 [[2](#ref-2)])    |
+| $D^{(m)}$                    | NU APE $q$ 분위수                                                                   |
+| $R_\sigma$                   | 표준편차 RPE 감소율 (모든 wafer 공통)                                               |
+| $k_i$                        | wafer $i$ 의 오차 비율 $e_{\mu,i} / e_{\sigma,i}^{(b)}$, $e_{\sigma,i}^{(b)} \ne 0$ |
+| $R_{\sigma,i}^{\ast}$        | wafer $i$ 의 NU APE 를 최소화하는 $R_\sigma$                                        |
+| $R_{\sigma,q}^{\ast}$        | $D^{(p)}$ 를 최소화하는 $R_\sigma$                                                  |
+| $m_\mu$                      | Baseline Model 의 $e_{\mu,i}$ 분포의 평균                                           |
+| $s_\mu$                      | Baseline Model 의 $e_{\mu,i}$ 분포의 표준편차                                       |
+| $m_\sigma$                   | Baseline Model 의 $e_{\sigma,i}^{(b)}$ 분포의 평균                                  |
+| $s_\sigma$                   | Baseline Model 의 $e_{\sigma,i}^{(b)}$ 분포의 표준편차                              |
+| $\sigma_i$                   | wafer $i$ 의 실측 두께 표준편차, $\sigma_i \gt 0$                                   |
+| $\bar{\sigma}$               | $\sigma_i$ 의 wafer 평균                                                            |
+| $`\hat{\sigma}_i^{(p)}`$     | wafer $i$ 의 예측 두께 표준편차 $`\sigma_i ( 1 + e_{\sigma,i}^{(p)} )`$             |
+| $`\bar{\hat{\sigma}}^{(p)}`$ | $`\hat{\sigma}_i^{(p)}`$ 의 wafer 평균                                              |
+| $\kappa^{(p)}$               | 현재 표준편차 비, $\kappa^{(p)} \gt 0$                                              |
+| $\kappa$                     | 목표 표준편차 비, $0 \le \kappa \le \kappa^{(p)}$                                   |
+| $e_{\sigma,i}(\kappa)$       | 표준편차 비가 $\kappa$ 일 때 wafer $i$ 의 표준편차 RPE                              |
+| $T(\kappa)$                  | 표준편차 비가 $\kappa$ 일 때의 NU Upper Bound, $T(\kappa) \ge 0$                    |
 
 수식의 NU 와 오차는 비율로 계산하고, 그림과 수치는 100 을 곱해 % 와 %p 로 적는다. 특수 기호를 읽는 법은 [Appendix A.3](#a3-symbol-pronunciation) 에 있다.
 
@@ -94,9 +94,8 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (1)
 
 - 모든 wafer 에 같은 $R_\sigma$ 를 쓰는 가상 시나리오이며, 실제 model 에서 성립한다는 보장은 없다.
 - 표준편차 RPE 는 반대 부호로 전환되지 않는다 ($0 \le R_\sigma \le 1$).
-- $k_i$ 는 $e_{\sigma,i}^{(b)} \ne 0$ 일 때 정의한다.
 - 모든 wafer 의 실측 평균 두께는 같다. 그러면 $\sigma_i$ 는 $NU_{i,\mathrm{true}}$ 에 비례하므로, 실측 두께 없이 실측 NU 로 표준편차 비와 NU Upper Bound 를 계산할 수 있다.
-- 표준편차 비를 줄일 때 모든 wafer 의 $`\hat{\sigma}_i^{(p)}`$ 는 그 평균 쪽으로 같은 비율 $`\kappa / \kappa^{(p)}`$ 로 좁아지고, 그 평균과 평균 두께 RPE 는 바뀌지 않는다. [[1](#ref-1)] 의 6.8 의 가상 조건이며, model 의 개선 방법이 아니다.
+- 표준편차 비를 줄일 때 모든 wafer 의 $`\hat{\sigma}_i^{(p)}`$ 는 그 평균 쪽으로 같은 비율 $`\kappa / \kappa^{(p)}`$ 로 좁아지고, 그 평균과 평균 두께 RPE 는 바뀌지 않는다. 이 가상 조건은 [[1](#ref-1)] 의 6.8 에서 가져온 것이며, model 의 개선 방법이 아니다.
 
 ## 5. Standard Deviation Prediction Error Reduction
 
@@ -144,7 +143,7 @@ D^{(m)} := Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em
 
 ## 7. Reduction Rate Minimizing the NU APE Quantile
 
-**표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다.** $k_i$ 가 wafer 마다 다르면 최소점도 wafer 마다 다를 수 있기 때문이다. $R_\sigma$ 의 범위가 $[0, 1]$ 이므로, 식 (5) 에서 $e_{\sigma,i}^{(b)} \ne 0$ 인 wafer $i$ 의 오차를 최소화하는 $R_\sigma$ 는 아래이다.
+**표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다.** 식 (5) 에서 $k_i \gt 0$ 인 wafer 의 NU APE 는 $R_\sigma$ 가 $\max(0, 1 - k_i)$ 를 넘으면 커지기 때문이다. $R_\sigma$ 의 범위가 $[0, 1]$ 이므로, $e_{\sigma,i}^{(b)} \ne 0$ 인 wafer $i$ 의 NU APE 를 최소화하는 $R_\sigma$ 는 아래이다.
 
 <a id="eq-7"></a>
 
@@ -152,17 +151,17 @@ D^{(m)} := Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em
 R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (7)
 ```
 
-최소 오차가 0 인 것은 $1 - k_i \in [0, 1]$ 인 wafer 뿐이다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않을 수 있고, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀌어 최소점도 달라질 수 있다. 일반적인 단일 닫힌 식을 쓰기 어려우므로, 최소점은 아래로 정의하고 $R_\sigma$ 의 격자 탐색으로 근사한다.
+NU APE 의 최솟값이 0 인 것은 $1 - k_i \in [0, 1]$ 인 wafer 뿐이다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않을 수 있고, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀌어 최소점도 달라질 수 있다. 일반적인 단일 닫힌 식을 쓰기 어려우므로, 최소점은 아래로 정의하고 $R_\sigma$ 의 격자 탐색으로 근사한다.
 
 <a id="eq-8"></a>
 
 ```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (8)
+R_{\sigma,q}^{\ast} := \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (8)
 ```
 
 ## 8. NU Upper Bound at the Target Standard Deviation Ratio
 
-**Proposed Model 의 표준편차 비를 $\kappa$ 로 줄일 때의 NU Upper Bound 는 식 (11) 의 $T(\kappa)$ 이다.** 계산은 [[1](#ref-1)] 의 6.8, 식 (39) 부터 식 (41) 까지를 따른다. 표준편차 비는 $M$ 개 wafer 에서 구한 $`\hat{\sigma}_i^{(p)}`$ 의 표준편차를 $\sigma_i$ 의 표준편차로 나눈 값이고, 현재 값은 아래이다. $\sigma_i$ 와 $`\hat{\sigma}_i^{(p)}`$ 는 각각 모든 wafer 에서 같지는 않다.
+**Proposed Model 의 표준편차 비를 $\kappa$ 로 줄일 때의 NU Upper Bound 는 식 (11) 의 $T(\kappa)$ 이다.** 계산은 [[1](#ref-1)] 의 6.8, 식 (39) 부터 식 (41) 까지를 따른다. 표준편차 비는 $M$ 개 wafer 에서 구한 $`\hat{\sigma}_i^{(p)}`$ 의 표준편차를 $\sigma_i$ 의 표준편차로 나눈 값이고, 현재 값은 아래이다. 식 (9) 의 분자와 분모가 0 이 아니도록, $\sigma_i$ 와 $`\hat{\sigma}_i^{(p)}`$ 는 각각 모든 wafer 에서 같지는 않다고 둔다.
 
 <a id="eq-9"></a>
 
@@ -178,7 +177,7 @@ $`\hat{\sigma}_i^{(p)}`$ 를 그 평균 쪽으로 $`\kappa / \kappa^{(p)}`$ 배�
 e_{\sigma,i}(\kappa) := \frac{1}{\sigma_i} \left[ \bar{\hat{\sigma}}^{(p)} + \frac{\kappa}{\kappa^{(p)}} \left( \hat{\sigma}_i^{(p)} - \bar{\hat{\sigma}}^{(p)} \right) \right] - 1 \hspace{19em} (10)
 ```
 
-$T(\kappa)$ 는 두 RPE 의 크기로 구한 wafer 별 NU APE 상한의 $q$ 분위수이다. $`\lvert e_{\mu,i} \rvert \lt 1`$ 일 때 정의한다.
+$T(\kappa)$ 는 wafer 별 NU APE 상한의 $q$ 분위수이다. 이 상한은 식 (4) 의 분자에 삼각부등식을, 분모에 $`1 + e_{\mu,i} \ge 1 - \lvert e_{\mu,i} \rvert`$ 를 써서 얻으며, $`\lvert e_{\mu,i} \rvert \lt 1`$ 일 때 정의한다.
 
 <a id="eq-11"></a>
 
@@ -190,17 +189,11 @@ GMI 는 $D^{(b)} - T(\kappa)$ 이다. $\kappa$ 를 줄인다고 $T(\kappa)$ 가 
 
 ## 9. Worked Example
 
-이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 세 Goal 에 대한 답을 가정한 분포의 data 로 보이는 것이다.
+가정한 분포의 data 로 구한 Goal 1, 2, 3 의 답은 차례로 [9.1](#91-nu-ape-quantile-over-the-reduction-rate), [9.2](#92-minimizing-reduction-rate), [9.3](#93-nu-upper-bound) 에 있다. 세 계산에 함께 쓰는 test dataset 은 아래이며, $q = 0.95$ 이다.
 
-1. 감소율을 더 늘리면 $D^{(p)}$ 가 늘 줄어드는지 가린다 ([9.1](#91-nu-ape-quantile-over-the-reduction-rate)).
-2. $D^{(p)}$ 를 가장 작게 하는 감소율을 구한다 ([9.2](#92-minimizing-reduction-rate)).
-3. 목표 표준편차 비에 따른 $T(\kappa)$ 를 구한다 ([9.3](#93-nu-upper-bound)).
-
-세 목적에 함께 쓰는 test dataset 은 아래이며, $q = 0.95$ 이다.
-
-- Test dataset 은 wafer $i = 1, \dots, M$ ($M = 100$) 이며, 실측 NU 는 2 % 에서 4 % 까지의 균등분포 (seed 1) 에서 뽑는다.
+- Test dataset 은 wafer $i = 1, \dots, M$ ($M = 100$) 이며, 실측 NU 는 2 % 에서 4 % 까지의 균등분포에서 뽑는다. 난수의 seed 는 1 이다.
 - Baseline Model 의 RPE 는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $m_\mu$ 는 -3 %, $s_\mu$ 는 3 %, $m_\sigma$ 는 -10 %, $s_\sigma$ 는 10 % 이다.
-- 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 정규분포에서는 -1 이하의 값도 나올 수 있으므로, -1 이하인 RPE 는 -1 보다 큰 값이 나올 때까지 다시 뽑는다. 이 조건은 예측 평균 두께와 예측 표준편차를 양수로 유지한다.
+- 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 예측 평균 두께와 예측 표준편차가 양수가 되도록 -1 이하인 RPE 는 다시 뽑으며, 이 test dataset 에는 다시 뽑은 값이 없다.
 - Proposed Model 의 RPE 는 식 (1) 과 식 (3) 으로 구하므로, 아래 결과는 실제 model 의 검증이 아니라 가정한 개선 시나리오의 계산 결과이다.
 - Fig 1, Fig 2 와 Table 2 는 같은 folder 의 [src/within_wafer_improvement_case_study_figure.py](src/within_wafer_improvement_case_study_figure.py) 로 계산한다. `python3 src/within_wafer_improvement_case_study_figure.py --output-folder within-wafer-improvement-case-study_fig` 로 실행하며, numpy 와 matplotlib 이 필요하다.
 
@@ -224,6 +217,8 @@ $D^{(p)}$ 를 가장 작게 하는 감소율 $R_{\sigma,q}^{\ast}$ 는 91.6 % �
 
 $T(\kappa)$ 는 현재 표준편차 비 0.9919 에서 0.2898 %p 로 가장 작고, 0.8 에서는 0.415 %p 로 커진다. [9.2](#92-minimizing-reduction-rate) 에서 구한 감소율 91.6 % 의 Proposed Model 에서 표준편차 비를 바꾸며 식 (11) 을 계산하면 아래 Table 2 이다.
 
+<a id="table-2"></a>
+
 Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 
 | $\kappa$         | $T(\kappa)$ (%p) | GMI (%p) |
@@ -239,10 +234,10 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 표준편차 비를 줄일 때 $T(\kappa)$ 는 커지고 GMI 는 작아지는 이유는 아래 순서이다.
 
 1. 현재 $`\hat{\sigma}_i^{(p)}`$ 는 이미 $\sigma_i$ 에 가깝다. 표준편차 RPE 의 크기는 가장 큰 wafer 에서도 0.02904 이다.
-2. 표준편차 비를 줄이면 $`\hat{\sigma}_i^{(p)}`$ 는 $\sigma_i$ 가 아니라 $`\bar{\hat{\sigma}}^{(p)}`$ 쪽으로 옮겨진다. $\kappa = 0.8$ 에서 실측 NU 가 가장 큰 wafer 의 예측은 더 작아져 표준편차 RPE 가 -0.01111 에서 -0.05608 로, 가장 작은 wafer 의 예측은 더 커져 -0.00719 에서 0.0889 로 바뀐다.
-3. 그 결과 100 개 wafer 가운데 80 개에서 표준편차 RPE 의 크기가 커지고, 그 크기의 wafer 평균은 0.01089 에서 0.0348 로 커진다.
-4. 식 (11) 에서 $`\lvert e_{\mu,i} \rvert`$ 는 그대로이고 $`\lvert e_{\sigma,i}(\kappa) \rvert`$ 만 바뀐다. 이 크기가 커진 wafer 의 NU APE 상한이 커져, 그 95 % 분위수인 $T(\kappa)$ 가 0.2898 %p 에서 0.415 %p 로 커진다.
-5. GMI 는 $D^{(b)} - T(\kappa)$ 이고 $D^{(b)}$ 는 $\kappa$ 와 무관하므로, $T(\kappa)$ 가 커진 만큼인 0.1252 %p 가 줄어 0.5021 %p 에서 0.3769 %p 가 된다.
+2. 표준편차 비를 줄이면 $`\hat{\sigma}_i^{(p)}`$ 는 $\sigma_i$ 가 아니라 $`\bar{\hat{\sigma}}^{(p)}`$ 쪽으로 옮겨진다. 그래서 실측 NU 가 가장 큰 wafer 의 예측은 더 작아지고, 가장 작은 wafer 의 예측은 더 커진다.
+3. 그 결과 $\kappa = 0.8$ 에서는 100 개 wafer 가운데 80 개에서 표준편차 RPE 의 크기가 커지고, 그 크기의 wafer 평균은 0.01089 에서 0.0348 로 커진다.
+4. 식 (11) 에서 $`\lvert e_{\mu,i} \rvert`$ 는 그대로이고 $`\lvert e_{\sigma,i}(\kappa) \rvert`$ 만 바뀐다. 이 크기가 커진 wafer 의 NU APE 상한이 커져, 그 95 % 분위수인 $T(\kappa)$ 가 0.1252 %p 커진다.
+5. $D^{(b)}$ 는 $\kappa$ 와 무관하므로, GMI 는 같은 0.1252 %p 만큼 작아진다.
 
 **예측이 양끝단에서 더 나빠지는 이유는, 표준편차 비를 줄일 때 예측이 옮겨지는 폭이 예측 표준편차의 wafer 평균 $`\bar{\hat{\sigma}}^{(p)}`$ 에서 먼 wafer 일수록 크기 때문이다.** 양끝단은 실측 NU 가 가장 작은 쪽과 가장 큰 쪽이다. $\kappa$ 를 현재 0.9919 에서 0.8 로 줄인 결과는 아래 Fig 2 이다.
 
@@ -253,7 +248,7 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 Fig 2. Move of the predicted standard deviations toward their mean and the resulting RPE sizes at $R_\sigma = 91.6$ %
 
 - (a) 회색 세로선의 길이가 예측이 옮겨지는 폭이다. 식 (10) 은 모든 wafer 의 $`\hat{\sigma}_i^{(p)}`$ 와 평균의 차이에 같은 비율 0.8066 을 곱하므로, 폭은 그 차이의 19.34 % 이고 평균에서 멀수록 크다.
-- (b) 표준편차 RPE 의 크기는 현재 실측 NU 와 관계없이 0.02904 이하이고, $\kappa = 0.8$ 에서는 양끝단으로 갈수록 커진다. 실측 NU 가 가장 작은 wafer 에서 0.0889 로 가장 크다.
+- (b) $\kappa = 0.8$ 에서 표준편차 RPE 의 크기는 가운데보다 양끝단에서 크고, 실측 NU 가 가장 작은 wafer 에서 0.0889 로 가장 크다.
 
 ## References
 
@@ -269,7 +264,7 @@ Fig 2. Move of the predicted standard deviations toward their mean and the resul
 ### A.1 Glossary
 
 - **%p**: 두 백분율 (%) 의 값을 그대로 뺀 차이.
-- **APE**: 예측값과 실측값의 차이의 절대값.
+- **APE**: 예측값에서 실측값을 뺀 값의 절대값.
 - **Baseline Model**: 비교의 기준으로 고정한 예측 model.
 - **GMI**: $D^{(b)} - T(\kappa)$. 식 (11) 에 쓴 RPE 의 크기를 넘지 않는 Proposed Model 이 보장하는 NU APE $q$ 분위수 감소량의 하한.
 - **NU**: 한 wafer 의 두께 표준편차를 평균 두께로 나눈 값. 백분율로 적을 때는 100 을 곱한다.
