@@ -1,5 +1,5 @@
 # R2 in Excel and scikit-learn
-Version 9 | Created: 2026-12-22 | Updated: 2026-12-24 03:42 UTC<br>
+Version 10 | Created: 2026-12-22 | Updated: 2026-12-24 03:44 UTC<br>
 총 474 줄 | 읽기 약 30 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -294,7 +294,7 @@ Table 7. Which value to use
 | :---: | :----------------------------------------: | :-------------------------------: | :---------------------------: | :------------------------------: |
 | 1     | Feature 하나로 적합한 OLS 의 설명 비율     | $`R^2_{\mathrm{xl}}(y, x)`$       | `RSQ(y, x)`                   | `r2_score`                       |
 | 2     | Feature 여럿으로 적합한 OLS 의 설명 비율   | $`R^2_{\mathrm{xl}}(y, \hat{y})`$ | `RSQ(y, y_hat)`               | `r2_score`                       |
-| 3     | 실제 값과 예측의 정확도                    | $`R^2_{\mathrm{sk}}`$             | `1-SUMXMY2(y,y_hat)/DEVSQ(y)` | `r2_score`                       |
+| 3     | 실제 값과 예측값의 정확도                  | $`R^2_{\mathrm{sk}}`$             | `1-SUMXMY2(y,y_hat)/DEVSQ(y)` | `r2_score`                       |
 | 4     | 실제 값과 예측값의 선형 관계               | $`R^2_{\mathrm{xl}}(y, \hat{y})`$ | `RSQ(y, y_hat)`               | `np.corrcoef(y, y_hat)[0, 1]**2` |
 
 - **1, 2**: OLS 에는 절편이 있다.
