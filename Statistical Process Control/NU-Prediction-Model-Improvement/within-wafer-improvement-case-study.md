@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 9 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
-296 lines | Reading: ~20 min | Understanding: ~1.5 h (senior science and engineering undergraduate)
+Version 10 | Created: 2026-12-24 | Updated: 2026-12-24 19:23 UTC<br>
+291 lines | Reading: ~20 min | Understanding: ~1.5 h (senior science and engineering undergraduate)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -24,7 +24,7 @@ Version 9 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
 
 **Problem Statement**:
 
-- When only the Within-Wafer prediction of an NU prediction model is improved, it is not known whether the $q$ quantile of the NU APEs falls by as much as the standard deviation RPE does.
+- When only the Within-Wafer prediction of an NU prediction model is improved, it is not known whether reducing the standard deviation RPE further always reduces the $q$ quantile of the NU APEs.
 
 **Goal**:
 
@@ -45,7 +45,7 @@ Version 9 | Created: 2026-12-24 | Updated: 2026-12-24 19:18 UTC<br>
 2. The reduction rate that gives the smallest $q$ quantile of the NU APEs may depend on $q$, and a grid search approximates it ([Eq. (8)](#eq-8)).
     - On data from assumed distributions, a reduction rate of 91.6 % gives the smallest 95 % quantile of the NU APEs ([Fig 1](#fig-1)).
 3. The NU Upper Bound at a target standard deviation ratio is $T(\kappa)$, and reducing the ratio does not always reduce it ([Eq. (11)](#eq-11)).
-    - On data from assumed distributions, the Proposed Model at a reduction rate of 91.6 % has its smallest NU Upper Bound, 0.2898 %p, at the current standard deviation ratio of 0.9919, and the bound rises to 0.415 %p at a ratio of 0.8 ([Table 2](#93-nu-upper-bound)).
+    - On data from assumed distributions, the Proposed Model at a reduction rate of 91.6 % has its smallest NU Upper Bound, 0.2898 %p, at the current standard deviation ratio of 0.9919, and the bound rises to 0.415 %p at a ratio of 0.8 ([Table 2](#table-2)).
 
 ## 3. Notation
 
@@ -64,9 +64,9 @@ Table 1. Symbols
 | $Q_q$                        | $q$ quantile operator, $0 \le q \le 1$, linear interpolation (Hyndman–Fan type 7 [[2](#ref-2)]) |
 | $D^{(m)}$                    | $q$ quantile of the NU APEs                                                                     |
 | $R_\sigma$                   | reduction rate of the standard deviation RPE (common to all wafers)                             |
-| $k_i$                        | error ratio $e_{\mu,i} / e_{\sigma,i}^{(b)}$ of wafer $i$                                       |
+| $k_i$                        | error ratio $e_{\mu,i} / e_{\sigma,i}^{(b)}$ of wafer $i$, $e_{\sigma,i}^{(b)} \ne 0$           |
 | $R_{\sigma,i}^{\ast}$        | $R_\sigma$ that minimizes the NU APE of wafer $i$                                               |
-| $R_{\sigma,q}^{\ast}$        | $R_\sigma$ that minimizes $D^{(p)}$ under wafer-dependent $k_i$                                 |
+| $R_{\sigma,q}^{\ast}$        | $R_\sigma$ that minimizes $D^{(p)}$                                                             |
 | $m_\mu$                      | mean of the distribution of $e_{\mu,i}$ of the Baseline Model                                   |
 | $s_\mu$                      | standard deviation of the distribution of $e_{\mu,i}$ of the Baseline Model                     |
 | $m_\sigma$                   | mean of the distribution of $e_{\sigma,i}^{(b)}$ of the Baseline Model                          |
@@ -94,9 +94,8 @@ e_{\mu,i}^{(p)} = e_{\mu,i}^{(b)} = e_{\mu,i} \hspace{19em} (1)
 
 - The same $R_\sigma$ applies to every wafer; this is a virtual scenario, not guaranteed to hold for an actual model.
 - The standard deviation RPE does not switch to the opposite sign ($0 \le R_\sigma \le 1$).
-- $k_i$ is defined when $e_{\sigma,i}^{(b)} \ne 0$.
 - Every wafer has the same true mean thickness. $\sigma_i$ is then proportional to $NU_{i,\mathrm{true}}$, so the standard deviation ratio and the NU Upper Bound can be computed from the true NU, without the true thickness.
-- When the standard deviation ratio is reduced, every $`\hat{\sigma}_i^{(p)}`$ moves toward their mean by the same factor $`\kappa / \kappa^{(p)}`$, while that mean and the mean thickness RPEs do not change. This is the virtual condition of 6.8 of [[1](#ref-1)], not a method of improving a model.
+- When the standard deviation ratio is reduced, every $`\hat{\sigma}_i^{(p)}`$ moves toward their mean by the same factor $`\kappa / \kappa^{(p)}`$, while that mean and the mean thickness RPEs do not change. This virtual condition is taken from 6.8 of [[1](#ref-1)] and is not a method of improving a model.
 
 ## 5. Standard Deviation Prediction Error Reduction
 
@@ -144,7 +143,7 @@ D^{(m)} := Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em
 
 ## 7. Reduction Rate Minimizing the NU APE Quantile
 
-**Reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs**, because wafers with different $k_i$ may have different minimizers. $R_\sigma$ lies in $[0, 1]$, so the $R_\sigma$ that minimizes the error of a wafer $i$ with $e_{\sigma,i}^{(b)} \ne 0$ in Eq. (5) is below.
+**Reducing the standard deviation RPE further does not always reduce the $q$ quantile of the NU APEs**, because in Eq. (5) the NU APE of a wafer with $k_i \gt 0$ rises once $R_\sigma$ exceeds $\max(0, 1 - k_i)$. $R_\sigma$ lies in $[0, 1]$, so the $R_\sigma$ that minimizes the NU APE of a wafer $i$ with $e_{\sigma,i}^{(b)} \ne 0$ is below.
 
 <a id="eq-7"></a>
 
@@ -152,17 +151,17 @@ D^{(m)} := Q_q \left( {\lbrace E_i^{(m)} \rbrace}_{i=1}^{M} \right) \hspace{19em
 R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (7)
 ```
 
-The smallest error is 0 only on wafers with $1 - k_i \in [0, 1]$. Then $D^{(p)}$ may not reach 0, and the minimizer may depend on $q$ because a change of $q$ changes the wafer that sets $Q_q$. A general single closed form is hard to write, so the minimizer is defined below and approximated by a grid search over $R_\sigma$.
+The smallest NU APE is 0 only on wafers with $1 - k_i \in [0, 1]$. Then $D^{(p)}$ may not reach 0, and the minimizer may depend on $q$ because a change of $q$ changes the wafer that sets $Q_q$. A general single closed form is hard to write, so the minimizer is defined below and approximated by a grid search over $R_\sigma$.
 
 <a id="eq-8"></a>
 
 ```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (8)
+R_{\sigma,q}^{\ast} := \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (8)
 ```
 
 ## 8. NU Upper Bound at the Target Standard Deviation Ratio
 
-**When the standard deviation ratio of the Proposed Model is reduced to $\kappa$, the NU Upper Bound is $T(\kappa)$ of Eq. (11).** The calculation follows 6.8, Eqs. (39) to (41), of [[1](#ref-1)]. The standard deviation ratio is the standard deviation of $`\hat{\sigma}_i^{(p)}`$ over the $M$ wafers divided by that of $\sigma_i$, and its current value is below. Neither the $\sigma_i$ nor the $`\hat{\sigma}_i^{(p)}`$ are all equal.
+**When the standard deviation ratio of the Proposed Model is reduced to $\kappa$, the NU Upper Bound is $T(\kappa)$ of Eq. (11).** The calculation follows 6.8, Eqs. (39) to (41), of [[1](#ref-1)]. The standard deviation ratio is the standard deviation of $`\hat{\sigma}_i^{(p)}`$ over the $M$ wafers divided by that of $\sigma_i$, and its current value is below. To keep the numerator and the denominator of Eq. (9) from being 0, neither the $\sigma_i$ nor the $`\hat{\sigma}_i^{(p)}`$ are taken to be all equal.
 
 <a id="eq-9"></a>
 
@@ -178,7 +177,7 @@ Scaling the distance of $`\hat{\sigma}_i^{(p)}`$ from their mean by $`\kappa / \
 e_{\sigma,i}(\kappa) := \frac{1}{\sigma_i} \left[ \bar{\hat{\sigma}}^{(p)} + \frac{\kappa}{\kappa^{(p)}} \left( \hat{\sigma}_i^{(p)} - \bar{\hat{\sigma}}^{(p)} \right) \right] - 1 \hspace{19em} (10)
 ```
 
-$T(\kappa)$ is the $q$ quantile of the wafer-wise NU APE bounds computed from the sizes of the two RPEs. It is defined for $`\lvert e_{\mu,i} \rvert \lt 1`$.
+$T(\kappa)$ is the $q$ quantile of the wafer-wise NU APE bounds. Each bound applies the triangle inequality to the numerator of Eq. (4) and $`1 + e_{\mu,i} \ge 1 - \lvert e_{\mu,i} \rvert`$ to its denominator, and is defined for $`\lvert e_{\mu,i} \rvert \lt 1`$.
 
 <a id="eq-11"></a>
 
@@ -190,17 +189,11 @@ The GMI is $D^{(b)} - T(\kappa)$. A smaller $\kappa$ does not always give a smal
 
 ## 9. Worked Example
 
-The purpose of this example is to show the answers to the three Goals of [Section 1](#1-purpose) on data from assumed distributions.
+On data from assumed distributions, the answers to Goals 1, 2 and 3 are in [9.1](#91-nu-ape-quantile-over-the-reduction-rate), [9.2](#92-minimizing-reduction-rate) and [9.3](#93-nu-upper-bound), in that order. All three calculations use the test dataset below, with $q = 0.95$.
 
-1. Decide whether a higher reduction rate always lowers $D^{(p)}$ ([9.1](#91-nu-ape-quantile-over-the-reduction-rate)).
-2. Find the reduction rate that gives the smallest $D^{(p)}$ ([9.2](#92-minimizing-reduction-rate)).
-3. Compute $T(\kappa)$ at each target standard deviation ratio ([9.3](#93-nu-upper-bound)).
-
-All three use the test dataset below, with $q = 0.95$.
-
-- The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from the uniform distribution from 2 % to 4 % (seed 1).
+- The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from the uniform distribution from 2 % to 4 %. The random seed is 1.
 - The Baseline Model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$, where $m_\mu$ is -3 %, $s_\mu$ is 3 %, $m_\sigma$ is -10 % and $s_\sigma$ is 10 %.
-- The normal distributions are assumptions for illustration, with no measured basis. A normal distribution can give values of -1 or less, so an RPE of -1 or less is redrawn until it is greater than -1. This keeps the predicted mean thickness and the predicted standard deviation positive.
+- The normal distributions are assumptions for illustration, with no measured basis. An RPE of -1 or less is redrawn to keep the predicted mean thickness and the predicted standard deviation positive; no value in this test dataset was redrawn.
 - The Proposed Model's RPEs follow Eqs. (1) and (3), so the results below are numerical results of the assumed improvement scenario, not a validation of an actual model.
 - Fig 1, Fig 2 and Table 2 are computed by [src/within_wafer_improvement_case_study_figure.py](src/within_wafer_improvement_case_study_figure.py) in the same folder. Run it as `python3 src/within_wafer_improvement_case_study_figure.py --output-folder within-wafer-improvement-case-study_fig`; it needs numpy and matplotlib.
 
@@ -224,6 +217,8 @@ The reduction rate $R_{\sigma,q}^{\ast}$ that gives the smallest $D^{(p)}$ is 91
 
 $T(\kappa)$ is smallest, 0.2898 %p, at the current standard deviation ratio of 0.9919 and rises to 0.415 %p at a ratio of 0.8. Computing Eq. (11) at several ratios for the Proposed Model at the reduction rate of 91.6 % found in [9.2](#92-minimizing-reduction-rate) gives Table 2 below.
 
+<a id="table-2"></a>
+
 Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 
 | $\kappa$         | $T(\kappa)$ (%p) | GMI (%p) |
@@ -239,10 +234,10 @@ Table 2. $T(\kappa)$ and GMI at $R_\sigma = 91.6$ % ($D^{(b)} = 0.7919$ %p)
 Reducing the standard deviation ratio raises $T(\kappa)$ and lowers the GMI in the steps below.
 
 1. The current $`\hat{\sigma}_i^{(p)}`$ are already close to $\sigma_i$. The largest size of the standard deviation RPE on any wafer is 0.02904.
-2. A smaller ratio moves $`\hat{\sigma}_i^{(p)}`$ toward $`\bar{\hat{\sigma}}^{(p)}`$, not toward $\sigma_i$. At $\kappa = 0.8$, the prediction of the wafer with the largest true NU falls further and its standard deviation RPE goes from -0.01111 to -0.05608, while the prediction of the wafer with the smallest true NU rises and its RPE goes from -0.00719 to 0.0889.
-3. The size of the standard deviation RPE therefore grows on 80 of the 100 wafers, and its mean over the wafers grows from 0.01089 to 0.0348.
-4. In Eq. (11), $`\lvert e_{\mu,i} \rvert`$ stays the same and only $`\lvert e_{\sigma,i}(\kappa) \rvert`$ changes. The NU APE bound grows on the wafers where this size grows, and its 95 % quantile $T(\kappa)$ rises from 0.2898 %p to 0.415 %p.
-5. The GMI is $D^{(b)} - T(\kappa)$ and $D^{(b)}$ does not depend on $\kappa$, so the GMI falls by the rise of $T(\kappa)$, 0.1252 %p, from 0.5021 %p to 0.3769 %p.
+2. A smaller ratio moves $`\hat{\sigma}_i^{(p)}`$ toward $`\bar{\hat{\sigma}}^{(p)}`$, not toward $\sigma_i$. The prediction of the wafer with the largest true NU therefore falls further, and that of the wafer with the smallest true NU rises.
+3. At $\kappa = 0.8$, the size of the standard deviation RPE grows on 80 of the 100 wafers, and its mean over the wafers grows from 0.01089 to 0.0348.
+4. In Eq. (11), $`\lvert e_{\mu,i} \rvert`$ stays the same and only $`\lvert e_{\sigma,i}(\kappa) \rvert`$ changes. The NU APE bound grows on the wafers where this size grows, and its 95 % quantile $T(\kappa)$ rises by 0.1252 %p.
+5. $D^{(b)}$ does not depend on $\kappa$, so the GMI falls by the same 0.1252 %p.
 
 **The predictions get worse at both ends because, when the standard deviation ratio is reduced, a prediction moves farther on a wafer farther from the mean $`\bar{\hat{\sigma}}^{(p)}`$ of the predicted standard deviations.** The two ends are the wafers with the smallest and the largest true NU. Reducing $\kappa$ from the current 0.9919 to 0.8 gives Fig 2 below.
 
@@ -253,7 +248,7 @@ Reducing the standard deviation ratio raises $T(\kappa)$ and lowers the GMI in t
 Fig 2. Move of the predicted standard deviations toward their mean and the resulting RPE sizes at $R_\sigma = 91.6$ %
 
 - (a) The length of each gray vertical line is how far the prediction moves. Eq. (10) multiplies the difference between $`\hat{\sigma}_i^{(p)}`$ and the mean by the same factor, 0.8066, on every wafer, so the move is 19.34 % of that difference and grows with the distance from the mean.
-- (b) The size of the standard deviation RPE is at most 0.02904 at the current ratio, whatever the true NU, and at $\kappa = 0.8$ it grows toward both ends. It is largest, 0.0889, on the wafer with the smallest true NU.
+- (b) At $\kappa = 0.8$, the size of the standard deviation RPE is larger at both ends than in the middle, and largest, 0.0889, on the wafer with the smallest true NU.
 
 ## References
 
@@ -269,7 +264,7 @@ Fig 2. Move of the predicted standard deviations toward their mean and the resul
 ### A.1 Glossary
 
 - **%p**: the plain difference of two percentage (%) values.
-- **APE**: the absolute difference between the predicted value and the measured value.
+- **APE**: the absolute value of the predicted value minus the measured value.
 - **Baseline Model**: the prediction model fixed as the reference of the comparison.
 - **GMI**: $D^{(b)} - T(\kappa)$. It is the lower bound on the reduction of the $q$ quantile of the NU APEs guaranteed by a Proposed Model whose RPE sizes do not exceed those used in Eq. (11).
 - **NU**: the thickness standard deviation of a wafer divided by its mean thickness, multiplied by 100 when written in percent.
