@@ -41,7 +41,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.31.1+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.31.2+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -199,9 +199,9 @@ def report(data: dict = None) -> str:
         lines.append(f'| {target:.1f} | {CHECK_B_MU:.4g} | {b_sigma:.4g} |')
     c = bound_check(data, q)
     limit = break_even_variance(nu=nu, q=q, b_mu=CHECK_B_MU, d_baseline=sb['D'])
-    lines += ['', 'Table 10. NU accuracy targets at P95', '', '| Target | B_mu | B_sigma | B_(sigma^2) | D^(p) (%p) |', '|---|---|---|---|---|',
-              f"| improvement | {CHECK_B_MU:.4g} | - | < {limit:.4g} | < {sb['D']:.4g} |",
-              f"| T = {TARGET_T:.1f} | {CHECK_B_MU:.4g} | {error_bound(nu=nu, q=q, target=TARGET_T, b_mu=CHECK_B_MU)['b_sigma']:.4g} | - | {TARGET_T:.1f} |"]
+    lines += ['', 'Table 10. NU accuracy targets at P95', '', '| Case | Target | B_mu | B_sigma | B_(sigma^2) | D^(p) (%p) |', '|---|---|---|---|---|---|',
+              f"| 1 | Baseline (T = {sb['D']:.4g}) | {CHECK_B_MU:.4g} | - | {limit:.4g} | < {sb['D']:.4g} |",
+              f"| 2 | T = {TARGET_T:.1f} | {CHECK_B_MU:.4g} | {error_bound(nu=nu, q=q, target=TARGET_T, b_mu=CHECK_B_MU)['b_sigma']:.4g} | - | {TARGET_T:.1f} |"]
     lines.append('')
     lines.append(f"Proposed: max abs(e_mu) <= {CHECK_B_MU:.4g} {c['b_mu'] <= CHECK_B_MU}, "
                  f"max abs(e_sigma^2) < {limit:.4g} {c['b_variance'] < limit} "
