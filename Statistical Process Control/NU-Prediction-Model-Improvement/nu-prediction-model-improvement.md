@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 133 | Created: 2026-12-19 | Updated: 2026-12-24 08:33 UTC<br>
-1095 lines | Reading: ~90 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
+Version 134 | Created: 2026-12-19 | Updated: 2026-12-24 08:39 UTC<br>
+1077 lines | Reading: ~80 min | Understanding: ~4.5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
 - [1. Purpose](#1-purpose)
@@ -1034,7 +1034,7 @@ At $R_\sigma = 0$, $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$, and by Eq. (D1) th
 
 ### D.3 Wafer-Level NU APE and Its Quantile
 
-Substituting Eqs. (D1) and (D3) into Eq. (17) makes the NU APE of wafer $i$ and its $q$ quantile functions of $R_\sigma$.
+Substituting Eqs. (D1) and (D3) into Eq. (17) makes the NU APE of wafer $i$ a function of $R_\sigma$.
 
 <a id="eq-d4"></a>
 
@@ -1042,42 +1042,24 @@ Substituting Eqs. (D1) and (D3) into Eq. (17) makes the NU APE of wafer $i$ and 
 E_i(R_\sigma) = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
 ```
 
-<a id="eq-d5"></a>
-
-```math
-D(R_\sigma) := Q_q \left( {\lbrace E_i(R_\sigma) \rbrace}_{i=1}^{M} \right) \hspace{19em} (D5)
-```
-
-<a id="eq-d6"></a>
-
-```math
-D^{(b)} = D(0), \qquad D^{(p)} = D(R_\sigma) \hspace{19em} (D6)
-```
-
-<a id="eq-d7"></a>
-
-```math
-R = 1 - \frac{D(R_\sigma)}{D(0)} \hspace{19em} (D7)
-```
-
-$E_i^{(b)} = E_i(0)$ and $E_i^{(p)} = E_i(R_\sigma)$, and wafers with $e_{\sigma,i}^{(b)} = 0$ are included.
+$E_i^{(b)} = E_i(0)$ and $E_i^{(p)} = E_i(R_\sigma)$, and wafers with $e_{\sigma,i}^{(b)} = 0$ are included. $D^{(b)}$ and $D^{(p)}$ follow from putting these two values into [Eq. (12)](#eq-12).
 
 ### D.4 Wafer-Dependent Error Ratio
 
 If $k_i$ differs by wafer, the wafers may have different minimizers. $R_\sigma$ lies in $[0, 1]$, so the $R_\sigma$ that minimizes the error of wafer $i$ in Eq. (D4) is below.
 
-<a id="eq-d8"></a>
+<a id="eq-d5"></a>
 
 ```math
-R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (D8)
+R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (D5)
 ```
 
 The smallest error is 0 only on wafers with $1 - k_i \in [0, 1]$. Then $D^{(p)}$ may not reach 0, $R$ generally differs from $R_\sigma$, and $R$ and the minimizer may depend on $q$ because a change of $q$ changes the wafer that sets $Q_q$. A general single closed form is hard to write, so the minimizer is defined below and approximated by a grid search over $R_\sigma$.
 
-<a id="eq-d9"></a>
+<a id="eq-d6"></a>
 
 ```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D9)
+R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D6)
 ```
 
 Reducing the standard deviation RPE further therefore does not always reduce the $q$ quantile of the NU APEs. Plotting $D^{(p)}$ over $R_\sigma$ on a test dataset generated from assumed distributions gives Fig D1 below.
@@ -1086,7 +1068,7 @@ Reducing the standard deviation RPE further therefore does not always reduce the
 
 Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
-- The dashed line is $D^{(b)}$, and the arrow head touches the minimum of the Proposed Model at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (D9).
+- The dashed line is $D^{(b)}$, and the arrow head touches the minimum of the Proposed Model at the approximation of $R_{\sigma,q}^{\ast}$ of Eq. (D6).
 - The test dataset is wafers $i = 1, \dots, M$ ($M = 100$), with true NU drawn from the uniform distribution from 2 % to 4 % (seed 1).
 - The Baseline Model's RPEs are drawn from $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$ and $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$. $X_i \sim$ distribution means that each wafer draws its own value from the same distribution.
 - The normal distributions are assumptions for illustration, with no measured basis. A normal distribution can give values of -1 or less, so an RPE of -1 or less is redrawn until it is greater than -1. This keeps the predicted mean thickness and the predicted standard deviation positive.
