@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 257 | Created: 2026-12-17 | Updated: 2026-12-24 18:26 UTC<br>
+Version 258 | Created: 2026-12-17 | Updated: 2026-12-24 18:33 UTC<br>
 총 1706 줄 | 읽기 약 90 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -17,7 +17,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 Guaranteed Minimum Improvement (GMI)](#66-guaranteed-minimum-improvement-gmi)
     - [6.7 NU Upper Bound from the Variance RPE](#67-nu-upper-bound-from-the-variance-rpe)
-    - [6.8 NU Accuracy Improvement](#68-nu-accuracy-improvement)
+    - [6.8 NU Accuracy Improvement 🥑](#68-nu-accuracy-improvement-)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
@@ -76,7 +76,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
     - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [식 (35)](#eq-35), [식 (37)](#eq-37)).
     - GMI 는 Baseline Model 의 NU APE $q$ 분위수에서, wafer 별 RPE 상한으로 구한 Proposed Model 의 NU Upper Bound 를 뺀 값이다. GMI 가 양수이면, 그 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다 ([6.6](#66-guaranteed-minimum-improvement-gmi), [식 (31)](#eq-31)).
-    - $\hat{\sigma}_i^{(p)}$ 를 평균 쪽으로 같은 비율로 좁혀 표준편차 비를 $\kappa$ 로 낮춘 가상 조건의 NU Upper Bound 는 $T(\kappa)$ 이다 ([6.8](#68-nu-accuracy-improvement), [식 (41)](#eq-41)).
+    - $\hat{\sigma}_i^{(p)}$ 를 평균 쪽으로 같은 비율로 좁혀 표준편차 비를 $\kappa$ 로 낮춘 가상 조건의 NU Upper Bound 는 $T(\kappa)$ 이다 ([6.8](#68-nu-accuracy-improvement-), [식 (41)](#eq-41)).
 
 ## 3. Notation
 
@@ -620,7 +620,7 @@ B_{\sigma^2,\mathrm{max}} =
 - $T$ 에 $D^{(b)}$ 를 넣으면 $D^{(p)} \le D^{(b)}$ 를 보장하는 공통 상한의 최댓값이다. 식 (23) 이면 식 (27) 과 식 (28) 로, 식 (35) 이면 식 (37) 로 구한다.
 - $`B_{\sigma^2} \ge 1`$ 이면 식 (23) 과 식 (35) 의 우변은 모두 $A_q$ 이상이다.
 
-### 6.8 NU Accuracy Improvement
+### 6.8 NU Accuracy Improvement 🥑
 
 #### What
 

@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 155 | Created: 2026-12-19 | Updated: 2026-12-24 18:26 UTC<br>
+Version 156 | Created: 2026-12-19 | Updated: 2026-12-24 18:33 UTC<br>
 1706 lines | Reading: ~100 min | Understanding: ~5.5 h (senior science and engineering undergraduate)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -17,7 +17,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 Guaranteed Minimum Improvement (GMI)](#66-guaranteed-minimum-improvement-gmi)
     - [6.7 NU Upper Bound from the Variance RPE](#67-nu-upper-bound-from-the-variance-rpe)
-    - [6.8 NU Accuracy Improvement](#68-nu-accuracy-improvement)
+    - [6.8 NU Accuracy Improvement 🥑](#68-nu-accuracy-improvement-)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
@@ -76,7 +76,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - The allowed range of $B_\sigma$ that guarantees a target maximum is set by that target maximum, $B_\mu$ and the $q$ quantile of the true NU ([6.5](#65-nu-upper-bound), [Eq. (27)](#eq-27)).
     - When the bound $B_{\sigma^2}$ on the variance RPE is given instead, it sets $B_\sigma$ ([6.5](#65-nu-upper-bound), [Eq. (26)](#eq-26)). The bound taken directly from $B_{\sigma^2}$, without $B_\sigma$, is smaller or equal, and the largest $B_{\sigma^2}$ that guarantees a target maximum is also available directly ([6.7](#67-nu-upper-bound-from-the-variance-rpe), [Eq. (35)](#eq-35), [Eq. (37)](#eq-37)).
     - The GMI is the $q$ quantile of the NU APEs of the Baseline Model minus the NU Upper Bound of the Proposed Model computed from wafer-wise RPE bounds. When it is positive, the improvement of a Proposed Model that satisfies those bounds is guaranteed ([6.6](#66-guaranteed-minimum-improvement-gmi), [Eq. (31)](#eq-31)).
-    - When every $\hat{\sigma}_i^{(p)}$ moves toward their mean by the same factor, a virtual condition that lowers the standard deviation ratio to $\kappa$, the NU Upper Bound is $T(\kappa)$ ([6.8](#68-nu-accuracy-improvement), [Eq. (41)](#eq-41)).
+    - When every $\hat{\sigma}_i^{(p)}$ moves toward their mean by the same factor, a virtual condition that lowers the standard deviation ratio to $\kappa$, the NU Upper Bound is $T(\kappa)$ ([6.8](#68-nu-accuracy-improvement-), [Eq. (41)](#eq-41)).
 
 ## 3. Notation
 
@@ -620,7 +620,7 @@ B_{\sigma^2,\mathrm{max}} =
 - Setting $T = D^{(b)}$ gives the largest common bounds that guarantee $D^{(p)} \le D^{(b)}$, from Eqs. (27) and (28) for Eq. (23), or from Eq. (37) for Eq. (35).
 - For $`B_{\sigma^2} \ge 1`$, the right-hand sides of Eqs. (23) and (35) are both at least $A_q$.
 
-### 6.8 NU Accuracy Improvement
+### 6.8 NU Accuracy Improvement 🥑
 
 #### What
 

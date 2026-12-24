@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 215 | Created: 2026-12-19 | Updated: 2026-12-24 18:31 UTC<br>
+Version 216 | Created: 2026-12-19 | Updated: 2026-12-24 18:33 UTC<br>
 총 413 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -209,7 +209,7 @@ Table 8 은 44 장 전체에서 예측 $`\hat{\sigma}_i^{(p)}`$ 의 분포와 �
 - **Input**: 평균 비 1.131, 표준편차 비 1.501 (Table 8)
 - **Output**: 개선방향, 곧 두 비를 1 에 가깝게 줄이는 것
 
-표준편차 비를 현재 값 $`\kappa^{(p)}`$ = 1.501 에서 $\kappa$ 로 줄일 때의 NU Upper Bound $T(\kappa)$ 는 [[1](#ref-1)] 의 [6.8](nu-prediction-model-improvement-ko.md#68-nu-accuracy-improvement) 로 구한다. 먼저 44 장의 $`\hat{\sigma}_i^{(p)}`$ 를 그 평균 $`\bar{\hat{\sigma}}^{(p)}`$ = 17.95 쪽으로 같은 비율로 좁힌 표준편차 RPE 를 식 [(40)](nu-prediction-model-improvement-ko.md#eq-40) 으로 구한다.
+표준편차 비를 현재 값 $`\kappa^{(p)}`$ = 1.501 에서 $\kappa$ 로 줄일 때의 NU Upper Bound $T(\kappa)$ 는 [[1](#ref-1)] 의 [6.8](nu-prediction-model-improvement-ko.md#68-nu-accuracy-improvement-) 로 구한다. 먼저 44 장의 $`\hat{\sigma}_i^{(p)}`$ 를 그 평균 $`\bar{\hat{\sigma}}^{(p)}`$ = 17.95 쪽으로 같은 비율로 좁힌 표준편차 RPE 를 식 [(40)](nu-prediction-model-improvement-ko.md#eq-40) 으로 구한다.
 
 ```math
 e_{\sigma,i}(\kappa) := \frac{1}{\sigma_i} \left[ \bar{\hat{\sigma}}^{(p)} + \frac{\kappa}{\kappa^{(p)}} \left( \sigma_i \left( 1 + e_{\sigma,i}^{(p)} \right) - \bar{\hat{\sigma}}^{(p)} \right) \right] - 1 \hspace{6em} \text{[1] (40)}
