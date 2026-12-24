@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 189 | Created: 2026-12-19 | Updated: 2026-12-24 07:23 UTC<br>
-총 350 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 190 | Created: 2026-12-19 | Updated: 2026-12-24 07:28 UTC<br>
+총 354 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -266,6 +266,7 @@ Table 10. NU accuracy targets at P95
 | 1 | $T$ = 1.0 %p | NU Upper Bound | 0.03 | 0.1925 | - | 1.0 이하 | 1.948 |
 | 2 | Baseline ($T$ = 2.948 %p) | NU GMI | 0.03 | - | 0.8887 | 2.948 이하 | 0 |
 | 3 | Proposed | NU GMI | 0.02069 | - | 1.897 | 4.36 이하 | −1.412 |
+| 4 | Proposed | NU GMI | 0.02069 | 0.7022 | - | 3.218 이하 | −0.2703 |
 
 - Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 값이다. Case 3 은 목표치가 아니라, Proposed 의 RPE 크기의 최댓값으로 구한 값이다.
 - Proposed 의 RPE 크기의 최댓값은 평균 두께 0.02069, 분산 1.897 이다. 44 장 중 3 장의 분산 RPE 크기가 0.8887 을 넘으므로, Proposed 는 Case 2 의 목표치를 만족하지 못한다.
@@ -275,6 +276,9 @@ Table 10. NU accuracy targets at P95
     - **$`I_{\mathrm{min}}`$**: 44 장 모두에 RPE 크기의 최댓값을 적용한 상한 $A$ = 4.36 %p 로 구한다. 41 장의 분산 RPE 크기는 0.8887 이내이지만, 나머지 3 장 중 가장 큰 1.897 이 $A$ 를 정하므로 $A$ 는 1.754 %p 보다 크다.
     - **두 값의 관계**: $`I_{\mathrm{min}}`$ 은 감소량의 하한이다 ([[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31)). 감소량 1.193 %p 는 하한 −1.412 %p 보다 크므로 두 값은 모순이 아니다.
     - **Case 2 의 0**: Baseline 의 RPE 로 구한 값이 아니라, $A$ 를 $D^{(b)}$ = 2.948 %p 와 같게 둔 기준값이다. 그러므로 Case 3 의 음수는 정확도가 나빠졌다는 뜻이 아니라, 개선을 보장할 수 없다는 뜻이다.
+- Case 4 는 Case 3 의 분산 RPE 최댓값 1.897 대신 표준편차 RPE 최댓값 0.7022 = $`\max_i \lvert \hat{\sigma}_i^{(p)}/\sigma_i - 1 \rvert`$ 를 쓰고, 상한 $A$ 를 [[1](#ref-1)] 식 [(23)](nu-prediction-model-improvement-ko.md#eq-23) 으로 구한 값이다.
+    - $A = (0.7022 + 0.02069)/(1 - 0.02069) \times 4.36 \approx$ 3.218 %p 이고, $`I_{\mathrm{min}}`$ = 2.948 − 3.218 ≈ −0.2703 %p 이다.
+    - Case 3 보다 $A$ 가 작지만 $`I_{\mathrm{min}} \lt 0`$ 이므로, Proposed 의 개선은 여전히 보장되지 않는다.
 
 ## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
 
