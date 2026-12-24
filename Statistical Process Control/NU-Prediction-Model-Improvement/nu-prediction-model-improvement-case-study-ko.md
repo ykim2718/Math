@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 177 | Created: 2026-12-19 | Updated: 2026-12-24 07:02 UTC<br>
-총 341 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 178 | Created: 2026-12-19 | Updated: 2026-12-24 07:02 UTC<br>
+총 342 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -262,7 +262,7 @@ Table 10. NU accuracy targets at P95
 | Case | Target | Basis | $`B_\mu`$ | $`B_\sigma`$ | $`B_{\sigma^2}`$ | Guaranteed<br>P95 NU APE (%p) | $`I_{\mathrm{min}}`$ (%p) |
 | :--: | :-- | :--: | :--: | :--: | :--: | :--: | :--: |
 | 1 | $T$ = 1.0 %p | NU Upper Bound | 0.03 | 0.1925 | - | 1.0 이하 | 1.948 |
-| 2 | Baseline ($T$ = 2.948 %p) | Guaranteed Minimum Improvement | 0.03 | - | 0.8887 | 2.948 미만 | 0 |
+| 2 | Baseline ($T$ = 2.948 %p) | NU GIM | 0.03 | - | 0.8887 | 2.948 이하 | 0 |
 
 - Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range) 의 값이다.
 - Proposed 의 RPE 크기의 최댓값은 평균 두께 0.02069, 분산 1.897 이다. 44 장 중 3 장의 분산 RPE 크기가 0.8887 을 넘으므로, Proposed 는 Case 2 의 목표치를 만족하지 못한다.
@@ -327,6 +327,7 @@ Table 11. NU accuracy improvement factors at P95
 
 - **APE**: absolute prediction error (절대예측오차)
 - **CI**: confidence interval
+- **GIM**: Guaranteed Minimum Improvement
 - **NU**: Non-Uniformity
 - **RPE**: relative prediction error (상대예측오차)
 
