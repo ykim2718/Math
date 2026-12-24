@@ -1,6 +1,6 @@
 # R2 in Excel and scikit-learn
-Version 11 | Created: 2026-12-22 | Updated: 2026-12-24 03:44 UTC<br>
-총 478 줄 | 읽기 약 30 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
+Version 12 | Created: 2026-12-22 | Updated: 2026-12-24 03:46 UTC<br>
+총 482 줄 | 읽기 약 30 분 | 이해 약 2 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -53,8 +53,8 @@ Version 11 | Created: 2026-12-22 | Updated: 2026-12-24 03:44 UTC<br>
 1. Excel R² 는 상관계수의 제곱이고, `r2_score` 는 SSE 를 SST 로 나눈 값을 1 에서 뺀 값이다 ([식 (4)](#eq-4), [식 (5)](#eq-5)).
     - 실제 값과 예측값으로 구한 Excel R² 는 `r2_score` 에 0 이상의 항 하나를 더한 값이다 ([식 (7)](#eq-7)).
 2. 절편이 있는 OLS 를 적합한 data 에서는 두 값이 같고, 그 밖의 예측에서는 Excel R² 가 크거나 같다 ([꼭지 7](#7-application)).
-3. 예측의 정확도는 `r2_score` 로, 선형 관계의 세기는 Excel R² 로 잰다 ([7.2](#72-choice-of-r2)).
-4. Excel R² 의 식은 19 세기의 상관계수에서, 결정계수라는 이름은 Wright 의 연구에서 나왔다 ([꼭지 8](#8-historical-background)).
+3. 실제 값과 예측값의 정확도는 `r2_score` 로, 선형 관계는 Excel R² 로 잰다 ([7.2](#72-choice-of-r2)).
+4. Excel R² 의 식은 19 세기의 상관계수에서 나왔고, `r2_score` 의 SST 와 SSE 는 Fisher 가 1925 년 책에서 나눈 제곱합과 같은 양이다 ([꼭지 8](#8-historical-background)).
 
 ## 3. Notations and Assumptions
 
@@ -71,9 +71,9 @@ Table 1. Symbols
 | $`\hat{y}`$, $`\hat{y}_i`$ | model 이 구한 target 의 예측값과 그 $`i`$ 번째 값                   | scalar  | nm                  | -                      |
 | $`z`$, $`z_i`$             | Excel R² 의 둘째 인자와 그 $`i`$ 번째 값. $`x`$ 나 $`\hat{y}`$ 이다 | scalar  | min 또는 nm         | -                      |
 | $`\bar{y}`$, $`\bar{z}`$   | $`y_i`$ 의 평균과 $`z_i`$ 의 평균                                   | scalar  | 각 변수의 단위      | -                      |
-| $`\mathrm{SST}`$           | 실제 값이 평균에서 벗어난 제곱합                                    | scalar  | nm²                 | $`\mathrm{SST} \gt 0`$ |
+| $`\mathrm{SST}`$           | 실제 값에서 평균을 뺀 편차를 제곱해 더한 값                         | scalar  | nm²                 | $`\mathrm{SST} \gt 0`$ |
 | $`\mathrm{SSE}`$           | 실제 값과 예측값의 차이를 제곱해 더한 값                            | scalar  | nm²                 | $`\mathrm{SSE} \ge 0`$ |
-| $`S_{zz}`$                 | $`z_i`$ 가 평균에서 벗어난 제곱합                                   | scalar  | $`z`$ 단위의 제곱   | $`S_{zz} \gt 0`$       |
+| $`S_{zz}`$                 | $`z_i`$ 에서 평균을 뺀 편차를 제곱해 더한 값                        | scalar  | $`z`$ 단위의 제곱   | $`S_{zz} \gt 0`$       |
 | $`S_{yz}`$                 | $`y_i`$ 의 편차와 $`z_i`$ 의 편차를 곱해 더한 값                    | scalar  | nm × $`z`$ 단위     | -                      |
 | $`r_{yz}`$                 | $`y`$ 와 $`z`$ 의 Pearson 상관계수                                  | scalar  | -                   | -                      |
 | $`a`$, $`b`$               | $`y`$ 를 $`z`$ 에 회귀한 OLS 의 절편과 기울기                       | scalar  | nm, nm / $`z`$ 단위 | -                      |
@@ -90,7 +90,7 @@ Hat 을 붙인 $`\hat{y}_i`$ 는 예측값이다. 기호를 읽는 법은 [A.3](
 **Design Decisions**:
 
 - Excel R² 는 `RSQ` 함수의 값으로 둔다. 절편이 있는 OLS 를 적합한 data 에서는 `LINEST` 의 R² 도 같은 값이다.
-- Excel R² 의 첫 인자는 언제나 실제 값 $`y`$ 로 둔다. 둘째 인자만 바꾸어 두 쓰임을 견준다.
+- 별도로 적지 않으면 Excel R² 의 첫 인자는 실제 값 $`y`$ 이다. 둘째 인자만 바꾸어 두 쓰임을 견준다.
 - 별도로 적지 않으면 회귀에 절편이 있다. `LINEST` 와 `LinearRegression` 의 기본 설정이다.
 
 ## 4. Definitions
@@ -125,12 +125,12 @@ Hat 을 붙인 $`\hat{y}_i`$ 는 예측값이다. 기호를 읽는 법은 [A.3](
 
 각 식의 출처는 아래이다.
 
-- **식 (4)**: Excel 에서는 `RSQ` 함수로 구한다. Microsoft 의 문서는 `RSQ(known_y's, known_x's)` 를 Pearson 상관계수의 제곱으로 정의한다 [[1](#ref-1)].
+- **식 (4)**: Microsoft 의 문서는 `RSQ(known_y's, known_x's)` 를 Pearson 상관계수의 제곱으로 정의한다 [[1](#ref-1)].
 - **식 (5)**: scikit-learn 의 문서에 있다 [[2](#ref-2)]. `LinearRegression` 의 `score` 도 `r2_score` 를 부른다.
 
 ## 5. Practical Interpretation
 
-두 정의식은 실제 값과 견주는 대상이 다르다.
+두 정의식은 재는 양이 다르다.
 
 - **Excel R², 식 (4)**: $`y_i`$ 의 편차와 $`z_i`$ 의 편차의 곱으로 계산한다. 두 변수의 선형 관계의 세기이다.
 - **`r2_score`, 식 (5)**: $`y_i`$ 와 $`\hat{y}_i`$ 의 차이로 계산한다. 예측값이 실제 값에 가까운 정도이다.
@@ -148,7 +148,7 @@ R^2_{\mathrm{xl}}(y, x) = R^2_{\mathrm{sk}} \hspace{19em} (6)
 ```
 
 - Microsoft 의 문서는 `RSQ` 를 $`y`$ 의 분산 가운데 $`x`$ 의 분산으로 설명되는 비율로 해석한다 [[1](#ref-1)].
-- Excel R² 는 model 을 적합하지 않고 $`x`$ 와 $`y`$ 만으로 이 값을 구한다.
+- Excel R² 는 model 을 적합하지 않고 $`x`$ 와 $`y`$ 만으로 구한다.
 - 두 인자의 data 수가 다르면 `RSQ` 는 `#N/A` 를 돌려준다 [[1](#ref-1)]. 그래서 feature 여러 열을 둘째 인자에 한꺼번에 넣을 수 없다. 이때는 $`\hat{y}`$ 를 넣는다.
 
 ### 5.2 Excel R2 with the Prediction
@@ -171,7 +171,7 @@ R^2_{\mathrm{sk}} \le R^2_{\mathrm{xl}}(y, \hat{y}) \hspace{19em} (8)\ \text{�
 
 - 두 값은 $`a = 0`$, $`b = 1`$ 일 때만 같다.
 - 절편이 있는 OLS 를 적합한 data 에서는 feature 수와 무관하게 $`a = 0`$, $`b = 1`$ 이다.
-- $`R^2_{\mathrm{xl}}(y, \hat{y})`$ 는 예측값을 $`a + b\hat{y}_i`$ 로 보정한 뒤의 `r2_score` 이다. 보정하지 않은 예측의 오차는 Excel R² 에 나타나지 않는다.
+- $`R^2_{\mathrm{xl}}(y, \hat{y})`$ 는 예측값을 $`a + b\hat{y}_i`$ 로 보정한 뒤의 `r2_score` 이다. 이 보정으로 줄어드는 오차는 Excel R² 에 나타나지 않는다.
 
 ### 5.3 Properties of Excel R2
 
@@ -190,9 +190,9 @@ Table 2. Properties of the two values
 | Property                         | Excel R²      | `r2_score`                |
 | :------------------------------: | :-----------: | :-----------------------: |
 | Range                            | 0 이상 1 이하 | 1 이하. 음수도 나온다     |
-| Constant added to the prediction | 같은 값       | 바뀐다                    |
-| Prediction multiplied by $`d`$   | 같은 값       | 바뀐다                    |
-| Two arguments swapped            | 같은 값       | 바뀐다                    |
+| Constant added to the prediction | 같은 값       | 바뀔 수 있다              |
+| Prediction multiplied by $`d`$   | 같은 값       | 바뀔 수 있다              |
+| Two arguments swapped            | 같은 값       | 바뀔 수 있다              |
 
 ## 6. Worked Example
 
@@ -226,7 +226,7 @@ R^2_{\mathrm{sk}} = 1 - \frac{2.4}{6} = 0.6 \hspace{19em} (12)
 
 ### 6.2 Four Predictions with One Excel R2
 
-Goal 2 의 다른 경우를 같은 $`y`$ 로 계산한다.
+Goal 2 의 두 값이 다른 경우를 같은 $`y`$ 로 계산한다.
 
 Table 4. Excel R2 and r2_score of four predictions
 
@@ -242,7 +242,7 @@ Table 4. Excel R2 and r2_score of four predictions
 - **3**: 절편을 뺀 OLS 이다.
 - **4**: 증착 시간이 늘면 두께가 준다고 예측한다. 상관계수는 음수이지만 제곱하면 부호가 사라진다.
 
-네 예측의 Excel R² 는 모두 0.6 이다. 예측이 틀린 정도는 `r2_score` 에만 나타난다.
+네 예측의 Excel R² 는 모두 0.6 이다. 네 예측의 차이는 `r2_score` 에만 나타난다.
 
 ## 7. Application
 
@@ -257,12 +257,11 @@ Table 5. When the values agree
 | 3     | 절편을 뺀 OLS                                    | $`R^2_{\mathrm{xl}}(y, \hat{y}) \ge R^2_{\mathrm{sk}}`$                         |
 | 4     | 새 data 의 예측, OLS 가 아닌 model 의 예측       | $`R^2_{\mathrm{xl}}(y, \hat{y}) \ge R^2_{\mathrm{sk}}`$                         |
 
-- **1, 2**: $`a = 0`$, $`b = 1`$ 이다.
-- **3, 4**: 등호는 $`a = 0`$, $`b = 1`$ 일 때만 성립한다.
+3 과 4 에서 등호가 성립하는 조건은 [5.2](#52-excel-r2-with-the-prediction) 의 $`a = 0`$, $`b = 1`$ 이다.
 
 ### 7.1 Regression without Intercept
 
-`RSQ` 에는 절편을 빼는 인자가 없다. 절편을 뺀 회귀의 R² 는 `LINEST` 로도 구하며, 이 값은 식 (4) 의 값과 다르다. `LINEST` 는 절편을 빼면 $`\bar{y}`$ 를 빼지 않은 제곱합을 전체 제곱합으로 쓴다 [[3](#ref-3)].
+`RSQ` 에는 절편을 빼는 인자가 없다. 절편을 뺀 회귀의 R² 는 `LINEST` 로 구하고, 이 값을 $`R^2_{\mathrm{xl},0}`$ 으로 적는다. `LINEST` 는 이때 SST 대신 $`\bar{y}`$ 를 빼지 않은 제곱합을 쓴다 [[3](#ref-3)].
 
 ```math
 R^2_{\mathrm{xl},0} := 1 - \frac{\mathrm{SSE}}{\sum_{i=1}^{n} y_i^2} \hspace{19em} (13)
@@ -278,7 +277,7 @@ Table 6. Three values without an intercept
 | $`R^2_{\mathrm{xl},0}`$           | $`1 - 6.8 / 86`$ | 0.9209  |
 | $`R^2_{\mathrm{sk}}`$             | $`1 - 6.8 / 6`$  | -0.1333 |
 
-- 0.6 은 예측값을 $`a + b\hat{y}_i`$ 로 보정한 뒤의 값이다.
+- 0.6 은 예측값을 $`a + b\hat{y}_i`$ 로 보정한 뒤의 `r2_score` 이다.
 - 0.9209 는 모든 예측값을 0 으로 둔 기준과 견준 값이다.
 - -0.1333 은 모든 예측값을 $`\bar{y}`$ 로 둔 기준과 견준 값이다.
 
@@ -298,28 +297,30 @@ Table 7. Which value to use
 | 4     | 실제 값과 예측값의 선형 관계               | $`R^2_{\mathrm{xl}}(y, \hat{y})`$ | `RSQ(y, y_hat)`               | `np.corrcoef(y, y_hat)[0, 1]**2` |
 
 - **1, 2**: OLS 에는 절편이 있다.
-- **3**: `SUMXMY2` 는 두 배열의 차이를 제곱해 더한 값 [[5](#ref-5)], `DEVSQ` 는 평균에서 벗어난 제곱합이다 [[6](#ref-6)]. 두 값은 식 (2) 의 SSE 와 식 (1) 의 SST 이다. 이 정확도를 Excel R² 로 재면, 식 (8) 대로 `r2_score` 보다 크거나 같은 값이 나온다.
-- **4**: 선형 관계는 3 의 정확도와 달리, $`y`$ 를 $`\hat{y}`$ 에 회귀한 OLS 의 절편 $`a`$ 와 기울기 $`b`$ 가 0 과 1 에서 벗어난 것을 오차로 세지 않는다.
+- **3**: `SUMXMY2` 는 두 배열의 차이를 제곱해 더한 값 [[5](#ref-5)], `DEVSQ` 는 각 값에서 평균을 뺀 편차를 제곱해 더한 값이다 [[6](#ref-6)]. 두 값은 식 (2) 의 SSE 와 식 (1) 의 SST 이다. 이 정확도를 Excel R² 로 재면, 식 (8) 대로 `r2_score` 보다 크거나 같은 값이 나온다.
+- **4**: 3 의 정확도와 4 의 선형 관계는 $`a`$ 와 $`b`$ 가 0 과 1 에서 벗어난 것을 오차로 세는지가 다르다. $`a`$, $`b`$ 는 $`y`$ 를 $`\hat{y}`$ 에 회귀한 OLS 의 절편과 기울기이다.
     - **정확도 (`r2_score`)**: 오차로 센다. $`\hat{y}_i`$ 가 $`y_i`$ 와 같아야 한다. 식 (5) 는 차이 $`y_i - \hat{y}_i`$ 를 제곱해 더한 SSE 를 쓴다.
-    - **선형 관계 (Excel R²)**: 오차로 세지 않는다. $`y_i`$ 가 $`a + b\hat{y}_i`$ 로 설명되면 된다. 식 (4) 는 각자의 평균에서 벗어난 편차를 곱해 더한 $`S_{yz}`$ 를 쓴다.
-    - **예**: Table 4 의 2 는 OLS 의 예측값에 1 nm 를 더한 것으로, $`a = -1`$, $`b = 1`$ 이다. 선형 관계는 그대로여서 Excel R² 는 0.6 이다. 예측값은 모두 1 nm 씩 어긋나 `r2_score` 는 0.6 에서 -0.2333 으로 내려간다. 두 값의 차이 0.8333 은 식 (7) 의 오른쪽 변이다.
+    - **선형 관계 (Excel R²)**: 오차로 세지 않는다. $`y_i`$ 가 $`a + b\hat{y}_i`$ 로 설명되면 된다. 식 (4) 는 $`y_i`$ 의 편차와 $`\hat{y}_i`$ 의 편차를 곱해 더한 $`S_{yz}`$ 를 쓴다.
+    - **예**: Table 4 의 2 는 OLS 의 예측값을 모두 1 nm 씩 키운 것이다. 선형 관계는 그대로여서 Excel R² 는 0.6 이다. `r2_score` 는 0.6 에서 -0.2333 으로 내려간다.
 
 ## 8. Historical Background
 
-Excel R² 의 식은 상관계수에서 나왔고, 결정계수라는 이름은 분산의 비율을 묻는 연구에서 나왔다.
+Excel R² 의 식은 상관계수에서 나왔고, `r2_score` 의 SST 와 SSE 는 Fisher 의 제곱합 분해에 있는 양이다.
 
 Table 8. Timeline
 
-| Year      | Event                                                                         | Source        |
-| :-------: | :---------------------------------------------------------------------------: | :-----------: |
-| 1844      | Bravais 가 상관계수의 수학 공식을 유도해 발표한다                             | [[7](#ref-7)] |
-| 1880 년대 | Galton 이 상관계수의 바탕이 된 생각을 내놓고, 뒤에 Pearson 이 발전시킨다      | [[7](#ref-7)] |
-| 1921      | Wright 의 논문. 결정계수가 처음 발표된 문헌으로 꼽힌다                        | [[8](#ref-8)] |
-| 1934      | Wright 가 제곱한 path coefficient 를 coefficient of determination 이라 부른다 | [[9](#ref-9)] |
-| 1985      | Kvålseth 가 R² 의 여러 정의를 견준다                                          | [[4](#ref-4)] |
+| Year      | Event                                                                         | Source          |
+| :-------: | :---------------------------------------------------------------------------: | :-------------: |
+| 1844      | Bravais 가 상관계수의 수학 공식을 유도해 발표한다                             | [[7](#ref-7)]   |
+| 1880 년대 | Galton 이 상관계수의 바탕이 된 생각을 내놓고, 뒤에 Pearson 이 발전시킨다      | [[7](#ref-7)]   |
+| 1921      | Wright 의 논문. 결정계수가 처음 발표된 문헌으로 꼽힌다                        | [[8](#ref-8)]   |
+| 1925      | Fisher 의 책이 target 의 제곱합을 둘로 나눈 회귀의 ANOVA 표를 싣는다          | [[9](#ref-9)]   |
+| 1934      | Wright 가 제곱한 path coefficient 를 coefficient of determination 이라 부른다 | [[10](#ref-10)] |
+| 1985      | Kvålseth 가 R² 의 여러 정의를 견준다                                          | [[4](#ref-4)]   |
 
 - **상관계수의 제곱**: 절편이 있고 feature 가 하나인 회귀에서 결정계수는 상관계수의 제곱이다 [[8](#ref-8)]. 식 (6) 과 같은 결과이다.
-- **결정계수**: Wright 는 제곱한 path coefficient 를 결과 변수의 분산 가운데 그 원인이 맡은 비율로 설명했다 [[9](#ref-9)].
+- **제곱합의 분해**: Fisher 는 target 의 제곱합을 회귀에서 벗어난 제곱합과 회귀의 제곱합으로 나누었다 [[9](#ref-9)]. 앞의 것이 SSE 이고, 나누기 전의 제곱합이 SST 이다.
+- **결정계수**: Wright 는 제곱한 path coefficient 를 결과 변수의 분산 가운데 그 원인이 맡은 비율로 설명했다 [[10](#ref-10)].
 
 ## References
 
@@ -331,7 +332,8 @@ Table 8. Timeline
 <a id="ref-6"></a>[6] Microsoft. [DEVSQ function](https://support.microsoft.com/en-us/excel/functions/devsq-function). *Microsoft Support*.<br>
 <a id="ref-7"></a>[7] Wikipedia. [Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient).<br>
 <a id="ref-8"></a>[8] Wikipedia. [Coefficient of determination](https://en.wikipedia.org/wiki/Coefficient_of_determination).<br>
-<a id="ref-9"></a>[9] Wright, S. (1934). [The Method of Path Coefficients](https://doi.org/10.1214/aoms/1177732676). *The Annals of Mathematical Statistics*, 5(3), 161–215.
+<a id="ref-9"></a>[9] Fisher, R. A. (1925). [Statistical Methods for Research Workers, Chapter VIII](https://psychclassics.yorku.ca/Fisher/Methods/chap8.htm). *Classics in the History of Psychology*, York University.<br>
+<a id="ref-10"></a>[10] Wright, S. (1934). [The Method of Path Coefficients](https://doi.org/10.1214/aoms/1177732676). *The Annals of Mathematical Statistics*, 5(3), 161–215.
 
 ---
 
@@ -340,7 +342,7 @@ Table 8. Timeline
 ### A.1 Glossary
 
 - **path coefficient**: 표준화한 변수로 적은 회귀식에서 한 원인 변수의 계수.
-- **결정계수**: 결과 변수의 분산 가운데 원인 변수가 설명하는 비율.
+- **결정계수**: 결과 변수의 분산 가운데 원인 변수가 설명하는 비율. R² 로 적는다.
 
 ### A.2 Abbreviations
 
@@ -464,7 +466,9 @@ predictions = {
 }
 print(f"Excel R2 (y, x) = {excel_r2(y=y, z=X[:, 0]):.4f}")
 for name, prediction in predictions.items():
-    print(f"{name:<18} Excel R2 {excel_r2(y=y, z=prediction):.4f}  r2_score {r2_score(y_true=y, y_pred=prediction):.4f}")
+    r2_xl = excel_r2(y=y, z=prediction)
+    r2_sk = r2_score(y_true=y, y_pred=prediction)
+    print(f"{name:<18} Excel R2 {r2_xl:.4f}  r2_score {r2_sk:.4f}")
 ```
 
 출력은 아래이다.
