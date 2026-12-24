@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study of Within-Wafer Improvement
-Version 263 | Created: 2026-12-24 | Updated: 2026-12-24 18:54 UTC<br>
-총 198 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 264 | Created: 2026-12-24 | Updated: 2026-12-24 18:55 UTC<br>
+총 203 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -22,8 +22,10 @@ Version 263 | Created: 2026-12-24 | Updated: 2026-12-24 18:54 UTC<br>
 
 - NU 예측 model 에서 Within-Wafer 예측 성능만 개선할 때, 표준편차 RPE 를 줄인 만큼 NU APE $q$ 분위수도 줄어드는지 알 수 없다.
 
-**Goal**:<br>
-Within-Wafer 예측 성능만 개선되는 가상 시나리오에서, 표준편차 RPE 의 감소율과 NU APE $q$ 분위수 $D^{(p)}$ 의 관계를 정한다.
+**Goal**:
+
+1. Within-Wafer 예측 성능만 개선되는 가상 시나리오에서, 표준편차 RPE 를 더 줄이면 NU APE $q$ 분위수도 늘 줄어드는지 가린다.
+2. 같은 시나리오에서, NU APE $q$ 분위수를 가장 작게 하는 표준편차 RPE 의 감소율을 정한다.
 
 **Non-Goal**:
 
@@ -33,8 +35,10 @@ Within-Wafer 예측 성능만 개선되는 가상 시나리오에서, 표준편�
 
 ## 2. Summary
 
-- 표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다 ([꼭지 7](#7-reduction-rate-minimizing-the-nu-ape-quantile)).
-- NU APE $q$ 분위수를 가장 작게 하는 감소율은 $q$ 에 따라 다를 수 있으며, 격자 탐색으로 근사한다 ([식 (8)](#eq-8)).
+1. 표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다 ([꼭지 7](#7-reduction-rate-minimizing-the-nu-ape-quantile)).
+    - 가정한 분포의 data 에서 NU APE 95 % 분위수는 감소율 91.6 % 에서 0.2322 %p 이고, 감소율 100 % 에서는 0.2529 %p 로 더 크다 ([Fig 1](#fig-1)).
+2. NU APE $q$ 분위수를 가장 작게 하는 감소율은 $q$ 에 따라 다를 수 있으며, 격자 탐색으로 근사한다 ([식 (8)](#eq-8)).
+    - 가정한 분포의 data 에서 NU APE 95 % 분위수를 가장 작게 하는 감소율은 91.6 % 이다 ([Fig 1](#fig-1)).
 
 ## 3. Notation
 
@@ -147,7 +151,7 @@ R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p
 
 ## 8. Worked Example
 
-이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 Goal 인 $R_\sigma$ 와 $D^{(p)}$ 의 관계를 가정한 분포의 data 로 보이는 것이다. 가정한 분포로 만든 test dataset 에서 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig 1 이다.
+이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 두 Goal 에 대한 답을 가정한 분포의 data 로 보이는 것이다. 가정한 분포로 만든 test dataset 에서 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig 1 이다.
 
 <a id="fig-1"></a>
 
@@ -156,6 +160,7 @@ R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p
 Fig 1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
 - 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (8) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed Model 의 최소점이다.
+- $q = 0.95$ 에서 $R_{\sigma,q}^{\ast}$ 는 91.6 % 이다. $D^{(p)}$ 는 $R_\sigma = 0$ 에서 0.7919 %p, 91.6 % 에서 0.2322 %p, 100 % 에서 0.2529 %p 이다.
 - Test dataset 은 wafer $i = 1, \dots, M$ ($M = 100$) 이며, 실측 NU 는 2 % 에서 4 % 까지의 균등분포 (seed 1) 에서 뽑는다.
 - Baseline Model 의 RPE 는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $X_i \sim$ 분포 는 wafer 마다 다른 값을 같은 분포에서 뽑는다는 표기이다.
 - 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 정규분포에서는 -1 이하의 값도 나올 수 있으므로, -1 이하인 RPE 는 -1 보다 큰 값이 나올 때까지 다시 뽑는다. 이 조건은 예측 평균 두께와 예측 표준편차를 양수로 유지한다.
