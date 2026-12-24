@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 214 | Created: 2026-12-19 | Updated: 2026-12-24 18:29 UTC<br>
+Version 215 | Created: 2026-12-19 | Updated: 2026-12-24 18:31 UTC<br>
 총 413 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -10,7 +10,7 @@ Version 214 | Created: 2026-12-19 | Updated: 2026-12-24 18:29 UTC<br>
 - [6. NU Accuracy Factors](#6-nu-accuracy-factors)
     - [6.1 σ and μ Contributions to the NU APE](#61-sigma-and-mu-contributions-to-the-nu-ape)
     - [6.2 Bias and Over-Dispersion of σ̂](#62-bias-and-over-dispersion-of-hatsigma)
-- [7. NU Accuracy Improvement Direction ❤️](#7-nu-accuracy-improvement-direction-%EF%B8%8F)
+- [7. NU Accuracy Improvement Direction 🥑](#7-nu-accuracy-improvement-direction-)
 - [8. NU Accuracy Target by NU Upper Bound and GMI](#8-nu-accuracy-target-by-nu-upper-bound-and-gmi)
     - [8.1 NU Upper Bound and Allowed RPE Range](#81-nu-upper-bound-and-allowed-rpe-range)
     - [8.2 GMI and Allowed RPE Range](#82-gmi-and-allowed-rpe-range)
@@ -46,7 +46,7 @@ Version 214 | Created: 2026-12-19 | Updated: 2026-12-24 18:29 UTC<br>
 ## 2. Conclusion
 
 1. **NU 모델 정확도에 영향을 주는 요인은 주로 $\sigma$ 예측이다.** Proposed 의 P95 NU APE 1.754 %p 중 $\sigma$ 기여의 비율은 0.9765 이다 ([6.1](#61-sigma-and-mu-contributions-to-the-nu-ape)).
-2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.** $`\hat{\sigma}_i^{(p)}`$ 는 $`\sigma_i`$ 에 비해 평균이 1.131 배, 표준편차가 1.501 배이다 ([6.2](#62-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-nu-accuracy-improvement-direction-%EF%B8%8F)).
+2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.** $`\hat{\sigma}_i^{(p)}`$ 는 $`\sigma_i`$ 에 비해 평균이 1.131 배, 표준편차가 1.501 배이다 ([6.2](#62-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-nu-accuracy-improvement-direction-)).
 3. **Proposed 는 test 웨이퍼 44 장에서 Baseline 대비 유리하다.** GMI 가 1.193 %p 로 양수이다. 이 값은 Proposed 의 웨이퍼별 RPE 크기를 상한으로 두고 사후에 구한 것이며, 새 웨이퍼의 개선을 보장하지 않는다 ([8.3](#83-nu-accuracy-target)).
 
     Table 1. NU Upper Bound and GMI at P95
@@ -202,7 +202,7 @@ Table 8 은 44 장 전체에서 예측 $`\hat{\sigma}_i^{(p)}`$ 의 분포와 �
     - $`\sigma_i`$ 하나는 웨이퍼 $i$ 안에서 13 점 두께가 얼마나 불균일한지를 나타낸다.
     - $`\sigma_i`$ 44 개의 표준편차 (6.537) 가 0 에 가까우면 모든 웨이퍼의 불균일이 비슷하고, 크면 균일한 웨이퍼와 불균일한 웨이퍼가 섞여 있다. 단위는 두께와 같은 length 이다.
 
-## 7. NU Accuracy Improvement Direction ❤️
+## 7. NU Accuracy Improvement Direction 🥑
 
 개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.
 
