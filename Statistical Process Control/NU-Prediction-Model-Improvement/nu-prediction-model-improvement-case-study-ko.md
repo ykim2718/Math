@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement: Case Study
-Version 165 | Created: 2026-12-19 | Updated: 2026-12-24 06:10 UTC<br>
-총 330 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 166 | Created: 2026-12-19 | Updated: 2026-12-24 06:11 UTC<br>
+총 332 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Conclusion](#2-conclusion)
@@ -199,7 +199,9 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
 정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와 ([§8.1](#81-nu-upper-bound-and-allowed-rpe-range)), Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 ([§8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range)) 두 가지이다.
 
 - **Input**: $`A_q`$ = 4.36 %, $D^{(b)}$ = 2.948 %p (Table 7), 정하는 값 $T$ 와 $`B_\mu`$ (0.03 목표값), Proposed 의 RPE 크기의 최댓값
-- **Calculation**: $`B_{\sigma^2,\mathrm{max}} = 1 - [(1 - 2.948/4.36) \times 1.03]^2 \approx`$ 0.8887
+- **Calculation**:
+    - $`B_{\sigma^2,\mathrm{max}} = 1 - [(1 - 2.948/4.36) \times 1.03]^2 \approx`$ 0.8887
+    - $`B_\sigma = T\, (1 - B_\mu)/A_q - B_\mu = 1.5 \times 0.97/4.36 - 0.03 \approx`$ 0.3037 ($T$ = 1.5 %p)
 - **Output**: 정확도 목표치 (Table 10), Proposed 의 $`I_{\mathrm{min}}`$ = −1.412 %p (개선이 보장되지 않는다)
 
 식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-guaranteed-minimum-improvement), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
