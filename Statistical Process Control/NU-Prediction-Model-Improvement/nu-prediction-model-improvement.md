@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 150 | Created: 2026-12-19 | Updated: 2026-12-24 16:51 UTC<br>
+Version 151 | Created: 2026-12-19 | Updated: 2026-12-24 16:51 UTC<br>
 1647 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -1206,7 +1206,7 @@ Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rat
 
 - **ALD**: the literature states a general industrial requirement of below 1 %.
 - **PVD**: requirements of 1 % or less exist for advanced semiconductor processes, and commercial equipment reaches 0.5 %.
-- **CVD**: equipment specifications range from 1 % to 2.5 % depending on material and process, and some processes have achieved below 1 %.
+- **CVD**: equipment specifications range from 1 % to 2.5 % depending on material and process, and some processes have achieved below 1 %. Thickness specifications for SiC epitaxy are 3 % to 5 %.
 
 ### E.1 Industry Requirements and Equipment Specifications
 
