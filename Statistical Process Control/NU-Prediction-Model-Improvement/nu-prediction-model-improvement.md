@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 147 | Created: 2026-12-19 | Updated: 2026-12-24 16:47 UTC<br>
+Version 148 | Created: 2026-12-19 | Updated: 2026-12-24 16:48 UTC<br>
 1541 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -752,19 +752,19 @@ Table 14. GMI of the example ($D^{(b)} = 0.8059$ %p)
 <a id="ref-8"></a>
 [8] C2MI. [SPT AVP-8200 ISDP](https://www.c2mi.ca/en/equipement/spts-avp-8200-isdp/).<br>
 <a id="ref-9"></a>
-[9] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.<br>
+[9] GSI. [UltraDep](https://www.giltech.com/GSI.htm).<br>
 <a id="ref-10"></a>
-[10] GSI. [UltraDep](https://www.giltech.com/GSI.htm).<br>
+[10] Applied Materials. (2015). [Method for Ultra-Uniform Sputter Deposition Using Simultaneous RF and DC Power on Target](https://patents.google.com/patent/US8992741B2/en). US Patent 8,992,741 B2.<br>
 <a id="ref-11"></a>
-[11] Applied Materials. (2015). [Method for Ultra-Uniform Sputter Deposition Using Simultaneous RF and DC Power on Target](https://patents.google.com/patent/US8992741B2/en). US Patent 8,992,741 B2.<br>
+[11] Tokyo Electron. (2025). [Tokyo Electron IR Day](https://www.tel.com/ir/policy/mplan/i9nanv00000000ga-att/20250226_TELIRDay_E_rev.1_slide_r3.pdf#page=81). February 26, 2025, p. 81.<br>
 <a id="ref-12"></a>
-[12] Tokyo Electron. (2025). [Tokyo Electron IR Day](https://www.tel.com/ir/policy/mplan/i9nanv00000000ga-att/20250226_TELIRDay_E_rev.1_slide_r3.pdf#page=81). February 26, 2025, p. 81.<br>
+[12] Canon Anelva. [FC7100](https://manuals.plus/m/0e2d949375912dd1171b785a12969ce657ec9ca77489373fbcfdd8d8be98d403.pdf#page=18).<br>
 <a id="ref-13"></a>
-[13] Canon Anelva. [FC7100](https://manuals.plus/m/0e2d949375912dd1171b785a12969ce657ec9ca77489373fbcfdd8d8be98d403.pdf#page=18).<br>
+[13] Evatec. [Power ICs: New Cu Frontside Processes on 300mm](https://evatecnet.com/media/pr5ijeoi/evatec-layers-8-sap-power-frontsidecopper-sp.pdf#page=2). *LAYERS*, 8.<br>
 <a id="ref-14"></a>
-[14] Evatec. [Power ICs: New Cu Frontside Processes on 300mm](https://evatecnet.com/media/pr5ijeoi/evatec-layers-8-sap-power-frontsidecopper-sp.pdf#page=2). *LAYERS*, 8.<br>
+[14] National NanoFab Center. [Purchase requirement for Ti and Ni PVD equipment](https://www.nnfc.re.kr/thumbnail/viewer/1792317505314/index.html).<br>
 <a id="ref-15"></a>
-[15] National NanoFab Center. [Purchase requirement for Ti and Ni PVD equipment](https://www.nnfc.re.kr/thumbnail/viewer/1792317505314/index.html).<br>
+[15] International Technology Roadmap for Semiconductors. (2007). [Front End Processes](https://www.semiconductors.org/wp-content/uploads/2018/08/2007FEP.pdf). *2007 Edition*.<br>
 <a id="ref-16"></a>
 [16] Gumpher, J., Bather, W. A., & Wedel, D. (2003). [LPCVD silicon nitride uniformity improvement using adaptive real-time temperature control](https://doi.org/10.1109/TSM.2002.807741). *IEEE Transactions on Semiconductor Manufacturing*, 16(1), 26–35.<br>
 <a id="ref-17"></a>
@@ -1283,93 +1283,92 @@ SPT AVP-8200 ISDP [[8](#ref-8)]
 </tr>
 <tr>
 <td align="center">6</td>
-<td align="center" rowspan="2">Not specified</td>
-<td align="center" nowrap>&lt; 1.333 %</td>
-<td align="center"></td>
-<td align="center">Gate dielectric, EOT tolerance &lt; ±4 % (3σ) divided by 3</td>
-<td align="center">
-
-ITRS, Tables FEP4a and FEP4b [[9](#ref-9)]
-
-</td>
-<td align="center">2007</td>
-<td align="center">○</td>
-</tr>
-<tr>
-<td align="center">7</td>
-<td align="center" nowrap>&lt; 1.667 %</td>
-<td align="center"></td>
-<td align="center">Flash interpoly dielectric, EOT tolerance &lt; ±5 % (3σ) divided by 3</td>
-<td align="center">
-
-ITRS, Table FEP7 [[9](#ref-9)]
-
-</td>
-<td align="center">2007</td>
-<td align="center">○</td>
-</tr>
-<tr>
-<td align="center">8</td>
 <td align="center" rowspan="2">PECVD</td>
 <td align="center" nowrap>1 %</td>
 <td align="center"></td>
 <td align="center">Typical performance</td>
 <td align="center">
 
-GSI UltraDep [[10](#ref-10)]
+GSI UltraDep [[9](#ref-9)]
 
 </td>
 <td align="center"></td>
 <td align="center">✕</td>
 </tr>
 <tr>
-<td align="center">9</td>
+<td align="center">7</td>
 <td align="center" nowrap>2 %</td>
 <td align="center"></td>
 <td align="center">Guaranteed performance</td>
 <td align="center">
 
-GSI UltraDep [[10](#ref-10)]
+GSI UltraDep [[9](#ref-9)]
 
 </td>
 <td align="center"></td>
 <td align="center">✕</td>
 </tr>
 <tr>
-<td align="center">10</td>
+<td align="center">8</td>
 <td align="center" rowspan="5">PVD</td>
 <td align="center" nowrap>≤ 1 %</td>
 <td align="center"></td>
 <td align="center">Requirement for devices at 32 nm and below</td>
 <td align="center">
 
-Applied Materials [[11](#ref-11)]
+Applied Materials [[10](#ref-10)]
 
 </td>
 <td align="center">2015</td>
 <td align="center">△</td>
 </tr>
 <tr>
-<td align="center">11</td>
+<td align="center">9</td>
 <td align="center" nowrap>0.5 %</td>
 <td align="center"></td>
 <td align="center">LEXIA-EX equipment performance</td>
 <td align="center">
 
-Tokyo Electron, p. 81 [[12](#ref-12)]
+Tokyo Electron, p. 81 [[11](#ref-11)]
 
 </td>
 <td align="center">2025</td>
 <td align="center">○</td>
 </tr>
 <tr>
-<td align="center">12</td>
+<td align="center">10</td>
 <td align="center" nowrap>&lt; 1 %</td>
 <td align="center"></td>
 <td align="center">300 mm metal gate</td>
 <td align="center">
 
-Canon Anelva FC7100 [[13](#ref-13)]
+Canon Anelva FC7100 [[12](#ref-12)]
+
+</td>
+<td align="center"></td>
+<td align="center">✕</td>
+</tr>
+<tr>
+<td align="center">11</td>
+<td align="center" nowrap>&lt; 2.5 %</td>
+<td align="center"></td>
+<td align="center">300 mm WTi, thick Cu</td>
+<td align="center">
+
+Evatec CLUSTERLINE 300 [[13](#ref-13)]
+
+</td>
+<td align="center"></td>
+<td align="center">○</td>
+</tr>
+<tr>
+<td align="center">12</td>
+<td align="center" nowrap>≤ 5 %</td>
+<td align="center">Same</td>
+<td align="center">Purchase requirement for Ti and Ni equipment</td>
+<td align="center">
+
+National NanoFab Center [[14](#ref-14)]
 
 </td>
 <td align="center"></td>
@@ -1377,29 +1376,30 @@ Canon Anelva FC7100 [[13](#ref-13)]
 </tr>
 <tr>
 <td align="center">13</td>
-<td align="center" nowrap>&lt; 2.5 %</td>
+<td align="center" rowspan="2">Not specified</td>
+<td align="center" nowrap>&lt; 1.333 %</td>
 <td align="center"></td>
-<td align="center">300 mm WTi, thick Cu</td>
+<td align="center">Gate dielectric, EOT tolerance &lt; ±4 % (3σ) divided by 3</td>
 <td align="center">
 
-Evatec CLUSTERLINE 300 [[14](#ref-14)]
+ITRS, Tables FEP4a and FEP4b [[15](#ref-15)]
 
 </td>
-<td align="center"></td>
+<td align="center">2007</td>
 <td align="center">○</td>
 </tr>
 <tr>
 <td align="center">14</td>
-<td align="center" nowrap>≤ 5 %</td>
-<td align="center">Same</td>
-<td align="center">Purchase requirement for Ti and Ni equipment</td>
+<td align="center" nowrap>&lt; 1.667 %</td>
+<td align="center"></td>
+<td align="center">Flash interpoly dielectric, EOT tolerance &lt; ±5 % (3σ) divided by 3</td>
 <td align="center">
 
-National NanoFab Center [[15](#ref-15)]
+ITRS, Table FEP7 [[15](#ref-15)]
 
 </td>
-<td align="center"></td>
-<td align="center">✕</td>
+<td align="center">2007</td>
+<td align="center">○</td>
 </tr>
 </tbody>
 </table>
@@ -1414,8 +1414,8 @@ The source wording behind the values, by process:
     - "Industrial processes typically permit a one-sigma (1σ) nonuniformity of less than 1%, depending on the application. Here, the 1σ nonuniformity is defined as the standard deviation divided by the mean film thickness." Guzey et al. [[3](#ref-3)]
     - "A typical one-sigma film thickness uniformity requirement for ALD is <1 %." Chu (Applied Materials Inc.), 9.1 Reactor Design Concepts [[5](#ref-5)]
 - **Not specified**: 3σ tolerances of ITRS 2007, whose tables do not name the deposition process. This document obtained the values by dividing by 3.
-    - "Thickness control EOT (% 3σ)", Table FEP4a and Table FEP4b [[9](#ref-9)]
-    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[9](#ref-9)]
+    - "Thickness control EOT (% 3σ)", Table FEP4a and Table FEP4b [[15](#ref-15)]
+    - "Flash interpoly dielectric thickness control EOT (% 3σ)", Table FEP7 [[15](#ref-15)]
 
 ### E.2 Reported Process Performance
 
