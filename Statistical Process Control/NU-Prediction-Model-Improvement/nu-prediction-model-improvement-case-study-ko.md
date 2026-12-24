@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 178 | Created: 2026-12-19 | Updated: 2026-12-24 07:02 UTC<br>
+Version 179 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
 총 342 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -213,7 +213,7 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
     - 정확도 목표치 (Table 10)
     - Proposed 의 $`I_{\mathrm{min}}`$ = −1.412 %p (개선이 보장되지 않는다)
 
-식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-guaranteed-minimum-improvement), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
+식의 유도와 해석은 [[1](#ref-1)] ([6.5](nu-prediction-model-improvement-ko.md#65-nu-upper-bound), [6.6](nu-prediction-model-improvement-ko.md#66-gmi), [Appendix B.3](nu-prediction-model-improvement-ko.md#b3-error-bound)) 에 있고, 여기서는 이 데이터의 값만 구한다.
 
 ### 8.1 NU Upper Bound and Allowed RPE Range
 
