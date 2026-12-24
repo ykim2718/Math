@@ -10,18 +10,17 @@ of numpy ('linear', Hyndman-Fan type 7).
 
 Printed tables:
     Table 2   sigma and mu factors of the P95 improvement: phi^(b), phi^(p), their difference and the share of R
-    Table 3   shares of phi_sigma^(p), phi_mu^(p) in P95 D^(p) (the other outputs of Table 3 are in Tables 2, 11, 16, 17)
-    Table 8   relative prediction errors (RPE) e_mu, e_sigma, e_sigma^2 of both models
-    Table 9   each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
-    Table 10   P95 D^(p) and R when mu or sigma of the Proposed is replaced by the true value
-    Tables 11, 12  over-prediction of sigma: dispersion, by split
-    Table 14  B_sigma and B_(sigma^2) that guarantee D^(m) <= T, by T and B_mu, Eqs. (27), (37) of [1]
-    Table 15  upper bound on Delta D (Eq. (35) of [1] minus D^(b)) by B_(sigma^2), its two limits of e_sigma, and B_mu,
+    Table 3   shares of phi_sigma^(p), phi_mu^(p) in P95 D^(p) (the other outputs of Table 3 are in Tables 2, 9, 12, 13)
+    Table 8   each model's D^(m) split into phi_sigma^(m), phi_mu^(m) against the true values, Eqs. (C1)-(C5) of [1]
+    Table 9   mean and stdev of the predicted and measured sigma
+    Table 10  B_sigma and B_(sigma^2) that guarantee D^(m) <= T, by T and B_mu, Eqs. (27), (37) of [1]
+    Table 11  upper bound on Delta D (Eq. (35) of [1] minus D^(b)) by B_(sigma^2), its two limits of e_sigma, and B_mu,
               and the B_(sigma^2) at which it is 0
-    Table 16  accuracy targets: B_mu, B_sigma or B_(sigma^2) and the P95 D^(p) that they guarantee
-    Table 17  sigma and mu contributions as shares of R and the 95 % CI of the P95 R (paired bootstrap of the wafers), the two terms of Eq. (C6) of [1] divided by R
+    Table 12  accuracy targets: B_mu, B_sigma or B_(sigma^2) and the P95 D^(p) that they guarantee
+    Table 13  sigma and mu contributions as shares of R and the 95 % CI of the P95 R (paired bootstrap of the wafers), the two terms of Eq. (C6) of [1] divided by R
 
 Changelog:
+    0.29.0  tables not used by the conclusions removed (RPE summary, true mu or sigma, bias by split); tables renumbered
     0.28.0  tables not used by the targets and the factors removed (target check, D^(m) by q, four cases)
     0.27.0  Table 16: accuracy targets; tables renumbered (Table 24 of the document repeats values of Tables 20 and 23)
     0.26.0  tables without a conclusion removed (largest variance RPE, sigma^ range, bound gap, P90/P95 rates); Table 1: shares of P95 D^(p)
@@ -42,7 +41,7 @@ Changelog:
     0.10.0  Table 18: upper bound on Delta D from the variance RPE bound (Eq. (29) of [1])
 """
 __author__ = 'yRocket'
-__version__ = "0.28.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.29.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import csv
@@ -52,20 +51,19 @@ import sys
 import numpy as np
 
 __all__ = ['load_dataset', 'representative_error', 'shapley_against_truth', 'error_bound',
-           'largest_b_variance', 'variance_bound_values', 'change_bound', 'break_even_variance', 'bound_check', 'over_prediction_tables', 'report']
+           'largest_b_variance', 'variance_bound_values', 'change_bound', 'break_even_variance', 'bound_check', 'over_prediction_table', 'report']
 
 SITES: int = 13
 BASELINE_MU: float = 617.13
 BASELINE_SIGMA: float = 8.714   # 1.412 % (median of the per-wafer train NU) x BASELINE_MU
 SHAPLEY_QUANTILES: tuple = (0.50, 0.90, 0.95, 0.99, 'mean')
-B_MU_BOUND_STEPS: tuple = (0.0, 0.01, 0.02, 0.03, 0.04, 0.05)   # B_mu of Table 15
-B_MU_TARGET_STEPS: tuple = (0.01, 0.03, 0.05)   # B_mu of Table 14
-TARGET_STEPS: tuple = (3.0, 2.5, 2.0, 1.5, 1.0, 0.5)   # target T (%p) of Table 14
-TARGET_T: float = 1.5   # target T (%p) of Table 16
-TARGET_B_VARIANCE: float = 0.5   # B_(sigma^2) of Table 16
-CHECK_B_MU: float = 0.03   # B_mu of Table 16
-SPLITS: dict = {70: 15, 80: 22, 90: 7}   # wafers of each split, in the order of the dataset
-B_VARIANCE_STEPS: tuple = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)   # variance RPE bound B_(sigma^2) (Table 15)
+B_MU_BOUND_STEPS: tuple = (0.0, 0.01, 0.02, 0.03, 0.04, 0.05)   # B_mu of Table 11
+B_MU_TARGET_STEPS: tuple = (0.01, 0.03, 0.05)   # B_mu of Table 10
+TARGET_STEPS: tuple = (3.0, 2.5, 2.0, 1.5, 1.0, 0.5)   # target T (%p) of Table 10
+TARGET_T: float = 1.5   # target T (%p) of Table 12
+TARGET_B_VARIANCE: float = 0.5   # B_(sigma^2) of Table 12
+CHECK_B_MU: float = 0.03   # B_mu of Table 12
+B_VARIANCE_STEPS: tuple = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)   # variance RPE bound B_(sigma^2) (Table 11)
 
 
 def load_dataset(path: pathlib.Path = None) -> dict:
@@ -186,20 +184,12 @@ def label(q=None) -> str:
     return '평균' if q == 'mean' else f'{q:.4g}'
 
 
-def over_prediction_tables(data: dict = None) -> list:
-    """Return the lines of Tables 11 and 12."""
-    sigma, hat, nu = data['t'][1], data['p'][1], data['nu']
-    if sum(SPLITS.values()) != sigma.size:
-        raise ValueError(f"SPLITS does not match the dataset: {SPLITS=}, {sigma.size=}")
-    split = np.repeat(list(SPLITS), list(SPLITS.values()))
-    e, error = hat / sigma - 1.0, np.abs(100.0 * hat / data['p'][0] - nu)
-    lines = ['', 'Table 11. Dispersion of predicted and measured sigma', '',
+def over_prediction_table(data: dict = None) -> list:
+    """Return the lines of Table 9."""
+    sigma, hat = data['t'][1], data['p'][1]
+    lines = ['', 'Table 9. Dispersion of predicted and measured sigma', '',
               f'mean {hat.mean():.4g} / {sigma.mean():.4g} = {hat.mean() / sigma.mean():.4g}, '
               f'stdev {hat.std(ddof=1):.4g} / {sigma.std(ddof=1):.4g} = {hat.std() / sigma.std():.4g}']
-    lines += ['', 'Table 12. Bias and dispersion by split', '']
-    for name, k in [(s, split == s) for s in SPLITS] + [('all', split > 0)]:
-        lines.append(f'{name}: over-predicted {(e[k] > 0).sum()}/{k.sum()}, e_sigma {e[k].mean():+.4g}, stdev ratio {hat[k].std() / sigma[k].std():.4g}, '
-                     f'P95 {summarize(error[k], 0.95):.4g} %p')
     return lines
 
 
@@ -209,26 +199,13 @@ def report(data: dict = None) -> str:
     d_b = {q: representative_error(data, 'b', 'b', q) for q in SHAPLEY_QUANTILES}
     d_p = {q: representative_error(data, 'p', 'p', q) for q in SHAPLEY_QUANTILES}
 
-    lines += ['', 'Table 8. RPE of mu and sigma', '', '| item | Baseline | Proposed |', '|---|---|---|']
-    e = {m: (data[m][0] / data['t'][0] - 1, data[m][1] / data['t'][1] - 1) for m in 'bp'}
-    lines.append(f"| e_mu mean / stdev | {e['b'][0].mean():+.4g} / {e['b'][0].std(ddof=1):.4g} | "
-                 f"{e['p'][0].mean():+.4g} / {e['p'][0].std(ddof=1):.4g} |")
-    lines.append(f"| abs(e_mu) P95 | {np.percentile(abs(e['b'][0]), 95):.4g} | {np.percentile(abs(e['p'][0]), 95):.4g} |")
-    lines.append(f"| e_sigma mean / stdev | {e['b'][1].mean():+.4g} / {e['b'][1].std(ddof=1):.4g} | "
-                 f"{e['p'][1].mean():+.4g} / {e['p'][1].std(ddof=1):.4g} |")
-    for name, k in (('e_mu', 0), ('e_sigma', 1)):
-        lines.append(f"| abs({name}) max | {abs(e['b'][k]).max():.4g} | {abs(e['p'][k]).max():.4g} |")
-    variance = {m: (1 + e[m][1]) ** 2 - 1 for m in 'bp'}
-    lines.append(f"| abs(e_sigma^2) max | {abs(variance['b']).max():.4g} | {abs(variance['p']).max():.4g} |")
-    lines.append(f"| abs(e_sigma) mean | {abs(e['b'][1]).mean():.4g} | {abs(e['p'][1]).mean():.4g} |")
-
     splits = {q: (shapley_against_truth(data, 'b', q), shapley_against_truth(data, 'p', q)) for q in SHAPLEY_QUANTILES}
-    lines += ['', 'Table 9. Split of each model error into sigma and mu contributions (%p)', '',
+    lines += ['', 'Table 8. Split of each model error into sigma and mu contributions (%p)', '',
               '| q | D^(b) | phi_sigma^(b) | phi_mu^(b) | D^(p) | phi_sigma^(p) | phi_mu^(p) |', '|---|---|---|---|---|---|---|']
     for q, (sb, sp) in splits.items():
         lines.append(f"| {label(q)} | {sb['D']:.4g} | {sb['phi_sigma']:.4g} | {sb['phi_mu']:.4g} | "
                      f"{sp['D']:.4g} | {sp['phi_sigma']:.4g} | {sp['phi_mu']:.4g} |")
-    lines += ['', 'Table 17. Sigma and mu contributions as shares of R', '',
+    lines += ['', 'Table 13. Sigma and mu contributions as shares of R', '',
               '| q | sigma contribution | mu contribution | R |', '|---|---|---|---|']
     for q, (sb, sp) in splits.items():
         sigma_part = (sb['phi_sigma'] - sp['phi_sigma']) / (sb['D'] - sp['D'])
@@ -242,15 +219,10 @@ def report(data: dict = None) -> str:
               '| Factor | Baseline | Proposed | Reduction | Contribution to R |', '|---|---|---|---|---|']
     for name, k in {'sigma prediction': 'phi_sigma', 'mu prediction': 'phi_mu', 'total': 'D'}.items():
         lines.append(f"| {name} | {sb[k]:.4g} | {sp[k]:.4g} | {sb[k] - sp[k]:.4g} | {(sb[k] - sp[k]) / (sb['D'] - sp['D']):.4g} |")
-    cases = {'current': d_p[q], 'mu true': representative_error(data, 't', 'p', q),
-             'sigma true': representative_error(data, 'p', 't', q)}
     share = {k: sp[k] / sp['D'] for k in ('phi_sigma', 'phi_mu')}
     lines += ['', f"Table 3. Shares of P95 D^(p): sigma {share['phi_sigma']:.4g}, mu {share['phi_mu']:.4g}"]
-    lines += ['', 'Table 10. P95 R when the sigma or mu prediction changes', '', '| Proposed | P95 D^(p) | P95 R |', '|---|---|---|']
-    for name, value in cases.items():
-        lines.append(f'| {name} | {value:.4g} | {1 - value / d_b[q]:.4g} |')
     nu = data['nu']
-    lines += ['', f'Table 14. B_sigma and B_(sigma^2) that guarantee P95 D^(m) <= T, Eqs. (27), (37) of [1] (P95 NU {summarize(nu, q):.4g} %)', '',
+    lines += ['', f'Table 10. B_sigma and B_(sigma^2) that guarantee P95 D^(m) <= T, Eqs. (27), (37) of [1] (P95 NU {summarize(nu, q):.4g} %)', '',
               '| T (%p) | ' + ' | '.join(f'{name}, B_mu = {m:.4g}' for name in ('B_sigma', 'B_(sigma^2)') for m in B_MU_TARGET_STEPS) + ' |',
               '|---|' + '---|' * (2 * len(B_MU_TARGET_STEPS))]
     for target in TARGET_STEPS:
@@ -258,7 +230,7 @@ def report(data: dict = None) -> str:
         if not all(x['b_sigma'] >= 0.0 for x in limits):
             raise ValueError(f"Eq. (27) needs B_sigma >= 0: {target=}")
         lines.append(f'| {target:.4g} | ' + ' | '.join(f'{x[k]:.4g}' for k in ('b_sigma', 'b_variance') for x in limits) + ' |')
-    lines += ['', f'Table 15. Upper bound on P95 Delta D (%p), Eq. (35) of [1] minus D^(b) († : over-prediction value is the max; D^(b) {d_b[q]:.4g} %p)', '',
+    lines += ['', f'Table 11. Upper bound on P95 Delta D (%p), Eq. (35) of [1] minus D^(b) († : over-prediction value is the max; D^(b) {d_b[q]:.4g} %p)', '',
               '| B_(sigma^2) | Under-prediction limit of e_sigma | Over-prediction limit of e_sigma | ' + ' | '.join(f'B_mu = {m:.4g}' for m in B_MU_BOUND_STEPS) + ' |',
               '|---|---|---|' + '---|' * len(B_MU_BOUND_STEPS)]
     for u in B_VARIANCE_STEPS:
@@ -271,7 +243,7 @@ def report(data: dict = None) -> str:
     c = bound_check(data, q)
     limit = break_even_variance(nu=nu, q=q, b_mu=CHECK_B_MU, d_baseline=d_b[q])
     delta = change_bound(nu=nu, q=q, b_variance=TARGET_B_VARIANCE, b_mu=CHECK_B_MU, d_baseline=d_b[q])
-    lines += ['', 'Table 16. NU accuracy targets at P95', '', '| Target | B_mu | B_sigma | B_(sigma^2) | D^(p) (%p) |', '|---|---|---|---|---|',
+    lines += ['', 'Table 12. NU accuracy targets at P95', '', '| Target | B_mu | B_sigma | B_(sigma^2) | D^(p) (%p) |', '|---|---|---|---|---|',
               f'| improvement | {CHECK_B_MU:.4g} | - | < {limit:.4g} | < {d_b[q]:.4g} |',
               f"| T = {TARGET_T:.4g} | {CHECK_B_MU:.4g} | {error_bound(nu=nu, q=q, target=TARGET_T, b_mu=CHECK_B_MU)['b_sigma']:.4g} | - | {TARGET_T:.4g} |",
               f'| Delta D = {delta:.4g} | {CHECK_B_MU:.4g} | - | {TARGET_B_VARIANCE:.4g} | {d_b[q] + delta:.4g} |']
@@ -285,7 +257,7 @@ def report(data: dict = None) -> str:
                  f"Delta D {c['delta']:+.4g} %p, D^(p) {c['d_p']:.4g} %p, "
                  f"break-even B_(sigma^2) {c['break_even']:.4g}")
     lines.append('Proposed wafers above it: ' + ', '.join(data['wafer'][i] for i in np.argsort(-np.abs(c['e_variance'])) if abs(c['e_variance'][i]) >= limit))
-    lines += over_prediction_tables(data)
+    lines += over_prediction_table(data)
     return '\n'.join(lines)
 
 
