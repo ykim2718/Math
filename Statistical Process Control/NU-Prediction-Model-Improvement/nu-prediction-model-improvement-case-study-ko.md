@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 179 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
+Version 180 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
 총 342 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -34,9 +34,9 @@ Version 179 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
 
 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
 2. 파악된 요인의 개선방향을 제시한다.
-3. [[1](#ref-1)] 의 NU Upper Bound 와 GIM 로, 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
+3. [[1](#ref-1)] 의 NU Upper Bound 와 GIM 으로, 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
     - NU Upper Bound 로 P95 NU APE 를 목표 최댓값 이내로 보장하는 RPE 의 허용 범위를 정한다.
-    - GIM 로 Baseline 모델 대비 P95 개선을 보장하는 RPE 의 허용 범위를 정하고, Proposed 모델이 이 범위를 만족하는지 판정한다.
+    - GIM 으로 Baseline 모델 대비 P95 개선을 보장하는 RPE 의 허용 범위를 정하고, Proposed 모델이 이 범위를 만족하는지 판정한다.
 4. Baseline 모델 대비 Proposed 모델의 개선요인을 비교한다.
 
 **Non-Goal**:
@@ -123,7 +123,7 @@ Table 4. Definitions
 - $D^{(m)}$ 은 두 모델의 $`E_i^{(m)}`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 4).
 - Proposed 의 $`B_\mu`$, $`B_{\sigma^2}`$ 는 test 웨이퍼 44 장에서 RPE 크기의 최댓값으로 둔다. 모든 웨이퍼가 지키는 상한 가운데 가장 작은 값이기 때문이다. 이렇게 구한 $A$ 와 $`I_{\mathrm{min}}`$ 은 이 44 장에 대한 값이며, 사후에 계산한 값이므로 새 웨이퍼의 성능을 독립적으로 보장하지 않는다 ([8.3](#83-nu-accuracy-target)).
 - 값은 유효숫자 4 자리로 적고, 계산에는 반올림 전의 값을 쓴다. 그러므로 적힌 값으로 다시 계산하면 마지막 자리가 다를 수 있다.
-- NU Upper Bound 와 GIM 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-nu-upper-bound-and-gim)).
+- NU Upper Bound 와 GIM 은 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-nu-upper-bound-and-gim)).
 - $R$ 의 95 % CI 는 웨이퍼 44 장을 복원추출하는 paired bootstrap 으로 구하므로, 웨이퍼를 서로 독립으로 본다. 웨이퍼 사이에 의존성이 있으면 이 CI 는 좁게 나온다 ([9.1](#91-sigma-and-mu-contributions-to-r)).
 - Shapley 기여 $\phi$ 는 참값을 기준으로 한 평가함수 $D^{(m)}$ 에 대한 수학적 기여이며, 그 요인만 바꾼 실제 모델의 인과 효과는 아니다 ([6.1](#61-sigma-and-mu-contributions-to-the-nu-ape)).
 
