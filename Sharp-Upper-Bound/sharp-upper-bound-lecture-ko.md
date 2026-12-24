@@ -1,5 +1,5 @@
-# Sharp Upper Bound 강의노트
-Version 2 | Created: 2026-12-23 | Updated: 2026-12-23 18:55 UTC<br>
+# Sharp Upper Bound
+Version 3 | Created: 2026-12-23 | Updated: 2026-12-24 22:49 UTC<br>
 총 112 줄 | 읽기 약 10 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 원문: [Sharp Upper Bound Quick Start](https://github.com/ykim2718/Math/blob/main/Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md)
@@ -12,7 +12,7 @@ $g$ 는 상한을 구하려는 함수, $S$ 는 조건을 만족하는 입력 $x$
 - **Supremum (least upper bound)**: 가장 작은 upper bound. $\sup g$ 로 쓴다.
 - **Maximum**: $g$ 가 $S$ 에서 실제로 갖는 가장 큰 값. $\max g$ 로 쓴다. Maximum 이 있으면 supremum 과 같다.
 
-**Sharp upper bound** 는 같은 조건에서 더 줄일 수 없는 upper bound, 곧 supremum 이다 [[1](#ref-1)]. 등호가 성립하는 $x$ 가 없어도 된다 [[1](#ref-1), [2](#ref-2)]. 등호까지 성립하면 그 값은 maximum 이다. 등호가 성립할 때만 sharp 라고 하는 좁은 정의도 있으며 [[3](#ref-3)], 이 강의노트는 앞의 정의를 따른다.
+**Sharp upper bound** 는 같은 조건에서 더 줄일 수 없는 upper bound, 곧 supremum 이다 [[1](#ref-1)]. 등호가 성립하는 $x$ 가 없어도 된다 [[1](#ref-1), [2](#ref-2)]. 등호까지 성립하면 그 값은 maximum 이다. 등호가 성립할 때만 sharp 라고 하는 좁은 정의도 있으며 [[3](#ref-3)], 이 문서는 앞의 정의를 따른다.
 
 <img src="sharp-upper-bound-lecture-ko_fig/fig1.svg" width="606" style="max-width: 100%;" alt="Fig 1">
 
