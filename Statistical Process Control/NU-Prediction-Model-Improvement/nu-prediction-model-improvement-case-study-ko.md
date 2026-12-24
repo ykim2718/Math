@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 179 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
+Version 181 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
 총 342 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -11,9 +11,9 @@ Version 179 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
     - [6.1 σ and μ Contributions to the NU APE](#61-sigma-and-mu-contributions-to-the-nu-ape)
     - [6.2 Bias and Over-Dispersion of σ̂](#62-bias-and-over-dispersion-of-hatsigma)
 - [7. NU Accuracy Improvement Direction](#7-nu-accuracy-improvement-direction)
-- [8. NU Accuracy Target by NU Upper Bound and Guaranteed Minimum Improvement](#8-nu-accuracy-target-by-nu-upper-bound-and-guaranteed-minimum-improvement)
+- [8. NU Accuracy Target by NU Upper Bound and GIM](#8-nu-accuracy-target-by-nu-upper-bound-and-gim)
     - [8.1 NU Upper Bound and Allowed RPE Range](#81-nu-upper-bound-and-allowed-rpe-range)
-    - [8.2 Guaranteed Minimum Improvement and Allowed RPE Range](#82-guaranteed-minimum-improvement-and-allowed-rpe-range)
+    - [8.2 GIM and Allowed RPE Range](#82-gim-and-allowed-rpe-range)
     - [8.3 NU Accuracy Target](#83-nu-accuracy-target)
 - [9. NU Accuracy Improvement Factors from the Baseline to the Proposed](#9-nu-accuracy-improvement-factors-from-the-baseline-to-the-proposed)
     - [9.1 σ and μ Contributions to R](#91-sigma-and-mu-contributions-to-r)
@@ -34,9 +34,9 @@ Version 179 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
 
 1. NU 모델 정확도에 영향을 주는 요인을 파악한다.
 2. 파악된 요인의 개선방향을 제시한다.
-3. [[1](#ref-1)] 의 NU Upper Bound 와 Guaranteed Minimum Improvement 로, 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
+3. [[1](#ref-1)] 의 NU Upper Bound 와 GIM 으로, 이 데이터의 실측 NU 만으로 NU 예측 모델의 정확도 목표치를 구한다.
     - NU Upper Bound 로 P95 NU APE 를 목표 최댓값 이내로 보장하는 RPE 의 허용 범위를 정한다.
-    - Guaranteed Minimum Improvement 로 Baseline 모델 대비 P95 개선을 보장하는 RPE 의 허용 범위를 정하고, Proposed 모델이 이 범위를 만족하는지 판정한다.
+    - GIM 으로 Baseline 모델 대비 P95 개선을 보장하는 RPE 의 허용 범위를 정하고, Proposed 모델이 이 범위를 만족하는지 판정한다.
 4. Baseline 모델 대비 Proposed 모델의 개선요인을 비교한다.
 
 **Non-Goal**:
@@ -49,9 +49,9 @@ Version 179 | Created: 2026-12-19 | Updated: 2026-12-24 07:03 UTC<br>
 2. **개선방향은 $`\hat{\sigma}_i^{(p)}`$ 의 양의 편향을 줄이고 과대 산포를 완화하는 것이다.** $`\hat{\sigma}_i^{(p)}`$ 는 $`\sigma_i`$ 에 비해 평균이 1.131 배, 표준편차가 1.501 배이다 ([6.2](#62-bias-and-over-dispersion-of-hatsigma), [꼭지 7](#7-nu-accuracy-improvement-direction)).
 3. **Proposed 의 P95 개선은 보장되지 않는다.** 모든 웨이퍼의 RPE 크기가 평균 두께 0.03, 분산 0.8887 이내여야 개선이 보장되지만, Proposed 는 웨이퍼 3 장이 분산의 범위를 넘는다 ([8.3](#83-nu-accuracy-target)).
 
-    Table 1. NU Upper Bound and Guaranteed Minimum Improvement at P95
+    Table 1. NU Upper Bound and GIM at P95
 
-    | Model | NU Upper Bound $A$ | Guaranteed Minimum Improvement $`I_{\mathrm{min}} = D^{(b)} - A`$ | Improvement guaranteed |
+    | Model | NU Upper Bound $A$ | GIM $`I_{\mathrm{min}} = D^{(b)} - A`$ | Improvement guaranteed |
     | :--: | :--: | :--: | :--: |
     | Proposed | 4.36 %p | −1.412 %p | 아니오 |
 
@@ -97,7 +97,7 @@ Table 3. Symbols
 | $`B_{\sigma^2}`$ | 모든 wafer 에서 분산 RPE 크기의 상한, $`B_{\sigma^2} \ge 0`$ | - |
 | $`B_{\sigma^2,\mathrm{max}}`$ | 정해진 상한 또는 목표 최댓값을 지키는 최대 $`B_{\sigma^2}`$. 이 문서에서는 [[1](#ref-1)] 식 [(37)](nu-prediction-model-improvement-ko.md#eq-37) 로 구한다 | - |
 | $A$ | Proposed Model 의 NU Upper Bound, $A \ge 0$. [[1](#ref-1)] 식 [(35)](nu-prediction-model-improvement-ko.md#eq-35) 의 우변이며, 식 [(23)](nu-prediction-model-improvement-ko.md#eq-23) 의 우변을 쓸 때는 그렇게 적는다 | %p |
-| $`I_{\mathrm{min}}`$ | Guaranteed Minimum Improvement, $`I_{\mathrm{min}} = D^{(b)} - A`$, [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30), $`I_{\mathrm{min}} \le D^{(b)}`$. 양수이면 개선이 보장된다 | %p |
+| $`I_{\mathrm{min}}`$ | GIM, $`I_{\mathrm{min}} = D^{(b)} - A`$, [[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30), $`I_{\mathrm{min}} \le D^{(b)}`$. 양수이면 개선이 보장된다 | %p |
 | $`D_\mu^{(m)}`$, $`D_\sigma^{(m)}`$ | 평균 두께 예측만, 표준편차 예측만 틀린 경우의 NU APE $q$ 분위수, [[1](#ref-1)] 식 [(C1)](nu-prediction-model-improvement-ko.md#eq-c1), [(C2)](nu-prediction-model-improvement-ko.md#eq-c2), $`D_\mu^{(m)} \ge 0`$, $`D_\sigma^{(m)} \ge 0`$ | %p |
 | $`\phi_\mu^{(m)}`$, $`\phi_\sigma^{(m)}`$ | $D^{(m)}$ 의 평균 두께, 표준편차 예측오차의 Shapley 기여, [[1](#ref-1)] 식 [(C3)](nu-prediction-model-improvement-ko.md#eq-c3), [(C4)](nu-prediction-model-improvement-ko.md#eq-c4) | %p |
 
@@ -123,7 +123,7 @@ Table 4. Definitions
 - $D^{(m)}$ 은 두 모델의 $`E_i^{(m)}`$ 를 웨이퍼끼리 대응시킨 뒤 Hyndman–Fan type 7 선형보간의 $`Q_q`$ 로 구한다 (Table 4).
 - Proposed 의 $`B_\mu`$, $`B_{\sigma^2}`$ 는 test 웨이퍼 44 장에서 RPE 크기의 최댓값으로 둔다. 모든 웨이퍼가 지키는 상한 가운데 가장 작은 값이기 때문이다. 이렇게 구한 $A$ 와 $`I_{\mathrm{min}}`$ 은 이 44 장에 대한 값이며, 사후에 계산한 값이므로 새 웨이퍼의 성능을 독립적으로 보장하지 않는다 ([8.3](#83-nu-accuracy-target)).
 - 값은 유효숫자 4 자리로 적고, 계산에는 반올림 전의 값을 쓴다. 그러므로 적힌 값으로 다시 계산하면 마지막 자리가 다를 수 있다.
-- NU Upper Bound 와 Guaranteed Minimum Improvement 는 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-nu-upper-bound-and-guaranteed-minimum-improvement)).
+- NU Upper Bound 와 GIM 은 $q$ = 0.95 로 구한다. [[1](#ref-1)] 의 수식은 모든 $q$ 에서 성립하지만, 정확도 목표를 꼬리에서 정하려는 것이다 ([꼭지 8](#8-nu-accuracy-target-by-nu-upper-bound-and-gim)).
 - $R$ 의 95 % CI 는 웨이퍼 44 장을 복원추출하는 paired bootstrap 으로 구하므로, 웨이퍼를 서로 독립으로 본다. 웨이퍼 사이에 의존성이 있으면 이 CI 는 좁게 나온다 ([9.1](#91-sigma-and-mu-contributions-to-r)).
 - Shapley 기여 $\phi$ 는 참값을 기준으로 한 평가함수 $D^{(m)}$ 에 대한 수학적 기여이며, 그 요인만 바꾼 실제 모델의 인과 효과는 아니다 ([6.1](#61-sigma-and-mu-contributions-to-the-nu-ape)).
 
@@ -194,9 +194,9 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
 - **Input**: 평균 비 1.131, 표준편차 비 1.501 (Table 8)
 - **Output**: 개선방향, 곧 두 비를 1 에 가깝게 줄이는 것
 
-## 8. NU Accuracy Target by NU Upper Bound and Guaranteed Minimum Improvement
+## 8. NU Accuracy Target by NU Upper Bound and GIM
 
-정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와 ([§8.1](#81-nu-upper-bound-and-allowed-rpe-range)), Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 ([§8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range)) 두 가지이다.
+정확도 목표치는 목표 최댓값 $T$ 를 보장하는 RPE 의 허용 범위와 ([§8.1](#81-nu-upper-bound-and-allowed-rpe-range)), Baseline 대비 개선을 보장하는 RPE 의 허용 범위의 ([§8.2](#82-gim-and-allowed-rpe-range)) 두 가지이다.
 
 - **Input**:
     - $`A_q`$ = 4.36 % (test 웨이퍼 44 장의 실측 NU 의 P95)
@@ -240,7 +240,7 @@ Calculation 열은 [[1](#ref-1)] 식 [(27)](nu-prediction-model-improvement-ko.m
 B_\sigma \le \frac{T\, (1 - B_\mu)}{A_q} - B_\mu \hspace{6em} \text{[1] (27)}
 ```
 
-### 8.2 Guaranteed Minimum Improvement and Allowed RPE Range
+### 8.2 GIM and Allowed RPE Range
 
 표준편차 RPE 대신 분산 RPE 의 크기를 $`B_{\sigma^2}`$ 이내로 맞추면, NU Upper Bound 는 [[1](#ref-1)] 식 [(35)](nu-prediction-model-improvement-ko.md#eq-35) 의 우변이다.
 
@@ -264,7 +264,7 @@ Table 10. NU accuracy targets at P95
 | 1 | $T$ = 1.0 %p | NU Upper Bound | 0.03 | 0.1925 | - | 1.0 이하 | 1.948 |
 | 2 | Baseline ($T$ = 2.948 %p) | NU GIM | 0.03 | - | 0.8887 | 2.948 이하 | 0 |
 
-- Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-guaranteed-minimum-improvement-and-allowed-rpe-range) 의 값이다.
+- Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gim-and-allowed-rpe-range) 의 값이다.
 - Proposed 의 RPE 크기의 최댓값은 평균 두께 0.02069, 분산 1.897 이다. 44 장 중 3 장의 분산 RPE 크기가 0.8887 을 넘으므로, Proposed 는 Case 2 의 목표치를 만족하지 못한다.
 - 이 두 최댓값을 [[1](#ref-1)] 식 [(35)](nu-prediction-model-improvement-ko.md#eq-35) 의 $`B_\mu`$, $`B_{\sigma^2}`$ 에 넣으면, $\max$ 안의 첫째 값은 0.7381 이고 둘째 값은 $`B_{\sigma^2}`$ 가 1 을 넘으므로 1 이다. 그러므로 $A$ 는 $`A_q`$ 에 1 을 곱한 4.36 %p 이고, $`I_{\mathrm{min}} = D^{(b)} - A`$ ([[1](#ref-1)] 식 [(30)](nu-prediction-model-improvement-ko.md#eq-30)) 는 2.948 − 4.36 = −1.412 %p 이다.
 
