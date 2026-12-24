@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 194 | Created: 2026-12-19 | Updated: 2026-12-24 08:07 UTC<br>
+Version 195 | Created: 2026-12-19 | Updated: 2026-12-24 08:16 UTC<br>
 총 355 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -279,7 +279,7 @@ Table 10. NU accuracy targets at P95
 - Case 3 의 $`I_{\mathrm{min}}`$ 은 1.193 %p 로 양수이므로, Proposed 는 test 웨이퍼 44 장에서 Baseline 대비 유리하다. P95 NU APE 는 2.948 에서 1.754 %p 로 줄었다 (Table 7).
 - Case 2 의 상한을 한 장이 넘어도 GMI 는 양수일 수 있다. 0.7022 는 그 웨이퍼의 $`A_i`$ 에만 들어가고, $A$ 는 $`A_i`$ 의 P95 이기 때문이다.
 - 이 데이터에서 $A$ 는 $D^{(p)}$ = 1.754 %p 와 같고, $`I_{\mathrm{min}}`$ 은 실제 감소량 2.948 − 1.754 ≈ 1.193 %p 와 같다. P95 를 정하는 두 웨이퍼의 $`A_i`$ (1.302, 1.834 %p) 가 $`E_i^{(p)}`$ 와 같기 때문이다. 두 웨이퍼는 $`e_{\mu,i}^{(p)} \lt 0`$, $`e_{\sigma,i}^{(p)} \gt 0`$ 이어서 두 RPE 가 NU APE 에서 서로 상쇄되지 않는다.
-- Case 3 의 상한은 이미 만든 Proposed 의 RPE 크기이므로, $`I_{\mathrm{min}}`$ 은 사전 보장이 아니라 계산의 확인이다 ([[1](#ref-1)] [6.6](nu-prediction-model-improvement-ko.md#66-gmi)). 새 웨이퍼의 개선을 보장하려면 웨이퍼별 상한을 사전에 정하고, 모델이 그 상한을 지키는지 확인해야 한다.
+- Case 3 의 상한은 이미 만든 Proposed 의 RPE 크기이므로, $`I_{\mathrm{min}}`$ 은 사전 보장이 아니라 계산의 확인이다 ([[1](#ref-1)] [6.6](nu-prediction-model-improvement-ko.md#66-gmi)).
 
 ## 9. NU Accuracy Improvement Factors from the Baseline to the Proposed
 
