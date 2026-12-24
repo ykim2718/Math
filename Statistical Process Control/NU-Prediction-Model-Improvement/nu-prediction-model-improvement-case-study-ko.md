@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 173 | Created: 2026-12-19 | Updated: 2026-12-24 06:47 UTC<br>
+Version 174 | Created: 2026-12-19 | Updated: 2026-12-24 06:48 UTC<br>
 총 341 줄 | 읽기 약 20 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -206,9 +206,9 @@ Table 8. Dispersion of predicted and measured $`\sigma_i`$
 - **Intermediate value**:
     - $`B_{\sigma^2,\mathrm{max}} = 1 - [(1 - 2.948/4.36) \times 1.03]^2 \approx`$ 0.8887
     - $`B_\sigma = T\, (1 - B_\mu)/A_q - B_\mu = 1.0 \times 0.97/4.36 - 0.03 \approx`$ 0.1925 ($T$ = 1.0 %p)
-    - Proposed 의 RPE 최댓값:<br>
-      평균 두께 0.02069 = $`\max_i \lvert \hat{\mu}_i^{(p)}/\mu_i - 1 \rvert`$<br>
-      분산 1.897 = $`\max_i \lvert (\hat{\sigma}_i^{(p)}/\sigma_i)^2 - 1 \rvert`$
+    - Proposed 의 RPE 최댓값:
+        - 평균 두께 0.02069 = $`\max_i \lvert \hat{\mu}_i^{(p)}/\mu_i - 1 \rvert`$
+        - 분산 1.897 = $`\max_i \lvert (\hat{\sigma}_i^{(p)}/\sigma_i)^2 - 1 \rvert`$
 - **Output**:
     - 정확도 목표치 (Table 10)
     - Proposed 의 $`I_{\mathrm{min}}`$ = −1.412 %p (개선이 보장되지 않는다)
