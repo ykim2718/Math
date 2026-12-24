@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement: Case Study
-Version 191 | Created: 2026-12-19 | Updated: 2026-12-24 07:30 UTC<br>
+Version 192 | Created: 2026-12-19 | Updated: 2026-12-24 07:39 UTC
 총 355 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
@@ -272,7 +272,7 @@ Table 10. NU accuracy targets at P95
 - Case 1 은 [8.1](#81-nu-upper-bound-and-allowed-rpe-range), Case 2 는 [8.2](#82-gmi-and-allowed-rpe-range) 의 값이다. Case 3 은 목표치가 아니라, Proposed 의 RPE 크기의 최댓값으로 구한 값이다.
 - Proposed 의 RPE 크기의 최댓값은 평균 두께 0.02069, 분산 1.897 이다. 44 장 중 3 장의 분산 RPE 크기가 0.8887 을 넘으므로, Proposed 는 Case 2 의 목표치를 만족하지 못한다.
 - Case 3 은 $`I_{\mathrm{min}} \lt 0`$ 이므로, 보장되는 P95 NU APE (4.36 %p 이하) 가 Case 2 의 Baseline (2.948 %p 이하) 보다 나쁘다. 즉 Proposed 의 개선은 보장되지 않는다. 다만 이 데이터에서 P95 NU APE 는 Baseline 2.948 에서 Proposed 1.754 %p 로 줄었다 (Table 7).
-- Baseline 대비 Proposed 의 P95 NU APE 가 줄었는데도 Case 3 의 $`I_{\mathrm{min}}`$ 이 음수인 것은, 두 값의 계산에 쓰는 RPE 가 다르기 때문이다. 📌
+- Table 7 에서 Baseline 대비 Proposed 의 P95 NU APE 가 줄었는데도 Case 3 의 $`I_{\mathrm{min}}`$ 이 음수인 것은, 두 값의 계산에 쓰는 RPE 가 다르기 때문이다. 📌
     - **P95 NU APE**: 웨이퍼 44 장 각각의 예측오차로 구한다. 감소량은 2.948 − 1.754 ≈ 1.193 %p 이다 (Table 2).
     - **$`I_{\mathrm{min}}`$**: 44 장 모두에 RPE 크기의 최댓값을 적용한 상한 $A$ = 4.36 %p 로 구한다. 41 장의 분산 RPE 크기는 0.8887 이내이지만, 나머지 3 장 중 가장 큰 1.897 이 $A$ 를 정하므로 $A$ 는 1.754 %p 보다 크다.
     - **두 값의 관계**: $`I_{\mathrm{min}}`$ 은 감소량의 하한이다 ([[1](#ref-1)] 식 [(31)](nu-prediction-model-improvement-ko.md#eq-31)). 감소량 1.193 %p 는 하한 −1.412 %p 보다 크므로 두 값은 모순이 아니다.
