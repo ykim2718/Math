@@ -1,6 +1,6 @@
 # Standard Deviation of Standard Deviations
-Version 2 | Created: 2026-12-24 | Updated: 2026-12-24 19:20 UTC<br>
-총 604 줄 | 읽기 약 40 분 | 이해 약 2.5 시간 (이공계 학부 4학년 기준)<br>
+Version 3 | Created: 2026-12-24 | Updated: 2026-12-24 19:29 UTC<br>
+총 618 줄 | 읽기 약 40 분 | 이해 약 2.5 시간 (이공계 학부 4학년 기준)<br>
 Interactive charts: [https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html](https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html)
 
 - [1. Introduction](#1-introduction)
@@ -38,6 +38,7 @@ Interactive charts: [https://ykim2718.github.io/Math/Standard-Deviation-of-Stand
 - [10. Conclusion](#10-conclusion)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
+- [Appendix B. Interactive Charts](#appendix-b-interactive-charts)
 
 ## 1. Introduction
 
@@ -602,3 +603,16 @@ Table A1. Terms
 | Coefficient of variation of SD | 표준편차의 변동계수 | $`CV_\sigma`$ |
 | RMS of SD | 표준편차의 제곱평균제곱근 | $`\sigma_{\mathrm{RMS}}`$ |
 | Variability of variability | 산포의 변동성 | 개념적 표현 |
+
+## Appendix B. Interactive Charts
+
+Interactive charts: [https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html](https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html)
+
+<a href="https://ykim2718.github.io/Math/Standard-Deviation-of-Standard-Deviations/standard-deviation-of-standard-deviations-interactive-ko.html"><img src="standard-deviation-of-standard-deviations-ko_fig/interactive-charts.png" width="606" style="max-width: 100%;" alt="Fig B1"></a>
+
+Fig B1. Slider 로 값을 바꾸는 네 개의 chart. 그림을 클릭하면 열린다.
+
+1. **평균과 표준편차의 표준편차**: $`\bar{\sigma}`$ 와 $`\sigma_\sigma`$ 를 바꾸며 다섯 집단의 표준편차와 $`CV_\sigma`$ 를 본다 ([4.2](#42-effect-of-the-sd-of-sd)).
+2. **전체 분산의 세 성분**: $`\bar{\sigma}`$, $`\sigma_\sigma`$, $`\sigma_\mu`$ 를 바꾸며 각 성분이 전체 분산에서 차지하는 비율을 본다 ([5.4](#54-relative-contribution-to-total-variance)).
+3. **표본 크기와 표준편차 추정량의 변동성**: $`N`$ 과 $`\sigma`$ 를 바꾸며 $`\mathrm{SD}(S)`$ 의 정확식과 근사식을 비교한다 ([7.3](#73-effect-of-sample-size)).
+4. **분산 감소율과 표준편차 감소율**: 표준편차들의 분산 감소율을 바꾸며 SD of SD 의 감소율을 본다 ([9.2](#92-variability-reduction-metrics)).
