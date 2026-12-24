@@ -8,18 +8,19 @@ and the wafers are summarized by Q_q of eq. (E5) with the linear interpolation o
 D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (E15) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 
-The second figure checks the numerical implementation of the upper bound of Delta D, eq. (33), on the same wafers (Appendix E.6). B_mu and B_(sigma^2) are the
-largest |e_mu,i| and |e_sigma^2,i| of the wafers at each R_sigma, eqs. (E16) and (E17). The check is repeated on
-CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
+The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers (Appendix E.6): Delta D <= A - D^(b) = -I_min.
+B_(mu,i) and B_(sigma,i) are the RPE sizes of each wafer at each R_sigma, eqs. (E16) and (E17), and A is Q_q of the wafer bounds A_i, eqs. (33) and (34).
+The check is repeated on CHECK_SEEDS simulated test datasets, and a violation of the bound raises an error.
 
 Changelog:
+    0.6.0  the upper bound of Delta D uses wafer-wise RPE bounds, eqs. (33), (34); the gap is split into two replacements
     0.5.0  an RPE of -1 or less is redrawn, so the predicted mean and standard deviation stay positive
     0.4.0  upper bound of Delta D for any U_(sigma^2) >= 0, eqs. (29), (30) of the renumbered document
-    0.3.0  split of the gap between the bound and Delta D into three replacements (Table E4)
+    0.3.0  split of the gap between the bound and Delta D into three replacements (Table E4, removed in 0.6.0)
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.5.3+20261223"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.6.0+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -31,7 +32,7 @@ from matplotlib.colors import TABLEAU_COLORS
 from matplotlib.transforms import Bbox
 
 __all__ = ['sample_rpe', 'sample_wafers', 'nu_error', 'quantile_curve', 'summary', 'content_bbox', 'save_smaller', 'draw_figure',
-           'bound_curve', 'gap_parts', 'check_bound', 'draw_bound_figure']
+           'wafer_limits', 'bound_curve', 'gap_parts', 'check_bound', 'draw_bound_figure']
 
 FIGSIZE: tuple = (8.0, 5.5)
 REFERENCE_WIDTH: float = 8.0     # the width FONT_SIZES were chosen for
@@ -49,7 +50,7 @@ COLORS: list = list(TABLEAU_COLORS.values())
 FORMATS: tuple = ('svg', 'png')
 FILE_STEM: str = 'within-wafer-improvement'
 BOUND_FILE_STEM: str = 'delta-d-upper-bound'
-R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # rows of Tables E3 and E4
+R_TABLE: tuple = (0.0, 0.25, 0.50, 0.75, 0.90, 1.0)     # rows of Table E3
 CHECK_SEEDS: int = 1000
 CHECK_GRID: int = 101
 TOLERANCE: float = 1e-12              # floating-point tolerance of the inequality, fraction
@@ -181,40 +182,39 @@ def save_smaller(fig: plt.Figure = None, output_folder: pathlib.Path = None, ste
     return kept
 
 
+def wafer_limits(wafers: tuple = None, r_grid: np.ndarray = None) -> np.ndarray:
+    """Return A_i of eq. (33), one row per R_sigma, with B_(mu,i) of eq. (E16) and B_(sigma,i) of eq. (E17)."""
+    if wafers is None or r_grid is None:
+        raise ValueError('wafers and r_grid are both required.')
+    nu_true, e_mu, e_sigma_b = wafers
+    b_mu = np.abs(e_mu)
+    if np.any(b_mu >= 1):
+        raise ValueError(f"eq. (33) needs B_(mu,i) < 1: {b_mu.max()=}")
+    b_sigma = np.abs((1.0 - np.atleast_1d(r_grid)[:, None]) * e_sigma_b[None, :])
+    return nu_true * (b_sigma + b_mu) / (1.0 - b_mu)
+
+
 def bound_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> dict:
-    """Return Delta D and its upper bound of eq. (33) over r_grid, with B_mu (E16) and B_(sigma^2) (E17), all in fractions."""
+    """Return A of eq. (34), Delta D and its upper bound A - D^(b) = -I_min over r_grid, all in fractions."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
-    nu_true, e_mu, e_sigma_b = wafers
     r_grid = np.atleast_1d(r_grid)
-    d_b = float(np.quantile(nu_error(*wafers, r_sigma=0.0), q, method='linear'))
-    ratio = 1.0 + (1.0 - r_grid[:, None]) * e_sigma_b[None, :]                  # predicted over true std. dev.
-    if np.any(ratio < 0):
-        raise ValueError('every e_sigma must be at least -1 so that the predicted standard deviation is not negative.')
-    errors = nu_true * np.abs(ratio - 1.0 - e_mu) / (1.0 + e_mu)
-    delta = np.quantile(errors, q, axis=1, method='linear') - d_b
-    b_mu = float(np.max(np.abs(e_mu)))
-    b_variance = np.max(np.abs(ratio ** 2 - 1.0), axis=1)
-    if b_mu >= 1:
-        raise ValueError(f"eq. (33) needs B_mu < 1: {b_mu=}")
-    q_nu = float(np.quantile(nu_true, q, method='linear'))
-    b_sigma = np.maximum(1.0 - np.sqrt(np.maximum(1.0 - b_variance, 0.0)), np.sqrt(1.0 + b_variance) - 1.0)   # eq. (26)
-    bound = (b_sigma + b_mu) / (1.0 - b_mu) * q_nu - d_b
-    return {'r_grid': r_grid, 'delta': delta, 'bound': bound, 'b_mu': b_mu, 'b_variance': b_variance, 'd_b': d_b, 'q_nu': q_nu}
+    d_p = quantile_curve(wafers=wafers, q=q, r_grid=r_grid)
+    d_b = float(quantile_curve(wafers=wafers, q=q, r_grid=0.0)[0])
+    a = np.quantile(wafer_limits(wafers=wafers, r_grid=r_grid), q, axis=1, method='linear')
+    return {'r_grid': r_grid, 'delta': d_p - d_b, 'bound': a - d_b, 'a': a, 'd_b': d_b}
 
 
 def gap_parts(wafers: tuple = None, q: float = None, r_sigma: float = None) -> dict:
-    """Split bound - Delta D at r_sigma by replacing the terms of E_i^(p) in the order (B4), (B5), maxima; all in fractions."""
+    """Split bound - Delta D at r_sigma by replacing the terms of E_i^(p) in the order (B4), (B5); all in fractions."""
     if wafers is None or q is None or r_sigma is None:
         raise ValueError('wafers, q and r_sigma are all required.')
     nu_true, e_mu, e_sigma_b = wafers
-    c = bound_curve(wafers=wafers, q=q, r_grid=np.array([r_sigma]))
     size = np.abs((1.0 - r_sigma) * e_sigma_b) + np.abs(e_mu)
     steps = [float(np.quantile(values, q, method='linear')) for values in
-             (nu_error(*wafers, r_sigma=r_sigma), nu_true * size / (1.0 + e_mu), nu_true * size / (1.0 - c['b_mu']))]
-    steps.append(float(c['bound'][0]) + c['d_b'])                               # NU Upper Bound, eq. (B7)
+             (nu_error(*wafers, r_sigma=r_sigma), nu_true * size / (1.0 + e_mu), wafer_limits(wafers=wafers, r_grid=r_sigma)[0])]
     parts = np.diff(steps)
-    return {'cancellation': parts[0], 'denominator': parts[1], 'maximum': parts[2], 'gap': steps[-1] - steps[0]}
+    return {'cancellation': parts[0], 'denominator': parts[1], 'gap': steps[-1] - steps[0]}
 
 
 def check_bound(seeds: range = None, m: int = None, q: float = None) -> dict:
@@ -222,21 +222,19 @@ def check_bound(seeds: range = None, m: int = None, q: float = None) -> dict:
     if seeds is None or m is None or q is None:
         raise ValueError('seeds, m and q are all required.')
     r_grid = np.linspace(0.0, 1.0, CHECK_GRID)
-    gaps, violations, b_mu, b_variance = [], 0, 0.0, 0.0
+    gaps, violations = [], 0
     for seed in seeds:
         c = bound_curve(wafers=sample_wafers(m=m, seed=seed), q=q, r_grid=r_grid)
         gap = c['bound'] - c['delta']
         violations += int(np.sum(gap < -TOLERANCE))
         gaps.append(float(gap.min()))
-        b_mu, b_variance = max(b_mu, c['b_mu']), max(b_variance, float(c['b_variance'].max()))
     if violations:
-        raise ArithmeticError(f"eq. (33) is violated at {violations} points.")
-    return {'datasets': len(gaps), 'points': len(gaps) * CHECK_GRID, 'violations': violations, 'min_gap': min(gaps),
-            'b_mu': b_mu, 'b_variance': b_variance}
+        raise ArithmeticError(f"eq. (31) is violated at {violations} points.")
+    return {'datasets': len(gaps), 'points': len(gaps) * CHECK_GRID, 'violations': violations, 'min_gap': min(gaps)}
 
 
 def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
-    """Draw Delta D and its upper bound of eq. (33) over R_sigma; return the figure path and the R_sigma from which the bound is negative."""
+    """Draw Delta D and its upper bound A - D^(b) = -I_min over R_sigma; return the figure path and the R_sigma from which the bound is negative."""
     if output_folder is None:
         raise ValueError('output_folder is required.')
     output_folder.mkdir(parents=True, exist_ok=True)
@@ -250,9 +248,9 @@ def draw_bound_figure(output_folder: pathlib.Path = None) -> tuple:
 
     fig, ax = plt.subplots(figsize=FIGSIZE)
     ax.axhline(0, color='gray', linestyle='--', linewidth=1.5)
-    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label=r'Upper bound on $\Delta D$, Eq. (33)')
+    ax.plot(c['r_grid'] * 100, c['bound'] * 100, color=COLORS[1], linewidth=2.5, label=r'Upper bound on $\Delta D$, $-I_{\mathrm{min}}$')
     ax.plot(c['r_grid'] * 100, c['delta'] * 100, color=COLORS[2], linewidth=2.5, label=r'Actual $\Delta D$')
-    ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.4g} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.45),
+    ax.annotate(f"Bound < 0 from\n$R_\\sigma$ = {r_zero * 100:.4g} %", xy=(r_zero * 100, 0), xytext=(r_zero * 100, 0.12),
                 ha='center', va='bottom', color='steelblue', fontsize=FONT_SIZES['text_box'] * scale * 0.9,
                 arrowprops={'arrowstyle': '-|>', 'color': 'steelblue', 'linewidth': 1.5, 'shrinkB': 0})
     ax.set_xlim(0, 100)
@@ -269,7 +267,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=f"{pathlib.Path(__file__).name} {__version__}\n"
                     'Draw the representative NU prediction error Q_q over the std. dev. error reduction rate,\n'
-                    'and check the upper bound of Delta D, eq. (33).',
+                    'and check the upper bound of Delta D from the GMI, eq. (31).',
         formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('-v', '--version', action='version', version=__version__)
     parser.add_argument('--output-folder', type=pathlib.Path, help='folder that receives the figures')
@@ -289,18 +287,17 @@ if __name__ == '__main__':
     saved = draw_figure(output_folder=arguments.output_folder)
     print(f"saved {saved}")
     table = bound_curve(wafers=sample_wafers(m=M, seed=SEED), q=Q, r_grid=np.array(R_TABLE))
-    print(f"B_mu {table['b_mu']:.4g}, Q_q of NU_true {table['q_nu'] * 100:.4g} %, D^(b) {table['d_b'] * 100:.4g} %p")
-    for row in zip(table['r_grid'], table['b_variance'], table['bound'] * 100, table['delta'] * 100):
-        print('R_sigma {:.2f}  B_(sigma^2) {:.4g}  bound {:+.4g} %p  Delta D {:+.4g} %p'.format(*row))
+    print(f"D^(b) {table['d_b'] * 100:.4g} %p")
+    for row in zip(table['r_grid'], table['a'] * 100, table['bound'] * 100, table['delta'] * 100):
+        print('R_sigma {:.2f}  A {:.4g} %p  bound {:+.4g} %p  Delta D {:+.4g} %p'.format(*row))
     sample = sample_wafers(m=M, seed=SEED)
     print(f"e_mu and e_sigma_b of the same sign: {np.mean(sample[1] * sample[2] > 0) * 100:.0f} % of the wafers")
     for r in R_TABLE:
         p = {name: value * 100 for name, value in gap_parts(wafers=sample, q=Q, r_sigma=r).items()}
         print(f"R_sigma {r:.2f}  cancellation {p['cancellation']:.4g}  denominator {p['denominator']:.4g}  "
-              f"maximum {p['maximum']:.4g}  gap {p['gap']:.4g} %p")
+              f"gap {p['gap']:.4g} %p")
     saved, r_negative = draw_bound_figure(output_folder=arguments.output_folder)
     print(f"bound < 0 from R_sigma = {r_negative * 100:.4g} %\nsaved {saved}")
     check = check_bound(seeds=range(1, CHECK_SEEDS + 1), m=M, q=Q)
     print(f"check: {check['datasets']} datasets, {check['points']} points, {check['violations']} violations, "
-          f"min gap {check['min_gap'] * 100:.4g} %p, "
-          f"max B_mu {check['b_mu']:.4g}, max B_(sigma^2) {check['b_variance']:.4g}")
+          f"min gap {check['min_gap'] * 100:.4g} %p")
