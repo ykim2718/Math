@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="350" viewBox="0 0 606 350" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<title>평균은 같고 일관성은 다른 두 시스템</title>
+<desc>System A 는 다섯 집단의 표준편차가 모두 2.0 이고, System B 는 0.5 에서 3.5 까지 다르다.</desc>
+<rect x="0.0" y="0.0" width="606.0" height="350.0" rx="0" fill="#ffffff"/>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">평균은 같고 일관성은 다른 두 시스템</text>
+<line x1="70.0" y1="290.0" x2="590.0" y2="290.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="62.0" y="294.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="end">0</text>
+<line x1="70.0" y1="239.5" x2="590.0" y2="239.5" stroke="#e2e8f0" stroke-width="1.0"/><text x="62.0" y="243.5" font-size="13" fill="#64748b" font-weight="400" text-anchor="end">1</text>
+<line x1="70.0" y1="189.0" x2="590.0" y2="189.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="62.0" y="193.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="end">2</text>
+<line x1="70.0" y1="138.5" x2="590.0" y2="138.5" stroke="#e2e8f0" stroke-width="1.0"/><text x="62.0" y="142.5" font-size="13" fill="#64748b" font-weight="400" text-anchor="end">3</text>
+<line x1="70.0" y1="88.0" x2="590.0" y2="88.0" stroke="#e2e8f0" stroke-width="1.0"/><text x="62.0" y="92.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="end">4</text>
+<text x="122.0" y="310.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">1</text>
+<text x="226.0" y="310.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">2</text>
+<text x="330.0" y="310.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">3</text>
+<text x="434.0" y="310.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">4</text>
+<text x="538.0" y="310.0" font-size="13" fill="#64748b" font-weight="400" text-anchor="middle">5</text>
+<line x1="70.0" y1="290.0" x2="590.0" y2="290.0" stroke="#94a3b8" stroke-width="1.0"/>
+<text x="330.0" y="334.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">Group</text>
+<text x="26.0" y="189.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle" transform="rotate(-90 26 189.0)">집단별 표준편차</text>
+<rect x="70.0" y="54.0" width="12.0" height="12.0" rx="2" fill="#94a3b8"/>
+<text x="88.0" y="65.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="start">System A</text>
+<rect x="170.0" y="54.0" width="12.0" height="12.0" rx="2" fill="#4f46e5"/>
+<text x="188.0" y="65.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="start">System B</text>
+<rect x="90.0" y="189.0" width="30.0" height="101.0" rx="2" fill="#94a3b8"/>
+<text x="105.0" y="183.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">2.0</text>
+<rect x="124.0" y="264.8" width="30.0" height="25.2" rx="2" fill="#4f46e5"/>
+<text x="139.0" y="258.8" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">0.5</text>
+<rect x="194.0" y="189.0" width="30.0" height="101.0" rx="2" fill="#94a3b8"/>
+<text x="209.0" y="183.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">2.0</text>
+<rect x="228.0" y="239.5" width="30.0" height="50.5" rx="2" fill="#4f46e5"/>
+<text x="243.0" y="233.5" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">1.0</text>
+<rect x="298.0" y="189.0" width="30.0" height="101.0" rx="2" fill="#94a3b8"/>
+<text x="313.0" y="183.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">2.0</text>
+<rect x="332.0" y="189.0" width="30.0" height="101.0" rx="2" fill="#4f46e5"/>
+<text x="347.0" y="183.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">2.0</text>
+<rect x="402.0" y="189.0" width="30.0" height="101.0" rx="2" fill="#94a3b8"/>
+<text x="417.0" y="183.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">2.0</text>
+<rect x="436.0" y="138.5" width="30.0" height="151.5" rx="2" fill="#4f46e5"/>
+<text x="451.0" y="132.5" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">3.0</text>
+<rect x="506.0" y="189.0" width="30.0" height="101.0" rx="2" fill="#94a3b8"/>
+<text x="521.0" y="183.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">2.0</text>
+<rect x="540.0" y="113.2" width="30.0" height="176.8" rx="2" fill="#4f46e5"/>
+<text x="555.0" y="107.2" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">3.5</text>
+</svg>
