@@ -4,8 +4,8 @@ R_sigma of the standard deviation relative prediction error (RPE), when only the
 
 M wafers are sampled with a fixed seed: NU_true ~ U[2, 4] %, e_mu ~ N(MU_MEAN, MU_SD) shared by both models (eq. (D1)),
 e_sigma_b ~ N(SIGMA_MEAN, SIGMA_SD); an RPE of -1 or less is redrawn. Each wafer follows eq. (D4), E_i^(p) = NU_true |(1 - R_sigma) e_sigma_b - e_mu| / (1 + e_mu),
-and the wafers are summarized by Q_q of eq. (D5) with the linear interpolation of Appendix A (numpy 'linear').
-D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (D9) is found on a grid
+and the wafers are summarized by Q_q of eq. (12) with the linear interpolation of Appendix A (numpy 'linear').
+D^(b), the value at R_sigma = 0, is drawn as a dashed line; the minimizer R_sigma,q* of eq. (D6) is found on a grid
 and marked by an arrow whose head touches the minimum of the Proposed line.
 
 The second figure checks the numerical implementation of the GMI, eq. (31), on the same wafers: Delta D <= A - D^(b) = -I_min.
@@ -20,7 +20,7 @@ Changelog:
     0.2.0  second figure and check of the upper bound of Delta D, eq. (29)
 """
 __author__ = 'yRocket'
-__version__ = "0.6.2+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.6.3+20261224"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 import argparse
 import pathlib
@@ -89,7 +89,7 @@ def nu_error(nu_true: np.ndarray = None, e_mu: np.ndarray = None, e_sigma_b: np.
 
 
 def quantile_curve(wafers: tuple = None, q: float = None, r_grid: np.ndarray = None) -> np.ndarray:
-    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (D5)."""
+    """Return D^(p) = Q_q of E_i^(p) over the wafers at every R_sigma of r_grid, eq. (12)."""
     if wafers is None or q is None or r_grid is None:
         raise ValueError('wafers, q and r_grid are all required.')
     if not 0.0 <= q <= 1.0:

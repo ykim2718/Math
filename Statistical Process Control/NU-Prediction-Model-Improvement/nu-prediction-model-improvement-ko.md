@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 235 | Created: 2026-12-17 | Updated: 2026-12-24 08:33 UTC<br>
-총 1095 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
+Version 236 | Created: 2026-12-17 | Updated: 2026-12-24 08:39 UTC<br>
+총 1077 줄 | 읽기 약 70 분 | 이해 약 4 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -1034,7 +1034,7 @@ $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이고 식 (D1) 
 
 ### D.3 Wafer-Level NU APE and Its Quantile
 
-식 (17) 에 식 (D1) 과 식 (D3) 을 넣으면 wafer $i$ 의 NU APE 와 그 $q$ 분위수는 $R_\sigma$ 의 함수이다.
+식 (17) 에 식 (D1) 과 식 (D3) 을 넣으면 wafer $i$ 의 NU APE 는 $R_\sigma$ 의 함수이다.
 
 <a id="eq-d4"></a>
 
@@ -1042,42 +1042,24 @@ $R_\sigma = 0$ 이면 $e_{\sigma,i}^{(p)} = e_{\sigma,i}^{(b)}$ 이고 식 (D1) 
 E_i(R_\sigma) = NU_{i,\mathrm{true}} \left| \frac{(1 - R_\sigma)\, e_{\sigma,i}^{(b)} - e_{\mu,i}}{1 + e_{\mu,i}} \right| \hspace{19em} (D4)
 ```
 
-<a id="eq-d5"></a>
-
-```math
-D(R_\sigma) := Q_q \left( {\lbrace E_i(R_\sigma) \rbrace}_{i=1}^{M} \right) \hspace{19em} (D5)
-```
-
-<a id="eq-d6"></a>
-
-```math
-D^{(b)} = D(0), \qquad D^{(p)} = D(R_\sigma) \hspace{19em} (D6)
-```
-
-<a id="eq-d7"></a>
-
-```math
-R = 1 - \frac{D(R_\sigma)}{D(0)} \hspace{19em} (D7)
-```
-
-$E_i^{(b)} = E_i(0)$, $E_i^{(p)} = E_i(R_\sigma)$ 이며, $e_{\sigma,i}^{(b)} = 0$ 인 wafer 도 포함한다.
+$E_i^{(b)} = E_i(0)$, $E_i^{(p)} = E_i(R_\sigma)$ 이며, $e_{\sigma,i}^{(b)} = 0$ 인 wafer 도 포함한다. $D^{(b)}$ 와 $D^{(p)}$ 는 두 값을 [식 (12)](#eq-12) 에 넣어 구한다.
 
 ### D.4 Wafer-Dependent Error Ratio
 
 $k_i$ 가 wafer 마다 다르면 최소점도 wafer 마다 다를 수 있다. $R_\sigma$ 의 범위가 $[0, 1]$ 이므로, 식 (D4) 에서 wafer $i$ 의 오차를 최소화하는 $R_\sigma$ 는 아래이다.
 
-<a id="eq-d8"></a>
+<a id="eq-d5"></a>
 
 ```math
-R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (D8)
+R_{\sigma,i}^{\ast} := \min\left( 1, \max(0, 1 - k_i) \right) \hspace{19em} (D5)
 ```
 
 최소 오차가 0 인 것은 $1 - k_i \in [0, 1]$ 인 wafer 뿐이다. 그러므로 $D^{(p)}$ 는 0 에 이르지 않을 수 있고, $R$ 는 일반적으로 $R_\sigma$ 와 일치하지 않으며, $q$ 가 바뀌면 $Q_q$ 를 정하는 wafer 가 바뀌어 $R$ 와 최소점도 달라질 수 있다. 일반적인 단일 닫힌 식을 쓰기 어려우므로, 최소점은 아래로 정의하고 $R_\sigma$ 의 격자 탐색으로 근사한다.
 
-<a id="eq-d9"></a>
+<a id="eq-d6"></a>
 
 ```math
-R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D9)
+R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p)} \hspace{19em} (D6)
 ```
 
 그러므로 표준편차 RPE 를 더 줄인다고 NU APE $q$ 분위수가 늘 줄지는 않는다. 가정한 분포로 만든 test dataset 에서 $D^{(p)}$ 를 $R_\sigma$ 에 대해 그리면 아래 Fig D1 이다.
@@ -1086,7 +1068,7 @@ R_{\sigma,q}^{\ast} = \underset{0 \le R_\sigma \le 1}{\mathrm{arg\,min}}\; D^{(p
 
 Fig D1. $q$ quantile of the NU APEs of the Proposed Model over the reduction rate $R_\sigma$
 
-- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D9) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed Model 의 최소점이다.
+- 점선은 $D^{(b)}$ 이고, 화살표 끝이 닿는 점은 식 (D6) 의 $R_{\sigma,q}^{\ast}$ 근사값에서 Proposed Model 의 최소점이다.
 - Test dataset 은 wafer $i = 1, \dots, M$ ($M = 100$) 이며, 실측 NU 는 2 % 에서 4 % 까지의 균등분포 (seed 1) 에서 뽑는다.
 - Baseline Model 의 RPE 는 $e_{\mu,i} \sim N(m_\mu, s_\mu^2)$, $e_{\sigma,i}^{(b)} \sim N(m_\sigma, s_\sigma^2)$ 에서 뽑는다. $X_i \sim$ 분포 는 wafer 마다 다른 값을 같은 분포에서 뽑는다는 표기이다.
 - 정규분포는 예시를 위한 가정이며 실측 근거는 없다. 정규분포에서는 -1 이하의 값도 나올 수 있으므로, -1 이하인 RPE 는 -1 보다 큰 값이 나올 때까지 다시 뽑는다. 이 조건은 예측 평균 두께와 예측 표준편차를 양수로 유지한다.

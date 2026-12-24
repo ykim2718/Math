@@ -34,9 +34,9 @@
      and reduces the std. dev. error by the same rate <code>R_sigma</code> on every wafer, <code>e_sigma,i^(p) = (1 - R_sigma) e_sigma,i^(b)</code> (eq. (D3)).
      Both models are validated on the same test dataset: each wafer error follows eq. (D4),
      <code>E_p,i = NU_i,true |(1 - R_sigma) e_sigma,i^(b) - e_mu,i| / (1 + e_mu,i)</code>,
-     and the chart shows <code>D^(p) = Q_q</code> of the M wafer errors (eq. (D5), linear interpolation of Appendix A).
+     and the chart shows <code>D^(p) = Q_q</code> of the M wafer errors (eq. (12), linear interpolation of Appendix A).
      Substituting <code>R_sigma = 0</code> gives the baseline <code>D^(b)</code>.
-     The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D^(p)</code> (eq. (D9)),
+     The blue arrow head touches the minimum of the Proposed line, at <code>R_sigma,q*</code>, the minimizer of <code>D^(p)</code> (eq. (D6)),
      found on a grid because the wafers differ.
      This page uses its own random test dataset and baseline errors, so its numbers differ from Fig D1 for the same settings.</p>
 
@@ -63,12 +63,12 @@
   <button id="resample">New test dataset and baseline errors</button>
 
   <div class="stats">
-    <div>Baseline on test dataset: D^(b) (D6)<span id="baseText"></span></div>
-    <div>Proposed on test dataset at R_sigma: D^(p) (D6)<span id="modelText"></span></div>
+    <div>Baseline on test dataset: D^(b) (12)<span id="baseText"></span></div>
+    <div>Proposed on test dataset at R_sigma: D^(p) (12)<span id="modelText"></span></div>
     <div>Proposed &minus; Baseline: &Delta;D (14)<span id="deltaText"></span></div>
     <div>1 &minus; Proposed / Baseline: R (15)<span id="ratioText"></span></div>
-    <div>R_sigma,q* (D9)<span id="optText"></span></div>
-    <div>Proposed at R_sigma,q*: D^(p) (D6)<span id="optDText"></span></div>
+    <div>R_sigma,q* (D6)<span id="optText"></span></div>
+    <div>Proposed at R_sigma,q*: D^(p) (12)<span id="optDText"></span></div>
   </div>
   <button id="reset">Reset to the Fig D1 settings: q 0.95, M 100, m_mu -3 %, s_mu 3 %, m_sigma -10 %, s_sigma 10 %, R_sigma 50 %</button>
 </div>
@@ -109,7 +109,7 @@ function draw() {
   const w = sampleWafers(m, +$('muMSlider').value / 100, +$('muSSlider').value / 100,
                          +$('sgMSlider').value / 100, +$('sgSSlider').value / 100);
   const grid = Array.from({ length: GRID }, (_, k) => k / (GRID - 1));
-  const curve = grid.map(x => quantile(waferErrors(w, x), q));            // eq. (D5)
+  const curve = grid.map(x => quantile(waferErrors(w, x), q));            // eq. (12)
   const Db = curve[0], Dp = quantile(waferErrors(w, r), q);
   let kOpt = 0; curve.forEach((d, k) => { if (d < curve[kOpt]) kOpt = k; });
   const rOpt = grid[kOpt], Dopt = curve[kOpt];
