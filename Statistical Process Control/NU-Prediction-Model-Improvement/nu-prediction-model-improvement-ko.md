@@ -1,6 +1,6 @@
 # NU Prediction Model Improvement
-Version 230 | Created: 2026-12-17 | Updated: 2026-12-24 07:03 UTC<br>
-총 1292 줄 | 읽기 약 90 분 | 이해 약 5 시간 (이공계 학부 4학년 기준)<br>
+Version 231 | Created: 2026-12-17 | Updated: 2026-12-24 07:50 UTC<br>
+총 1404 줄 | 읽기 약 90 분 | 이해 약 5.5 시간 (이공계 학부 4학년 기준)<br>
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
 - [1. Purpose](#1-purpose)
@@ -16,6 +16,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - [6.4 Improvement Factor Decomposition](#64-improvement-factor-decomposition)
     - [6.5 NU Upper Bound](#65-nu-upper-bound)
     - [6.6 GMI](#66-gmi)
+    - [6.7 WGMI](#67-wgmi)
 - [7. Worked Example](#7-worked-example)
     - [7.1 Model Improvement](#71-model-improvement)
     - [7.2 Improvement Factor Decomposition](#72-improvement-factor-decomposition)
@@ -56,6 +57,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
 3. 평균 두께 RPE 의 상한과, 표준편차 또는 분산 RPE 의 상한으로부터 NU APE $q$ 분위수의 상한인 NU Upper Bound 와, Proposed Model 이 보장하는 최소 개선량인 GMI 를 구한다.
     - NU Upper Bound 로 NU APE $q$ 분위수를 목표 최대값 이내로 보장하는 RPE 의 허용 범위를 정한다.
     - GMI 가 양수이면, 정한 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다고 판정한다.
+    - RPE 상한을 wafer 마다 정할 수 있으면, WGMI 로 보장하는 최소 개선량을 더 크거나 같게 구한다.
 
 **Non-Goal**:
 
@@ -75,6 +77,7 @@ Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statis
     - 목표 최대값을 보장하는 $B_\sigma$ 의 허용 범위는 그 목표 최대값, $B_\mu$ 와 실측 NU 의 $q$ 분위수로 정해진다 ([6.5](#65-nu-upper-bound), [식 (27)](#eq-27)).
     - 분산 RPE 의 상한 $B_{\sigma^2}$ 가 주어지면 $B_\sigma$ 는 $B_{\sigma^2}$ 로 정해진다 ([6.5](#65-nu-upper-bound), [식 (26)](#eq-26)). $B_\sigma$ 를 거치지 않고 $B_{\sigma^2}$ 에서 직접 구한 상한은 이보다 작거나 같으며, 목표 최대값을 보장하는 최대 $B_{\sigma^2}$ 도 직접 구할 수 있다 ([6.6](#66-gmi), [식 (35)](#eq-35), [식 (37)](#eq-37)).
     - Baseline Model 의 NU APE $q$ 분위수에서 Proposed Model 의 NU Upper Bound 를 뺀 GMI 가 양수이면, 정한 RPE 상한을 만족하는 Proposed Model 의 개선이 보장된다 ([6.6](#66-gmi), [식 (31)](#eq-31)).
+    - 공통 상한 이하의 RPE 상한을 wafer 마다 정하여 구한 WGMI 는, 공통 상한과 식 (23) 으로 구한 GMI 보다 크거나 같으면서 개선의 보장을 유지한다 ([6.7](#67-wgmi), [식 (46)](#eq-46)).
 
 ## 3. Notation
 
@@ -100,7 +103,8 @@ Table 1. Symbols
 | $B_\mu$                      | 모든 wafer 에서 평균 두께 RPE 크기의 상한, $0 \le B_\mu \lt 1$     | -      | $T$                          | NU APE $q$ 분위수의 목표 최대값, $T \ge 0$                                      | %p   |
 | $A_q$                        | 실측 NU 의 $q$ 분위수, $A_q \gt 0$                                 | %      | $B_{\sigma^2,\mathrm{max}}$  | 정해진 상한 또는 목표 최대값을 지키는 최대 $B_{\sigma^2}$, 식 (28) 또는 식 (37) | -    |
 | $A$                          | Proposed Model 의 NU Upper Bound, $A \ge 0$                        | %p     | $I_{\mathrm{min}}$           | GMI, $I_{\mathrm{min}} \le D^{(b)}$                                             | %p   |
-| $t$                          | 목표 최대값을 실측 NU 의 $q$ 분위수로 나눈 값 $T / A_q$, $t \ge 0$ | -      |                              |                                                                                 |      |
+| $t$                          | 목표 최대값을 실측 NU 의 $q$ 분위수로 나눈 값 $T / A_q$, $t \ge 0$ | -      | $A_i$                        | wafer $i$ 의 NU APE 상한, $A_i \ge 0$                                           | %p   |
+| $B_{\mu,i}$                  | wafer $i$ 의 평균 두께 RPE 크기의 상한, $0 \le B_{\mu,i} \lt 1$    | -      | $B_{\sigma,i}$               | wafer $i$ 의 표준편차 RPE 크기의 상한, $B_{\sigma,i} \ge 0$                     | -    |
 
 $Q_q$ 는 $M$ 개 값을 하나의 값으로 보내는 분위수 연산자이고, 나머지 기호는 scalar 이다. 수식의 NU 와 오차는 비율로 계산하고, 표와 수치는 100 을 곱해 % 와 %p 로 적는다. Hat 을 붙인 기호와 위첨자 $(m)$ 을 붙인 기호는 model $m$ 의 예측값에서 구한 값이다. 특수 기호를 읽는 법은 [Appendix A.3](#a3-symbol-pronunciation) 에 있다.
 
@@ -138,7 +142,7 @@ Fig 2. Hierarchy from the wafer-level error to the factor decomposition and the 
 
 - 앞 세 단계는 한 단계 내려갈 때마다 값의 수가 줄고 각 카드 맨 아래 줄의 정보를 잃는 요약 단계이다.
 - Factor decomposition 은 $D^{(m)}$ 와 $R$ 에서 구할 수 없고, wafer 별 RPE 로 만든 가상 조합 (Table 4) 의 $D_{uv}$ 에서 구한다. 그 효과는 가상 조합의 수학적 효과이며 인과적 효과가 아니다 ([꼭지 4](#4-assumptions)).
-- NU Upper Bound ([6.5](#65-nu-upper-bound)) 는 $D^{(m)}$ 의 상한이고, GMI ([6.6](#66-gmi)) 는 $\Delta D$ 의 상한에서 부호를 바꾼 값이다. 둘은 요약 단계가 아니며, RPE 크기의 상한 $B_\mu$, $B_\sigma$ 와 실측 NU 의 $q$ 분위수로 구한다. GMI 에는 $D^{(b)}$ 도 필요하다.
+- NU Upper Bound ([6.5](#65-nu-upper-bound)) 는 $D^{(m)}$ 의 상한이고, GMI ([6.6](#66-gmi)) 는 $\Delta D$ 의 상한에서 부호를 바꾼 값이다. 둘은 요약 단계가 아니며, RPE 크기의 상한 $B_\mu$, $B_\sigma$ 와 실측 NU 의 $q$ 분위수로 구한다. GMI 에는 $D^{(b)}$ 도 필요하다. WGMI ([6.7](#67-wgmi)) 는 NU Upper Bound 를 wafer 별 상한으로 구한 GMI 이다.
 
 ### 5.1 Comparison
 
@@ -604,13 +608,91 @@ Table 7. GMI
 - 식 (35) 는 주어진 조건이 $B_\mu$, $`B_{\sigma^2}`$, $A_q$ 뿐일 때 가장 작은 상한 (Sharp Upper Bound) 이다. Sharp Upper Bound 의 일반 정의와 예는 [Sharp Upper Bound Quick Start](../../Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md) 에 있다.
 - $`B_{\sigma^2} \ge 1`$ 이면 식 (23) 과 식 (35) 가운데 어느 쪽으로 구한 $A$ 도 $A_q$ 이상이다. 그러므로 $A_q$ 가 $D^{(b)}$ 이상이면 $`I_{\mathrm{min}}`$ 이 양수가 되지 않아 개선을 보장할 수 없다.
 
+### 6.7 WGMI
+
+#### What
+
+**두 RPE 의 상한을 모든 wafer 에 공통인 값 대신 wafer 마다 정하면, 공통 상한으로 구한 값보다 작아지지 않는 GMI 를 구한다.** 이 문서는 이 GMI 를 WGMI 라 부른다.
+
+식 (23) 의 공통 상한 $B_\mu$, $B_\sigma$ 를 wafer $i$ 의 상한 $`B_{\mu,i}`$, $`B_{\sigma,i}`$ 로 바꾼다.
+
+<a id="eq-39"></a>
+
+```math
+\lvert e_{\mu,i}^{(p)} \rvert \le B_{\mu,i}, \quad 0 \le B_{\mu,i} \lt 1 \hspace{19em} (39)
+```
+
+<a id="eq-40"></a>
+
+```math
+\lvert e_{\sigma,i}^{(p)} \rvert \le B_{\sigma,i}, \quad B_{\sigma,i} \ge 0 \hspace{19em} (40)
+```
+
+이때 wafer $i$ 의 NU APE 상한 $A_i$ 는 식 (41) 이고, Proposed Model 의 NU Upper Bound $A$ 는 그 $q$ 분위수인 식 (42) 이다.
+
+<a id="eq-41"></a>
+
+```math
+A_i := NU_{i,\mathrm{true}}\, \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} \hspace{19em} (41)
+```
+
+<a id="eq-42"></a>
+
+```math
+A = Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \hspace{19em} (42)
+```
+
+식 (30) 에 식 (42) 의 $A$ 를 넣은 값이 WGMI 이다.
+
+<a id="eq-43"></a>
+
+```math
+I_{\mathrm{min}} = D^{(b)} - Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \hspace{19em} (43)
+```
+
+- 식 (43) 은 모든 wafer 가 식 (39) 와 식 (40) 을 만족할 때 보장된다. 모든 wafer 는 [6.5](#65-nu-upper-bound) 와 같이 평가 대상 $M$ 개 wafer 이다.
+- 필요한 data 는 wafer 별 실측 NU 와 Baseline Model 의 $D^{(b)}$ 이다. 식 (23) 과 달리 실측 NU 의 $q$ 분위수 $A_q$ 만으로는 구할 수 없다.
+
+#### How
+
+식 (17) 에 식 (39) 와 식 (40) 을 넣으면, [Appendix B.3](#b3-error-bound) 에서 식 (B6) 을 구한 것과 같은 계산으로 wafer 마다 식 (44) 가 성립한다.
+
+<a id="eq-44"></a>
+
+```math
+E_i^{(p)} \le NU_{i,\mathrm{true}}\, \frac{B_{\sigma,i} + B_{\mu,i}}{1 - B_{\mu,i}} = A_i \hspace{19em} (44)
+```
+
+모든 wafer 에서 $E_i^{(p)}$ 가 $A_i$ 이하이면 $q$ 분위수도 그 순서를 지키므로, 식 (42) 의 $A$ 는 $D^{(p)}$ 의 상한이다.
+
+<a id="eq-45"></a>
+
+```math
+D^{(p)} = Q_q \left( {\lbrace E_i^{(p)} \rbrace}_{i=1}^{M} \right) \le Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) = A \hspace{19em} (45)
+```
+
+$`I_{\mathrm{combined}} = D^{(b)} - D^{(p)}`$ 에 식 (45) 를 넣으면 식 (46) 의 첫째 부등식이다. 모든 wafer 에서 $`B_{\mu,i} \le B_\mu`$, $`B_{\sigma,i} \le B_\sigma`$ 이면 $`A_i \le NU_{i,\mathrm{true}}\, (B_\sigma + B_\mu) / (1 - B_\mu)`$ 이고, 양변에 $Q_q$ 를 쓰면 둘째 부등식이다.
+
+<a id="eq-46"></a>
+
+```math
+I_{\mathrm{combined}} \ge D^{(b)} - Q_q \left( {\lbrace A_i \rbrace}_{i=1}^{M} \right) \ge D^{(b)} - \frac{B_\sigma + B_\mu}{1 - B_\mu}\, A_q \hspace{19em} (46)
+```
+
+#### Interpretation
+
+- 식 (46) 의 가운데 값이 WGMI, 오른쪽 값이 식 (23) 으로 구한 GMI 이다. WGMI 는 실제 개선 $`I_{\mathrm{combined}}`$ 의 하한이라는 보장을 유지하면서, 식 (23) 의 GMI 보다 크거나 같다.
+- 모든 wafer 의 상한이 공통 상한과 같으면 두 GMI 는 같다. 한 wafer 라도 공통 상한보다 큰 상한을 쓰면 식 (46) 의 둘째 부등식은 보장되지 않는다.
+- 개선 보장의 판정은 식 (38) 과 Table 7 을 그대로 쓰고, $R$ 의 하한은 식 (32) 로 구한다.
+- Proposed Model 을 만들기 전에 개선을 보장하려면 wafer 별 상한도 사전에 지정해야 한다. 만든 model 의 RPE 크기를 상한으로 쓰면 $D^{(p)}$ 를 직접 구할 수 있으므로, 그때의 WGMI 는 사전 보장이 아니라 계산의 확인이다.
+
 ## 7. Worked Example
 
 이 계산 예의 목적은 [꼭지 1](#1-purpose) 의 세 Goal 을 작은 data 로 계산해 보이는 것이다. 번호는 Goal 의 번호와 같다.
 
 1. Proposed Model 의 개선을 NU APE $q$ 분위수로 판정한다 ([7.1](#71-model-improvement)).
 2. 그 개선을 Between-Wafer 요인, Within-Wafer 요인, 상호작용의 효과로 나누어 견준다 ([7.2](#72-improvement-factor-decomposition)).
-3. NU Upper Bound 와 GMI 로, 목표 최대값과 개선이 보장되는지 확인한다 ([7.3](#73-nu-upper-bound-and-gmi)).
+3. NU Upper Bound 와 GMI 로, 목표 최대값과 개선이 보장되는지 확인하고, WGMI 를 GMI 와 견준다 ([7.3](#73-nu-upper-bound-and-gmi)).
 
 Wafer 다섯 개 ($M = 5$) 와 $q = 0.95$ 로 꼭지 6 의 계산을 따라간다. RPE 는 계산을 보이려고 정한 값이며, 5 개 wafer 의 P95 는 계산 절차의 예로 통계적으로 안정된 model 평가가 아니다.
 
@@ -699,6 +781,34 @@ Table 13. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - 실제 $`I_{\mathrm{combined}}`$ 는 0.5805 %p (Table 11), 실제 $R$ 는 72.03 % 로 (Table 10) 두 하한보다 크다.
 - 식 (35) 의 $A$ 가 더 작으므로 $`I_{\mathrm{min}}`$ 은 0.01961 %p 더 크다.
 
+Wafer 별 상한을 쓰면 WGMI 는 0.481 %p 로, 공통 상한으로 구한 GMI 보다 크다. Table 8 에서 Proposed Model 의 wafer 별 RPE 크기를 상한 $`B_{\mu,i}`$, $`B_{\sigma,i}`$ 로 두고 식 (41) 로 $A_i$ 를 구하면 아래 Table 14 이다. 마지막 행은 실측 NU, $A_i$, $E_i^{(p)}$ 의 $Q_{0.95}$ 이다.
+
+Table 14. Wafer-wise bounds of the example
+
+| $i$        | $NU_{i,\mathrm{true}}$ (%) | $B_{\mu,i}$ | $B_{\sigma,i}$ | $A_i$ (%p) | $E_i^{(p)}$ (%p) |
+| :--------: | :------------------------: | :---------: | :------------: | :--------: | :--------------: |
+| 1          | 3                          | 0.01        | 0.05           | 0.1818     | 0.1188           |
+| 2          | 2.5                        | 0           | 0.04           | 0.1        | 0.1              |
+| 3          | 4                          | 0.02        | 0.06           | 0.3265     | 0.1569           |
+| 4          | 3.5                        | 0.01        | 0.08           | 0.3182     | 0.2426           |
+| 5          | 2                          | 0.01        | 0.02           | 0.06061    | 0.06061          |
+| $Q_{0.95}$ | 3.9                        | -           | -              | 0.3249     | 0.2254           |
+
+- $A_4$ 는 $3.5 \times (0.08 + 0.01) / (1 - 0.01) = 0.3182$ %p 이다. 식 (42) 의 $A$ 는 정렬한 넷째 값 0.3182 와 다섯째 값 0.3265 사이를 0.8 로 보간한 0.3249 %p 이다.
+- 모든 wafer 에서 $E_i^{(p)}$ 는 $A_i$ 이하이므로 식 (44) 를 만족한다.
+
+같은 조건에서 견주려고, 공통 상한은 wafer 별 상한의 최댓값인 $B_\mu = 0.02$, $B_\sigma = 0.08$ 로 둔다.
+
+Table 15. GMI and WGMI of the example ($D^{(b)} = 0.8059$ %p)
+
+| Method         | $A$ (%p) | $I_{\mathrm{min}}$ (%p) | Lower bound of $R$ (%) |
+| :------------: | :------: | :---------------------: | :--------------------: |
+| GMI, Eq. (23)  | 0.398    | 0.4079                  | 50.62                  |
+| WGMI, Eq. (42) | 0.3249   | 0.481                   | 59.69                  |
+
+- WGMI 는 GMI 보다 0.0731 %p 크고, 실제 $`I_{\mathrm{combined}}`$ 0.5805 %p 보다 작으므로 식 (46) 을 만족한다.
+- 이 상한은 Proposed Model 의 RPE 에서 구한 값이므로, Table 15 는 사전 보장이 아니라 식 (46) 의 확인이다.
+
 ## 8. Application
 
 - Model 의 개선을 판정하려면 두 model 의 예측과 실측을 같은 sample wafer 의 같은 측정 위치에서 얻어야 한다 ([꼭지 4](#4-assumptions)). 정확도 사양을 사전에 정할 때는 Proposed Model 의 예측이 필요 없다.
@@ -726,11 +836,12 @@ Table 13. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **Between-Wafer**: wafer 사이의 변동. Wafer 마다 구한 평균 두께 $\mu_i$ 가 $i$ 에 따라 달라지는 성분.
 - **GMI**: 식 (30) 의 $`I_{\mathrm{min}} = D^{(b)} - A`$. 정한 RPE 상한을 만족하는 Proposed Model 이 보장하는 전체 개선 효과 $`I_{\mathrm{combined}}`$ 의 하한이며, 이 문서에서 붙인 이름이다.
 - **NU**: 한 wafer 의 두께 표준편차를 평균 두께로 나눈 값. 백분율로 적을 때는 100 을 곱한다.
-- **NU Upper Bound**: 식 (23) 의 우변. NU APE $q$ 분위수 $D^{(m)}$ 의 상한이며, 이 문서에서 붙인 이름이다. 분산 RPE 의 상한에서 직접 구하면 식 (35) 의 우변이다.
+- **NU Upper Bound**: 식 (23) 의 우변. NU APE $q$ 분위수 $D^{(m)}$ 의 상한이며, 이 문서에서 붙인 이름이다. 분산 RPE 의 상한에서 직접 구하면 식 (35) 의 우변이고, wafer 별 상한으로 구하면 식 (42) 의 $A$ 이다.
 - **Proposed Model**: Baseline Model 과 비교하는 예측 model.
 - **RPE**: 예측값에서 실측값을 뺀 차이를 실측값으로 나눈 값.
 - **Shapley decomposition**: 여러 요인이 함께 만든 변화를 모든 투입 순서에 대한 한계 기여의 평균으로 요인별로 나누는 방법 [[2](#ref-2)]. 이 문서의 적용은 [Appendix C](#appendix-c-shapley-contributions-of-the-improvement-factors) 에 있다.
 - **Sharp Upper Bound**: 주어진 조건을 만족하는 모든 경우에 성립하면서, 그 조건 안에서 등호가 성립하는 경우가 있어 더 줄일 수 없는 상한.
+- **WGMI**: 식 (43) 의 $`I_{\mathrm{min}}`$. Wafer 별 RPE 상한으로 구한 NU APE 상한 $A_i$ 의 $q$ 분위수를 $D^{(b)}$ 에서 뺀 값이다.
 - **Within-Wafer**: 한 wafer 안의 변동. 측정 위치 $j$ 에 따라 달라지는 공간 변동 성분 $s_{ij}$.
 
 ### A.2 Abbreviations
@@ -740,6 +851,7 @@ Table 13. GMI of the example ($D^{(b)} = 0.8059$ %p)
 - **GMI**: Guaranteed Minimum Improvement
 - **NU**: Non-Uniformity
 - **RPE**: relative prediction error (상대예측오차)
+- **WGMI**: Wafer-wise Guaranteed Minimum Improvement
 
 ### A.3 Symbol Pronunciation
 
