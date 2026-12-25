@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="606" height="372" viewBox="0 0 606 372" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
-<title>조건 S 가 바뀌면 maximum 도 바뀐다</title>
-<desc>S 가 0 에서 2 까지이면 maximum 은 4, 0 에서 1 까지이면 1 이다.</desc>
+<title>Change of the maximum with the condition S</title>
+<desc>The maximum is 4 for S from 0 to 2, and 1 for S from 0 to 1.</desc>
 <rect width="606" height="372" fill="#ffffff"/>
-<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">조건 S 가 바뀌면 maximum 도 바뀐다</text>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Change of the maximum with the condition S</text>
 <rect x="16.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ff9f9b"/>
 <text x="34.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">S</tspan>: 0 ≤ <tspan font-style="italic">x</tspan> ≤ 2</text>
-<text x="34.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 4 는 maximum</text>
+<text x="34.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">maximum <tspan font-style="italic">C</tspan> = 4</text>
 <line x1="46.0" y1="314.0" x2="272.0" y2="314.0" stroke="#64748b" stroke-width="1"/>
 <line x1="46.0" y1="314.0" x2="46.0" y2="134.0" stroke="#64748b" stroke-width="1"/>
 <line x1="46.0" y1="314.0" x2="242.5" y2="314.0" stroke="#0f172a" stroke-width="4"/>
@@ -19,7 +19,7 @@
 <text x="242.5" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">2</text>
 <rect x="310.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ff9f9b"/>
 <text x="328.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">S</tspan>: 0 ≤ <tspan font-style="italic">x</tspan> ≤ 1</text>
-<text x="328.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 1 이 maximum, 4 는 upper bound</text>
+<text x="328.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">maximum <tspan font-style="italic">C</tspan> = 1, upper bound 4</text>
 <line x1="340.0" y1="314.0" x2="566.0" y2="314.0" stroke="#64748b" stroke-width="1"/>
 <line x1="340.0" y1="314.0" x2="340.0" y2="134.0" stroke="#64748b" stroke-width="1"/>
 <line x1="340.0" y1="314.0" x2="438.3" y2="314.0" stroke="#0f172a" stroke-width="4"/>
@@ -29,7 +29,7 @@
 <line x1="340.0" y1="275.7" x2="566.0" y2="275.7" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="566.0" y="268.7" font-size="13" fill="#0f172a" font-weight="600" text-anchor="end"><tspan font-style="italic">C</tspan> = 1</text>
 <line x1="438.3" y1="266.7" x2="438.3" y2="163.8" stroke="#0f172a" stroke-width="1.5"/>
-<text x="430.3" y="222.3" font-size="13" fill="#0f172a" font-weight="600" text-anchor="end">틈 3</text>
+<text x="430.3" y="222.3" font-size="13" fill="#0f172a" font-weight="600" text-anchor="end">gap 3</text>
 <path d="M340.0 314.0 L341.2 314.0 L342.5 314.0 L343.7 313.9 L344.9 313.9 L346.1 313.9 L347.4 313.8 L348.6 313.7 L349.8 313.6 L351.1 313.5 L352.3 313.4 L353.5 313.3 L354.7 313.1 L356.0 313.0 L357.2 312.8 L358.4 312.7 L359.7 312.5 L360.9 312.3 L362.1 312.1 L363.3 311.8 L364.6 311.6 L365.8 311.4 L367.0 311.1 L368.2 310.8 L369.5 310.6 L370.7 310.3 L371.9 310.0 L373.2 309.6 L374.4 309.3 L375.6 309.0 L376.8 308.6 L378.1 308.2 L379.3 307.9 L380.5 307.5 L381.8 307.1 L383.0 306.7 L384.2 306.2 L385.4 305.8 L386.7 305.4 L387.9 304.9 L389.1 304.4 L390.4 303.9 L391.6 303.4 L392.8 302.9 L394.0 302.4 L395.3 301.9 L396.5 301.3 L397.7 300.8 L399.0 300.2 L400.2 299.6 L401.4 299.0 L402.6 298.4 L403.9 297.8 L405.1 297.2 L406.3 296.6 L407.6 295.9 L408.8 295.2 L410.0 294.6 L411.2 293.9 L412.5 293.2 L413.7 292.5 L414.9 291.7 L416.2 291.0 L417.4 290.2 L418.6 289.5 L419.8 288.7 L421.1 287.9 L422.3 287.1 L423.5 286.3 L424.8 285.5 L426.0 284.7 L427.2 283.8 L428.4 283.0 L429.7 282.1 L430.9 281.2 L432.1 280.3 L433.3 279.4 L434.6 278.5 L435.8 277.6 L437.0 276.7 L438.3 275.7" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="438.3" cy="275.7" r="6" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
 <text x="438.3" y="297.7" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">x</tspan><tspan dy="-5" font-size="10">*</tspan><tspan dy="5">&#8203;</tspan> = 1</text>
