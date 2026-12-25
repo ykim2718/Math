@@ -1,8 +1,6 @@
 # Sharp Upper Bound
-Version 5 | Created: 2026-12-23 | Updated: 2026-12-24 22:51 UTC<br>
-총 112 줄 | 읽기 약 10 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
-
-원문: [Sharp Upper Bound Quick Start](https://github.com/ykim2718/Math/blob/main/Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md)
+Version 6 | Created: 2026-12-23 | Updated: 2026-12-25 02:42 UTC<br>
+총 110 줄 | 읽기 약 10 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 ## 1. Upper Bound, Supremum, Maximum
 
