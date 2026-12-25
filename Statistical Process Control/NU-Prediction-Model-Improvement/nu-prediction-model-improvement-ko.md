@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 262 | Created: 2026-12-17 | Updated: 2026-12-24 18:51 UTC<br>
+Version 263 | Created: 2026-12-17 | Updated: 2026-12-25 02:42 UTC<br>
 총 1642 줄 | 읽기 약 80 분 | 이해 약 4.5 시간 (이공계 학부 4학년 기준)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html)
 
@@ -612,7 +612,7 @@ B_{\sigma^2,\mathrm{max}} =
 
 #### Interpretation
 
-- 식 (35) 는 주어진 조건이 $B_\mu$, $`B_{\sigma^2}`$, $A_q$ 뿐일 때 가장 작은 상한 (Sharp Upper Bound) 이다. Sharp Upper Bound 의 일반 정의와 예는 [Sharp Upper Bound Quick Start](../../Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md) 에 있다.
+- 식 (35) 는 주어진 조건이 $B_\mu$, $`B_{\sigma^2}`$, $A_q$ 뿐일 때 가장 작은 상한 (Sharp Upper Bound) 이다. Sharp Upper Bound 의 일반 정의와 예는 [Sharp Upper Bound](../../Sharp-Upper-Bound/sharp-upper-bound-lecture-ko.md) 에 있다.
 - $T$ 에 $D^{(b)}$ 를 넣으면 $D^{(p)} \le D^{(b)}$ 를 보장하는 공통 상한의 최댓값이다. 식 (23) 이면 식 (27) 과 식 (28) 로, 식 (35) 이면 식 (37) 로 구한다.
 - $`B_{\sigma^2} \ge 1`$ 이면 식 (23) 과 식 (35) 의 우변은 모두 $A_q$ 이상이다.
 

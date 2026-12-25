@@ -1,5 +1,5 @@
 # NU Prediction Model Improvement
-Version 160 | Created: 2026-12-19 | Updated: 2026-12-24 18:51 UTC<br>
+Version 161 | Created: 2026-12-19 | Updated: 2026-12-25 02:42 UTC<br>
 1642 lines | Reading: ~100 min | Understanding: ~5 h (senior science and engineering undergraduate)
 Slides: [NU Prediction Model Improvement](https://ykim2718.github.io/Math/Statistical%20Process%20Control/NU-Prediction-Model-Improvement/nu-prediction-model-improvement-slides-ko.html) (Korean)
 
@@ -612,7 +612,7 @@ B_{\sigma^2,\mathrm{max}} =
 
 #### Interpretation
 
-- Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given. The general definition and examples of a Sharp Upper Bound are in [Sharp Upper Bound Quick Start](../../Sharp-Upper-Bound/sharp-upper-bound-quick-start-ko.md) (Korean).
+- Eq. (35) is the smallest bound (Sharp Upper Bound) when $B_\mu$, $`B_{\sigma^2}`$ and $A_q$ are all that is given. The general definition and examples of a Sharp Upper Bound are in [Sharp Upper Bound](../../Sharp-Upper-Bound/sharp-upper-bound-lecture-ko.md) (Korean).
 - Setting $T = D^{(b)}$ gives the largest common bounds that guarantee $D^{(p)} \le D^{(b)}$, from Eqs. (27) and (28) for Eq. (23), or from Eq. (37) for Eq. (35).
 - For $`B_{\sigma^2} \ge 1`$, the right-hand sides of Eqs. (23) and (35) are both at least $A_q$.
 
