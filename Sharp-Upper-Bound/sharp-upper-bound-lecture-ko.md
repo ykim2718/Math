@@ -1,6 +1,6 @@
 # Sharp Upper Bound
-Version 7 | Created: 2026-12-23 | Updated: 2026-12-25 02:49 UTC<br>
-총 157 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 8 | Created: 2026-12-23 | Updated: 2026-12-25 02:50 UTC<br>
+총 179 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Upper Bound, Supremum, Maximum](#1-upper-bound-supremum-maximum)
 - [2. Three Cases in Graphs](#2-three-cases-in-graphs)
@@ -12,6 +12,8 @@ Version 7 | Created: 2026-12-23 | Updated: 2026-12-25 02:49 UTC<br>
 - [Appendix A. Terminology](#appendix-a-terminology)
     - [A.1 Glossary](#a1-glossary)
     - [A.2 Symbol Pronunciation](#a2-symbol-pronunciation)
+- [Appendix B. Quiz](#appendix-b-quiz)
+- [Appendix C. Answers](#appendix-c-answers)
 
 ## 1. Upper Bound, Supremum, Maximum
 
@@ -155,3 +157,23 @@ Fig 6. Unequal and equal remaining deviations, $n = 10$, $d = 0.9$
 - $\max g$: 영어로 "maximum of g", 한국어로 "지의 맥시멈" 이라 읽는다.
 - $\sum$: 영어로 "sum", 한국어로 "시그마" 라 읽는다.
 - $x \to \infty$: 영어로 "x goes to infinity", 한국어로 "엑스가 무한대로 갈 때" 라 읽는다.
+
+## Appendix B. Quiz
+
+답은 [Appendix C](#appendix-c-answers) 에 있다.
+
+1. $S$ 의 모든 $x$ 에서 $g(x) \le 7$ 이고, $S$ 안의 한 $x$ 에서 $g(x) = 7$ 이다. 7 과 8 은 각각 upper bound, supremum, maximum 가운데 무엇인가? ([꼭지 1](#1-upper-bound-supremum-maximum))
+2. $x \ge 1$ 에서 $g(x) = 1 - 1 / x$ 이다. 1 이 sharp upper bound 인지 Bound 와 Sharpness 의 두 단계로 확인하라. ([꼭지 2](#2-three-cases-in-graphs))
+3. $g(x) = x^2$ 의 $S$ 를 $0 \le x \le 2$ 에서 $-3 \le x \le 2$ 로 바꾸었다. Maximum 은 얼마이고, 4 는 여전히 upper bound 인가? ([꼭지 3](#3-role-of-the-condition-s))
+4. $x \ge 0$ 에서 $3x \le C (1 + x)$ 의 sharp constant 를 구하라. ([꼭지 4](#4-sharp-constant-of-an-inequality))
+5. 기준을 3 으로 정할 때, outlier 가 나올 수 있는 가장 작은 sample 크기 $n$ 은 얼마인가? ([꼭지 5](#5-example-upper-bound-of-the-z-score))
+6. $n = 5$ 이고 한 값의 편차가 4 이다. 이 값의 z-score 가 가장 클 때 나머지 네 편차는 각각 얼마이고, 그때 z-score 는 얼마인가? ([꼭지 6](#6-reason-for-the-equality))
+
+## Appendix C. Answers
+
+1. 7 은 upper bound 이고, 등호가 성립하는 $x$ 가 $S$ 안에 있으므로 supremum 이면서 maximum 이다. 8 은 7 로 줄일 수 있으므로 upper bound 일 뿐이다.
+2. 1 은 sharp upper bound 이다. Bound 단계에서 $1 / x \gt 0$ 이므로 모든 $x \ge 1$ 에서 $g(x) \lt 1$ 이다. Sharpness 단계에서 $x \to \infty$ 이면 $1 / x$ 은 0 으로 수렴하므로 $g(x)$ 는 1 로 수렴한다. $g(x) = 1$ 인 $x$ 는 없으므로 1 은 maximum 이 아니다.
+3. Maximum 은 $x = -3$ 에서 9 이다. $g(-3) = 9$ 는 4 보다 크므로 4 는 upper bound 가 아니다.
+4. Sharp constant 는 3 이다. $3x / (1 + x)$ 는 3 에 $x / (1 + x)$ 를 곱한 값이고, $x / (1 + x)$ 의 supremum 은 1 이다.
+5. 가장 작은 $n$ 은 11 이다. $(n - 1) / \sqrt{n}$ 은 $n$ 이 커지면 커지며, $n = 10$ 에서 2.846, $n = 11$ 에서 3.015 이다. 0 이 열 개, 1 이 한 개인 sample 에서 1 의 z-score 가 3.015 이므로 기준 3 보다 크다.
+6. 나머지 네 편차는 모두 $-1$ 이고, z-score 는 1.789 이다. 나머지 편차의 합은 $-4$ 이고, 모두 같을 때 제곱합이 가장 작다. 이때 $s = \sqrt{(16 + 4) / 4} = 2.236$ 이므로 z-score 는 $4 / 2.236 = 1.789$ 이며, $(n - 1) / \sqrt{n} = 4 / \sqrt{5}$ 와 같다.
