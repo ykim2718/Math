@@ -3,25 +3,25 @@
 <desc>The smallest C for each n is (n - 1) / n. It is 0.9 at n = 10 and approaches 1. C = 1 and C = 2 hold for all n.</desc>
 <rect width="606" height="366" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Constants of the z-score inequality</text>
-<rect x="16" y="54" width="574" height="296" rx="14" fill="#023eff"/>
-<line x1="64.0" y1="84.0" x2="64.0" y2="300.0" stroke="#ffffff" stroke-width="1"/>
-<line x1="64.0" y1="300.0" x2="568.0" y2="300.0" stroke="#ffffff" stroke-width="1"/>
-<line x1="64.0" y1="120.0" x2="568.0" y2="120.0" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 4"/>
-<line x1="64.0" y1="210.0" x2="568.0" y2="210.0" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 4"/>
-<polyline fill="none" stroke="#ffffff" stroke-width="2.5" points="88.0,255.0 91.0,250.0 94.0,246.0 97.0,242.7 100.0,240.0 103.0,237.7 106.0,235.7 109.0,234.0 112.0,232.5 115.0,231.2 118.0,230.0 121.0,228.9 124.0,228.0 127.0,227.1 130.0,226.4 133.0,225.7 136.0,225.0 139.0,224.4 142.0,223.8 145.0,223.3 148.0,222.9 151.0,222.4 154.0,222.0 157.0,221.6 160.0,221.2 163.0,220.9 166.0,220.6 169.0,220.3 172.0,220.0 175.0,219.7 178.0,219.5 181.0,219.2 184.0,219.0 187.0,218.8 190.0,218.6 193.0,218.4 196.0,218.2 199.0,218.0 202.0,217.8 205.0,217.7 208.0,217.5 211.0,217.3 214.0,217.2 217.0,217.1 220.0,216.9 223.0,216.8 226.0,216.7 229.0,216.5 232.0,216.4 235.0,216.3 238.0,216.2 241.0,216.1 244.0,216.0 247.0,215.9 250.0,215.8 253.0,215.7 256.0,215.6 259.0,215.5 262.0,215.5 265.0,215.4 268.0,215.3 271.0,215.2 274.0,215.1 277.0,215.1 280.0,215.0 283.0,214.9 286.0,214.9 289.0,214.8 292.0,214.7 295.0,214.7 298.0,214.6 301.0,214.6 304.0,214.5 307.0,214.4 310.0,214.4 313.0,214.3 316.0,214.3 319.0,214.2 322.0,214.2 325.0,214.1 328.0,214.1 331.0,214.0 334.0,214.0 337.0,214.0 340.0,213.9 343.0,213.9 346.0,213.8 349.0,213.8 352.0,213.8 355.0,213.7 358.0,213.7 361.0,213.6 364.0,213.6 367.0,213.6 370.0,213.5 373.0,213.5 376.0,213.5 379.0,213.4 382.0,213.4 385.0,213.4 388.0,213.3 391.0,213.3 394.0,213.3 397.0,213.2 400.0,213.2 403.0,213.2 406.0,213.2 409.0,213.1 412.0,213.1 415.0,213.1 418.0,213.1 421.0,213.0 424.0,213.0 427.0,213.0 430.0,213.0 433.0,212.9 436.0,212.9 439.0,212.9 442.0,212.9 445.0,212.8 448.0,212.8 451.0,212.8 454.0,212.8 457.0,212.7 460.0,212.7 463.0,212.7 466.0,212.7 469.0,212.7 472.0,212.6 475.0,212.6 478.0,212.6 481.0,212.6 484.0,212.6 487.0,212.6 490.0,212.5 493.0,212.5 496.0,212.5 499.0,212.5 502.0,212.5 505.0,212.4 508.0,212.4 511.0,212.4 514.0,212.4 517.0,212.4 520.0,212.4 523.0,212.4 526.0,212.3 529.0,212.3 532.0,212.3 535.0,212.3 538.0,212.3 541.0,212.3 544.0,212.2 547.0,212.2 550.0,212.2 553.0,212.2 556.0,212.2"/>
-<circle cx="184.0" cy="219.0" r="6" fill="#ffffff"/>
-<text x="74.0" y="111.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 2: universal, sharp up to a constant</text>
-<text x="74.0" y="201.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 1: universal, asymptotically sharp</text>
-<text x="184.0" y="245.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 0.9: sharp at <tspan font-style="italic">n</tspan> = 10</text>
-<text x="558.0" y="238.2" font-size="13" fill="#ffffff" font-weight="400" text-anchor="end">smallest <tspan font-style="italic">C</tspan> = (<tspan font-style="italic">n</tspan> − 1) / <tspan font-style="italic">n</tspan></text>
-<text x="88.0" y="320.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">2</text>
-<text x="184.0" y="320.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">10</text>
-<text x="304.0" y="320.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">20</text>
-<text x="424.0" y="320.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">30</text>
-<text x="544.0" y="320.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">40</text>
-<text x="54.0" y="304.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="end">0</text>
-<text x="54.0" y="214.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="end">1</text>
-<text x="54.0" y="124.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="end">2</text>
-<text x="568.0" y="338.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="end"><tspan font-style="italic">n</tspan></text>
-<text x="54.0" y="88.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="end"><tspan font-style="italic">C</tspan></text>
+<rect x="16" y="54" width="574" height="296" rx="14" fill="#a1c9f4" fill-opacity="0.5"/>
+<line x1="64.0" y1="84.0" x2="64.0" y2="300.0" stroke="#64748b" stroke-width="1"/>
+<line x1="64.0" y1="300.0" x2="568.0" y2="300.0" stroke="#64748b" stroke-width="1"/>
+<line x1="64.0" y1="120.0" x2="568.0" y2="120.0" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="64.0" y1="210.0" x2="568.0" y2="210.0" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline fill="none" stroke="#0f172a" stroke-width="2.5" points="88.0,255.0 91.0,250.0 94.0,246.0 97.0,242.7 100.0,240.0 103.0,237.7 106.0,235.7 109.0,234.0 112.0,232.5 115.0,231.2 118.0,230.0 121.0,228.9 124.0,228.0 127.0,227.1 130.0,226.4 133.0,225.7 136.0,225.0 139.0,224.4 142.0,223.8 145.0,223.3 148.0,222.9 151.0,222.4 154.0,222.0 157.0,221.6 160.0,221.2 163.0,220.9 166.0,220.6 169.0,220.3 172.0,220.0 175.0,219.7 178.0,219.5 181.0,219.2 184.0,219.0 187.0,218.8 190.0,218.6 193.0,218.4 196.0,218.2 199.0,218.0 202.0,217.8 205.0,217.7 208.0,217.5 211.0,217.3 214.0,217.2 217.0,217.1 220.0,216.9 223.0,216.8 226.0,216.7 229.0,216.5 232.0,216.4 235.0,216.3 238.0,216.2 241.0,216.1 244.0,216.0 247.0,215.9 250.0,215.8 253.0,215.7 256.0,215.6 259.0,215.5 262.0,215.5 265.0,215.4 268.0,215.3 271.0,215.2 274.0,215.1 277.0,215.1 280.0,215.0 283.0,214.9 286.0,214.9 289.0,214.8 292.0,214.7 295.0,214.7 298.0,214.6 301.0,214.6 304.0,214.5 307.0,214.4 310.0,214.4 313.0,214.3 316.0,214.3 319.0,214.2 322.0,214.2 325.0,214.1 328.0,214.1 331.0,214.0 334.0,214.0 337.0,214.0 340.0,213.9 343.0,213.9 346.0,213.8 349.0,213.8 352.0,213.8 355.0,213.7 358.0,213.7 361.0,213.6 364.0,213.6 367.0,213.6 370.0,213.5 373.0,213.5 376.0,213.5 379.0,213.4 382.0,213.4 385.0,213.4 388.0,213.3 391.0,213.3 394.0,213.3 397.0,213.2 400.0,213.2 403.0,213.2 406.0,213.2 409.0,213.1 412.0,213.1 415.0,213.1 418.0,213.1 421.0,213.0 424.0,213.0 427.0,213.0 430.0,213.0 433.0,212.9 436.0,212.9 439.0,212.9 442.0,212.9 445.0,212.8 448.0,212.8 451.0,212.8 454.0,212.8 457.0,212.7 460.0,212.7 463.0,212.7 466.0,212.7 469.0,212.7 472.0,212.6 475.0,212.6 478.0,212.6 481.0,212.6 484.0,212.6 487.0,212.6 490.0,212.5 493.0,212.5 496.0,212.5 499.0,212.5 502.0,212.5 505.0,212.4 508.0,212.4 511.0,212.4 514.0,212.4 517.0,212.4 520.0,212.4 523.0,212.4 526.0,212.3 529.0,212.3 532.0,212.3 535.0,212.3 538.0,212.3 541.0,212.3 544.0,212.2 547.0,212.2 550.0,212.2 553.0,212.2 556.0,212.2"/>
+<circle cx="184.0" cy="219.0" r="6" fill="#0f172a"/>
+<text x="74.0" y="111.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 2: universal, sharp up to a constant</text>
+<text x="74.0" y="201.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 1: universal, asymptotically sharp</text>
+<text x="184.0" y="245.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 0.9: sharp at <tspan font-style="italic">n</tspan> = 10</text>
+<text x="558.0" y="238.2" font-size="13" fill="#334155" font-weight="400" text-anchor="end">smallest <tspan font-style="italic">C</tspan> = (<tspan font-style="italic">n</tspan> − 1) / <tspan font-style="italic">n</tspan></text>
+<text x="88.0" y="320.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">2</text>
+<text x="184.0" y="320.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">10</text>
+<text x="304.0" y="320.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">20</text>
+<text x="424.0" y="320.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">30</text>
+<text x="544.0" y="320.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">40</text>
+<text x="54.0" y="304.0" font-size="13" fill="#334155" font-weight="400" text-anchor="end">0</text>
+<text x="54.0" y="214.0" font-size="13" fill="#334155" font-weight="400" text-anchor="end">1</text>
+<text x="54.0" y="124.0" font-size="13" fill="#334155" font-weight="400" text-anchor="end">2</text>
+<text x="568.0" y="338.0" font-size="13" fill="#334155" font-weight="400" text-anchor="end"><tspan font-style="italic">n</tspan></text>
+<text x="54.0" y="88.0" font-size="13" fill="#334155" font-weight="400" text-anchor="end"><tspan font-style="italic">C</tspan></text>
 </svg>

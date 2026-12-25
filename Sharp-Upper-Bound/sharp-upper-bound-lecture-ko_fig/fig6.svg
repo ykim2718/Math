@@ -3,47 +3,47 @@
 <desc>With one deviation fixed at 0.9, nine equal remaining deviations give the smallest standard deviation and the largest z-score.</desc>
 <rect width="606" height="414" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Equality holds when all the others are equal</text>
-<rect x="16.0" y="54.0" width="280.0" height="344.0" rx="14" fill="#023eff"/>
-<text x="34.0" y="84.0" font-size="18" fill="#ffffff" font-weight="600" text-anchor="start">Others unequal</text>
-<line x1="34.0" y1="232.0" x2="278.0" y2="232.0" stroke="#ffffff" stroke-width="1"/>
-<rect x="38.0" y="115.0" width="16.0" height="117.0" rx="2" fill="#ffffff"/>
-<rect x="62.0" y="232.0" width="16.0" height="39.0" rx="2" fill="#ffffff"/>
-<rect x="86.0" y="219.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="110.0" y="232.0" width="16.0" height="26.0" rx="2" fill="#ffffff"/>
-<rect x="158.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="182.0" y="232.0" width="16.0" height="32.5" rx="2" fill="#ffffff"/>
-<rect x="206.0" y="225.5" width="16.0" height="6.5" rx="2" fill="#ffffff"/>
-<rect x="230.0" y="232.0" width="16.0" height="19.5" rx="2" fill="#ffffff"/>
-<rect x="254.0" y="232.0" width="16.0" height="6.5" rx="2" fill="#ffffff"/>
-<text x="62.0" y="129.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="start">deviation 0.9</text>
-<text x="156.0" y="292.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">sum of the other nine: −0.9</text>
-<line x1="34.0" y1="306.0" x2="278.0" y2="306.0" stroke="#ffffff" stroke-width="1"/>
-<text x="34.0" y="330.0" font-size="14" fill="#ffffff" font-weight="400" text-anchor="start">sum of squared deviations</text>
-<text x="278.0" y="330.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="end">1.05</text>
-<text x="34.0" y="354.0" font-size="14" fill="#ffffff" font-weight="400" text-anchor="start">standard deviation <tspan font-style="italic">s</tspan></text>
-<text x="278.0" y="354.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="end">0.3416</text>
-<text x="34.0" y="378.0" font-size="14" fill="#ffffff" font-weight="400" text-anchor="start">z-score 0.9 / <tspan font-style="italic">s</tspan></text>
-<text x="278.0" y="378.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="end">2.635</text>
-<rect x="310.0" y="54.0" width="280.0" height="344.0" rx="14" fill="#e8000b"/>
-<text x="328.0" y="84.0" font-size="18" fill="#ffffff" font-weight="600" text-anchor="start">Others all equal</text>
-<line x1="328.0" y1="232.0" x2="572.0" y2="232.0" stroke="#ffffff" stroke-width="1"/>
-<rect x="332.0" y="115.0" width="16.0" height="117.0" rx="2" fill="#ffffff"/>
-<rect x="356.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="380.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="404.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="428.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="452.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="476.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="500.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="524.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<rect x="548.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#ffffff"/>
-<text x="356.0" y="129.0" font-size="13" fill="#ffffff" font-weight="600" text-anchor="start">deviation 0.9</text>
-<text x="450.0" y="292.0" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">sum of the other nine: −0.9</text>
-<line x1="328.0" y1="306.0" x2="572.0" y2="306.0" stroke="#ffffff" stroke-width="1"/>
-<text x="328.0" y="330.0" font-size="14" fill="#ffffff" font-weight="400" text-anchor="start">sum of squared deviations</text>
-<text x="572.0" y="330.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="end">0.90</text>
-<text x="328.0" y="354.0" font-size="14" fill="#ffffff" font-weight="400" text-anchor="start">standard deviation <tspan font-style="italic">s</tspan></text>
-<text x="572.0" y="354.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="end">0.3162</text>
-<text x="328.0" y="378.0" font-size="14" fill="#ffffff" font-weight="400" text-anchor="start">z-score 0.9 / <tspan font-style="italic">s</tspan></text>
-<text x="572.0" y="378.0" font-size="14" fill="#ffffff" font-weight="600" text-anchor="end">2.846</text>
+<rect x="16.0" y="54.0" width="280.0" height="344.0" rx="14" fill="#a1c9f4" fill-opacity="0.5"/>
+<text x="34.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Others unequal</text>
+<line x1="34.0" y1="232.0" x2="278.0" y2="232.0" stroke="#64748b" stroke-width="1"/>
+<rect x="38.0" y="115.0" width="16.0" height="117.0" rx="2" fill="#0f172a"/>
+<rect x="62.0" y="232.0" width="16.0" height="39.0" rx="2" fill="#64748b"/>
+<rect x="86.0" y="219.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="110.0" y="232.0" width="16.0" height="26.0" rx="2" fill="#64748b"/>
+<rect x="158.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="182.0" y="232.0" width="16.0" height="32.5" rx="2" fill="#64748b"/>
+<rect x="206.0" y="225.5" width="16.0" height="6.5" rx="2" fill="#64748b"/>
+<rect x="230.0" y="232.0" width="16.0" height="19.5" rx="2" fill="#64748b"/>
+<rect x="254.0" y="232.0" width="16.0" height="6.5" rx="2" fill="#64748b"/>
+<text x="62.0" y="129.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start">deviation 0.9</text>
+<text x="156.0" y="292.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">sum of the other nine: −0.9</text>
+<line x1="34.0" y1="306.0" x2="278.0" y2="306.0" stroke="#64748b" stroke-width="1"/>
+<text x="34.0" y="330.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">sum of squared deviations</text>
+<text x="278.0" y="330.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="end">1.05</text>
+<text x="34.0" y="354.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">standard deviation <tspan font-style="italic">s</tspan></text>
+<text x="278.0" y="354.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="end">0.3416</text>
+<text x="34.0" y="378.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">z-score 0.9 / <tspan font-style="italic">s</tspan></text>
+<text x="278.0" y="378.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="end">2.635</text>
+<rect x="310.0" y="54.0" width="280.0" height="344.0" rx="14" fill="#ff9f9b" fill-opacity="0.5"/>
+<text x="328.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Others all equal</text>
+<line x1="328.0" y1="232.0" x2="572.0" y2="232.0" stroke="#64748b" stroke-width="1"/>
+<rect x="332.0" y="115.0" width="16.0" height="117.0" rx="2" fill="#0f172a"/>
+<rect x="356.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="380.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="404.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="428.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="452.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="476.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="500.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="524.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<rect x="548.0" y="232.0" width="16.0" height="13.0" rx="2" fill="#64748b"/>
+<text x="356.0" y="129.0" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start">deviation 0.9</text>
+<text x="450.0" y="292.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">sum of the other nine: −0.9</text>
+<line x1="328.0" y1="306.0" x2="572.0" y2="306.0" stroke="#64748b" stroke-width="1"/>
+<text x="328.0" y="330.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">sum of squared deviations</text>
+<text x="572.0" y="330.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="end">0.90</text>
+<text x="328.0" y="354.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">standard deviation <tspan font-style="italic">s</tspan></text>
+<text x="572.0" y="354.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="end">0.3162</text>
+<text x="328.0" y="378.0" font-size="14" fill="#0f172a" font-weight="400" text-anchor="start">z-score 0.9 / <tspan font-style="italic">s</tspan></text>
+<text x="572.0" y="378.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="end">2.846</text>
 </svg>
