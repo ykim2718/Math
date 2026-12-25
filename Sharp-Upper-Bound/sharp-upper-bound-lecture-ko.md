@@ -1,6 +1,6 @@
 # Sharp Upper Bound
-Version 10 | Created: 2026-12-23 | Updated: 2026-12-25 02:59 UTC<br>
-총 218 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 11 | Created: 2026-12-23 | Updated: 2026-12-25 03:13 UTC<br>
+총 213 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Upper Bound, Supremum, Maximum](#1-upper-bound-supremum-maximum)
 - [2. Three Cases in Graphs](#2-three-cases-in-graphs)
@@ -14,7 +14,6 @@ Version 10 | Created: 2026-12-23 | Updated: 2026-12-25 02:59 UTC<br>
     - [A.1 Glossary](#a1-glossary)
     - [A.2 Symbol Pronunciation](#a2-symbol-pronunciation)
 - [Appendix B. Quiz](#appendix-b-quiz)
-- [Appendix C. Answers](#appendix-c-answers)
 
 ## 1. Upper Bound, Supremum, Maximum
 
@@ -194,16 +193,12 @@ Table 1. Sharp constant and related concepts
 
 ## Appendix B. Quiz
 
-답은 [Appendix C](#appendix-c-answers) 에 있다.
-
 1. $S$ 의 모든 $x$ 에서 $g(x) \le 7$ 이고, $S$ 안의 한 $x$ 에서 $g(x) = 7$ 이다. 7 과 8 은 각각 upper bound, supremum, maximum 가운데 무엇인가? ([꼭지 1](#1-upper-bound-supremum-maximum))
 2. $x \ge 1$ 에서 $g(x) = 1 - 1 / x$ 이다. 1 이 sharp upper bound 인지 Bound 와 Sharpness 의 두 단계로 확인하라. ([꼭지 2](#2-three-cases-in-graphs))
 3. $g(x) = x^2$ 의 $S$ 를 $0 \le x \le 2$ 에서 $-3 \le x \le 2$ 로 바꾸었다. Maximum 은 얼마이고, 4 는 여전히 upper bound 인가? ([꼭지 3](#3-role-of-the-condition-s))
 4. $x \ge 0$ 에서 $3x \le C (1 + x)$ 의 sharp constant 를 구하라. ([꼭지 4](#4-sharp-constant-of-an-inequality))
 5. 기준을 3 으로 정할 때, outlier 가 나올 수 있는 가장 작은 sample 크기 $n$ 은 얼마인가? ([꼭지 5](#5-example-upper-bound-of-the-z-score))
 6. $n = 5$ 이고 한 값의 편차가 4 이다. 이 값의 z-score 가 가장 클 때 나머지 네 편차는 각각 얼마이고, 그때 z-score 는 얼마인가? ([꼭지 6](#6-reason-for-the-equality))
-
-## Appendix C. Answers
 
 <details>
 <summary>Show answers</summary>
