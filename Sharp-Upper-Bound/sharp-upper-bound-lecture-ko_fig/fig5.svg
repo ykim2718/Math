@@ -3,7 +3,7 @@
 <desc>Sample of nine 0s and one 1. The z-score of 1 is 2.846, below the threshold 3.</desc>
 <rect width="606" height="372" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Maximum of the z-score at n = 10</text>
-<rect x="16.0" y="54.0" width="574.0" height="302.0" rx="14" fill="#a1c9f4" fill-opacity="0.5"/>
+<rect x="16.0" y="54.0" width="574.0" height="302.0" rx="14" fill="#a1c9f4" fill-opacity="0.3"/>
 <rect x="502.0" y="118" width="76.0" height="132" fill="#ffb482"/>
 <line x1="32.0" y1="250.0" x2="578.0" y2="250.0" stroke="#64748b" stroke-width="1"/>
 <circle cx="70.9" cy="241.0" r="5.5" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>

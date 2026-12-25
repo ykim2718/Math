@@ -3,7 +3,7 @@
 <desc>The smallest C for each n is (n - 1) / n. It is 0.9 at n = 10 and approaches 1. C = 1 and C = 2 hold for all n.</desc>
 <rect width="606" height="366" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Constants of the z-score inequality</text>
-<rect x="16" y="54" width="574" height="296" rx="14" fill="#a1c9f4" fill-opacity="0.5"/>
+<rect x="16" y="54" width="574" height="296" rx="14" fill="#a1c9f4" fill-opacity="0.3"/>
 <line x1="64.0" y1="84.0" x2="64.0" y2="300.0" stroke="#64748b" stroke-width="1"/>
 <line x1="64.0" y1="300.0" x2="568.0" y2="300.0" stroke="#64748b" stroke-width="1"/>
 <line x1="64.0" y1="120.0" x2="568.0" y2="120.0" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="6 4"/>

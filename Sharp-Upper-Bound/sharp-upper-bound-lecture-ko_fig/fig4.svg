@@ -3,7 +3,7 @@
 <desc>x ≤ C(1 + x) holds for all x at C = 1, and fails for x greater than 4 at C = 0.8.</desc>
 <rect width="606" height="372" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Sharp constant: smallest C for which the inequality holds</text>
-<rect x="16.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#8de5a1" fill-opacity="0.5"/>
+<rect x="16.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#8de5a1" fill-opacity="0.3"/>
 <text x="34.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 1</text>
 <text x="34.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">holds for all <tspan font-style="italic">x</tspan>: sharp constant</text>
 <line x1="46.0" y1="314.0" x2="272.0" y2="314.0" stroke="#64748b" stroke-width="1"/>
@@ -16,7 +16,7 @@
 <text x="46.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">0</text>
 <text x="159.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">4</text>
 <text x="272.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">8</text>
-<rect x="310.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ffb482" fill-opacity="0.5"/>
+<rect x="310.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ffb482" fill-opacity="0.3"/>
 <text x="328.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 0.8</text>
 <text x="328.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">fails for <tspan font-style="italic">x</tspan> &gt; 4</text>
 <path d="M453.0 237.4 L566.0 160.8 L566.0 176.1 Z" fill="#fffea3"/>

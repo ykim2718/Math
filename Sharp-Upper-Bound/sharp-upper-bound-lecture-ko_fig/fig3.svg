@@ -3,7 +3,7 @@
 <desc>The maximum is 4 for S from 0 to 2, and 1 for S from 0 to 1.</desc>
 <rect width="606" height="372" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Change of the maximum with the condition S</text>
-<rect x="16.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ff9f9b" fill-opacity="0.5"/>
+<rect x="16.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ff9f9b" fill-opacity="0.3"/>
 <text x="34.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">S</tspan>: 0 ≤ <tspan font-style="italic">x</tspan> ≤ 2</text>
 <text x="34.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">maximum <tspan font-style="italic">C</tspan> = 4</text>
 <line x1="46.0" y1="314.0" x2="272.0" y2="314.0" stroke="#64748b" stroke-width="1"/>
@@ -17,7 +17,7 @@
 <text x="46.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">0</text>
 <text x="144.3" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">1</text>
 <text x="242.5" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">2</text>
-<rect x="310.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ff9f9b" fill-opacity="0.5"/>
+<rect x="310.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ff9f9b" fill-opacity="0.3"/>
 <text x="328.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">S</tspan>: 0 ≤ <tspan font-style="italic">x</tspan> ≤ 1</text>
 <text x="328.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">maximum <tspan font-style="italic">C</tspan> = 1, upper bound 4</text>
 <line x1="340.0" y1="314.0" x2="566.0" y2="314.0" stroke="#64748b" stroke-width="1"/>
