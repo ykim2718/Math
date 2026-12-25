@@ -1,6 +1,6 @@
 # Sharp Upper Bound
-Version 9 | Created: 2026-12-23 | Updated: 2026-12-25 02:53 UTC<br>
-총 184 줄 | 읽기 약 10 분 | 이해 약 0.5 시간 (이공계 학부 4학년 기준)
+Version 10 | Created: 2026-12-23 | Updated: 2026-12-25 02:59 UTC<br>
+총 218 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Upper Bound, Supremum, Maximum](#1-upper-bound-supremum-maximum)
 - [2. Three Cases in Graphs](#2-three-cases-in-graphs)
@@ -8,6 +8,7 @@ Version 9 | Created: 2026-12-23 | Updated: 2026-12-25 02:53 UTC<br>
 - [4. Sharp Constant of an Inequality](#4-sharp-constant-of-an-inequality)
 - [5. Example: Upper Bound of the Z-Score](#5-example-upper-bound-of-the-z-score)
 - [6. Reason for the Equality](#6-reason-for-the-equality)
+- [7. Comparison of Constants](#7-comparison-of-constants)
 - [References](#references)
 - [Appendix A. Terminology](#appendix-a-terminology)
     - [A.1 Glossary](#a1-glossary)
@@ -77,22 +78,6 @@ C = \sup_x \frac{F(x)}{G(x)}
 
 Fig 4. Sharp constant of $x \le C (1 + x)$
 
-상수가 매개변수에 의존하는지는 sharp 인지와 별개의 기준이다.
-
-- **Universal constant (absolute constant)**: 허용된 모든 매개변수에서 통하는 상수 [[4](#ref-4)]. 가장 작을 필요는 없다.
-- **Parameter-dependent constant**: 매개변수에 따라 달라질 수 있는 상수 [[4](#ref-4)]. 예를 들어 $(n - 1) / \sqrt{n}$ 은 $n$ 에 따라 달라진다.
-
-예는 $d$ 개의 실수 $x_1, \ldots, x_d$ 의 평균의 제곱과 제곱의 평균을 비교하는 아래 부등식이다 [[4](#ref-4)].
-
-```math
-\left( \frac{1}{d} \sum_{j=1}^{d} x_j \right)^2 \le \frac{C}{d} \sum_{j=1}^{d} x_j^2
-```
-
-- $C = 1$ 은 모든 $d$ 와 모든 $x_j$ 에서 성립하므로 universal 이다. $x_j$ 가 모두 1 이면 등호가 성립하므로 sharp 이기도 하다.
-- $C = 2$ 도 universal 이지만 1 로 줄일 수 있으므로 sharp 가 아니다.
-
-Berry–Esseen 정리에는 sharp universal constant 가 있지만, sample 크기를 하나로 고정하면 가장 좋은 상수는 그보다 작다 [[1](#ref-1)].
-
 ## 5. Example: Upper Bound of the Z-Score
 
 크기가 $n$ 인 sample 에서 z-score 의 크기는 아래 값을 넘지 못한다. $x_i$ 는 sample 의 $i$ 번째 값, $\bar{x}$ 는 평균, $s$ 는 $n - 1$ 로 나눈 표준편차이다.
@@ -125,6 +110,50 @@ Fig 6. Unequal and equal remaining deviations, $n = 10$, $d = 0.9$
 
 나머지 편차가 모두 같으면 $s$ 는 0.3416 에서 0.3162 로 작아지고, z-score 는 2.635 에서 2.846 으로 커진다.
 
+## 7. Comparison of Constants
+
+Sharp constant 와 비슷한 네 개념을, [꼭지 5](#5-example-upper-bound-of-the-z-score) 의 우변을 $C \sqrt{n}$ 으로 바꾼 아래 부등식으로 비교한다. 매개변수는 부등식을 쓰기 전에 정하는 값이며, 여기서는 $n$ 이다.
+
+```math
+\max_i \frac{\lvert x_i - \bar{x} \rvert}{s} \le C \sqrt{n}
+```
+
+꼭지 5의 우변 $(n - 1) / \sqrt{n}$ 은 $\sqrt{n}$ 에 $(n - 1) / n$ 을 곱한 값이다. 따라서 $n$ 을 하나로 고정하면 부등식이 성립하는 가장 작은 $C$ 는 $(n - 1) / n$ 이며, $n$ 에 따른 값은 아래 Fig 7 이다.
+
+<img src="sharp-upper-bound-lecture-ko_fig/fig7.svg" width="606" style="max-width: 100%;" alt="Fig 7">
+
+Fig 7. Smallest $C$ for each $n$, and the constants 1 and 2
+
+부등식은 곡선과 그 위쪽의 $C$ 에서 성립한다. 곡선은 $n$ 이 커지면 1 로 수렴하지만 1 에 닿지 않는다.
+
+- **Sharp constant**: 정한 조건에서 부등식이 성립하는 가장 작은 상수 [[1](#ref-1)]. $n = 10$ 이면 0.9 이다.
+- **Asymptotically sharp constant**: 매개변수가 한없이 커질 때의 극한에서 더 줄일 수 없는 상수 [[4](#ref-4)]. $n \to \infty$ 이면 $(n - 1) / n$ 이 1 로 수렴하므로 1 이다.
+- **Sharp up to a constant**: 우변이 매개변수에 따라 커지는 속도는 더 줄일 수 없지만, 곱한 상수는 줄일 수도 있는 경우. 문헌의 정의를 찾지 못해 이 문서에서 정한 뜻이다. $C = 2$ 는 1 로 줄일 수 있지만, $\sqrt{n}$ 을 더 느리게 커지는 함수로 바꾸면 큰 $n$ 에서 부등식이 깨진다.
+- **Universal constant (absolute constant)**: 허용된 모든 매개변수에서 통하는 상수 [[5](#ref-5)]. 가장 작을 필요는 없으므로 1 과 2 가 모두 universal 이다. 매개변수에 따라 달라지는 $(n - 1) / n$ 은 parameter-dependent constant 이다.
+- **Dimension-free constant**: 차원에 따라 달라지지 않는 상수 [[6](#ref-6)]. 다른 매개변수에는 의존할 수 있다.
+
+위 부등식에는 차원이 없으므로, dimension-free constant 의 예는 $d$ 차원 vector 의 성분 $x_1, \ldots, x_d$ 에서 평균의 제곱과 제곱의 평균을 비교하는 아래 부등식이다 [[5](#ref-5)].
+
+```math
+\left( \frac{1}{d} \sum_{j=1}^{d} x_j \right)^2 \le \frac{C}{d} \sum_{j=1}^{d} x_j^2
+```
+
+$C = 1$ 은 모든 $d$ 에서 성립하므로 dimension-free 이다. $x_j$ 가 모두 1 이면 등호가 성립하므로 sharp 이기도 하다.
+
+다섯 개념을 두 기준으로 비교하면 아래 Table 1 이다.
+
+Table 1. Sharp constant and related concepts
+
+| Concept                       | Further reduction | Parameter dependence                   | Example            |
+| :---------------------------: | :---------------: | :------------------------------------: | :----------------: |
+| Sharp constant                | 불가능            | 의존할 수 있음                         | 0.9 ($n = 10$)     |
+| Asymptotically sharp constant | 극한에서 불가능   | 극한으로 보낸 매개변수에 의존하지 않음 | 1 ($n \to \infty$) |
+| Sharp up to a constant        | 가능할 수 있음    | 의존하지 않음                          | 2 (모든 $n$)       |
+| Universal constant            | 가능할 수 있음    | 의존하지 않음                          | 2 (모든 $n$)       |
+| Dimension-free constant       | 가능할 수 있음    | 차원에 의존하지 않음                   | 1 (모든 $d$)       |
+
+한 상수가 두 개념에 함께 들 수 있다. 모든 $n$ 에서 통하는 가장 작은 $C$ 는 1 이므로, 1 은 sharp universal constant 이다. $n = 10$ 으로 고정하면 가장 작은 상수 0.9 는 그보다 작다. Berry–Esseen 정리에서도 sample 크기를 하나로 고정하면 가장 좋은 상수는 sharp universal constant 보다 작다 [[1](#ref-1)].
+
 ## References
 
 <a id="ref-1"></a>
@@ -134,7 +163,11 @@ Fig 6. Unequal and equal remaining deviations, $n = 10$, $d = 0.9$
 <a id="ref-3"></a>
 [3] Wikipedia. [Upper and lower bounds](https://en.wikipedia.org/wiki/Upper_and_lower_bounds).<br>
 <a id="ref-4"></a>
-[4] Weisstein, E. W. [Universal Constant](https://mathworld.wolfram.com/UniversalConstant.html). MathWorld, A Wolfram Resource.
+[4] Mattner, L., Shevtsova, I. (2017). [An optimal Berry-Esseen type theorem for integrals of smooth functions](https://doi.org/10.48550/arXiv.1710.08503). arXiv:1710.08503.<br>
+<a id="ref-5"></a>
+[5] Weisstein, E. W. [Universal Constant](https://mathworld.wolfram.com/UniversalConstant.html). MathWorld, A Wolfram Resource.<br>
+<a id="ref-6"></a>
+[6] Deleaval, L., Guédon, O., Maurey, B. (2016). [Dimension free bounds for the Hardy–Littlewood maximal operator associated to convex sets](https://doi.org/10.48550/arXiv.1602.02015). arXiv:1602.02015.
 
 ---
 
@@ -146,6 +179,7 @@ Fig 6. Unequal and equal remaining deviations, $n = 10$, $d = 0.9$
 - **infimum**: 함수의 모든 값보다 작거나 같은 수 가운데 가장 큰 수.
 - **outlier**: z-score 의 크기가 정한 기준보다 큰 값.
 - **z-score**: 값에서 평균을 뺀 차이를 표준편차로 나눈 값.
+- **차원**: vector 의 성분 개수.
 - **편차**: 값에서 평균을 뺀 차이.
 
 ### A.2 Symbol Pronunciation
