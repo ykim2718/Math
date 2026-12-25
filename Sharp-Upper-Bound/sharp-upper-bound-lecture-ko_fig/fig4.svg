@@ -3,32 +3,32 @@
 <desc>x ≤ C(1 + x) holds for all x at C = 1, and fails for x greater than 4 at C = 0.8.</desc>
 <rect width="606" height="372" fill="#ffffff"/>
 <text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Sharp constant: smallest C for which the inequality holds</text>
-<rect x="16.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#8de5a1"/>
+<rect x="16.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#1ac938"/>
 <text x="34.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 1</text>
 <text x="34.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">holds for all <tspan font-style="italic">x</tspan>: sharp constant</text>
-<line x1="46.0" y1="314.0" x2="272.0" y2="314.0" stroke="#64748b" stroke-width="1"/>
-<line x1="46.0" y1="314.0" x2="46.0" y2="134.0" stroke="#64748b" stroke-width="1"/>
+<line x1="46.0" y1="314.0" x2="272.0" y2="314.0" stroke="#0f172a" stroke-width="1"/>
+<line x1="46.0" y1="314.0" x2="46.0" y2="134.0" stroke="#0f172a" stroke-width="1"/>
 <line x1="46.0" y1="314.0" x2="272.0" y2="314.0" stroke="#0f172a" stroke-width="4"/>
 <path d="M46.0 294.9 L272.0 141.7" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
 <path d="M46.0 314.0 L272.0 160.8" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="147.7" y="211.9" font-size="13" fill="#0f172a" font-weight="600" text-anchor="end"><tspan font-style="italic">C</tspan> <tspan font-style="italic">G</tspan>(<tspan font-style="italic">x</tspan>) = 1 + <tspan font-style="italic">x</tspan></text>
 <text x="192.9" y="252.7" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">x</tspan>) = <tspan font-style="italic">x</tspan></text>
-<text x="46.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">0</text>
-<text x="159.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">4</text>
-<text x="272.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">8</text>
-<rect x="310.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ffb482"/>
+<text x="46.0" y="334.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">0</text>
+<text x="159.0" y="334.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">4</text>
+<text x="272.0" y="334.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">8</text>
+<rect x="310.0" y="54.0" width="280.0" height="302.0" rx="14" fill="#ff7c00"/>
 <text x="328.0" y="84.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">C</tspan> = 0.8</text>
 <text x="328.0" y="108.0" font-size="14" fill="#0f172a" font-weight="600" text-anchor="start">fails for <tspan font-style="italic">x</tspan> &gt; 4</text>
-<path d="M453.0 237.4 L566.0 160.8 L566.0 176.1 Z" fill="#fffea3"/>
-<line x1="340.0" y1="314.0" x2="566.0" y2="314.0" stroke="#64748b" stroke-width="1"/>
-<line x1="340.0" y1="314.0" x2="340.0" y2="134.0" stroke="#64748b" stroke-width="1"/>
+<path d="M453.0 237.4 L566.0 160.8 L566.0 176.1 Z" fill="#ffc400"/>
+<line x1="340.0" y1="314.0" x2="566.0" y2="314.0" stroke="#0f172a" stroke-width="1"/>
+<line x1="340.0" y1="314.0" x2="340.0" y2="134.0" stroke="#0f172a" stroke-width="1"/>
 <line x1="340.0" y1="314.0" x2="566.0" y2="314.0" stroke="#0f172a" stroke-width="4"/>
 <path d="M340.0 298.7 L566.0 176.1" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
 <path d="M340.0 314.0 L566.0 160.8" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="449.9" y="206.8" font-size="13" fill="#0f172a" font-weight="600" text-anchor="end"><tspan font-style="italic">C</tspan> <tspan font-style="italic">G</tspan>(<tspan font-style="italic">x</tspan>) = 0.8(1 + <tspan font-style="italic">x</tspan>)</text>
 <text x="486.9" y="252.7" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">x</tspan>) = <tspan font-style="italic">x</tspan></text>
 <circle cx="453.0" cy="237.4" r="5" fill="#0f172a" stroke="#0f172a" stroke-width="1.5"/>
-<text x="340.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">0</text>
-<text x="453.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">4</text>
-<text x="566.0" y="334.0" font-size="13" fill="#334155" font-weight="400" text-anchor="middle">8</text>
+<text x="340.0" y="334.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">0</text>
+<text x="453.0" y="334.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">4</text>
+<text x="566.0" y="334.0" font-size="13" fill="#0f172a" font-weight="400" text-anchor="middle">8</text>
 </svg>
