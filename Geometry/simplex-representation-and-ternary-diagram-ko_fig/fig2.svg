@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="494" viewBox="0 0 606 494" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<title>Ternary diagram</title>
+<desc>Equilateral triangle with vertices A, B and C, grid lines at 0.2 steps, and the point a = 0.2, b = 0.3, c = 0.5 with its three guide lines.</desc>
+<rect width="606" height="494" fill="#ffffff"/>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Ternary diagram</text>
+<polygon points="303.0,92.0 103.0,438.4 503.0,438.4" fill="#f8fafc"/>
+<g opacity="0.4"><line x1="143.0" y1="369.1" x2="463.0" y2="369.1" stroke="#bc4444" stroke-width="1" stroke-linecap="round"/>
+</g>
+<g opacity="0.4"><line x1="183.0" y1="299.8" x2="423.0" y2="299.8" stroke="#bc4444" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="173.0" y="303.8" font-size="13" fill="#bc4444" font-weight="400" text-anchor="end">0.4</text>
+<g opacity="0.4"><line x1="223.0" y1="230.6" x2="383.0" y2="230.6" stroke="#bc4444" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="213.0" y="234.6" font-size="13" fill="#bc4444" font-weight="400" text-anchor="end">0.6</text>
+<g opacity="0.4"><line x1="263.0" y1="161.3" x2="343.0" y2="161.3" stroke="#bc4444" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="253.0" y="165.3" font-size="13" fill="#bc4444" font-weight="400" text-anchor="end">0.8</text>
+<g opacity="0.4"><line x1="423.0" y1="438.4" x2="263.0" y2="161.3" stroke="#326cb3" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="417.0" y="458.4" font-size="13" fill="#326cb3" font-weight="400" text-anchor="middle">0.2</text>
+<g opacity="0.4"><line x1="343.0" y1="438.4" x2="223.0" y2="230.6" stroke="#326cb3" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="337.0" y="458.4" font-size="13" fill="#326cb3" font-weight="400" text-anchor="middle">0.4</text>
+<g opacity="0.4"><line x1="263.0" y1="438.4" x2="183.0" y2="299.8" stroke="#326cb3" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="257.0" y="458.4" font-size="13" fill="#326cb3" font-weight="400" text-anchor="middle">0.6</text>
+<g opacity="0.4"><line x1="183.0" y1="438.4" x2="143.0" y2="369.1" stroke="#326cb3" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="177.0" y="458.4" font-size="13" fill="#326cb3" font-weight="400" text-anchor="middle">0.8</text>
+<g opacity="0.4"><line x1="343.0" y1="161.3" x2="183.0" y2="438.4" stroke="#25845d" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="353.0" y="161.3" font-size="13" fill="#25845d" font-weight="400" text-anchor="start">0.2</text>
+<g opacity="0.4"><line x1="383.0" y1="230.6" x2="263.0" y2="438.4" stroke="#25845d" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="393.0" y="230.6" font-size="13" fill="#25845d" font-weight="400" text-anchor="start">0.4</text>
+<g opacity="0.4"><line x1="423.0" y1="299.8" x2="343.0" y2="438.4" stroke="#25845d" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="433.0" y="299.8" font-size="13" fill="#25845d" font-weight="400" text-anchor="start">0.6</text>
+<g opacity="0.4"><line x1="463.0" y1="369.1" x2="423.0" y2="438.4" stroke="#25845d" stroke-width="1" stroke-linecap="round"/>
+</g>
+<text x="473.0" y="369.1" font-size="13" fill="#25845d" font-weight="400" text-anchor="start">0.8</text>
+<line x1="303.0" y1="92.0" x2="103.0" y2="438.4" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="103.0" y1="438.4" x2="503.0" y2="438.4" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="503.0" y1="438.4" x2="303.0" y2="92.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="143.0" y1="369.1" x2="463.0" y2="369.1" stroke="#bc4444" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="133.0" y="373.1" font-size="14" fill="#bc4444" font-weight="600" text-anchor="end"><tspan font-style="italic">a</tspan> = 0.2</text>
+<line x1="383.0" y1="438.4" x2="243.0" y2="195.9" stroke="#326cb3" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="377.0" y="476.4" font-size="14" fill="#326cb3" font-weight="600" text-anchor="middle"><tspan font-style="italic">b</tspan> = 0.3</text>
+<line x1="403.0" y1="265.2" x2="303.0" y2="438.4" stroke="#25845d" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="413.0" y="265.2" font-size="14" fill="#25845d" font-weight="600" text-anchor="start"><tspan font-style="italic">c</tspan> = 0.5</text>
+<circle cx="343.0" cy="369.1" r="7.00" fill="#0f172a" stroke="#ffffff" stroke-width="2"/>
+<text stroke="#f8fafc" stroke-width="4" paint-order="stroke" x="357.0" y="360.1" font-size="13" fill="#0f172a" font-weight="600" text-anchor="start"><tspan font-style="italic">P</tspan> (0.2, 0.3, 0.5)</text>
+<text x="303.0" y="78.0" font-size="16" fill="#bc4444" font-weight="600" text-anchor="middle">A (<tspan font-style="italic">a</tspan> = 1)</text>
+<text x="103.0" y="464.4" font-size="16" fill="#326cb3" font-weight="600" text-anchor="middle">B (<tspan font-style="italic">b</tspan> = 1)</text>
+<text x="503.0" y="464.4" font-size="16" fill="#25845d" font-weight="600" text-anchor="middle">C (<tspan font-style="italic">c</tspan> = 1)</text>
+</svg>

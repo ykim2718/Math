@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="316" viewBox="0 0 606 316" role="img" font-family="Inter, 'Segoe UI', 'Malgun Gothic', Arial, sans-serif">
+<title>Simplexes of dimension 1, 2 and 3</title>
+<desc>A line segment with two vertices, a triangle with three vertices and a tetrahedron with four vertices. The dashed edge of the tetrahedron is hidden.</desc>
+<rect width="606" height="316" fill="#ffffff"/>
+<text x="16.0" y="34.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="start">Simplexes of dimension 1, 2 and 3</text>
+<line x1="36.0" y1="170.0" x2="166.0" y2="170.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="36.0" cy="170.0" r="5.00" fill="#0f172a" />
+<circle cx="166.0" cy="170.0" r="5.00" fill="#0f172a" />
+<polygon points="303.0,75.0 228.0,205.0 378.0,205.0" fill="#a1c9f4"/>
+<line x1="303.0" y1="75.0" x2="228.0" y2="205.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="228.0" y1="205.0" x2="378.0" y2="205.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="378.0" y1="205.0" x2="303.0" y2="75.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="303.0" cy="75.0" r="5.00" fill="#0f172a" />
+<circle cx="228.0" cy="205.0" r="5.00" fill="#0f172a" />
+<circle cx="378.0" cy="205.0" r="5.00" fill="#0f172a" />
+<polygon points="505.0,70.0 436.0,185.0 514.0,217.0" fill="#a1c9f4"/>
+<polygon points="505.0,70.0 514.0,217.0 576.0,185.0" fill="#cfe3fa"/>
+<line x1="436.0" y1="185.0" x2="576.0" y2="185.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="505.0" y1="70.0" x2="436.0" y2="185.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="505.0" y1="70.0" x2="576.0" y2="185.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="505.0" y1="70.0" x2="514.0" y2="217.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="436.0" y1="185.0" x2="514.0" y2="217.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<line x1="514.0" y1="217.0" x2="576.0" y2="185.0" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="505.0" cy="70.0" r="5.00" fill="#0f172a" />
+<circle cx="436.0" cy="185.0" r="5.00" fill="#0f172a" />
+<circle cx="576.0" cy="185.0" r="5.00" fill="#0f172a" />
+<circle cx="514.0" cy="217.0" r="5.00" fill="#0f172a" />
+<text x="101.0" y="256.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle">1-Simplex</text>
+<text x="101.0" y="278.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">line segment</text>
+<text x="101.0" y="298.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">2 factors</text>
+<text x="303.0" y="256.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle">2-Simplex</text>
+<text x="303.0" y="278.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">triangle</text>
+<text x="303.0" y="298.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">3 factors</text>
+<text x="505.0" y="256.0" font-size="18" fill="#0f172a" font-weight="600" text-anchor="middle">3-Simplex</text>
+<text x="505.0" y="278.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">tetrahedron</text>
+<text x="505.0" y="298.0" font-size="14" fill="#475569" font-weight="400" text-anchor="middle">4 factors</text>
+</svg>
