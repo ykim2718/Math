@@ -1,5 +1,5 @@
 # Simplex Representation and Ternary Diagram
-Version 4 | Created: 2026-12-27 | Updated: 2026-12-27 12:41 UTC<br>
+Version 5 | Created: 2026-12-27 | Updated: 2026-12-27 12:45 UTC<br>
 총 228 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Simplex](#1-simplex)
@@ -138,7 +138,7 @@ Table 4. Visualization methods by purpose
 | :-------: | :----: | :-----: |
 | <a href="simplex-representation-and-ternary-diagram-ko_fig/original/ternary-scatter-plot-no-legend.jpg"><img src="simplex-representation-and-ternary-diagram-ko_fig/thumbnail/ternary-scatter-plot-no-legend.jpg" width="200" alt="Ternary Scatter Plot"></a> | **Ternary Scatter Plot** | 세 factor 의 상대적 비율을 표현한다. |
 | <a href="simplex-representation-and-ternary-diagram-ko_fig/original/ternary-bubble-plot.jpg"><img src="simplex-representation-and-ternary-diagram-ko_fig/thumbnail/ternary-bubble-plot.jpg" width="200" alt="Ternary Bubble Plot"></a> | **Ternary Bubble Plot** | 상대적 비율은 위치로, 절대적 크기는 점의 크기로 표현한다. |
-| <a href="simplex-representation-and-ternary-diagram-ko_fig/original/ternary-contour-plot.jpg"><img src="simplex-representation-and-ternary-diagram-ko_fig/thumbnail/ternary-contour-plot.jpg" width="200" alt="Ternary Contour Plot"></a> | **Ternary Contour Plot** | 세 factor 의 조합에 따른 성능, loss, R² 등의 결과를 색상과 등고선으로 표현한다. |
+| <a href="simplex-representation-and-ternary-diagram-ko_fig/original/ternary-contour-plot-no-legend.jpg"><img src="simplex-representation-and-ternary-diagram-ko_fig/thumbnail/ternary-contour-plot-no-legend.jpg" width="200" alt="Ternary Contour Plot"></a> | **Ternary Contour Plot** | 세 factor 의 조합에 따른 성능, loss, R² 등의 결과를 색상과 등고선으로 표현한다. |
 
 ## 6. Applications
 
