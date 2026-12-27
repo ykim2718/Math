@@ -1,6 +1,6 @@
 # Simplex Representation and Ternary Diagram
-Version 2 | Created: 2026-12-27 | Updated: 2026-12-27 12:31 UTC<br>
-총 218 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 3 | Created: 2026-12-27 | Updated: 2026-12-27 12:36 UTC<br>
+총 228 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Simplex](#1-simplex)
 - [2. Normalization to a Composition](#2-normalization-to-a-composition)
@@ -130,6 +130,16 @@ Table 3. Visualization methods for three factors
 | Ternary Contour | 구성비         | Response surface        |
 | 3D Scatter      | 원래 factor 값 | 독립적인 세 변수        |
 
+목적에 따른 시각화 방법은 아래 Table 4 이다. Thumbnail 을 누르면 원본 이미지가 열린다.
+
+Table 4. Visualization methods by purpose
+
+| Thumbnail | Method | Purpose |
+| :-------: | :----: | :-----: |
+| <a href="simplex-representation-and-ternary-diagram-ko_fig/original/ternary-scatter-plot.jpg"><img src="simplex-representation-and-ternary-diagram-ko_fig/thumbnail/ternary-scatter-plot.jpg" width="200" alt="Ternary Scatter Plot"></a> | **Ternary Scatter Plot** | 세 factor 의 상대적 비율을 표현한다. |
+| <a href="simplex-representation-and-ternary-diagram-ko_fig/original/ternary-bubble-plot.jpg"><img src="simplex-representation-and-ternary-diagram-ko_fig/thumbnail/ternary-bubble-plot.jpg" width="200" alt="Ternary Bubble Plot"></a> | **Ternary Bubble Plot** | 상대적 비율은 위치로, 절대적 크기는 점의 크기로 표현한다. |
+| <a href="simplex-representation-and-ternary-diagram-ko_fig/original/ternary-contour-plot.jpg"><img src="simplex-representation-and-ternary-diagram-ko_fig/thumbnail/ternary-contour-plot.jpg" width="200" alt="Ternary Contour Plot"></a> | **Ternary Contour Plot** | 세 factor 의 조합에 따른 성능, loss, R² 등의 결과를 색상과 등고선으로 표현한다. |
+
 ## 6. Applications
 
 - **Mixture Design**: 최적 혼합비를 분석한다. 성분의 비율을 factor 로 하고, 비율의 합이 100 % 라는 제약을 두는 실험 계획이다 [[4](#ref-4)].
@@ -142,9 +152,9 @@ Response 가 전체 크기 $S$ 에도 의존하면 $S$ 를 고정하거나 별�
 
 ## 7. Classification
 
-Ternary diagram 은 단순한 시각화 기법이 아니라, simplex 와 barycentric coordinates 에 기반한 좌표 표현 방법이다. 학문적 분류는 아래 Table 4 이다.
+Ternary diagram 은 단순한 시각화 기법이 아니라, simplex 와 barycentric coordinates 에 기반한 좌표 표현 방법이다. 학문적 분류는 아래 Table 5 이다.
 
-Table 4. Fields related to the ternary diagram
+Table 5. Fields related to the ternary diagram
 
 | Category                           | 관련 개념                        | 관련성 |
 | :--------------------------------: | :------------------------------: | :----: |
