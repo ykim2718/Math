@@ -1,6 +1,6 @@
 # Simplex Representation and Ternary Diagram
-Version 1 | Created: 2026-12-27 | Updated: 2026-12-27 12:27 UTC<br>
-총 216 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
+Version 2 | Created: 2026-12-27 | Updated: 2026-12-27 12:31 UTC<br>
+총 218 줄 | 읽기 약 20 분 | 이해 약 1 시간 (이공계 학부 4학년 기준)
 
 - [1. Simplex](#1-simplex)
 - [2. Normalization to a Composition](#2-normalization-to-a-composition)
@@ -88,6 +88,8 @@ $(a, b, c) = (0.2, 0.3, 0.5)$ 이면 $(x, y) = (0.6, 0.173)$ 이다.
 <img src="simplex-representation-and-ternary-diagram-ko_fig/fig2.svg" width="606" style="max-width: 100%;" alt="Fig 2">
 
 Fig 2. Ternary diagram with the point $(a, b, c) = (0.2, 0.3, 0.5)$
+
+Factor 값을 바꾸며 점의 이동을 보는 interactive chart: [https://ykim2718.github.io/Math/Geometry/simplex-representation-and-ternary-diagram-interactive-ko.html](https://ykim2718.github.io/Math/Geometry/simplex-representation-and-ternary-diagram-interactive-ko.html)
 
 - **꼭짓점**: 해당 factor 가 100 % 인 상태이다.
 - **대변**: 꼭짓점과 마주 보는 변이며, 해당 factor 가 0 % 인 상태이다.

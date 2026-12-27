@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Ternary Diagram</title>
+<style>
+:root{color-scheme:dark;--a:#d17b78;--b:#5b8bd0;--c:#4f9a72}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#ececec;font:15px/1.6 Inter,"Segoe UI","Malgun Gothic",Arial,sans-serif}
+main{max-width:800px;margin:auto;padding:24px 16px 40px}
+h1{font-size:20px;line-height:1.3;margin:0 0 6px}
+p{margin:0 0 20px}
+a{color:#9dbcf0}
+.card{background:#1c1c1c;border:1px solid #3a3a3a;border-radius:16px;padding:16px}
+#plot{display:block;width:100%;height:auto}
+.row{display:grid;grid-template-columns:66px 1fr 32px;gap:8px;align-items:center;height:38px;font-weight:600}
+output{text-align:right;font-variant-numeric:tabular-nums}
+input{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;border-radius:12px;background:#2a2a2a;cursor:pointer}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+input:focus-visible,button:focus-visible{outline:2px solid #9dbcf0;outline-offset:2px}
+.a{color:var(--a)}.b{color:var(--b)}.c{color:var(--c)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #3a3a3a;margin-top:12px;padding-top:16px;font-size:14px}
+.vals b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#2a2a2a;margin:8px 0}
+.bar i{width:0}
+#sum{font-size:14px;margin:0 0 10px}
+button{width:100%;height:30px;border:1px solid #4a4a4a;border-radius:15px;background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:#2a2a2a}
+</style>
+</head>
+<body>
+<main>
+<h1>Interactive Ternary Diagram</h1>
+<p>각 factor 의 값을 바꾸면 삼각 좌표의 위치가 바뀐다. 정의와 읽는 법은 <a href="https://github.com/ykim2718/Math/blob/main/Geometry/simplex-representation-and-ternary-diagram-ko.md">본문</a>에 있다.</p>
+<div class="card">
+<svg id="plot" viewBox="0 0 736 650" role="img" aria-label="Ternary diagram"></svg>
+<label class="row"><span class="a">Factor A</span><input id="A" type="range" min="0" max="100" value="20"><output id="oA"></output></label>
+<label class="row"><span class="b">Factor B</span><input id="B" type="range" min="0" max="100" value="30"><output id="oB"></output></label>
+<label class="row"><span class="c">Factor C</span><input id="C" type="range" min="0" max="100" value="50"><output id="oC"></output></label>
+<div class="vals">
+<span>Normalized A<b id="nA" class="a"></b></span><span>Normalized B<b id="nB" class="b"></b></span><span>Normalized C<b id="nC" class="c"></b></span>
+</div>
+<div class="bar"><i id="bA" style="background:var(--a)"></i><i id="bB" style="background:var(--b)"></i><i id="bC" style="background:var(--c)"></i></div>
+<p id="sum" aria-live="polite"></p>
+<button id="reset" type="button">Reset</button>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const K = ['A', 'B', 'C'], INIT = [20, 30, 50];
+const COL = ['var(--a)', 'var(--b)', 'var(--c)'];
+const X0 = 74, Y0 = 72, SIDE = 588, H = SIDE * Math.sqrt(3) / 2;
+const V = [[X0 + SIDE / 2, Y0], [X0, Y0 + H], [X0 + SIDE, Y0 + H]];
+const pt = w => [0, 1].map(k => V.reduce((s, v, i) => s + v[k] * w[i], 0));
+// The two ends of the line on which factor i holds the share t.
+const ends = (i, t) => [1, 2].map(d => { const w = [0, 0, 0]; w[i] = t; w[(i + d) % 3] = 1 - t; return pt(w); });
+const line = ([p, q], attr) => `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${attr}/>`;
+const text = (x, y, s, size, attr) => `<text x="${x}" y="${y}" font-size="${size}" ${attr}>${s}</text>`;
+
+const TICK = [[-15, 6, 'end'], [0, 27, 'middle'], [12, 6, 'start']];
+let grid = '';
+for (let i = 0; i < 3; i++) for (const t of [20, 40, 60, 80]) {
+  const e = ends(i, t / 100);
+  grid += line(e, `stroke="${COL[i]}" stroke-width="1.5" opacity=".35"`)
+        + text(e[0][0] + TICK[i][0], e[0][1] + TICK[i][1], t, 18, `fill="${COL[i]}" text-anchor="${TICK[i][2]}"`);
+}
+const frame = `<polygon points="${V.map(v => v.join()).join(' ')}" fill="none" stroke="#f2f2f2" stroke-width="3"/>`
+  + text(368, 36, 'A (100%)', 24, `fill="${COL[0]}" font-weight="600" text-anchor="middle"`)
+  + text(2, 639, 'B (100%)', 24, `fill="${COL[1]}" font-weight="600"`)
+  + text(734, 639, 'C (100%)', 24, `fill="${COL[2]}" font-weight="600" text-anchor="end"`);
+
+function draw() {
+  const raw = K.map(k => +$(k).value), S = raw[0] + raw[1] + raw[2];
+  const w = S ? raw.map(v => v / S) : null;
+  K.forEach((k, i) => {
+    $('o' + k).textContent = raw[i];
+    $('n' + k).textContent = w ? (100 * w[i]).toFixed(1) + '%' : '–';
+    $('b' + k).style.width = w ? 100 * w[i] + '%' : 0;
+  });
+  let point = '';
+  if (w) {
+    const [x, y] = pt(w), bx = Math.min(Math.max(x, 114), 622), by = y < 115 ? y + 20 : y - 57;
+    point = w.map((t, i) => line(ends(i, t), `stroke="${COL[i]}" stroke-width="2.5" stroke-dasharray="10 7"`)).join('')
+      + `<rect x="${bx - 112}" y="${by}" width="224" height="37" rx="7" fill="#585858"/>`
+      + text(bx, by + 25, `(${w.map(t => (100 * t).toFixed(1)).join(', ')})`, 18, 'fill="#fff" text-anchor="middle"')
+      + `<circle cx="${x}" cy="${y}" r="13" fill="#ececec" stroke="#fff" stroke-width="3"/>`;
+  }
+  $('plot').innerHTML = grid + frame + point;
+  $('sum').textContent = w ? `Original sum: ${S} · Normalized sum: 100%` : 'Original sum: 0 · 합이 0 이면 정규화할 수 없다.';
+}
+K.forEach(k => $(k).addEventListener('input', draw));
+$('reset').addEventListener('click', () => { K.forEach((k, i) => $(k).value = INIT[i]); draw(); });
+draw();
+</script>
+</body>
+</html>
