@@ -25,13 +25,13 @@ from matplotlib.transforms import Bbox
 from scipy.stats import chi2, norm
 
 __author__ = 'yRocket'
-__version__ = "0.0.0+20261230"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.1+20261230"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 NU_LEVELS: tuple = (1.0, 2.0, 3.0, 4.0, 5.0)  # true NU, %
 IMPROVEMENTS: tuple = tuple(p / 100 for p in range(10, 100, 10))
 SAMPLE_COUNTS: tuple = (10, 20, 30, 40, 44, 50, 60, 80, 100, 150, 200)
 CURVE_COUNTS: tuple = tuple(range(10, 201))
-REFERENCE_IMPROVEMENT: float = 0.6
+REFERENCE_IMPROVEMENT: float = 0.5
 REFERENCE_COUNT: int = 44
 COVERAGE: float = 0.95
 CONFIDENCE: float = 0.95

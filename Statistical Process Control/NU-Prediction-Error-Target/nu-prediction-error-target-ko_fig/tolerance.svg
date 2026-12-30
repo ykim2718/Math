@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-30T07:36:04.409615</dc:date>
+    <dc:date>2026-12-30T13:47:43.514287</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -1086,8 +1086,8 @@ z
     </g>
    </g>
    <g id="line2d_33">
-    <path d="M 364.1 310.64 
-L 364.1 14.864 
+    <path d="M 307.4 310.64 
+L 307.4 14.864 
 " clip-path="url(#p38dc4e62e5)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #696969; stroke-width: 1.2"/>
    </g>
    <g id="patch_3">
@@ -1188,8 +1188,8 @@ z
     </g>
    </g>
    <g id="text_26">
-    <!-- i = 60 % -->
-    <g transform="translate(310.334375 30.489) scale(0.12 -0.12)">
+    <!-- i = 50 % -->
+    <g transform="translate(253.780625 30.489) scale(0.12 -0.12)">
      <defs>
       <path id="Inter-Regular-5ff" d="M 706 1394 
 L 3531 1394 
@@ -1209,10 +1209,10 @@ z
      <use xlink:href="#Inter-Regular-6eb" transform="translate(24.21875 0)"/>
      <use xlink:href="#Inter-Regular-5ff" transform="translate(52.34375 0)"/>
      <use xlink:href="#Inter-Regular-6eb" transform="translate(118.5 0)"/>
-     <use xlink:href="#Inter-Regular-547" transform="translate(146.625 0)"/>
-     <use xlink:href="#Inter-Regular-53f" transform="translate(208.640625 0)"/>
-     <use xlink:href="#Inter-Regular-6eb" transform="translate(271.734375 0)"/>
-     <use xlink:href="#Inter-Regular-6ca" transform="translate(299.859375 0)"/>
+     <use xlink:href="#Inter-Regular-545" transform="translate(146.625 0)"/>
+     <use xlink:href="#Inter-Regular-53f" transform="translate(207.421875 0)"/>
+     <use xlink:href="#Inter-Regular-6eb" transform="translate(270.515625 0)"/>
+     <use xlink:href="#Inter-Regular-6ca" transform="translate(298.640625 0)"/>
     </g>
    </g>
   </g>
