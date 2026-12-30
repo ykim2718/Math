@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="520" viewBox="0 0 606 520" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title id="t">Hierarchy of the prediction error targets</title>
+<desc id="d">Left flow: the true NU and the improvement i set the tolerance D. Right flow: the sample count n sets the tolerance factor k(n). Both give the SEP target, s at most D / k(n), which assumes no bias. With bias, the check is that the absolute mean error plus k(n) s is at most D.</desc>
+<rect width="606" height="520" fill="#ffffff"/>
+<text x="16" y="36" font-size="18" font-weight="600" fill="#0f172a">From the improvement to the bias check</text>
+<rect x="16" y="56" width="271" height="88" rx="14" fill="#f8fafc"/>
+<g text-anchor="middle"><text x="151.5" y="84" font-size="16" font-weight="600" fill="#0f172a">Engineering requirement</text><text x="151.5" y="107" font-size="14" fill="#0f172a"><tspan font-style="italic">NU</tspan>, <tspan font-style="italic">i</tspan></text><text x="151.5" y="129" font-size="13" fill="#64748b">true NU and improvement</text></g>
+<rect x="319" y="56" width="271" height="88" rx="14" fill="#f8fafc"/>
+<g text-anchor="middle"><text x="454.5" y="84" font-size="16" font-weight="600" fill="#0f172a">Validation samples</text><text x="454.5" y="107" font-size="14" fill="#0f172a"><tspan font-style="italic">n</tspan></text><text x="454.5" y="129" font-size="13" fill="#64748b">sample count</text></g>
+<path d="M151.5 150V170M146.5 165L151.5 170L156.5 165" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454.5 150V170M449.5 165L454.5 170L459.5 165" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="176" width="271" height="88" rx="14" fill="#f8fafc"/>
+<g text-anchor="middle"><text x="151.5" y="204" font-size="16" font-weight="600" fill="#0f172a">Tolerance</text><text x="151.5" y="227" font-size="14" fill="#0f172a"><tspan font-style="italic">D</tspan> = <tspan font-style="italic">NU</tspan> <tspan font-style="italic">i</tspan> / (2 − <tspan font-style="italic">i</tspan>)</text><text x="151.5" y="249" font-size="13" fill="#64748b">limits each prediction error</text></g>
+<rect x="319" y="176" width="271" height="88" rx="14" fill="#f8fafc"/>
+<g text-anchor="middle"><text x="454.5" y="204" font-size="16" font-weight="600" fill="#0f172a">Tolerance factor</text><text x="454.5" y="227" font-size="14" fill="#0f172a"><tspan font-style="italic">k</tspan>(<tspan font-style="italic">n</tspan>)</text><text x="454.5" y="249" font-size="13" fill="#64748b">95 % coverage, 95 % confidence</text></g>
+<path d="M151.5 270V290M146.5 285L151.5 290L156.5 285" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M454.5 270V290M449.5 285L454.5 290L459.5 285" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="296" width="574" height="88" rx="14" fill="#4f46e5"/>
+<g text-anchor="middle"><text x="303" y="324" font-size="16" font-weight="600" fill="#ffffff">SEP target</text><text x="303" y="347" font-size="14" fill="#ffffff"><tspan font-style="italic">s</tspan> ≤ <tspan font-style="italic">D</tspan> / <tspan font-style="italic">k</tspan>(<tspan font-style="italic">n</tspan>)</text><text x="303" y="369" font-size="13" fill="#e0e7ff">limits the spread of the errors, assumes no bias</text></g>
+<path d="M303 390V410M298 405L303 410L308 405" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="416" width="574" height="88" rx="14" fill="#f8fafc"/>
+<g text-anchor="middle"><text x="303" y="444" font-size="16" font-weight="600" fill="#0f172a">Bias check</text><text x="303" y="467" font-size="14" fill="#0f172a">|<tspan font-style="italic">e̅</tspan>| + <tspan font-style="italic">k</tspan>(<tspan font-style="italic">n</tspan>) <tspan font-style="italic">s</tspan> ≤ <tspan font-style="italic">D</tspan></text><text x="303" y="489" font-size="13" fill="#64748b">adds the size of the mean error</text></g>
+</svg>

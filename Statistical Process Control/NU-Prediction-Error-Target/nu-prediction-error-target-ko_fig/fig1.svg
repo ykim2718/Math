@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="296" viewBox="0 0 606 296" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+<title id="t">Taxonomy of the prediction error targets</title>
+<desc id="d">Axis 1, what is limited: one prediction error, by the tolerance D; spread of the errors, by the SEP target. Axis 2, what sets the limit: engineering requirement, from the true NU and the improvement i; statistical calculation, from the tolerance D and the sample count n.</desc>
+<rect width="606" height="296" fill="#ffffff"/>
+<text x="16" y="36" font-size="18" font-weight="600" fill="#0f172a">NU prediction error target</text>
+<path d="M16 56H590M16 168H590M16 280H590" stroke="#e2e8f0" stroke-width="1"/>
+<text x="16" y="106" font-size="13" fill="#64748b">Axis 1</text><text x="16" y="128" font-size="16" font-weight="600" fill="#0f172a">What is limited</text>
+<rect x="184" y="78" width="196" height="30" rx="15" fill="#eef2ff"/><text x="282" y="98" font-size="14" font-weight="600" fill="#3730a3" text-anchor="middle">One prediction error</text><text x="396" y="98" font-size="13" fill="#0f172a">tolerance <tspan font-style="italic">D</tspan></text>
+<rect x="184" y="116" width="196" height="30" rx="15" fill="#eef2ff"/><text x="282" y="136" font-size="14" font-weight="600" fill="#3730a3" text-anchor="middle">Spread of the errors</text><text x="396" y="136" font-size="13" fill="#0f172a">SEP target</text>
+<text x="16" y="218" font-size="13" fill="#64748b">Axis 2</text><text x="16" y="240" font-size="16" font-weight="600" fill="#0f172a">What sets the limit</text>
+<rect x="184" y="190" width="196" height="30" rx="15" fill="#eef2ff"/><text x="282" y="210" font-size="14" font-weight="600" fill="#3730a3" text-anchor="middle">Engineering requirement</text><text x="396" y="210" font-size="13" fill="#0f172a">true NU, improvement <tspan font-style="italic">i</tspan></text>
+<rect x="184" y="228" width="196" height="30" rx="15" fill="#eef2ff"/><text x="282" y="248" font-size="14" font-weight="600" fill="#3730a3" text-anchor="middle">Statistical calculation</text><text x="396" y="248" font-size="13" fill="#0f172a">tolerance <tspan font-style="italic">D</tspan>, sample count <tspan font-style="italic">n</tspan></text>
+</svg>

@@ -1,6 +1,6 @@
 # NU Prediction Error Target
-Version 1 | Created: 2026-12-30 | Updated: 2026-12-30 13:48 UTC<br>
-총 398 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 2 | Created: 2026-12-30 | Updated: 2026-12-30 13:56 UTC<br>
+총 378 줄 | 읽기 약 20 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -88,45 +88,25 @@ $i$ 와 $r$ 는 식에서 비율로 계산하고 본문에서는 % 로 적는다
 
 ## 5. Taxonomy and its Hierarchy
 
-예측 오차의 목표는 무엇을 제한하는가에 따라 허용 범위와 SEP 목표의 둘로 나뉜다. 허용 범위는 예측 오차 하나의 크기를 제한하고, SEP 목표는 예측 오차 전체의 퍼짐을 제한한다. 두 목표의 축과 값은 아래 Fig 1 이다.
+예측 오차의 목표는 무엇을 제한하는가에 따라 허용 범위와 SEP 목표의 둘로 나뉜다. 허용 범위는 예측 오차 하나의 크기를 제한하고, SEP 목표는 예측 오차 전체의 퍼짐을 제한한다. 두 목표의 축과 값은 아래 [Fig 1](#fig-1) 이다.
 
 <a id="fig-1"></a>
 
-```text
-NU prediction error target
-|
-+-- what is limited
-|   +-- one prediction error        tolerance D
-|   +-- spread of the errors        SEP target
-|
-+-- what sets the limit
-    +-- engineering requirement     true NU, improvement i
-    +-- statistical calculation     tolerance D, sample count n
-```
+<img src="nu-prediction-error-target-ko_fig/fig1.svg" width="606" style="max-width: 100%;" alt="Fig 1">
 
 Fig 1. Taxonomy of the prediction error targets
 
 - 첫째 축의 두 값은 둘째 축의 두 값과 차례로 짝을 이룬다. 허용 범위는 공학적 요구로, SEP 목표는 통계 계산으로 정한다.
 
-허용 범위를 먼저 정하고 SEP 목표를 그다음에 정하는 차례는 아래 Fig 2 이다.
+허용 범위를 먼저 정하고 SEP 목표를 그다음에 정하는 차례는 아래 [Fig 2](#fig-2) 이다.
 
 <a id="fig-2"></a>
 
-```text
-true NU, improvement i
-|
-+-- tolerance D                  each prediction error, independent of n
-    |
-    +-- tolerance factor k(n)    95 % coverage, 95 % confidence
-        |
-        +-- SEP target           spread of the errors, assumes no bias
-            |
-            +-- bias check       mean error added to k(n) times the SEP
-```
+<img src="nu-prediction-error-target-ko_fig/fig2.svg" width="606" style="max-width: 100%;" alt="Fig 2">
 
 Fig 2. Hierarchy of the prediction error targets
 
-- 한 단계 내려갈 때마다 앞 단계의 값을 쓴다. SEP 목표는 편향이 없다고 가정하며, 편향이 있으면 마지막 단계로 판정한다.
+- 왼쪽 흐름에서 허용 범위를, 오른쪽 흐름에서 공차계수를 정하고, 두 값으로 SEP 목표를 정한다. SEP 목표는 편향이 없다고 가정하며, 편향이 있으면 마지막 단계로 판정한다.
 
 ### 5.1 Comparison
 
