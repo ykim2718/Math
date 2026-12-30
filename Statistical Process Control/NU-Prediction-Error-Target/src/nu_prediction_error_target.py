@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compute the target values of the NU prediction error and draw the two charts of nu-prediction-error-target-ko.md.
 
-The tolerance is D = NU i / (2 - i), eq. (4), where i is the improvement to be resolved. The target of the standard
-error of prediction is D / k(n), eq. (6), where k(n) is Howe's approximation of the two-sided normal tolerance factor,
-eq. (5). Every number is written with the format '.4g'.
+The tolerance is D = NU i / (2 - i), eqs. (1) and (2), where i is the improvement to be resolved. The target of the standard
+error of prediction is D / k(n), eq. (4), where k(n) is Howe's approximation of the two-sided normal tolerance factor,
+eq. (3). Every number is written with the format '.4g'.
 
 Outputs in the output folder:
     tolerance.svg, tolerance.csv        D over the improvement i for each true NU
@@ -20,12 +20,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.colors import TABLEAU_COLORS
+import seaborn as sns
 from matplotlib.transforms import Bbox
 from scipy.stats import chi2, norm
 
 __author__ = 'yRocket'
-__version__ = "0.0.1+20261230"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
+__version__ = "0.0.2+20261230"  # Semantic Versioning: Major.Minor.Patch+YYYYMMDD
 
 NU_LEVELS: tuple = (1.0, 2.0, 3.0, 4.0, 5.0)  # true NU, %
 IMPROVEMENTS: tuple = tuple(p / 100 for p in range(10, 100, 10))
@@ -42,14 +42,14 @@ RASTER_DPI: int = 100
 
 
 def relative_tolerance(improvement: float) -> float:
-    """Return r = i / (2 - i), eq. (3)."""
+    """Return r = i / (2 - i), eq. (1)."""
     if not 0 < improvement < 1:
         raise ValueError(f"improvement must lie in (0, 1): {improvement=}")
     return improvement / (2 - improvement)
 
 
 def tolerance_factor(count: int) -> float:
-    """Return k(n) of Howe's approximation, eq. (5)."""
+    """Return k(n) of Howe's approximation, eq. (3)."""
     if count < 2:
         raise ValueError(f"count must be 2 or more: {count=}")
     z = norm.ppf((1 + COVERAGE) / 2)
@@ -99,7 +99,7 @@ def save_with_margin(fig: plt.Figure, path: pathlib.Path) -> None:
     plt.close(fig)
 
 
-def draw(table: pd.DataFrame, x: str, x_scale: float, x_label: str, y_label: str,
+def draw(table: pd.DataFrame, x: str, x_label: str, y_label: str,
          reference: float, reference_label: str, markers: bool, path: pathlib.Path) -> None:
     """Draw one line per true NU over column x, with the reference as a dashed vertical line."""
     scale = FIGSIZE[0] / REFERENCE_WIDTH
@@ -107,14 +107,14 @@ def draw(table: pd.DataFrame, x: str, x_scale: float, x_label: str, y_label: str
                          'svg.hashsalt': path.stem})
     fig, ax = plt.subplots(figsize=FIGSIZE)
     fig.subplots_adjust(left=0.1, right=0.87, bottom=0.15, top=0.94)
-    xs = table[x] * x_scale
-    for nu, color in zip(NU_LEVELS, TABLEAU_COLORS.values()):
+    xs = table[x]
+    for nu, color in zip(NU_LEVELS, sns.color_palette('colorblind').as_hex()):
         ys = table[f'NU {nu:g}%']
         ax.plot(xs, ys, color=color, linewidth=2, marker='o' if markers else None, markersize=6)
         ax.annotate(f'NU {nu:g} %', xy=(xs.iloc[-1], ys.iloc[-1]), xytext=(9, 0), textcoords='offset points',
                     va='center', fontsize=FONT_SIZES['text_box'] * scale)
-    ax.axvline(reference * x_scale, color='dimgray', linestyle='--', linewidth=1.2)
-    ax.annotate(reference_label, xy=(reference * x_scale, 1), xycoords=('data', 'axes fraction'), xytext=(-6, -4),
+    ax.axvline(reference, color='dimgray', linestyle='--', linewidth=1.2)
+    ax.annotate(reference_label, xy=(reference, 1), xycoords=('data', 'axes fraction'), xytext=(-6, -4),
                 textcoords='offset points', ha='right', va='top', fontsize=FONT_SIZES['text_box'] * scale)
     ax.set_xlabel(x_label)
     ax.set_ylabel(y_label)
@@ -144,9 +144,9 @@ if __name__ == '__main__':
     for name, frame in outputs.items():
         frame.to_csv(cli.output_folder / f'{name}.csv', index=False, float_format='%.4g')
         print(f"{name}\n{frame.map(lambda v: f'{v:.4g}').to_string(index=False)}\n")
-    draw(table=outputs['tolerance'], x='i', x_scale=100, x_label='Improvement i (%)', y_label='Tolerance D (%p)',
-         reference=REFERENCE_IMPROVEMENT, reference_label=f'i = {REFERENCE_IMPROVEMENT * 100:g} %', markers=True,
+    draw(table=outputs['tolerance'], x='i', x_label='Improvement i', y_label='Tolerance D (%p)',
+         reference=REFERENCE_IMPROVEMENT, reference_label=f'i = {REFERENCE_IMPROVEMENT:g}', markers=True,
          path=cli.output_folder / 'tolerance.svg')
-    draw(table=sep_table(counts=CURVE_COUNTS), x='n', x_scale=1, x_label='Sample count n', y_label='SEP target (%p)',
+    draw(table=sep_table(counts=CURVE_COUNTS), x='n', x_label='Sample count n', y_label='SEP target (%p)',
          reference=REFERENCE_COUNT, reference_label=f'n = {REFERENCE_COUNT}', markers=False,
          path=cli.output_folder / 'sep-target.svg')

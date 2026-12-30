@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-30T13:47:43.688571</dc:date>
+    <dc:date>2026-12-30T13:58:19.907597</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -909,7 +909,7 @@ L 421.993684 254.74584
 L 507.938947 254.116511 
 L 534.2 253.959726 
 L 534.2 253.959726 
-" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #1f77b4; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #0173b2; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_28">
     <path d="M 80.6 238.822551 
@@ -942,7 +942,7 @@ L 417.218947 198.934861
 L 474.515789 198.03508 
 L 534.2 197.279453 
 L 534.2 197.279453 
-" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #ff7f0e; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #de8f05; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_29">
     <path d="M 80.6 202.913827 
@@ -980,7 +980,7 @@ L 445.867368 142.369308
 L 498.389474 141.251114 
 L 534.2 140.599179 
 L 534.2 140.599179 
-" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #2ca02c; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #029e73; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_30">
     <path d="M 80.6 167.005102 
@@ -1022,7 +1022,7 @@ L 453.029474 86.058044
 L 498.389474 84.788152 
 L 534.2 83.918906 
 L 534.2 83.918906 
-" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #d62728; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #d55e00; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_31">
     <path d="M 80.6 131.096378 
@@ -1067,7 +1067,7 @@ L 460.191579 29.643821
 L 500.776842 28.248597 
 L 534.2 27.238632 
 L 534.2 27.238632 
-" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #9467bd; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p4ba5986030)" style="fill: none; stroke: #cc78bc; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="line2d_32">
     <path d="M 161.770526 310.64 
