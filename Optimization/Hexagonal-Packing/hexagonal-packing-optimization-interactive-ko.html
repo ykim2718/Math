@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Hexagonal Packing</title>
+<style>
+:root{color-scheme:dark;--t:#14a090;--r:#e5484d;--m:#a8a8a8}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#ececec;font:15px/1.6 Inter,"Segoe UI","Malgun Gothic",Arial,sans-serif}
+main{max-width:800px;margin:auto;padding:24px 16px 40px}
+h1{font-size:20px;line-height:1.3;margin:0 0 6px}
+h2{font-size:15px;font-weight:600;margin:0}
+p{margin:0 0 20px}
+a{color:#9dbcf0}
+.card{background:#1c1c1c;border:1px solid #3a3a3a;border-radius:16px;padding:16px}
+.row{display:grid;grid-template-columns:172px 1fr 32px;gap:8px;align-items:center;min-height:38px;font-weight:600}
+output{text-align:right;font-size:18px;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;border-radius:12px;background:#2a2a2a;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+input:focus-visible,button:focus-visible{outline:2px solid #9dbcf0;outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+button{height:32px;min-width:42px;padding:0 13px;border:1px solid #4a4a4a;border-radius:16px;background:none;color:inherit;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+button:hover{background:#2a2a2a}
+button[aria-pressed=true]{background:#ececec;color:#111;border-color:#ececec}
+#play{min-width:84px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.check input{width:16px;height:16px;margin:0;accent-color:var(--t)}
+svg{display:block;width:100%;height:auto}
+#plot circle{fill:var(--t);stroke:var(--t);stroke-width:2.5;vector-effect:non-scaling-stroke;transition:transform .45s ease,fill-opacity .45s ease,opacity .3s ease}
+#plot .fast{transition:none}
+.note{font-size:13px;color:var(--m);margin:8px 0 0}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid #3a3a3a;margin-top:12px;padding-top:14px;font-size:13px;color:var(--m)}
+.vals b{display:block;font-size:20px;font-weight:600;color:#ececec;font-variant-numeric:tabular-nums}
+#rows{margin:10px 0 0;font-weight:600}
+.chart{border-top:1px solid #3a3a3a;margin-top:14px;padding-top:14px}
+#chart{cursor:pointer;touch-action:pan-y}
+#chart text{fill:var(--m);font-size:13px}
+@media(max-width:560px){.row{grid-template-columns:1fr 32px}.row input{grid-column:1/-1;grid-row:2}.vals{grid-template-columns:repeat(2,1fr)}#chart text{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#plot circle{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Interactive Hexagonal Packing</h1>
+<p>원의 개수와 한 행의 최대 개수를 바꾸면 penalty 가 가장 작은 배치를 다시 구한다. 정의와 계산 방법은 <a href="https://github.com/ykim2718/Math/blob/main/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-ko.md">본문</a>에 있다.</p>
+<div class="card">
+<label class="row"><span>한 행의 최대 개수 M</span><input id="M" type="range" min="2" max="8" value="4"><output id="oM"></output></label>
+<label class="row"><span>전체 원의 개수 N</span><input id="N" type="range" min="1" max="40" value="11"><output id="oN"></output></label>
+<div class="tools">
+<button id="play" type="button">▶ 재생</button>
+<span id="presets" class="tools" style="margin:0"></span>
+<label class="check"><input id="smooth" type="checkbox">인접한 행의 개수 차이를 1 로 제한</label>
+</div>
+<svg id="plot" viewBox="0 0 736 520" role="img" aria-labelledby="rows"></svg>
+<p class="note">밝은 원일수록 무게중심 (+) 에서 멀어 penalty 가 크다. 점선은 한 행의 최대 폭이다.</p>
+<div class="vals">
+<span>가장 긴 행 W<b id="vW"></b></span><span>행의 수 H<b id="vH"></b></span><span>Penalty J<b id="vJ"></b></span><span>가장 먼 원의 거리<b id="vR"></b></span>
+</div>
+<p id="rows" aria-live="polite"></p>
+<div class="chart">
+<h2>N 에 따른 최소 penalty</h2>
+<svg id="chart" viewBox="0 0 736 230" role="img" aria-label="N 에 따른 최소 penalty"></svg>
+<p class="note" id="legend"></p>
+</div>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const NMAX = 40, PRESETS = [7, 9, 11, 13, 19, 25], S3 = Math.sqrt(3) / 2, STEP_MS = 900;
+
+// Fewer rows first, then more circles in the upper rows: the tie-break of section 7.2.
+function precedes(a, b) {
+  if (a.length !== b.length) return a.length < b.length;
+  const i = a.findIndex((v, k) => v !== b[k]);
+  return i >= 0 && a[i] > b[i];
+}
+
+// Exact branch and bound of section 7.2 on the integer score Q. smooth adds Eq. (16).
+function solve(N, M, smooth) {
+  const rows = [];
+  let best = null, bestQ = Infinity;
+  (function dfs(K, A, B, C) {
+    if (K === N) {
+      const Q = N * A + 9 * (N * C - B * B);
+      if (Q < bestQ || (Q === bestQ && precedes(rows, best))) { bestQ = Q; best = rows.slice(); }
+      return;
+    }
+    const j = rows.length, last = rows[j - 1];
+    for (let v = Math.min(M, N - K); v > 0; v--) {
+      if (j && (smooth ? Math.abs(last - v) !== 1 : (last + v) % 2 === 0)) continue;
+      const k = K + v, a = A + v * (v * v - 1), b = B + j * v, c = C + j * j * v;
+      if (N * (k * a + 9 * (k * c - b * b)) > k * bestQ) continue;
+      rows.push(v); dfs(k, a, b, c); rows.pop();
+    }
+  })(0, 0, 0, 0);
+  return {rows: best, J: bestQ / (12 * N * N)};
+}
+
+const cache = new Map();
+function optimum(N, M, smooth) {
+  const key = [N, M, smooth].join();
+  if (!cache.has(key)) cache.set(key, solve(N, M, smooth));
+  return cache.get(key);
+}
+
+// Centers in units of d, with the centroid at the origin.
+function centers(rows) {
+  const N = rows.reduce((s, v) => s + v, 0), mean = rows.reduce((s, v, j) => s + j * v, 0) / N;
+  return rows.flatMap((v, j) => Array.from({length: v}, (_, i) => [i - (v - 1) / 2, S3 * (j - mean)]));
+}
+
+const NS = 'http://www.w3.org/2000/svg';
+const plot = $('plot'), W = 736, H = 520, PAD = 14;
+plot.innerHTML = '<rect id="limit" fill="none" stroke="#6a6a6a" stroke-width="2" stroke-dasharray="10 8"/><g id="dots"></g>'
+  + '<path id="cross" stroke="#e5484d" stroke-width="4" fill="none"/>';
+let dots = [];   // {el, x, y} in units of d
+
+function place(dot, scale, ox, oy, share) {
+  dot.el.style.transform = `translate(${ox + dot.x * scale}px,${oy + dot.y * scale}px) scale(${scale * 0.48})`;
+  dot.el.style.fillOpacity = 0.12 + 0.78 * share;
+}
+
+function drawPlot(rows, M) {
+  const points = centers(rows), top = points[0][1], bottom = points[points.length - 1][1];
+  const scale = Math.min((W - 2 * PAD) / M, (H - 2 * PAD) / (bottom - top + 1), 92);
+  const ox = W / 2, oy = H / 2 - scale * (top + bottom) / 2;
+  const far = Math.max(...points.map(([x, y]) => x * x + y * y));
+
+  // Each circle takes the nearest free place of the new layout, so that the eye can follow it.
+  const free = points.slice(), kept = [];
+  for (const dot of dots) {
+    if (!free.length) { dot.el.style.opacity = 0; setTimeout(() => dot.el.remove(), 300); continue; }
+    let k = 0, near = Infinity;
+    free.forEach(([x, y], i) => { const q = (x - dot.x) ** 2 + (y - dot.y) ** 2; if (q < near) { near = q; k = i; } });
+    [[dot.x, dot.y]] = free.splice(k, 1);
+    kept.push(dot);
+  }
+  for (const [x, y] of free) {
+    const el = document.createElementNS(NS, 'circle'), dot = {el, x, y};
+    el.setAttribute('r', 1); el.classList.add('fast'); el.style.opacity = 0;
+    place(dot, scale, ox, oy, 0);
+    $('dots').append(el);
+    el.getBoundingClientRect();   // start the fade-in from the placed, transparent state
+    el.classList.remove('fast'); el.style.opacity = 1;
+    kept.push(dot);
+  }
+  dots = kept;
+  dots.forEach(dot => place(dot, scale, ox, oy, far ? (dot.x ** 2 + dot.y ** 2) / far : 0));
+
+  const limit = {x: ox - M * scale / 2, y: oy + (top - 0.5) * scale, width: M * scale, height: (bottom - top + 1) * scale};
+  for (const k in limit) $('limit').setAttribute(k, limit[k]);
+  $('cross').setAttribute('d', `M${ox - 11} ${oy}h22M${ox} ${oy - 11}v22`);
+  return Math.sqrt(far);
+}
+
+const CX0 = 44, CX1 = 722, CY0 = 12, CY1 = 194;
+const cx = n => CX0 + (CX1 - CX0) * (n - 1) / (NMAX - 1);
+function drawChart(N, M, smooth) {
+  const series = s => Array.from({length: NMAX}, (_, i) => optimum(i + 1, M, s).J);
+  const J = series(smooth), base = smooth ? series(false) : null, high = Math.max(...J);
+  const step = [0.5, 1, 2, 5, 10, 20, 50].find(s => high / s <= 5) || 100, max = Math.ceil(high / step) * step;
+  const cy = v => CY1 - (CY1 - CY0) * v / max;
+  const path = v => 'M' + v.map((q, i) => `${cx(i + 1).toFixed(1)} ${cy(q).toFixed(1)}`).join('L');
+  let s = '';
+  for (let v = 0; v <= max + 1e-9; v += step)
+    s += `<path d="M${CX0} ${cy(v)}H${CX1}" stroke="#333"/><text x="${CX0 - 8}" y="${cy(v) + 5}" text-anchor="end">${v}</text>`;
+  for (const n of [1, 10, 20, 30, 40]) s += `<text x="${cx(n)}" y="${CY1 + 24}" text-anchor="middle">${n}</text>`;
+  if (base) s += `<path d="${path(base)}" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 5"/>`;
+  s += `<path d="${path(J)}" fill="none" stroke="var(--t)" stroke-width="2.5"/>`
+    + J.map((q, i) => `<circle cx="${cx(i + 1)}" cy="${cy(q)}" r="3" fill="var(--t)"/>`).join('')
+    + `<path d="M${cx(N)} ${CY0}V${CY1}" stroke="#8a8a8a"/><circle cx="${cx(N)}" cy="${cy(J[N - 1])}" r="7" fill="#fff"/>`;
+  $('chart').innerHTML = s;
+  $('legend').textContent = '그래프를 누르면 그 N 의 배치를 본다.' + (base ? ' 회색 점선은 개수 차이를 제한하지 않은 값이다.' : '');
+}
+
+function draw() {
+  const M = +$('M').value, N = +$('N').value, smooth = $('smooth').checked;
+  const {rows, J} = optimum(N, M, smooth);
+  const far = drawPlot(rows, M);
+  drawChart(N, M, smooth);
+  $('oM').textContent = M; $('oN').textContent = N;
+  $('vW').textContent = Math.max(...rows); $('vH').textContent = rows.length;
+  $('vJ').textContent = J.toFixed(4); $('vR').textContent = far.toFixed(3) + ' d';
+  $('rows').textContent = '최적 행별 개수: ' + rows.join(' – ');
+  document.querySelectorAll('#presets button').forEach(b => b.setAttribute('aria-pressed', +b.textContent === N));
+}
+
+let timer = 0;
+function stop() { clearInterval(timer); timer = 0; $('play').textContent = '▶ 재생'; }
+function setN(n) { $('N').value = n; draw(); }
+$('play').onclick = () => {
+  if (timer) return stop();
+  if (+$('N').value >= NMAX) setN(1);
+  $('play').textContent = '❚❚ 정지';
+  timer = setInterval(() => { setN(+$('N').value + 1); if (+$('N').value >= NMAX) stop(); }, STEP_MS);
+};
+for (const n of PRESETS) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = n; b.onclick = () => { stop(); setN(n); };
+  $('presets').append(b);
+}
+$('N').oninput = () => { stop(); draw(); };
+$('M').oninput = $('smooth').onchange = draw;
+$('chart').onclick = e => {
+  const box = $('chart').getBoundingClientRect(), x = (e.clientX - box.left) / box.width * W;
+  stop(); setN(Math.min(NMAX, Math.max(1, Math.round(1 + (x - CX0) / (CX1 - CX0) * (NMAX - 1)))));
+};
+draw();
+</script>
+</body>
+</html>

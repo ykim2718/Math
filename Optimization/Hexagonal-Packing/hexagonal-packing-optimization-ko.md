@@ -1,6 +1,6 @@
 # Width-Constrained Compact Hexagonal Packing
-Version 1 | Created: 2027-01-01 | Updated: 2027-01-02 00:25 UTC<br>
-총 399 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 2 | Created: 2027-01-01 | Updated: 2027-01-02 00:39 UTC<br>
+총 401 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -323,6 +323,8 @@ Table 2 의 배치 가운데 10 개를 식 (5) 의 좌표로 그리면 아래 [F
 Fig 1. Optimal layouts for M = 4
 
 - 각 배치는 맨 위 행을 기준으로 놓았고, 인접한 두 행은 반 칸 어긋난다.
+
+$N$ 과 $M$ 을 바꾸며 최적 배치를 보는 interactive chart: [https://ykim2718.github.io/Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-interactive-ko.html](https://ykim2718.github.io/Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-interactive-ko.html)
 
 ### 8.3 Nine and Eleven Circles
 
