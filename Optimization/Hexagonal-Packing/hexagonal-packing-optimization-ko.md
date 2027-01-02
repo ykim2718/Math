@@ -1,6 +1,6 @@
 # Width-Constrained Compact Hexagonal Packing
-Version 2 | Created: 2027-01-01 | Updated: 2027-01-02 00:39 UTC<br>
-총 401 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
+Version 3 | Created: 2027-01-01 | Updated: 2027-01-02 00:42 UTC<br>
+총 416 줄 | 읽기 약 30 분 | 이해 약 1.5 시간 (이공계 학부 4학년 기준)
 
 - [1. Purpose](#1-purpose)
 - [2. Summary](#2-summary)
@@ -29,6 +29,7 @@ Version 2 | Created: 2027-01-01 | Updated: 2027-01-02 00:39 UTC<br>
     - [9.3 Incremental Layout](#93-incremental-layout)
 - [10. Reproduction Checklist](#10-reproduction-checklist)
 - [Appendix A. Terminology](#appendix-a-terminology)
+- [Appendix B. Interactive Chart](#appendix-b-interactive-chart)
 
 ## 1. Purpose
 
@@ -324,7 +325,7 @@ Fig 1. Optimal layouts for M = 4
 
 - 각 배치는 맨 위 행을 기준으로 놓았고, 인접한 두 행은 반 칸 어긋난다.
 
-$N$ 과 $M$ 을 바꾸며 최적 배치를 보는 interactive chart: [https://ykim2718.github.io/Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-interactive-ko.html](https://ykim2718.github.io/Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-interactive-ko.html)
+$N$ 과 $M$ 을 바꾸며 최적 배치를 보는 interactive chart 는 [Appendix B](#appendix-b-interactive-chart) 에 있다.
 
 ### 8.3 Nine and Eleven Circles
 
@@ -399,3 +400,17 @@ R_{\max}^2(\mathbf{n}) = \max_{i,j} \frac{(x_{ij} - \bar{x})^2 + (y_{ij} - \bar{
 - **depth-first search**: 한 가지를 끝까지 따라간 뒤 되돌아와 다음 가지를 보는 탐색 방법.
 - **육각 격자 (hexagonal lattice)**: 이웃한 점의 거리가 모두 같고 안쪽 점마다 이웃이 여섯 개인 격자. 이웃한 세 점이 정삼각형을 이루므로 삼각 격자라고도 한다.
 - **회전반경 (radius of gyration)**: 무게중심까지 거리 제곱의 평균에 제곱근을 취한 값.
+
+## Appendix B. Interactive Chart
+
+Interactive chart: [https://ykim2718.github.io/Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-interactive-ko.html](https://ykim2718.github.io/Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-interactive-ko.html)
+
+<a id="fig-b1"></a>
+
+<a href="https://ykim2718.github.io/Math/Optimization/Hexagonal-Packing/hexagonal-packing-optimization-interactive-ko.html"><img src="hexagonal-packing-optimization-ko_fig/interactive-chart.png" width="606" style="max-width: 100%;" alt="Fig B1"></a>
+
+Fig B1. $N$ 과 $M$ 을 바꾸며 최적 배치를 보는 chart. 그림을 클릭하면 열린다.
+
+- **재생**: 원을 하나씩 늘리며 최적 배치가 바뀌는 과정을 본다 ([8.1](#81-optimal-layouts)).
+- **행 차이 제한**: 식 (16) 의 조건을 더한 최적 배치를 본다 ([9.1](#91-outline-continuity)).
+- **Penalty 그래프**: $N$ 에 따른 최소 penalty 를 보고, 그래프를 눌러 그 $N$ 의 배치로 옮긴다 ([6.3](#63-optimization-problem)).
